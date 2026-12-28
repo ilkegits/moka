@@ -82,9 +82,7 @@ bool cutable=vW.y>.07||abs(normalize(cross(dFdx(vW),dFdy(vW))).y)<.5;
 // low things (a bench) stay whole: they are under the line from the lens to the shoes
 if(sy>0.&&cutable&&vW.y<sy){vec2 a=sl.zw-sl.xy;float h=dot(vW.xz-sl.xy,a)/dot(a,a);if(h<1.&&h>-.1&&vW.y>(sy-.3)*(1.-h)+.5*h&&length(vW.xz-sl.xy-a*h)<.14+.36*max(h,0.))discard;}
 if(pw.w>0.&&cutable){vec3 a=cameraPosition-pw.xyz,b=vW-pw.xyz;float h=dot(b,a)/dot(a,a);float l=length(a),e=length(b-a*h)/max(1.-h,.1);
-// clear at the player, then one dot in four stays
-ivec2 q=ivec2(gl_FragCoord.xy);
-if(h>.02&&e<.62*l*pw.w&&(e<(1.05+.09*l)*pw.w||(q.x&1)+(q.y&1)>0))for(int i=0;i<6;i++){vec4 g=vW.y>1.7?gb[i]:ga[i];if(vW.x>g.x&&vW.x<g.y&&vW.z>g.z&&vW.z<g.w)discard;}}
+if(h>.02&&e<1.1*l*pw.w)for(int i=0;i<6;i++){vec4 g=vW.y>1.7?gb[i]:ga[i];if(vW.x>g.x&&vW.x<g.y&&vW.z>g.z&&vW.z<g.w)discard;}}
 #endif`,
             )),
           i.t ||

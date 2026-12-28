@@ -13,7 +13,7 @@ Rules from ilkem: no answer lists; talks start with a button; the microphone sta
 - Traffic (39): 10 cars and 4 motorcycles, not more (ilkem: "not too many"). They drive on the right on two round trips through the tunnel, stop at the lights, for each other and for people, and touch nobody. Nothing may stand in their lanes: keep parked cars, posts and the routes of people (99) out of them, and use `onLane(x, z)` for things that are put somewhere by chance.
 
 ## See-through houses, cars, falling in the water
-- A house between the camera and the player becomes a pattern of dots (one in four stays), clear around the player: `ghosts` in 80-step-draw.js, `PEEK`/`GHOST` in 70-world.js. It must never vanish into its flat floor. Low things (a bench) stay whole.
+- A house between the camera and the player opens up completely, in a circle that grows from the player past the edge of the screen: `ghosts` in 80-step-draw.js, `PEEK`/`GHOST` in 70-world.js. No dots or other traces of it may stay in the picture (ilkem, 28 December 2026). What stands behind the player stays whole. Low things (a bench) stay whole.
 - Cars are always whole (`CARMAT`). Only the one the camera is inside of is not drawn.
 - 43-splash.js: riding a bike over the open end of a ferry pier is a fall into the river, then back at the last dry place (`S.dry`).
 - While walking only the goal line stands at the top. Level and money are in the Missions panel; the money shows for 4.5 s when it changes.

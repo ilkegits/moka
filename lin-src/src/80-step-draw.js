@@ -1,5 +1,5 @@
-// A house between the camera and the player turns into a see-through pattern of dots, with a clear round spot at the player.
-// So it never vanishes into a flat floor, and the camera never has to move.
+// A house between the camera and the player opens up completely, in a circle that grows from the player to the edge of the screen.
+// Nothing of it stays in the picture (no dots), and the camera never has to move.
 var ghostList = [],
   touching = (a, b) => a !== b && !(a[2] > b[3] || b[2] > a[3]),
   // how far around a house its things reach; nothing on the sides where another house stands
