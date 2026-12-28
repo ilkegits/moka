@@ -288,3 +288,35 @@
 还没|not yet
 王师傅|Driver Wang
 看门|watch the gate
+好冷|so cold
+红盒子|red box
+盒子|box
+跟着|follow
+做菜|to cook
+真话|the truth
+接电话|answer the phone
+不好了|something bad has happened
+跑不动|can't run any more
+没听见|didn't hear
+没看见|didn't see
+看见了|saw
+打开|to open
+找不到|can't find
+找到|to find
+拿走|to take away
+别动|don't move
+三十秒|thirty seconds
+太慢|too slow
+一次|once
+真快|really fast
+有人|somebody
+没有人|nobody
+红|red
+老板|boss, owner
+说得对|to be right
+天天|every day
+想学|wants to learn
+跑得|to run (how fast)
+教他|teach him
+第一个|the first
+这本|this (book)

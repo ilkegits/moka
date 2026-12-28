@@ -12,7 +12,7 @@ var TAXI = { car: null, who: "driver", phase: "", t: 0, stand: null },
   gapTo = (c, s) => (((s - c.s) % roundOfWay(c)) + roundOfWay(c)) % roundOfWay(c),
   // a taxi that comes to you and can still stop
   nearTaxi = () => {
-    if (TAXI.car || S.bike || S.home || S.boat || !/third|first/.test(S.mode)) return null;
+    if (TAXI.car || inRace() || S.bike || S.home || S.boat || !/third|first/.test(S.mode)) return null;
     let best = null, d = 14;
     for (let c of CARS) {
       if (!c.taxi || c.hide) continue;

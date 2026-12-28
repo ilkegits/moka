@@ -11,6 +11,8 @@ var NOBIKE = [
     { id: "river", shop: "barista", box: [-19, -7, 66.9, 72] },
   ],
   inBox = (b, x, z, m = 0) => x > b[0] - m && x < b[1] + m && z > b[2] - m && z < b[3] + m,
+  // the red box (91) has a race and a chase: nobody stops you there, and no taxi helps
+  inRace = () => S.race || (Q.bx.on && (Q.bx.s === RB.CHASE || Q.bx.s === RB.FOLLOW)),
   FINE = 10,
   GUARD = { id: "guard", say: "Talk to the guard", r: 1.4, at: () => whereIs("guard"), talk: (i) => (S.owe ? bikeFine(i) : chat(i, GUARD)) },
   // in every step: did somebody ride in where it is not allowed? Then back to the last place outside
@@ -24,7 +26,7 @@ var NOBIKE = [
     }
     // whoever walks away from a fine pays it anyway
     if (S.owe && /third|first/.test(S.mode)) payOwed();
-    if (!S.bike || S.boat || !/third|first/.test(S.mode)) return;
+    if (!S.bike || S.boat || inRace() || !/third|first/.test(S.mode)) return;
     let z = NOBIKE.find((q) => inBox(q.box, S.x, S.z));
     if (!z) {
       if (!NOBIKE.some((q) => inBox(q.box, S.x, S.z, 0.9)) && deck(S.x, S.z) < 0.05) S.legal = [S.x, S.z];

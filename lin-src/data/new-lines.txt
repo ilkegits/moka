@@ -476,3 +476,71 @@ C_guard_tell|里面很漂亮。请走路进去！|It's beautiful inside. Please 
 SH_bike|不好意思，店里不能骑车！|Sorry, you can't ride a bike in the shop!
 G_at_jingan|静安寺在小巷的西边，很近。|Jing'an Temple is west of the alley, very near.
 G_at_nanjing|南京路在小巷的东边。|Nanjing Road is east of the alley.
+# ---- The red box: a story in four parts, told over the street phones (91-redbox.js)
+@Unknown caller
+B1_a|喂？你是小林吗？|Hello? Are you Xiao Lin?
+B1_a2|我知道你是小林。|I know that you are Xiao Lin.
+B1_b|别问我是谁。你想要五十块吗？|Don't ask who I am. Do you want 50 yuan?
+B1_no|不想要？那你为什么接电话？|You don't? Then why did you answer the phone?
+B1_c|你看，那个人穿黄色的衣服。跟着他！|Look, that person is wearing yellow clothes. Follow him!
+B1_d|他看你的时候，别动！|When he looks at you, don't move!
+B1_e|他有一个红盒子。拿走盒子，去外滩的电话。|He has a red box. Take the box and go to the phone on the Bund.
+B1_f|别打开盒子！|Don't open the box!
+B1_g|很好！盒子给我。你打开了吗？|Very good! Give me the box. Did you open it?
+B1_lie|不对！我看见了！|Not true! I saw you!
+B1_true|你说真话，很好。别告诉别人！|You tell the truth. Good. Don't tell anyone!
+B1_good|很好。你是我的好朋友。|Very good. You are a good friend of mine.
+B1_fun|你没打开。你真有意思！|You didn't open it. You're funny!
+B1_money|钱在电话下面。再见！|The money is under the phone. Goodbye!
+B2_h|你好，朋友。你想要红盒子吗？|Hello, friend. Do you want the red box?
+B2_i|我们玩一个游戏。你有三十秒！|Let's play a game. You have thirty seconds!
+B2_j|去花店旁边的电话。快跑！|Go to the phone next to the flower shop. Run!
+B2_k|你跑得很快！还有一个电话。|You run fast! There is one more phone.
+B2_l|去外滩的电话。快！|Go to the phone on the Bund. Quick!
+B2_m|太慢了！再来一次。|Too slow! Once more.
+B2_n|你真快！我的人在外滩。他有盒子。|You really are fast! My man is on the Bund. He has the box.
+B2_o|你找不到他！哈哈……热包子！刚做好的！|You won't find him! Haha... Hot buns! Freshly made!
+B2_p|……没事。你没听见。再见！|...Never mind. You didn't hear that. Goodbye!
+@Uncle
+B2_a|小林！不好了！|Xiao Lin! Something bad has happened!
+B2_b|有人拿走了李奶奶的红盒子！|Somebody took Granny Li's red box!
+B2_c|里面是她做菜的书。她写了六十年！|Her cookbook is inside. She wrote it for sixty years!
+B2_d|你看见红盒子了吗？|Have you seen the red box?
+B2_e|什么？！那你快去找！|What?! Then go and find it, quick!
+B2_f|没看见？你的脸为什么红了？|You haven't? Then why is your face red?
+B2_g|你听，电话！|Listen, the phone!
+@Grandpa Zhou
+B3_a|小林，你在找什么？|Xiao Lin, what are you looking for?
+B3_b|拿红盒子的人？我看见他了！|The man with the red box? I saw him!
+B3_blue|他穿蓝色的衣服。|He is wearing blue clothes.
+B3_green|他穿绿色的衣服。|He is wearing green clothes.
+B3_white|他穿白色的衣服。|He is wearing white clothes.
+B3_black|他穿黑色的衣服。|He is wearing black clothes.
+@Man
+B1_see|你为什么跟着我？|Why are you following me?
+B3_n1|不是我！我在等朋友。|It's not me! I'm waiting for a friend.
+B3_n2|什么盒子？我在看船。|What box? I'm watching the boats.
+B3_n3|我没有盒子。你找别人吧！|I have no box. Look for somebody else!
+B3_run|红盒子？我没有！再见！|A red box? I don't have it! Goodbye!
+B3_c|好了，好了！我跑不动了！|All right, all right! I can't run any more!
+B3_d|他给了我五十块，我就拿了。|He gave me fifty yuan, so I took it.
+B3_e|卖包子的人！包子店的老板！|The man who sells buns! The owner of the bun shop!
+B3_f|盒子在他那里！|He has the box!
+@Baker
+B4_a|热包子！……啊，小林。|Hot buns! ...Oh, Xiao Lin.
+B4_b|对不起，是我。|I'm sorry. It was me.
+B4_c|没有人买我的包子。大家都喜欢李奶奶的饺子。|Nobody buys my buns. Everybody likes Granny Li's dumplings.
+B4_d|这本书我想看一个晚上。给你一百块，好吗？|I want to read this book for one night. I'll give you 100 yuan. All right?
+B4_both|一起做？太好了！你去问问李奶奶！|Make them together? Great! Go and ask Granny Li!
+B4_home|你说得对，这是她的。给你！|You're right, it's hers. Here you are!
+B4_sold|谢谢你！别告诉李奶奶！|Thank you! Don't tell Granny Li!
+B4_gift|小林！这个包子给你，不要钱！|Xiao Lin! This bun is for you, for free!
+@Granny Li
+B5_a|我的红盒子！你在哪里找到的？|My red box! Where did you find it?
+B5_b|包子店的老板？他小时候天天来我家吃饭！|The bun man? When he was little he ate at my home every day!
+B5_both|他想学？太好了！叫他明天来！|He wants to learn? Great! Tell him to come tomorrow!
+B5_c|谢谢你，小林！这些饺子给你。|Thank you, Xiao Lin! These dumplings are for you.
+B5_sad|我还没找到我的红盒子……|I still haven't found my red box...
+@Unknown woman
+B6_a|小林，你好。包子店的老板只是第一个人。|Hello, Xiao Lin. The bun man was only the first one.
+B6_b|我们很快会见面。|We will meet soon.

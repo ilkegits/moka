@@ -14,7 +14,7 @@ var hasPup = () => Q.pup || (Q.old || 0) >= 7,
   pay = (n) => {
     ((Q.money += n), save(), [1319, 1568].forEach((c, u) => ding(c, u * 0.08)), pop(`+${n} yuan`));
   },
-  QUEST = /^(dump|letter|charm|doc)$/,
+  QUEST = /^(dump|letter|charm|doc|redbox)$/,
   // the bag holds six things; what somebody is waiting for never falls out
   trimBag = () => {
     let needed = (b) => QUEST.test(b.item) || wantsNow().some((w) => fits({ ...w, n: 1 }, b));
@@ -88,7 +88,7 @@ var hasPup = () => Q.pup || (Q.old || 0) >= 7,
           },
         },
         {
-          t: "Say hello to Xiaoyu", sub: "She walks her dog south of the alley", at: "girl",
+          t: "Say hello to Xiaoyu", sub: "She walks her dog south of the alley", at: "girl", keep: { item: "meat", n: 1 },
           async run(c) {
             if (!(await ask(c, ["M1_f"], "mynameis neighbor nicemeet", (z) => /叫|是|我|林/.test(z) && "ok"))) return;
             let r = await ask(c, ["M1_g"], "giveitw canw cant", (z, a, t) => (/给|吃吧/.test(z) && !/不/.test(z) ? "yes" : either(z, a, t)));
@@ -99,7 +99,7 @@ var hasPup = () => Q.pup || (Q.old || 0) >= 7,
         },
         { t: "Buy a drink at the tea shop", at: "tea", has: { drink: "*" } },
         {
-          t: "Show the uncle your drink", at: "uncle",
+          t: "Show the uncle your drink", at: "uncle", keep: { drink: "*" },
           async run(c) {
             if (!(await ask(c, ["M1_k"], "tasty bitter likeit", any))) return;
             if (await tell(c, "M1_l")) return pay(15), !0;
@@ -529,9 +529,9 @@ var hasPup = () => Q.pup || (Q.old || 0) >= 7,
   },
   welcome = () => {
     let old = Q.intro;
-    el("#found h1").textContent = old ? "The town has grown" : "Welcome to Shanghai";
+    el("#found h1").textContent = old ? "New in town" : "Welcome to Shanghai";
     el("#found ul").innerHTML = (old
-      ? ["The camera stays where you put it", "A bridge to Pudong, with streets behind the Pearl Tower", "An office high up in the skyscraper", "A hot pot restaurant and a railway station in the west", "Two new levels"]
+      ? ["Phones ring on the street, and somebody knows your name", "A new story: follow, race, find and catch people", "Eat and drink what you buy. It makes you faster"]
       : ["Walk up to people and tap Talk", "Say it in Chinese. In English shows you how", "Follow the yellow arrow, level by level"]
     ).map((t) => `<li>${t}</li>`).join("");
     el("#hint").innerHTML = `<b>Level ${Q.lv}: ${nowLevel().title}</b>`;

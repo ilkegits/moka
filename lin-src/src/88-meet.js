@@ -33,7 +33,9 @@ function meet(i) {
     (el("#talk").hidden = el("#offer").hidden = !0),
     (S.give = 0),
     (S.no ||= {}),
-    stepFor(i.id) && !stepFor(i.id).inside
+    bxTalk(i.id)
+      ? bxTalk(i.id)(s, i)
+      : stepFor(i.id) && !stepFor(i.id).inside
       ? playStep(s, i, stepFor(i.id))
       : i.talk
       ? i.talk(s)
@@ -108,7 +110,7 @@ async function talkJob(i, e) {
       ((S.no[t] = 1), (S.pick = null), (el("#talk").hidden = !0), await speak([n.no]), i() && leave());
       return;
     }
-    ((Q.fm = 0), (S.pick = null), Q.active.push(t), (Q.money += n.give), n.give && [1319, 1568].forEach((c, u) => ding(c, u * 0.08)), save(), note(n.todo, "", `Earns ${n.reward} yuan`));
+    ((Q.fm = 0), (Q.bx.on = 0), (S.pick = null), Q.active.push(t), (Q.money += n.give), n.give && [1319, 1568].forEach((c, u) => ding(c, u * 0.08)), save(), note(n.todo, "", `Earns ${n.reward} yuan`));
   }
   if (n.want) {
     ((el("#talk").hidden = !0), await speak([n.wish]), await wait(900), i() && leave());
@@ -142,6 +144,8 @@ var finishJob = (i) => {
   let t = testWords(i);
   S.last_ = t;
   i === "driver" && (Q.free = 1); // the next ride is on him
+  // the story goes on where it was
+  Q.bx.rang && bxLive() && (Q.bx.on = 1);
   (did("job"),
     GIVERS.filter(isOpen).every((s) => Q.done[s]) && newRounds(),
     save(),
@@ -232,7 +236,9 @@ async function buyGoods(i, e) {
   };
   lend(e.id);
   n.money = Q.money;
-  if ((s(), await speak([t + "_hello"]), !i())) return;
+  s();
+  if (e.id === "bun" && (await bakerGift(i), !i())) return;
+  if ((await speak([t + "_hello"]), !i())) return;
   let a = speak([t + "_ask"]);
   for (;;) {
     let l = await listen(i, a);
@@ -373,7 +379,7 @@ var place = (i, e, t, n) => {
   };
 async function knock(i) {
   if ((note("Visit Granny Li"), menu([["Say", "hi imlin neighbor byew"]], "Words"), await wait(350), knockSound(), await wait(900), !i())) return;
-  if (perk() < 2 && Q.tea === void 0) {
+  if (perk() < 2 && Q.tea === void 0 && !bxTalk("li")) {
     (note("Nobody answers", "Granny Li opens her door at level 2"), await wait(1900), i() && leave());
     return;
   }
@@ -392,6 +398,7 @@ async function knock(i) {
 }
 var lr = {};
 async function granny(i) {
+  if (bxTalk("li")) return grannyTalk(i, SPOTS.find((t) => t.id === "li"));
   let story = nowStep();
   if (story && story.at === "knock" && story.run) return playStep(i, SPOTS.find((t) => t.id === "li"), story);
   let e = {
@@ -405,7 +412,7 @@ async function granny(i) {
   note("Tea with Granny Li");
   for (let r in lr) lr[r].visible = !1;
   let t = "which",
-    n = ["l_sit", "l_which"];
+    n = [...(Q.bx.end === "sold" ? ["B5_sad"] : []), "l_sit", "l_which"];
   for (menu(e[t], "Words"), el("#talk").hidden = !0; ;) {
     let heard = await listen(i, speak(n)),
       known = rd(heard).acts;
@@ -658,6 +665,7 @@ var room = (i, e, t, n) => {
       (el("#why").textContent = `${e.trim()} ${Q.money ? `${Q.money} yuan left.` : "All your money is spent."}`.trim()),
       (el("#again").textContent = n),
       (el("#walk").textContent = "Go on"),
+      eatCard(),
       (el("#again").onclick = () => {
         ((el("#end").hidden = !0), meet(s));
       }),

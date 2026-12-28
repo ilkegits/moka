@@ -79,7 +79,7 @@ function step(i) {
   let s = Math.max(stick.push, keys.run ? 1 : 0),
     going = a && head !== null && n > 0.16;
   S.go = 0;
-  let r = going ? (S.bike ? BIKE_SPEED * (0.78 + 0.1 * n + 0.12 * s) : 0.8 + (bo - 0.8) * n + (Xm * (perk() > 4 ? 1.12 : 1) - bo) * s * Math.min(1, n * 1.4)) : 0;
+  let r = going ? (S.bike ? BIKE_SPEED * (0.78 + 0.1 * n + 0.12 * s) : 0.8 + (bo - 0.8) * n + (Xm * (perk() > 4 ? 1.12 : 1) * (S.full > (S.T || 0) ? 1.14 : 1) - bo) * s * Math.min(1, n * 1.4)) : 0;
   (stepPup(S.T || 0, i),
     (S.v = S.bike ? Math.max(0, S.v + (r - S.v) * Math.min(1, i * (r ? 4 : 5))) : r ? Math.max(0.8, S.v + (r - S.v) * Math.min(1, i * 9)) : 0),
     (S.run += ((S.v > bo ? (S.v - bo) / (Xm - bo) : 0) - S.run) * Math.min(1, i * 7)));
@@ -132,6 +132,10 @@ function step(i) {
     S.at = [h, l.id === "doudou" ? 1.1 : 2, c];
     let u = Math.round(Math.hypot(S.x - h, S.z - c)),
       f = arrow.visible && !S.home && S.told && u > 3 ? NAV.html || `${u} m` : "";
+    S.race && (f = `${Math.ceil(S.race.t)} s`);
+    f !== S.far && ((S.far = f), (el("#far").innerHTML = f));
+  } else {
+    let f = S.race ? `${Math.ceil(S.race.t)} s` : "";
     f !== S.far && ((S.far = f), (el("#far").innerHTML = f));
   }
   stepNav(i, arrow.visible ? l : null);
@@ -141,6 +145,7 @@ function step(i) {
       h.g.position.set(h.x, (h.wheels ? 0.3 : 0) + deck(h.x, h.z), h.z),
       h !== S.busy && (h.g.rotation.y = h.r));
   stepTown(i);
+  stepBox(i);
   stepTraffic(i);
   stepTaxi(i);
   sailBoats(i);
@@ -174,6 +179,13 @@ function pose(i) {
         f >= 0 && (c = FRAMES[f].y));
       for (let g of FRAMES) g.armL.position.y = g.armR.position.y = g.legs.position.y = g.y;
       ((cupArm.position.y = a.body.position.y = c), f < 0 && (a.body.position.y = 0));
+      // eating: the whole arm goes up, around the shoulder
+      {
+        let k = lift(i) * 0.85;
+        cupArm.geometry.boundingBox || cupArm.geometry.computeBoundingBox();
+        let y = cupArm.geometry.boundingBox.max.y - 0.05;
+        ((cupArm.rotation.x = -k), (cupArm.position.z = y * Math.sin(k)), (cupArm.position.y += y - y * Math.cos(k)));
+      }
     }
     if (
       (MOUTHS[s] && ((u = S.speak === s && Math.floor(i * 7) % 2), (MOUTHS[s].visible = !!u), (MOUTHS[s].position.y = c)),
@@ -373,13 +385,14 @@ function draw(i) {
         f.scale.setScalar(0.6),
         f.position.set(f === HANDS.l ? -0.062 : 0.062, f === HANDS.c ? -0.19 + Math.round(_) * PX : -0.25 + Math.round(_ * 7) * PX, f === HANDS.c ? 0.2 : 0.17 + _ * 0.06));
     }
+    { let k = lift(i); ((HANDS.c.position.y += k * 0.09), (HANDS.c.position.x -= k * 0.05)); }
     (cam.position.set(S.x, u, S.z), cam.lookAt(S.x - Math.sin(S.yaw) * Math.cos(h), u - Math.sin(h), S.z - Math.cos(S.yaw) * Math.cos(h)), (n = Md));
   } else if (S.mode === "look") {
     // the panel covers the lower half, so the face goes into the upper half
     let a = S.r + 0.3;
     ((t = fovFor(46)), (e.visible = !0), (HANDS.visible = !1), pose(i), (S.go = 0));
     (cam.position.set(S.x + Math.sin(a) * 2.5, 1.25, S.z + Math.cos(a) * 2.5), cam.lookAt(S.x, 0.62, S.z), (n = Md));
-  } else if (S.mode === "talk" || (S.face && (S.mode === "end" || S.mode === "test")))
+  } else if (S.mode === "talk" || (S.face && /^(end|test|log)$/.test(S.mode)))
     ((t = fovFor(53)), (e.visible = !1), cam.position.set(...S.cam), cam.lookAt(...S.look), (n = Md * 0.92), S.bow != null && bowView(i));
   else if (S.mode === "view") {
     (t = fovFor(58)), (e.visible = !1), cam.up.set(0, 1, 0);
@@ -454,6 +467,8 @@ function draw(i) {
             ? "right"
             : "left"
           : "";
+    // right in front of the lens it would cover the whole screen
+    arrow.visible && arrow.position.distanceTo(cam.position) < 1.9 && (arrow.visible = !1);
     u !== S.way && ((S.way = u), (el("#way").dataset.side = u));
   }
   NEARBY.value = S.mode === "third" && !S.home ? 1.1 : 0;

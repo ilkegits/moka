@@ -422,6 +422,7 @@ function buildAll() {
     buildTemple(l),
     buildRooms(l),
     (BELL = l.bell),
+    buildPhones(l),
     streetLamps(l),
     lightMap(),
     mergeAll());
