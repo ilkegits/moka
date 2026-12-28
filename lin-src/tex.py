@@ -236,6 +236,57 @@ def brickhouse():
         for x in range(-(y // 8 % 2) * 9, 230, 18): d.rectangle((x, y, x + 16, y + 6), fill=shade(rgb('#AE5638'), R.choice((.86, .94, 1, 1.06))))
     window(d, 66, 44, 164, 176); im.save(T('wk_brick'))
 bazaar(); nanjing(); brickhouse()
+def yugarden():  # 38-garden.js
+    import random, math; R = random.Random(12)
+    im, d = pic(160, 160, '#8E9E6A'); p = im.load()  # clear green water: light nets above, plants on the ground
+    for y in range(160):
+        for x in range(160):
+            v = math.sin(x * math.pi / 40 + math.sin(y * math.pi / 40) * 1.6) + math.sin(y * math.pi / 20 + math.sin(x * math.pi / 40) * 2)
+            p[x, y] = rgb('#5E7E62') if v < -.7 else rgb('#728C64') if v < .3 else rgb('#8A9E6C')
+            if abs(v - .9) < .05: p[x, y] = rgb('#C4D098')
+    for k in range(26):
+        x, y = R.randint(8, 150), R.randint(14, 154)
+        for q in range(-2, 3): d.line((x, y, x + q * 4, y - 9 + abs(q) * 2), fill=rgb('#3E5E3A' if k % 2 else '#4E6E40'), width=2)
+    for k in range(12): x, y = R.randint(4, 140), R.randint(4, 154); d.line((x, y, x + 14, y), fill=rgb('#C8DCE4'), width=2)
+    im.save(T('yu_pond'))
+    im, d = pic(240, 100, '#8E241E')
+    for k in range(4):
+        x = 6 + k * 59; d.rectangle((x, 6, x + 50, 94), fill=rgb('#A8B8D0')); fret(d, x, 6, x + 50, 50, '#7E1E1A'); fret(d, x, 50, x + 50, 94, '#7E1E1A')
+    im.save(T('yu_win'))
+    im = Image.new('RGBA', (240, 34), (0, 0, 0, 0)); d = ImageDraw.Draw(im); c = rgb('#A82E24') + (255,)
+    for x in range(0, 240, 30): d.rectangle((x, 0, x + 3, 33), fill=c); d.rectangle((x + 8, 8, x + 24, 26), outline=c, width=3); d.line((x, 16, x + 30, 16), fill=c, width=3)
+    d.rectangle((0, 0, 240, 4), fill=c); d.rectangle((0, 29, 240, 33), fill=c); im.save(T('yu_rail'))
+    for n in (1, 2, 3):
+        im, d = pic(96, 74, '#8EA070' if n < 3 else '#A4AE84'); c = rgb('#26242A')
+        for k in range(20): x, y = R.randint(0, 96), R.randint(0, 74); d.ellipse((x - 5, y - 4, x + 5, y + 4), fill=rgb(R.choice(('#5E7E4A', '#C8D0A0', '#76905A'))))
+        if n == 1:
+            for y in range(-60, 90, 14): d.line((0, y, 96, y + 60), fill=c, width=4); d.line((0, y + 60, 96, y), fill=c, width=3)
+        elif n == 2:
+            for x in range(0, 96, 16):
+                for y in range(0, 74, 15): d.rectangle((x + 2, y + 2, x + 11, y + 10), outline=c, width=2); d.line((x + 11, y + 6, x + 18, y + 6), fill=c, width=3); d.line((x + 6, y + 10, x + 6, y + 17), fill=c, width=3)
+        else:
+            for x in range(0, 110, 18):
+                for y in range(0, 90, 18): d.ellipse((x - 9, y - 9, x + 9, y + 9), outline=c, width=3); d.line((x - 9, y, x + 9, y), fill=c, width=2)
+        d.rectangle((0, 0, 95, 73), outline=c, width=4); im.save(T('yu_lat%d' % n))
+    im = Image.new('RGB', (208, 208), rgb('#EDE6D6')); d = ImageDraw.Draw(im)  # the moon door
+    d.ellipse((6, 18, 202, 206), fill=rgb('#6A6E70')); d.rectangle((34, 4, 174, 60), fill=rgb('#7A7E80')); d.rectangle((70, 10, 138, 32), fill=rgb('#8E9294'), outline=rgb('#4E5254'), width=2); put(im, '玉玲珑', 104, 21, 16, '#3A3E40')
+    d.ellipse((28, 38, 180, 190), fill=rgb('#2A1A16')); d.ellipse((34, 44, 174, 184), fill=rgb('#8E3A20')); d.rectangle((62, 170, 146, 208), fill=rgb('#5E241A')); d.rectangle((66, 46, 142, 208), fill=rgb('#6E2418')); d.rectangle((74, 60, 134, 124), fill=rgb('#C8DCE4'))
+    fret(d, 74, 60, 104, 92, '#6E2418'); fret(d, 104, 60, 134, 92, '#6E2418'); fret(d, 74, 92, 104, 124, '#6E2418'); fret(d, 104, 92, 134, 124, '#6E2418')
+    d.rectangle((74, 132, 134, 146), outline=rgb('#A85A34'), width=2); d.rectangle((74, 154, 134, 200), outline=rgb('#A85A34'), width=2); d.ellipse((92, 164, 116, 190), outline=rgb('#A85A34'), width=3)
+    for x in (44, 150): d.line((x + 6, 80, x + 6, 148), fill=rgb('#C87A44'), width=3); [d.ellipse((x + 1, y, x + 13, y + 9), outline=rgb('#C87A44'), width=2) for y in (84, 104, 124)]
+    im.save(T('yu_moon'))
+    im, d = pic(360, 320, '#F4F0E8')  # the gate house: carved grey stone, a board, an arch with a dark door
+    d.rectangle((0, 0, 360, 112), fill=rgb('#A4A69C'))
+    for a, b in ((8, 34), (76, 104)):
+        for x in (8, 130, 252): d.rectangle((x, a, x + 100, b), outline=rgb('#7E8078'), width=2); d.ellipse((x + 40, a + 5, x + 60, b - 5), fill=rgb('#6E7068'))
+    d.rectangle((90, 40, 270, 72), fill=rgb('#B4B6AC'), outline=rgb('#7E8078'), width=2); put(im, '豫园', 180, 56, 24, '#5E6058')
+    for x in (20, 290): d.rectangle((x, 42, x + 50, 70), fill=rgb('#C8B98E'), outline=rgb('#7E8078'), width=2); [d.line((x + 6 + k * 8, 66, x + 12 + k * 8, 48), fill=rgb('#8E7E5A'), width=2) for k in range(5)]
+    d.rectangle((108, 118, 252, 148), fill=rgb('#1E1E22')); put(im, '江南园林', 180, 133, 24, '#E8B23A')
+    d.pieslice((112, 156, 248, 292), 180, 360, fill=rgb('#8A9A84')); d.rectangle((112, 223, 248, 320), fill=rgb('#8A9A84')); d.pieslice((126, 170, 234, 278), 180, 360, fill=rgb('#1E2026')); d.rectangle((126, 223, 234, 320), fill=rgb('#1E2026')); d.line((180, 172, 180, 320), fill=rgb('#34363E'), width=3)
+    for x in (168, 192): d.ellipse((x - 5, 246, x + 5, 256), fill=rgb('#A8823A'))
+    for x in (30, 270): d.rectangle((x, 220, x + 60, 256), fill=rgb('#C4BEA8'), outline=rgb('#8E9088'), width=3); d.line((x + 10, 244, x + 50, 232), fill=rgb('#8E9088'), width=3)
+    im.save(T('yu_arch'))
+yugarden()
 def view():  # Shanghai from high up, behind the office windows
     import random; R = random.Random(7); w, h = 416, 100; im = Image.new('RGB', (w, h)); p = im.load(); d = ImageDraw.Draw(im)
     sky = [rgb(c) for c in ('#7EBAEC', '#A2CEF2', '#C6E0F6', '#E2EEF8')]
