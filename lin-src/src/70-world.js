@@ -34,34 +34,47 @@ var v3 = (i, e, t) => new THREE.Vector3(i, e, t),
   },
   CUT = { value: new THREE.Vector4(0, 0, 0, 1) },
   CUTTREE = { value: new THREE.Vector4(0, 0, 0, 1) },
+  // houses between the camera and the player: [x0, x1, z0, z1] near the ground, and the same with room for awnings higher up
+  GHOST = { value: Array.from({ length: 6 }, () => new THREE.Vector4()) },
+  GHOSTUP = { value: Array.from({ length: 6 }, () => new THREE.Vector4()) },
+  // the line from the camera to the player: posts and trunks on it open up as well (x, z of both; w: how high, 0 is off)
+  SIGHT = { value: new THREE.Vector4() },
+  SIGHTY = { value: 0 },
+  GHOSTED = { value: [0, 0, 0, 0, 0, 0] },
   va = scene,
   shader = (i = {}) => {
     let e = new THREE.MeshLambertMaterial({ map: i.t ? TEXS[i.t] : null, vertexColors: !i.t, side: i.two ? THREE.DoubleSide : THREE.FrontSide, alphaTest: i.cut ? 0.5 : 0 });
     return (
-      (e.defines = { [i.t ? "FLAT" : "VOX"]: "", ...(i.glow ? { GLOW: "" } : {}), ...(i.dith ? { DITH: "" } : {}), ...(i.keep ? {} : { CUTS: "" }) }),
+      (e.defines = { [i.t ? "FLAT" : "VOX"]: "", ...(i.glow ? { GLOW: "" } : {}), ...(i.dith ? { DITH: "" } : {}), ...(i.keep ? {} : { CUTS: "" }), ...(i.keep || i.tree || i.who ? {} : { GHOSTS: "" }) }),
       (e.onBeforeCompile = (t) => {
         ((t.uniforms.cut = i.tree ? CUTTREE : CUT),
+          Object.assign(t.uniforms, { ga: GHOST, gb: GHOSTUP, gf: GHOSTED, sl: SIGHT, sy: SIGHTY }),
           (t.vertexShader = t.vertexShader
             .replace(
               "#include <common>",
               `#include <common>
-varying float vD;uniform vec4 cut;`,
+varying float vD;uniform vec4 cut;varying vec3 vW;`,
             )
             .replace(
               "#include <project_vertex>",
               `#include <project_vertex>
-vD=dot(cut.xyz,mvPosition.xyz)+cut.w;`,
+vD=dot(cut.xyz,mvPosition.xyz)+cut.w;vW=(modelMatrix*vec4(transformed,1.)).xyz;`,
             )),
           (t.fragmentShader = t.fragmentShader
             .replace(
               "#include <common>",
               `#include <common>
-varying float vD;`,
+varying float vD;varying vec3 vW;uniform vec4 ga[6];uniform vec4 gb[6];uniform float gf[6];uniform vec4 sl;uniform float sy;
+float gd(vec2 p){vec2 q=mod(floor(p),4.);vec2 a=mod(q,2.),b=floor(q/2.);float m=a.x<.5?(a.y<.5?0.:3.):(a.y<.5?2.:1.),n=b.x<.5?(b.y<.5?0.:3.):(b.y<.5?2.:1.);return (m*4.+n+.5)/16.;}`,
             )
             .replace(
               "#include <clipping_planes_fragment>",
               `#ifdef CUTS
 if(vD<0.)discard;
+#endif
+#ifdef GHOSTS
+if(sy>0.&&vW.y>.07&&vW.y<sy){vec2 a=sl.zw-sl.xy;float h=dot(vW.xz-sl.xy,a)/dot(a,a);if(h<1.&&h>-.1&&length(vW.xz-sl.xy-a*h)<.5+.2*gd(gl_FragCoord.xy))discard;}
+for(int i=0;i<6;i++)if(gf[i]>0.&&vW.y>.07){vec4 g=vW.y>2.05?gb[i]:ga[i];if(vW.x>g.x&&vW.x<g.y&&vW.z>g.z&&vW.z<g.w&&gf[i]>gd(gl_FragCoord.xy))discard;}
 #endif`,
             )),
           i.t ||
@@ -159,10 +172,10 @@ gl_FragColor=vec4(min(own*k,vec3(1.)),id);`,
   mat = (i, e = {}) => (Zw[i + JSON.stringify(e)] ||= shader({ t: i, ...e })),
   LAMPS = [];
 function buildAll() {
-  let i = new THREE.PlaneGeometry(240, 240),
+  let i = new THREE.PlaneGeometry(420, 240),
     e = i.attributes.uv;
-  for (let w = 0; w < 4; w++) e.setXY(w, e.getX(w) * 120, e.getY(w) * 120);
-  add(i, mat("floor", { keep: 1 }), -10, 0, -54, 0, { rx: -PI / 2, nc: 1 });
+  for (let w = 0; w < 4; w++) e.setXY(w, e.getX(w) * 210, e.getY(w) * 120);
+  add(i, mat("floor", { keep: 1 }), -30, 0, -54, 0, { rx: -PI / 2, nc: 1 });
   let t = vox(
       (w, L, b) => {
         let R = Math.hypot(w, b),
@@ -403,6 +416,7 @@ function buildAll() {
     buildTown(l),
     buildHomes({ ...l, B: 0 }),
     buildTemple(l),
+    buildRooms(l),
     (BELL = l.bell),
     mergeAll());
   for (let [w, L, b, R, k] of [
@@ -509,7 +523,7 @@ void main(){float y=normalize(d).y,v=clamp(1.-(y+.02)/.75,0.,.999)*4.,i=floor(v)
   );
 scene.add(zd);
 var FOLK = {},
-  voxMat = shader(),
+  voxMat = shader({ who: 1 }),
   dE = shader({ glow: 0 }),
   person = (i, e, t, n, s = 0, a) => {
     let r = makeParts(i),
@@ -551,8 +565,8 @@ var eb = new THREE.ShaderMaterial({
     fragmentShader: "varying vec2 u;uniform sampler2D p;void main(){gl_FragColor=vec4(texture2D(p,u).rgb,1.);}",
   }),
   EYE = { el: 0.37, zoom: 1.5 },
-  bo = 2.5,
-  Xm = 5.4,
+  bo = 2.4,
+  Xm = 4.7,
   S = {
     v: 0,
     ph: 0,

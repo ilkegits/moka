@@ -14,7 +14,7 @@ var hasPup = () => Q.pup || (Q.old || 0) >= 7,
   pay = (n) => {
     ((Q.money += n), save(), [1319, 1568].forEach((c, u) => ding(c, u * 0.08)), pop(`+${n} yuan`));
   },
-  QUEST = /^(dump|letter|charm)$/,
+  QUEST = /^(dump|letter|charm|doc)$/,
   // the bag holds six things; what somebody is waiting for never falls out
   trimBag = () => {
     let needed = (b) => QUEST.test(b.item) || wantsNow().some((w) => fits({ ...w, n: 1 }, b));
@@ -361,6 +361,86 @@ var hasPup = () => Q.pup || (Q.old || 0) >= 7,
       tasks: [{ id: "sleep", t: "Sleep in your own bed", at: "home" }, { id: "look", t: "Change how you look in Settings" }],
       gift: ["A fish tank for your home", "You know everybody now. The town goes on"],
     },
+    8: {
+      title: "A day at the office",
+      steps: [
+        {
+          t: "Go to work in the skyscraper", sub: "In Pudong. Walk over the bridge or take the ferry", at: "boss",
+          async run(c) {
+            if (!(await ask(c, ["M8_a"], "iamlin yesw", (z, a, t) => (/林|是|对|我/.test(z) && !/不是/.test(z) ? "ok" : "")))) return;
+            if (!(await ask(c, ["M8_b"], "cando alittle", (z, a) => (/会|可以|能|一点|中文|英文/.test(z) || a.includes("yes")) && "ok"))) return;
+            return tell(c, "M8_c");
+          },
+        },
+        {
+          t: "Meet Xiaolan", sub: "Her desk is by the window", at: "lan",
+          async run(c) {
+            if (!(await ask(c, ["M8_d"], "iamlin nicemeet", (z) => /叫|是|我|林/.test(z) && "ok"))) return;
+            if (!(await ask(c, ["M8_e"], "teno", has(/十点|10|十/), "M8_e2"))) return;
+            if (!(await favour(c, ["M8_f"]))) return;
+            if (await tell(c, "M8_f2")) return pay(30), !0;
+          },
+        },
+        { t: "Buy two cups of coffee", sub: "The little shop on the street behind the towers", at: "cv", has: { item: "latte", n: 2 } },
+        {
+          t: "Bring the coffee to Xiaolan", at: "lan", need: { item: "latte", n: 2 },
+          async run(c) {
+            if (!(await ask(c, ["M8_g"], "coffeehere givey", (z, a) => (/咖啡|给|买/.test(z) || a.includes("give") || a.includes("yes")) && "ok"))) return;
+            take({ item: "latte", n: 2 });
+            if (!(await tell(c, "M8_h"))) return;
+            return give("doc"), !0;
+          },
+        },
+        {
+          t: "Bring the file to the manager", at: "boss", need: { item: "doc", n: 1 },
+          async run(c) {
+            if (!(await ask(c, ["M8_i"], "filehere", (z, a) => (/文件|给/.test(z) || a.includes("give")) && "ok"))) return;
+            take({ item: "doc", n: 1 });
+            if (!(await ask(c, ["M8_j"], "meet10 teno", has(/十点|10|十/), "M8_j2"))) return;
+            if (await tell(c, "M8_k", "M8_l")) return pay(80), !0;
+          },
+        },
+      ],
+      tasks: [{ id: "bridge", t: "Cross the bridge to the other side", at: "bridge" }, { id: "word", t: "Say five new words", n: 5 }],
+      gift: ["You can always visit the office"],
+    },
+    9: {
+      title: "A friend from Beijing",
+      steps: [
+        {
+          t: "Talk to Qingqing", sub: "She is on Anfu Road", at: "qing",
+          async run(c) {
+            if (!(await favour(c, ["M9_a", "M9_b"]))) return;
+            if (await tell(c, "M9_c")) return pay(100), !0;
+          },
+        },
+        {
+          t: "Ask which platform", sub: "The railway station, far in the west", at: "rail",
+          async run(c) {
+            if (!(await ask(c, ["M9_d"], "whichp", has(/站台|北京|几号|哪/), "M9_d"))) return;
+            return tell(c, "M9_e");
+          },
+        },
+        {
+          t: "Find Dali on platform two", sub: "He has a green jacket", at: "dali",
+          async run(c) {
+            if (!(await ask(c, ["M9_f"], "arey iamlin", has(/大力|小林|我|青青|是/)))) return;
+            if (!(await ask(c, ["M9_g"], "hotw", has(/火锅|小笼|包子|饺子|面|吃/), "M9_g2"))) return;
+            return tell(c, "M9_h");
+          },
+        },
+        { t: "Eat hot pot with Dali", sub: "The red restaurant on the way to the station", at: "huo", run: (c) => hotpot(c, 1) },
+        {
+          t: "Tell Qingqing about it", at: "qing",
+          async run(c) {
+            if (!(await ask(c, ["M9_s"], "dalihappy ategood", any))) return;
+            if (await tell(c, "M9_t")) return pay(40), !0;
+          },
+        },
+      ],
+      tasks: [{ id: "train", t: "Take a train", at: "rail" }, { id: "bike", t: "Go for a ride", at: "bike" }],
+      gift: ["Dali is a friend now. The town goes on"],
+    },
   },
   // after the story: three small things a level, and a present
   levelOf = (n) =>
@@ -438,7 +518,7 @@ var hasPup = () => Q.pup || (Q.old || 0) >= 7,
     if (S.boat || nowStep() || !nowLevel().tasks.every(taskDone)) return !1;
     let l = nowLevel(),
       n = Q.lv;
-    (Q.lv++, (Q.st = 0), (Q.did = {}), n > 7 && (Q.money += 20), save(), checkHas(), pets());
+    (Q.lv++, (Q.st = 0), (Q.did = {}), n > 9 && (Q.money += 20), save(), checkHas(), pets());
     S.face = 0;
     el("#found h1").textContent = `Level ${n} complete`;
     el("#found ul").innerHTML = [...l.steps.length ? [l.title] : [], ...l.tasks.map((t) => t.t)].map((t) => `<li class="ok">${t}</li>`).join("");
@@ -451,7 +531,7 @@ var hasPup = () => Q.pup || (Q.old || 0) >= 7,
     let old = Q.intro;
     el("#found h1").textContent = old ? "The town has grown" : "Welcome to Shanghai";
     el("#found ul").innerHTML = (old
-      ? ["Anfu Road and the Bund are much longer, with a bakery, flowers and books", "Yu Garden in the west, and a ferry to the Pearl Tower", "Shared bikes: unlock one and ride", "Everybody talks now, and In English helps you say it"]
+      ? ["The camera stays where you put it", "A bridge to Pudong, with streets behind the Pearl Tower", "An office high up in the skyscraper", "A hot pot restaurant and a railway station in the west", "Two new levels"]
       : ["Walk up to people and tap Talk", "Say it in Chinese. In English shows you how", "Follow the yellow arrow, level by level"]
     ).map((t) => `<li>${t}</li>`).join("");
     el("#hint").innerHTML = `<b>Level ${Q.lv}: ${nowLevel().title}</b>`;
@@ -541,3 +621,61 @@ var passer = () => {
   for (let w of walkers) if (w.kind) { let q = Math.hypot(w.x - S.x, w.z - S.z); q < d && !w.wheels && ((d = q), (best = w)); }
   return best;
 };
+
+// ---- the hot pot restaurant: how many, how spicy, what goes in, then eating together
+async function hotpot(c, story) {
+  let X = HOME.hot.x,
+    d = FOLK.dali.position,
+    bill = story ? 88 : 40;
+  note(story ? "Hot pot with Dali" : "Eat hot pot", story ? "Order for the two of you" : "Order what you like", `You have ${Q.money} yuan`);
+  let r = await ask(c, ["H_a"], "twop onep nothanks", (z, a, t) => (/再见|不吃|不用|不要/.test(z) ? "no" : /一|二|两|三|四|位|个|我/.test(z) || a.includes("yes") ? "yes" : ""));
+  if (!r) return;
+  if (r === "no") return void ((await tell(c, "H_i")) && leave());
+  if (!(await ask(c, ["H_b"], "spicyw notspicy bothw", (z, a) => (/辣|一半|都/.test(z) || a.includes("yes") ? "ok" : "")))) return;
+  let food = (z) => /牛|羊|菜|豆腐|肉|都/.test(z) && "ok";
+  if (!(await ask(c, ["H_c"], "beefw lambw greens tofuw", food))) return;
+  let more = await ask(c, ["H_d"], "beefw lambw greens tofuw enough", (z, a, t) => (food(z) ? "ok" : /不|够|没有|好了/.test(z) || yesNo(a, t) ? "ok" : ""));
+  if (!more) return;
+  if (!(await tell(c, "H_e"))) return;
+  // at the table, with the pot between you
+  ((S.cam = [X + 0.12, 1.62, 0.6]), (S.look = [X, 0.82, -2.6]), cut());
+  for (let k = 0; k < 5; k++) noise(k * 0.3, 700, 0.05, 0.25);
+  note("Eat hot pot", story ? "Talk with Dali" : "Careful, it is hot");
+  if (story) {
+    if (!(await tell(c, "M9_p"))) return;
+    c.who = "dali";
+    if (!(await ask(c, ["M9_q"], "likebund likeyu", (z, a, t) => (t.place || /外滩|豫园|安福|明珠|公园|这里|喜欢/.test(z) ? "ok" : "")))) return;
+    if (!(await ask(c, ["M9_r"], "cheers", has(/干|杯|好/)))) return;
+    [523, 659, 784, 1047].forEach((f, n) => ding(f, n * 0.12));
+  } else {
+    await wait(1500);
+    if (!c.i()) return;
+    if (!(await ask(c, ["H_f"], "yesw tasty likeit", any))) return;
+  }
+  c.who = "huo";
+  ((S.cam = SPOTS.find((s) => s.id === "huo").cam), (S.look = SPOTS.find((s) => s.id === "huo").look), cut());
+  note("Pay", `${bill} yuan`, `You have ${Q.money} yuan`);
+  if (Q.money < bill) {
+    ((Q.money = 0), save());
+    if (!(await tell(c, "H_j"))) return;
+  } else {
+    if (!(await ask(c, [story ? "H_g2" : "H_g"], "scan cash", (z, a) => (/扫|码|现金|微信|支付|手机|给|卡|付/.test(z) || a.includes("yes") ? "ok" : "")))) return;
+    ((Q.money -= bill), save(), ding(988), ding(1319, 0.1));
+    if (!(await tell(c, "H_h"))) return;
+  }
+  did("hot");
+  return !0;
+}
+SPOTS.push(
+  front("cv", "Buy a drink or a snack", "cv", 40.2, 134),
+  { id: "officed", say: "Go up to the office", extra: 1, door: 1, r: 1.3, at: () => HOME.office.door, act: () => enter("office") },
+  { id: "hotd", say: "Go inside", extra: 1, door: 1, r: 1.25, at: () => HOME.hot.door, act: () => enter("hot") },
+  { id: "out4", say: "Go down", extra: 1, inn: 1, r: 1.1, at: () => [HOME.office.x, HOME.office.d / 2 - 0.7], floor: 0.05, act: () => goOut() },
+  { id: "out5", say: "Go outside", extra: 1, inn: 1, r: 1.1, at: () => [HOME.hot.x, HOME.hot.d / 2 - 0.7], floor: 0.05, act: () => goOut() },
+  { id: "boss", say: "Talk to the manager", inn: 1, r: 1.6, at: () => [HOME.office.x - 2.6, -0.9], cam: [HOME.office.x - 2.45, 1.5, -0.5], look: [HOME.office.x - 2.6, 1, -2.8] },
+  { id: "lan", say: "Talk to Xiaolan", inn: 1, r: 1.6, at: () => whereIs("lan") },
+  { id: "huo", say: "Order hot pot", extra: 1, inn: 1, r: 1.5, at: () => whereIs("huo"), cam: [HOME.hot.x + 0.95, 1.42, 3.65], look: [HOME.hot.x + 1.5, 0.92, 1.7], talk: async (i) => { let c = { i, who: "huo" }; (await hotpot(c)) && i() && leave(); } },
+  { id: "dali", say: "Talk to Dali", r: 1.5, when: () => S.dali === 1 || S.dali === 3, at: () => whereIs("dali") },
+  { id: "rail", say: "Ask at the ticket desk", extra: 1, r: 1.5, at: () => [-105.6, 44.7], cam: [-105.55, 1.44, 44.75], look: [-105.6, 1, 42.4], talk: railLady },
+  { id: "train", say: "Get on the train", extra: 1, r: 1.7, when: () => !S.railed || !!S.rails, at: () => [-114, 34.6], act: () => trainRide() },
+);

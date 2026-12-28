@@ -40,7 +40,7 @@ hottea|茶|tea;hot tea|杯|xlb
 water|水|water;bottle of water|瓶|super
 milk|牛奶|milk;carton of milk|盒|super
 cola|可乐|cola;coke;coca cola|瓶|
-juice|果汁|juice;orange juice;apple juice|杯|
+juice|果汁|juice;orange juice;apple juice|杯|cv
 beer|啤酒|beer|瓶|
 wine|红酒|wine|瓶|
 soymilk|豆浆|soy milk;soya milk|杯|bun
@@ -107,3 +107,9 @@ table|桌子|table;desk|张|
 bed|床|bed|张|
 key|钥匙|key|把|
 photo|照片|photo;picture|张|
+onigiri|饭团|rice ball;onigiri|个|cv
+hotpot|火锅|hot pot;hotpot|份|hot
+beef|牛肉|beef|份|hot
+lamb|羊肉|lamb;mutton|份|hot
+train|火车|train|辆|
+file|文件|file;document|份|

@@ -152,6 +152,11 @@ var save = () => {
       ["How many", "q1张 single q1把"],
       ["Say", "want price menu scan cash byew"],
     ],
+    cv: [
+      ["Things", "cafe onig oj"],
+      ["How many", "one twocup single q1瓶"],
+      ["Say", "want price menu scan cash byew"],
+    ],
     fruit: [
       ["Fruit", "apple banana orange melon"],
       ["How many", "single two three"],
@@ -470,8 +475,9 @@ var save = () => {
     return nowStep()?.at === i.id || isActive(i.id) || (GIVERS.includes(i.id) && isOpen(i.id) && !Q.done[i.id] && !inStory(i.id));
   },
   folkOf = (i) =>
-    FOLK[{ lost: "traveller", uncle: "uncle", girl: "girl", monk: "monk", kai: "kai", nana: "nana", qing: "qing", zhou: "zhou", photo: "tourist", wish: "novice", chen: "chen", mei: "mei", tower: "guide", abbot: "abbot" }[i]],
+    FOLK[{ lost: "traveller", uncle: "uncle", girl: "girl", monk: "monk", kai: "kai", nana: "nana", qing: "qing", zhou: "zhou", photo: "tourist", wish: "novice", chen: "chen", mei: "mei", tower: "guide", abbot: "abbot", boss: "boss", lan: "lan", rail: "rail", dali: "dali", huo: "huo" }[i]],
   // where the yellow arrow points
+  bridgeEnd = (side) => ({ id: "bridge", at: () => [BRIDGE.x, side < 0 ? 67.4 : 106.8] }),
   target = (i) => {
     let job = i || S.pick || (!Q.fm && current());
     if (job && !(S.pick === job && Q.done[job])) {
@@ -481,11 +487,18 @@ var save = () => {
     let s = nowStep(),
       at = s ? s.at : nowLevel().tasks.find((t) => !taskDone(t))?.at;
     if (s && s.did === "ferry" && Q.ticket) at = "ferry";
-    // whoever is on the other side of the river can only be reached by ferry
-    let far = /^(chen|tower|gift)$/.test(at);
-    if (S.z < 90 && far) at = Q.ticket ? "ferry" : "ticket";
-    else if (S.z > 90 && !far && at) at = "ferry2";
-    if (at === "abbot" && S.home !== "temple") at = "temple";
+    // rooms are reached through their doors
+    let room = { abbot: "temple", boss: "office", lan: "office", huo: "hot" }[at];
+    if (room && S.home !== room) at = { temple: "temple", office: "officed", hot: "hotd" }[room];
+    // across the river there is a ferry in the east and a bridge in the west
+    let far = /^(chen|tower|gift|officed|cv)$/.test(at),
+      over = deck(S.x, S.z) > 0;
+    if (at === "bridge") return bridgeEnd(S.z > 87 ? 1 : -1);
+    if (at && !S.home && !over && at !== "ferry" && at !== "ticket" && S.z > 90 !== far && at !== "job" && at !== "env" && at !== "bike") {
+      let walk = S.bike || Math.abs(S.x - BRIDGE.x) < Math.abs(S.x - PIER.x);
+      if (walk) return bridgeEnd(far ? -1 : 1);
+      at = far ? (Q.ticket ? "ferry" : "ticket") : "ferry2";
+    }
     if (at === "job") at = nextGiver() || GIVERS.find((g) => isActive(g));
     if (at === "env") return { id: "env", at: () => envNear() || [S.x, S.z], rest: !envNear() };
     return at && SPOTS.find((p) => p.id === at);

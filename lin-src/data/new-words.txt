@@ -201,3 +201,48 @@
 我会|I can
 生日快乐|happy birthday
 祝你好运|good luck
+经理|manager
+小兰|Xiaolan (a name)
+小红|Xiaohong (a name)
+阿明|Aming (a name)
+大力|Dali (a name)
+大桥|big bridge
+便利店|convenience store
+火锅店|hot pot restaurant
+火车站|railway station
+很远|very far
+骑车去|go by bike
+最高|tallest; highest
+楼里|in the building
+很多|a lot of
+一百层|the hundredth floor
+认识一下|get to know
+对了|by the way
+好累|so tired
+不能|cannot
+新同事|new colleague
+喝咖啡|drink coffee
+街上|on the street
+买到|managed to buy
+这份|this (file)
+卖票|sell tickets
+坐火车|take the train
+北京|Beijing
+四个半小时|four and a half hours
+站台|platform
+上车|get on
+二号站台|platform two
+越好|the better
+真大|really big
+去过|have been to
+很重|very heavy
+吃火锅|eat hot pot
+吃豆腐|eat tofu
+几位|how many people
+蔬菜|vegetables
+烫|hot (to the touch)
+橙汁|orange juice
+一站|one stop
+不吃|not eat
+几号站台|which platform
+做得|did (it) ...

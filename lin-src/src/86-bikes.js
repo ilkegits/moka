@@ -1,6 +1,6 @@
 var BUILT = {};
 // Shared bikes, the ferry across the river, and the view from the Pearl Tower.
-var BIKE_SPEED = 8.4,
+var BIKE_SPEED = 9.6,
   bikeGeo = {},
   nearestBike = () => {
     let best = null,
@@ -33,7 +33,7 @@ var BIKE_SPEED = 8.4,
     S.bike = null;
     // step off to the side that has room
     ((b.x = S.x), (b.z = S.z), (b.r = S.r - PI / 2));
-    b.g.position.set(b.x, 0, b.z);
+    b.g.position.set(b.x, deck(b.x, b.z), b.z);
     b.g.rotation.set(0, b.r, 0, "YXZ");
     for (let [a, d] of [[1.57, 0.75], [-1.57, 0.75], [PI, 1], [0, 1], [1.57, 0.5], [-1.57, 0.5]]) {
       let x = S.x + Math.sin(S.r + a) * d,
@@ -49,7 +49,7 @@ var BIKE_SPEED = 8.4,
   stepBike = () => {
     if (!S.bike) return;
     let b = S.bike;
-    (b.g.position.set(S.x, 0, S.z), b.g.rotation.set(clamp(angle(S.r - (b.last ?? S.r)) * 1.4, -0.22, 0.22), S.r - PI / 2, 0, "YXZ"), (b.last = (b.last ?? S.r) + angle(S.r - (b.last ?? S.r)) * 0.2));
+    (b.g.position.set(S.x, deck(S.x, S.z), S.z), b.g.rotation.set(clamp(angle(S.r - (b.last ?? S.r)) * 1.4, -0.22, 0.22), S.r - PI / 2, 0, "YXZ"), (b.last = (b.last ?? S.r) + angle(S.r - (b.last ?? S.r)) * 0.2));
   };
 for (let id of ["blue", "yellow"]) bikeGeo[id] = null;
 
@@ -91,7 +91,6 @@ async function ferry(dir) {
   FERRY.position.z = to;
   FERRY.rotation.z = 0;
   ((S.boat = 0), (S.lie = 0));
-  Object.assign(EYE, { zoom: Math.min(EYE.zoom, 1.6) });
   land(PIER.x, dir > 0 ? 105.4 : 68, dir > 0 ? PI : 0);
   eyesLabel();
   dir > 0 && did("ferry");
@@ -173,6 +172,58 @@ async function towerGuide(i) {
     if (t.has("bye", "no")) return (el("#talk").hidden = !0), await speak(["Gd_c"]), i() && leave();
     say = t.has("again") ? ["Gd_a"] : [...(answer("tower", heard) || ["G_huh"]), "Gd_a"];
   }
+}
+// ---- the railway station: a ticket, and a train to the palace
+async function railLady(i) {
+  note("The railway station", "A ticket to Beijing is 10 yuan", `You have ${Q.money} yuan`);
+  menu([["Words", "beijingw trainticket scan cash"], ["Say", "hi yesw nothanks byew"]], "Words");
+  if (Q.train) return await speak(["R_f"]), await wait(300), i() && leave();
+  let say = ["R_a"],
+    pay = 0;
+  for (;;) {
+    let heard = await listen(i, speak(say));
+    if (!i()) return;
+    let t = understand(heard),
+      z = heard.join("|"),
+      paid = /扫|码|现金|微信|支付|手机|给你|卡/.test(z);
+    if (t.has("bye") || (t.has("no") && !/北京|票/.test(z))) return (el("#talk").hidden = !0), await speak(["R_d"]), i() && leave();
+    if (!pay && !paid && (/票|北京|坐火车/.test(z) || (t.has("yes", "want") && !t.noun))) {
+      ((pay = 1), (say = ["R_b"]));
+      continue;
+    }
+    if (paid || (pay && t.has("yes"))) {
+      let free = Q.money < 10;
+      free || (Q.money -= 10);
+      ((Q.train = 1), save(), ding(988), ding(1319, 0.1), (el("#talk").hidden = !0));
+      await speak([free ? "R_e" : "R_c"]);
+      return await wait(250), i() && leave();
+    }
+    say = t.has("again") ? [pay ? "R_b" : "R_a"] : [...(answer("rail", heard) || ["G_huh"]), pay ? "R_b" : "R_a"];
+  }
+}
+async function trainRide() {
+  if (!Q.train) {
+    pop("You need a ticket", "<small>Ask at the ticket desk in the hall.</small>");
+    return onward();
+  }
+  let id = ++talkId;
+  (getOff(1), Object.assign(S, { x: -114, z: 30.9, r: -PI / 2, yaw: 1.05, el: 0.2, zoom: 2.4, d: 3.4 * 2.4, v: 0, lie: 0.3, trail: [], boat: 1, rails: 1, skip: 0 }));
+  (cut(), mode("ride"), eyesLabel(), (Q.train = 0), save());
+  note("On the train to Beijing");
+  (hornSound(), speakOne("train_go", "Voice"));
+  let t = 0;
+  await new Promise((done) => {
+    S.sail = (dt) => {
+      t += dt;
+      if (S.skip || t > 8 || id !== talkId) return (S.sail = null), done();
+      let k = Math.max(0, t - 2.4) ** 2 * 1.15;
+      ((TRAIN.position.x = -114 - k), (S.x = -114 - k));
+      Math.floor(t * 7) !== S.clack && ((S.clack = Math.floor(t * 7)), t > 2.4 && noise(0, 180, 0.07, 0.09));
+    };
+  });
+  ((S.boat = 0), (S.lie = 0), (S.rails = 0));
+  if (id !== talkId) return;
+  (land(0, -12, 0), eyesLabel(), did("train"), pop("Beijing", "<small>The palace is right in front of you</small>"), speakOne("train_end", "Voice"));
 }
 SPOTS.push(
   { id: "bike", say: "Unlock a bike", extra: 1, bike: 1, r: 1.05, at: () => { let b = nearestBike(); return b ? [b.x, b.z] : [0, -99]; }, act: getOn },

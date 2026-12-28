@@ -268,7 +268,7 @@
 "zh": [
 [
 "没关系。",
-"méiguānxì",
+"méiguānxi",
 0
 ]
 ],
@@ -1674,7 +1674,7 @@
 0
 ],
 [
-"对面，",
+"对面。",
 "duìmiàn",
 0
 ],
@@ -1684,17 +1684,284 @@
 0
 ],
 [
-"要",
-"yào",
+"可以",
+"kěyǐ",
 0
 ],
 [
-"坐船。",
+"坐船，",
 "zuòchuán",
+0
+],
+[
+"也",
+"yě",
+0
+],
+[
+"可以",
+"kěyǐ",
+0
+],
+[
+"走",
+"zǒu",
+0
+],
+[
+"大桥。",
+"dàqiáo",
 0
 ]
 ],
-"en": "The Pearl Tower is across the river. You need the ferry."
+"en": "The Pearl Tower is across the river. You can take the ferry or the bridge."
+},
+"G_go_cv": {
+"who": "*",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"可以",
+"kěyǐ",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"便利店",
+"biànlìdiàn",
+0
+],
+[
+"买。",
+"mǎi",
+0
+]
+],
+"en": "You can buy it at the convenience store."
+},
+"G_go_hot": {
+"who": "*",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"可以",
+"kěyǐ",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"火锅店",
+"huǒguōdiàn",
+0
+],
+[
+"吃。",
+"chī",
+0
+]
+],
+"en": "You can eat it at the hot pot restaurant."
+},
+"G_at_station": {
+"who": "*",
+"zh": [
+[
+"火车站",
+"huǒchēzhàn",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"西边，",
+"xībiān",
+0
+],
+[
+"很远。",
+"hěnyuǎn",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"可以",
+"kěyǐ",
+0
+],
+[
+"骑车去。",
+"qíchēqù",
+0
+]
+],
+"en": "The railway station is in the west, far away. You can go by bike."
+},
+"G_at_hot": {
+"who": "*",
+"zh": [
+[
+"火锅店",
+"huǒguōdiàn",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"火车站",
+"huǒchēzhàn",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"路上。",
+"lùshang",
+0
+]
+],
+"en": "The hot pot restaurant is on the way to the railway station."
+},
+"G_at_office": {
+"who": "*",
+"zh": [
+[
+"公司",
+"gōngsī",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"浦东，",
+"pǔdōng",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"最高",
+"zuìgāo",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"楼里。",
+"lóulǐ",
+0
+]
+],
+"en": "The office is in Pudong, in the tallest building."
+},
+"G_at_bridge": {
+"who": "*",
+"zh": [
+[
+"大桥",
+"dàqiáo",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"外滩",
+"wàitān",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"西边。",
+"xībiān",
+0
+]
+],
+"en": "The bridge is on the west part of the Bund."
+},
+"G_at_cv": {
+"who": "*",
+"zh": [
+[
+"便利店",
+"biànlìdiàn",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"浦东，",
+"pǔdōng",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"东方明珠",
+"dōngfāngmíngzhū",
+0
+],
+[
+"后面。",
+"hòumiàn",
+0
+]
+],
+"en": "The convenience store is in Pudong, behind the Pearl Tower."
 },
 "G_at_temple": {
 "who": "*",
@@ -4481,7 +4748,7 @@
 ],
 [
 "没关系，",
-"méiguānxì",
+"méiguānxi",
 0
 ],
 [
@@ -6414,7 +6681,7 @@
 "zh": [
 [
 "没关系，",
-"méiguānxì",
+"méiguānxi",
 0
 ],
 [
@@ -7857,7 +8124,7 @@
 "zh": [
 [
 "没关系。",
-"méiguānxì",
+"méiguānxi",
 0
 ],
 [
@@ -10489,6 +10756,3002 @@
 ]
 ],
 "en": "See you at six! I'll bring some juice!"
+},
+"C_boss_name": {
+"who": "Manager",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"姓张，",
+"xìngzhāng",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"经理。",
+"jīnglǐ",
+0
+]
+],
+"en": "My family name is Zhang. I'm the manager."
+},
+"C_boss_do": {
+"who": "Manager",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"看",
+"kàn",
+0
+],
+[
+"邮件。",
+"yóujiàn",
+0
+],
+[
+"今天",
+"jīntiān",
+0
+],
+[
+"有",
+"yǒu",
+0
+],
+[
+"很多",
+"hěnduō",
+0
+],
+[
+"工作。",
+"gōngzuò",
+0
+]
+],
+"en": "I'm reading emails. There is a lot of work today."
+},
+"C_boss_like": {
+"who": "Manager",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"喝茶，",
+"hēchá",
+0
+],
+[
+"也",
+"yě",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"安静。",
+"ānjìng",
+0
+]
+],
+"en": "I like tea, and I like quiet."
+},
+"C_boss_tell": {
+"who": "Manager",
+"zh": [
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"一百层！",
+"yìbǎicéng",
+0
+],
+[
+"从",
+"cóng",
+0
+],
+[
+"这里",
+"zhèlǐ",
+0
+],
+[
+"可以",
+"kěyǐ",
+0
+],
+[
+"看到",
+"kàndào",
+0
+],
+[
+"整个",
+"zhěnggè",
+0
+],
+[
+"上海。",
+"shànghǎi",
+0
+]
+],
+"en": "We're on the hundredth floor! You can see all of Shanghai from here."
+},
+"C_boss_ask": {
+"who": "Manager",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"工作",
+"gōngzuò",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Do you like your work?"
+},
+"M8_a": {
+"who": "Manager",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"新来",
+"xīnlái",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"小林",
+"xiǎolín",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Hello! Are you Xiao Lin, the new one?"
+},
+"M8_b": {
+"who": "Manager",
+"zh": [
+[
+"太好了！",
+"tàihǎole",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"会",
+"huì",
+0
+],
+[
+"说",
+"shuō",
+0
+],
+[
+"中文",
+"zhōngwén",
+0
+],
+[
+"和",
+"hé",
+0
+],
+[
+"英文",
+"yīngwén",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Great! Can you speak Chinese and English?"
+},
+"M8_c": {
+"who": "Manager",
+"zh": [
+[
+"很",
+"hěn",
+0
+],
+[
+"好！",
+"hǎo",
+0
+],
+[
+"欢迎",
+"huānyíng",
+0
+],
+[
+"你！",
+"nǐ",
+0
+],
+[
+"先",
+"xiān",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"认识一下",
+"rènshiyíxià",
+0
+],
+[
+"小兰，",
+"xiǎolán",
+0
+],
+[
+"她",
+"tā",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"那边。",
+"nàbiān",
+0
+]
+],
+"en": "Very good! Welcome! First go and meet Xiaolan, she's over there."
+},
+"M8_i": {
+"who": "Manager",
+"zh": [
+[
+"小林，",
+"xiǎolín",
+0
+],
+[
+"请进！",
+"qǐngjìn",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"有",
+"yǒu",
+0
+],
+[
+"什么",
+"shénme",
+0
+],
+[
+"给",
+"gěi",
+0
+],
+[
+"我？",
+"wǒ",
+0
+]
+],
+"en": "Come in, Xiao Lin! What do you have for me?"
+},
+"M8_j": {
+"who": "Manager",
+"zh": [
+[
+"谢谢！",
+"xièxie",
+0
+],
+[
+"对了，",
+"duìle",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"几点",
+"jǐdiǎn",
+0
+],
+[
+"开会？",
+"kāihuì",
+0
+]
+],
+"en": "Thank you! By the way, what time is our meeting?"
+},
+"M8_j2": {
+"who": "Manager",
+"zh": [
+[
+"嗯？",
+"ǹg",
+0
+],
+[
+"会议",
+"huìyì",
+0
+],
+[
+"几点",
+"jǐdiǎn",
+0
+],
+[
+"开始？",
+"kāishǐ",
+0
+]
+],
+"en": "Hm? What time does the meeting start?"
+},
+"M8_k": {
+"who": "Manager",
+"zh": [
+[
+"十点！",
+"shídiǎn",
+0
+],
+[
+"对，",
+"duì",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"差点",
+"chàdiǎn",
+0
+],
+[
+"忘",
+"wàng",
+0
+],
+[
+"了！",
+"le",
+0
+]
+],
+"en": "Ten o'clock! Right, I almost forgot!"
+},
+"M8_l": {
+"who": "Manager",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"今天",
+"jīntiān",
+0
+],
+[
+"做得",
+"zuòde",
+0
+],
+[
+"很",
+"hěn",
+0
+],
+[
+"好！",
+"hǎo",
+0
+],
+[
+"这",
+"zhè",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"工资。",
+"gōngzī",
+0
+]
+],
+"en": "You did very well today! Here is your pay."
+},
+"C_lan_name": {
+"who": "Xiaolan",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"叫",
+"jiào",
+0
+],
+[
+"小兰。",
+"xiǎolán",
+0
+]
+],
+"en": "I'm Xiaolan."
+},
+"C_lan_do": {
+"who": "Xiaolan",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"写",
+"xiě",
+0
+],
+[
+"文件。",
+"wénjiàn",
+1
+],
+[
+"好累",
+"hǎolèi",
+0
+],
+[
+"啊！",
+"a",
+0
+]
+],
+"en": "I'm writing a file. So tiring!"
+},
+"C_lan_like": {
+"who": "Xiaolan",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"咖啡。",
+"kāfēi",
+1
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"咖啡，",
+"kāfēi",
+1
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"不能",
+"bùnéng",
+0
+],
+[
+"工作！",
+"gōngzuò",
+0
+]
+],
+"en": "I like coffee. Without coffee, I can't work!"
+},
+"C_lan_tell": {
+"who": "Xiaolan",
+"zh": [
+[
+"下雨",
+"xiàyǔ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"时候，",
+"shíhòu",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"云",
+"yún",
+0
+],
+[
+"里面！",
+"lǐmiàn",
+0
+]
+],
+"en": "When it rains, we're inside the clouds!"
+},
+"C_lan_ask": {
+"who": "Xiaolan",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"下班",
+"xiàbān",
+0
+],
+[
+"以后",
+"yǐhòu",
+0
+],
+[
+"做",
+"zuò",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "What do you do after work?"
+},
+"M8_d": {
+"who": "Xiaolan",
+"zh": [
+[
+"嗨！",
+"hāi",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"新同事",
+"xīntóngshì",
+0
+],
+[
+"吧？",
+"ba",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"叫",
+"jiào",
+0
+],
+[
+"什么",
+"shénme",
+0
+],
+[
+"名字？",
+"míngzi",
+0
+]
+],
+"en": "Hi! You're the new colleague, right? What's your name?"
+},
+"M8_e": {
+"who": "Xiaolan",
+"zh": [
+[
+"很",
+"hěn",
+0
+],
+[
+"高兴",
+"gāoxìng",
+0
+],
+[
+"认识",
+"rènshi",
+0
+],
+[
+"你！",
+"nǐ",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"今天",
+"jīntiān",
+0
+],
+[
+"十点",
+"shídiǎn",
+0
+],
+[
+"开会。",
+"kāihuì",
+0
+],
+[
+"几点？",
+"jǐdiǎn",
+0
+]
+],
+"en": "Nice to meet you! We have a meeting at ten today. What time?"
+},
+"M8_e2": {
+"who": "Xiaolan",
+"zh": [
+[
+"不对，",
+"búduì",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"十点。",
+"shídiǎn",
+0
+],
+[
+"几点",
+"jǐdiǎn",
+0
+],
+[
+"开会？",
+"kāihuì",
+0
+]
+],
+"en": "No, it's ten. What time is the meeting?"
+},
+"M8_f": {
+"who": "Xiaolan",
+"zh": [
+[
+"对！",
+"duì",
+0
+],
+[
+"开会",
+"kāihuì",
+0
+],
+[
+"以前，",
+"yǐqián",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"想",
+"xiǎng",
+0
+],
+[
+"喝咖啡。",
+"hēkāfēi",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"能",
+"néng",
+0
+],
+[
+"买",
+"mǎi",
+0
+],
+[
+"两杯",
+"liǎngbēi",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Right! Before the meeting we'd like some coffee. Can you buy two cups?"
+},
+"M8_f2": {
+"who": "Xiaolan",
+"zh": [
+[
+"便利店",
+"biànlìdiàn",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"楼",
+"lóu",
+0
+],
+[
+"后面",
+"hòumiàn",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"街上。",
+"jiēshàng",
+0
+],
+[
+"给",
+"gěi",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"三十块。",
+"sānshíkuài",
+0
+]
+],
+"en": "The convenience store is on the street behind this building. Here are 30 yuan."
+},
+"M8_g": {
+"who": "Xiaolan",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"回来",
+"huílái",
+0
+],
+[
+"了！",
+"le",
+0
+],
+[
+"买到",
+"mǎidào",
+0
+],
+[
+"咖啡",
+"kāfēi",
+1
+],
+[
+"了",
+"le",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "You're back! Did you get the coffee?"
+},
+"M8_h": {
+"who": "Xiaolan",
+"zh": [
+[
+"谢谢！",
+"xièxie",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"真好！",
+"zhēnhǎo",
+0
+],
+[
+"请",
+"qǐng",
+0
+],
+[
+"把",
+"bǎ",
+0
+],
+[
+"这份",
+"zhèfèn",
+0
+],
+[
+"文件",
+"wénjiàn",
+1
+],
+[
+"给",
+"gěi",
+0
+],
+[
+"经理。",
+"jīnglǐ",
+0
+]
+],
+"en": "Thank you! You're so kind! Please give this file to the manager."
+},
+"C_rail_name": {
+"who": "Station lady",
+"zh": [
+[
+"我姓",
+"wǒxìng",
+0
+],
+[
+"高，",
+"gāo",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"火车站",
+"huǒchēzhàn",
+0
+],
+[
+"工作。",
+"gōngzuò",
+0
+]
+],
+"en": "My family name is Gao. I work at the railway station."
+},
+"C_rail_do": {
+"who": "Station lady",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"卖票。",
+"màipiào",
+0
+],
+[
+"今天",
+"jīntiān",
+0
+],
+[
+"人",
+"rén",
+0
+],
+[
+"很多！",
+"hěnduō",
+0
+]
+],
+"en": "I'm selling tickets. It's busy today!"
+},
+"C_rail_like": {
+"who": "Station lady",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"坐火车，",
+"zuòhuǒchē",
+0
+],
+[
+"看",
+"kàn",
+0
+],
+[
+"外面",
+"wàimiàn",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"风景。",
+"fēngjǐng",
+0
+]
+],
+"en": "I like taking the train and looking at the scenery."
+},
+"C_rail_tell": {
+"who": "Station lady",
+"zh": [
+[
+"从",
+"cóng",
+0
+],
+[
+"上海",
+"shànghǎi",
+0
+],
+[
+"到",
+"dào",
+0
+],
+[
+"北京，",
+"běijīng",
+0
+],
+[
+"坐火车",
+"zuòhuǒchē",
+0
+],
+[
+"只要",
+"zhǐyào",
+0
+],
+[
+"四个半小时。",
+"sìgèbànxiǎoshí",
+0
+]
+],
+"en": "From Shanghai to Beijing takes only four and a half hours by train."
+},
+"C_rail_ask": {
+"who": "Station lady",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"坐",
+"zuò",
+0
+],
+[
+"过",
+"guò",
+0
+],
+[
+"火车",
+"huǒchē",
+1
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Have you ever taken the train?"
+},
+"R_a": {
+"who": "Station lady",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"北京",
+"běijīng",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Hello! Are you going to Beijing?"
+},
+"R_b": {
+"who": "Station lady",
+"zh": [
+[
+"一张",
+"yìzhāng",
+0
+],
+[
+"票",
+"piào",
+1
+],
+[
+"十块。",
+"shíkuài",
+0
+],
+[
+"扫码",
+"sǎomǎ",
+0
+],
+[
+"还是",
+"háishì",
+0
+],
+[
+"现金？",
+"xiànjīn",
+0
+]
+],
+"en": "One ticket is 10 yuan. Scan or cash?"
+},
+"R_c": {
+"who": "Station lady",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的！",
+"de",
+0
+],
+[
+"火车",
+"huǒchē",
+1
+],
+[
+"在",
+"zài",
+0
+],
+[
+"站台",
+"zhàntái",
+0
+],
+[
+"上，",
+"shàng",
+0
+],
+[
+"请",
+"qǐng",
+0
+],
+[
+"上车！",
+"shàngchē",
+0
+]
+],
+"en": "Okay! The train is at the platform. Please get on!"
+},
+"R_d": {
+"who": "Station lady",
+"zh": [
+[
+"没关系，",
+"méiguānxi",
+0
+],
+[
+"下次",
+"xiàcì",
+0
+],
+[
+"再",
+"zài",
+0
+],
+[
+"来！",
+"lái",
+0
+]
+],
+"en": "Never mind, come again another time!"
+},
+"R_e": {
+"who": "Station lady",
+"zh": [
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"钱？",
+"qián",
+0
+],
+[
+"没关系，",
+"méiguānxi",
+0
+],
+[
+"今天",
+"jīntiān",
+0
+],
+[
+"免费！",
+"miǎnfèi",
+0
+]
+],
+"en": "No money? Never mind, it's free today!"
+},
+"R_f": {
+"who": "Station lady",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"有票",
+"yǒupiào",
+0
+],
+[
+"了！",
+"le",
+0
+],
+[
+"请",
+"qǐng",
+0
+],
+[
+"上车！",
+"shàngchē",
+0
+]
+],
+"en": "You have a ticket! Please get on!"
+},
+"M9_d": {
+"who": "Station lady",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+],
+[
+"请问，",
+"qǐngwèn",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"想",
+"xiǎng",
+0
+],
+[
+"知道",
+"zhīdào",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "Hello! What would you like to know?"
+},
+"M9_e": {
+"who": "Station lady",
+"zh": [
+[
+"北京",
+"běijīng",
+0
+],
+[
+"来",
+"lái",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"火车？",
+"huǒchē",
+1
+],
+[
+"在",
+"zài",
+0
+],
+[
+"二号站台，",
+"èrhàozhàntái",
+0
+],
+[
+"已经",
+"yǐjīng",
+0
+],
+[
+"到",
+"dào",
+0
+],
+[
+"了！",
+"le",
+0
+]
+],
+"en": "The train from Beijing? Platform two, it's already here!"
+},
+"C_dali_name": {
+"who": "Dali",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"叫",
+"jiào",
+0
+],
+[
+"大力，",
+"dàlì",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"北京",
+"běijīng",
+0
+],
+[
+"人。",
+"rén",
+0
+]
+],
+"en": "I'm Dali. I'm from Beijing."
+},
+"C_dali_do": {
+"who": "Dali",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"来",
+"lái",
+0
+],
+[
+"上海",
+"shànghǎi",
+0
+],
+[
+"玩！",
+"wán",
+0
+]
+],
+"en": "I'm visiting Shanghai!"
+},
+"C_dali_like": {
+"who": "Dali",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"吃",
+"chī",
+0
+],
+[
+"辣",
+"là",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"越",
+"yuè",
+0
+],
+[
+"辣",
+"là",
+0
+],
+[
+"越好！",
+"yuèhǎo",
+0
+]
+],
+"en": "I like spicy food, the spicier the better!"
+},
+"C_dali_tell": {
+"who": "Dali",
+"zh": [
+[
+"上海",
+"shànghǎi",
+0
+],
+[
+"真大，",
+"zhēndà",
+0
+],
+[
+"楼",
+"lóu",
+0
+],
+[
+"真",
+"zhēn",
+0
+],
+[
+"高！",
+"gāo",
+0
+]
+],
+"en": "Shanghai is so big, and the buildings are so tall!"
+},
+"C_dali_ask": {
+"who": "Dali",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"去过",
+"qùguò",
+0
+],
+[
+"北京",
+"běijīng",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Have you been to Beijing?"
+},
+"M9_f": {
+"who": "Dali",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"谁？",
+"shéi",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"青青",
+"qīngqīng",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"朋友",
+"péngyou",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Hello! Who are you? A friend of Qingqing's?"
+},
+"M9_g": {
+"who": "Dali",
+"zh": [
+[
+"很",
+"hěn",
+0
+],
+[
+"高兴",
+"gāoxìng",
+0
+],
+[
+"认识",
+"rènshi",
+0
+],
+[
+"你！",
+"nǐ",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"好",
+"hǎo",
+0
+],
+[
+"饿！",
+"è",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"吃",
+"chī",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "Nice to meet you! I'm so hungry! What shall we eat?"
+},
+"M9_g2": {
+"who": "Dali",
+"zh": [
+[
+"吃",
+"chī",
+0
+],
+[
+"什么？",
+"shénme",
+0
+],
+[
+"火锅",
+"huǒguō",
+1
+],
+[
+"怎么样？",
+"zěnmeyàng",
+0
+]
+],
+"en": "What shall we eat? How about hot pot?"
+},
+"M9_h": {
+"who": "Dali",
+"zh": [
+[
+"太好了！",
+"tàihǎole",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"箱子",
+"xiāngzi",
+0
+],
+[
+"很重，",
+"hěnzhòng",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"先",
+"xiān",
+0
+],
+[
+"坐",
+"zuò",
+0
+],
+[
+"出租车",
+"chūzūchē",
+1
+],
+[
+"去。",
+"qù",
+0
+],
+[
+"火锅店",
+"huǒguōdiàn",
+0
+],
+[
+"见！",
+"jiàn",
+0
+]
+],
+"en": "Great! My suitcase is heavy, so I'll take a taxi. See you at the hot pot restaurant!"
+},
+"M9_p": {
+"who": "Dali",
+"zh": [
+[
+"哇，",
+"wa",
+0
+],
+[
+"真",
+"zhēn",
+0
+],
+[
+"香！",
+"xiāng",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"最",
+"zuì",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"吃火锅！",
+"chīhuǒguō",
+0
+]
+],
+"en": "Wow, it smells so good! I love hot pot!"
+},
+"M9_q": {
+"who": "Dali",
+"zh": [
+[
+"上海",
+"shànghǎi",
+0
+],
+[
+"好玩",
+"hǎowán",
+0
+],
+[
+"吗？",
+"ma",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"最",
+"zuì",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"哪里？",
+"nǎlǐ",
+0
+]
+],
+"en": "Is Shanghai fun? Which place do you like best?"
+},
+"M9_r": {
+"who": "Dali",
+"zh": [
+[
+"明天",
+"míngtiān",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"也",
+"yě",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"看看！",
+"kànkàn",
+0
+],
+[
+"来，",
+"lái",
+0
+],
+[
+"干杯！",
+"gānbēi",
+0
+]
+],
+"en": "I'll go and see it tomorrow! Come on, cheers!"
+},
+"C_huo_name": {
+"who": "Waitress",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"叫",
+"jiào",
+0
+],
+[
+"小红。",
+"xiǎohóng",
+0
+]
+],
+"en": "I'm Xiaohong."
+},
+"C_huo_do": {
+"who": "Waitress",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"给",
+"gěi",
+0
+],
+[
+"客人",
+"kèrén",
+0
+],
+[
+"加",
+"jiā",
+0
+],
+[
+"汤。",
+"tāng",
+1
+]
+],
+"en": "I'm adding soup for the guests."
+},
+"C_huo_like": {
+"who": "Waitress",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"吃豆腐。",
+"chīdòufu",
+0
+],
+[
+"火锅",
+"huǒguō",
+1
+],
+[
+"里",
+"lǐ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"豆腐",
+"dòufu",
+1
+],
+[
+"最",
+"zuì",
+0
+],
+[
+"好吃！",
+"hǎochī",
+0
+]
+],
+"en": "I like tofu. Tofu from the hot pot is the best!"
+},
+"C_huo_tell": {
+"who": "Waitress",
+"zh": [
+[
+"一半",
+"yíbàn",
+0
+],
+[
+"辣，",
+"là",
+0
+],
+[
+"一半",
+"yíbàn",
+0
+],
+[
+"不",
+"bú",
+0
+],
+[
+"辣，",
+"là",
+0
+],
+[
+"大家",
+"dàjiā",
+0
+],
+[
+"都",
+"dōu",
+0
+],
+[
+"喜欢！",
+"xǐhuan",
+0
+]
+],
+"en": "Half spicy, half not spicy, so everybody is happy!"
+},
+"C_huo_ask": {
+"who": "Waitress",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"吃",
+"chī",
+0
+],
+[
+"辣",
+"là",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Do you like spicy food?"
+},
+"H_a": {
+"who": "Waitress",
+"zh": [
+[
+"欢迎光临！",
+"huānyíngguānglín",
+0
+],
+[
+"请问",
+"qǐngwèn",
+0
+],
+[
+"几位？",
+"jǐwèi",
+0
+]
+],
+"en": "Welcome! How many people?"
+},
+"H_b": {
+"who": "Waitress",
+"zh": [
+[
+"要",
+"yào",
+0
+],
+[
+"辣",
+"là",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"还是",
+"háishì",
+0
+],
+[
+"不",
+"bú",
+0
+],
+[
+"辣",
+"là",
+0
+],
+[
+"的？",
+"de",
+0
+]
+],
+"en": "Spicy or not spicy?"
+},
+"H_c": {
+"who": "Waitress",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的！",
+"de",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"想",
+"xiǎng",
+0
+],
+[
+"吃",
+"chī",
+0
+],
+[
+"什么？",
+"shénme",
+0
+],
+[
+"有",
+"yǒu",
+0
+],
+[
+"牛肉、",
+"niúròu",
+1
+],
+[
+"羊肉、",
+"yángròu",
+1
+],
+[
+"蔬菜",
+"shūcài",
+0
+],
+[
+"和",
+"hé",
+0
+],
+[
+"豆腐。",
+"dòufu",
+1
+]
+],
+"en": "Okay! What would you like? We have beef, lamb, vegetables and tofu."
+},
+"H_d": {
+"who": "Waitress",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的！",
+"de",
+0
+],
+[
+"还要",
+"háiyào",
+0
+],
+[
+"别的",
+"biéde",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Okay! Anything else?"
+},
+"H_e": {
+"who": "Waitress",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"请",
+"qǐng",
+0
+],
+[
+"坐！",
+"zuò",
+0
+],
+[
+"小心，",
+"xiǎoxīn",
+0
+],
+[
+"很",
+"hěn",
+0
+],
+[
+"烫！",
+"tàng",
+0
+]
+],
+"en": "Okay, please sit down! Careful, it's very hot!"
+},
+"H_f": {
+"who": "Waitress",
+"zh": [
+[
+"好吃",
+"hǎochī",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Does it taste good?"
+},
+"H_g": {
+"who": "Waitress",
+"zh": [
+[
+"一共",
+"yígòng",
+0
+],
+[
+"四十块。",
+"sìshíkuài",
+0
+],
+[
+"扫码",
+"sǎomǎ",
+0
+],
+[
+"还是",
+"háishì",
+0
+],
+[
+"现金？",
+"xiànjīn",
+0
+]
+],
+"en": "That's 40 yuan. Scan or cash?"
+},
+"H_g2": {
+"who": "Waitress",
+"zh": [
+[
+"一共",
+"yígòng",
+0
+],
+[
+"八十八块。",
+"bāshíbākuài",
+0
+],
+[
+"扫码",
+"sǎomǎ",
+0
+],
+[
+"还是",
+"háishì",
+0
+],
+[
+"现金？",
+"xiànjīn",
+0
+]
+],
+"en": "That's 88 yuan. Scan or cash?"
+},
+"H_h": {
+"who": "Waitress",
+"zh": [
+[
+"谢谢！",
+"xièxie",
+0
+],
+[
+"欢迎",
+"huānyíng",
+0
+],
+[
+"下次",
+"xiàcì",
+0
+],
+[
+"再",
+"zài",
+0
+],
+[
+"来！",
+"lái",
+0
+]
+],
+"en": "Thank you! Please come again!"
+},
+"H_i": {
+"who": "Waitress",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"没关系。",
+"méiguānxi",
+0
+],
+[
+"慢走！",
+"mànzǒu",
+0
+]
+],
+"en": "Okay, no problem. Take care!"
+},
+"H_j": {
+"who": "Waitress",
+"zh": [
+[
+"钱",
+"qián",
+0
+],
+[
+"不够？",
+"búgòu",
+0
+],
+[
+"没关系，",
+"méiguānxi",
+0
+],
+[
+"下次",
+"xiàcì",
+0
+],
+[
+"再",
+"zài",
+0
+],
+[
+"给",
+"gěi",
+0
+],
+[
+"吧！",
+"ba",
+0
+]
+],
+"en": "Not enough money? Never mind, pay next time!"
+},
+"C_cv_name": {
+"who": "Shop boy",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"叫",
+"jiào",
+0
+],
+[
+"阿明。",
+"āmíng",
+0
+]
+],
+"en": "I'm Aming."
+},
+"C_cv_like": {
+"who": "Shop boy",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"晚上",
+"wǎnshang",
+0
+],
+[
+"工作，",
+"gōngzuò",
+0
+],
+[
+"很",
+"hěn",
+0
+],
+[
+"安静。",
+"ānjìng",
+0
+]
+],
+"en": "I like working at night. It's quiet."
+},
+"cv_only": {
+"who": "Shop boy",
+"zh": [
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"只有",
+"zhǐyǒu",
+0
+],
+[
+"咖啡、",
+"kāfēi",
+1
+],
+[
+"饭团",
+"fàntuán",
+1
+],
+[
+"和",
+"hé",
+0
+],
+[
+"橙汁。",
+"chéngzhī",
+0
+]
+],
+"en": "We only have coffee, rice balls and orange juice."
+},
+"M9_a": {
+"who": "Qingqing",
+"zh": [
+[
+"小林！",
+"xiǎolín",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"朋友",
+"péngyou",
+0
+],
+[
+"大力",
+"dàlì",
+0
+],
+[
+"今天",
+"jīntiān",
+0
+],
+[
+"从",
+"cóng",
+0
+],
+[
+"北京",
+"běijīng",
+0
+],
+[
+"来！",
+"lái",
+0
+]
+],
+"en": "Xiao Lin! My friend Dali is coming from Beijing today!"
+},
+"M9_b": {
+"who": "Qingqing",
+"zh": [
+[
+"可是",
+"kěshì",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"工作。",
+"gōngzuò",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"能",
+"néng",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"火车站",
+"huǒchēzhàn",
+0
+],
+[
+"接",
+"jiē",
+0
+],
+[
+"他",
+"tā",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "But I have to work. Can you pick him up at the railway station?"
+},
+"M9_c": {
+"who": "Qingqing",
+"zh": [
+[
+"谢谢",
+"xièxie",
+0
+],
+[
+"你！",
+"nǐ",
+0
+],
+[
+"给",
+"gěi",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"一百块，",
+"yìbǎikuài",
+0
+],
+[
+"请",
+"qǐng",
+0
+],
+[
+"他",
+"tā",
+0
+],
+[
+"吃火锅",
+"chīhuǒguō",
+0
+],
+[
+"吧！",
+"ba",
+0
+]
+],
+"en": "Thank you! Here are 100 yuan. Treat him to hot pot!"
+},
+"M9_s": {
+"who": "Qingqing",
+"zh": [
+[
+"小林，",
+"xiǎolín",
+0
+],
+[
+"你们",
+"nǐmen",
+0
+],
+[
+"吃",
+"chī",
+0
+],
+[
+"了",
+"le",
+0
+],
+[
+"吗？",
+"ma",
+0
+],
+[
+"大力",
+"dàlì",
+0
+],
+[
+"高兴",
+"gāoxìng",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Did you eat? Is Dali happy?"
+},
+"M9_t": {
+"who": "Qingqing",
+"zh": [
+[
+"太好了！",
+"tàihǎole",
+0
+],
+[
+"谢谢",
+"xièxie",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"帮",
+"bāng",
+0
+],
+[
+"我！",
+"wǒ",
+0
+]
+],
+"en": "Great! Thank you for helping me!"
+},
+"train_go": {
+"who": "Voice",
+"zh": [
+[
+"火车",
+"huǒchē",
+1
+],
+[
+"要",
+"yào",
+0
+],
+[
+"开",
+"kāi",
+0
+],
+[
+"了，",
+"le",
+0
+],
+[
+"请",
+"qǐng",
+0
+],
+[
+"坐好。",
+"zuòhǎo",
+0
+],
+[
+"下",
+"xià",
+0
+],
+[
+"一站，",
+"yízhàn",
+0
+],
+[
+"北京！",
+"běijīng",
+0
+]
+],
+"en": "The train is leaving. Please take a seat. Next stop, Beijing!"
+},
+"train_end": {
+"who": "Voice",
+"zh": [
+[
+"北京",
+"běijīng",
+0
+],
+[
+"到",
+"dào",
+0
+],
+[
+"了！",
+"le",
+0
+]
+],
+"en": "We have arrived in Beijing!"
 },
 "w_n_coat": {
 "who": "Lin",
@@ -14485,6 +17748,228 @@
 ]
 ],
 "en": "Sorry, we have no photo."
+},
+"w_n_onigiri": {
+"who": "Lin",
+"zh": [
+[
+"饭团",
+"fàntuán",
+0
+]
+],
+"en": "rice ball"
+},
+"N_onigiri": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"饭团。",
+"fàntuán",
+1
+]
+],
+"en": "Sorry, we have no rice ball."
+},
+"w_n_hotpot": {
+"who": "Lin",
+"zh": [
+[
+"火锅",
+"huǒguō",
+0
+]
+],
+"en": "hot pot"
+},
+"N_hotpot": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"火锅。",
+"huǒguō",
+1
+]
+],
+"en": "Sorry, we have no hot pot."
+},
+"w_n_beef": {
+"who": "Lin",
+"zh": [
+[
+"牛肉",
+"niúròu",
+0
+]
+],
+"en": "beef"
+},
+"N_beef": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"牛肉。",
+"niúròu",
+1
+]
+],
+"en": "Sorry, we have no beef."
+},
+"w_n_lamb": {
+"who": "Lin",
+"zh": [
+[
+"羊肉",
+"yángròu",
+0
+]
+],
+"en": "lamb"
+},
+"N_lamb": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"羊肉。",
+"yángròu",
+1
+]
+],
+"en": "Sorry, we have no lamb."
+},
+"w_n_train": {
+"who": "Lin",
+"zh": [
+[
+"火车",
+"huǒchē",
+0
+]
+],
+"en": "train"
+},
+"N_train": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"火车。",
+"huǒchē",
+1
+]
+],
+"en": "Sorry, we have no train."
+},
+"w_n_file": {
+"who": "Lin",
+"zh": [
+[
+"文件",
+"wénjiàn",
+0
+]
+],
+"en": "file"
+},
+"N_file": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"文件。",
+"wénjiàn",
+1
+]
+],
+"en": "Sorry, we have no file."
 },
 "w_q1个": {
 "who": "Lin",
@@ -18959,6 +22444,837 @@
 ],
 "en": "hot tea"
 },
+"cv_hello": {
+"who": "Shop boy",
+"zh": [
+[
+"欢迎光临！",
+"huānyíngguānglín",
+0
+]
+],
+"en": "Welcome!"
+},
+"cv_ask": {
+"who": "Shop boy",
+"zh": [
+[
+"你好，",
+"nǐhǎo",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "Hello, what would you like?"
+},
+"cv_which": {
+"who": "Shop boy",
+"zh": [
+[
+"你好，",
+"nǐhǎo",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "Hello, what would you like?"
+},
+"cv_hello~1": {
+"who": "Shop boy",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+]
+],
+"en": "Hello!"
+},
+"cv_ask~1": {
+"who": "Shop boy",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "What do you want?"
+},
+"cv_which~1": {
+"who": "Shop boy",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "What do you want?"
+},
+"cv_list": {
+"who": "Shop boy",
+"zh": [
+[
+"有",
+"yǒu",
+0
+],
+[
+"咖啡、",
+"kāfēi",
+1
+],
+[
+"饭团",
+"fàntuán",
+1
+],
+[
+"和",
+"hé",
+0
+],
+[
+"橙汁。",
+"chéngzhī",
+0
+]
+],
+"en": "We have cups of coffee, rice balls and bottles of orange juice."
+},
+"cv_how": {
+"who": "Shop boy",
+"zh": [
+[
+"扫码",
+"sǎomǎ",
+0
+],
+[
+"还是",
+"háishì",
+0
+],
+[
+"现金？",
+"xiànjīn",
+0
+]
+],
+"en": "Scan or cash?"
+},
+"cv_how~1": {
+"who": "Shop boy",
+"zh": [
+[
+"手机？",
+"shǒujī",
+1
+],
+[
+"现金？",
+"xiànjīn",
+0
+]
+],
+"en": "Phone? Cash?"
+},
+"cv_here": {
+"who": "Shop boy",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"拿",
+"ná",
+0
+],
+[
+"好！",
+"hǎo",
+0
+]
+],
+"en": "Okay, here you go!"
+},
+"cv_here~1": {
+"who": "Shop boy",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"给",
+"gěi",
+0
+],
+[
+"你！",
+"nǐ",
+0
+]
+],
+"en": "Okay, here you go!"
+},
+"cv_poor": {
+"who": "Shop boy",
+"zh": [
+[
+"钱",
+"qián",
+0
+],
+[
+"不够。",
+"búgòu",
+0
+]
+],
+"en": "That's not enough money."
+},
+"cv_poor~1": {
+"who": "Shop boy",
+"zh": [
+[
+"钱",
+"qián",
+0
+],
+[
+"太少",
+"tàishǎo",
+0
+],
+[
+"了。",
+"le",
+0
+]
+],
+"en": "Not enough money."
+},
+"cv_bye": {
+"who": "Shop boy",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"慢走！",
+"mànzǒu",
+0
+]
+],
+"en": "Okay, take care!"
+},
+"cv_bye~1": {
+"who": "Shop boy",
+"zh": [
+[
+"再见！",
+"zàijiàn",
+0
+]
+],
+"en": "Goodbye!"
+},
+"cv_huh": {
+"who": "Shop boy",
+"zh": [
+[
+"什么？",
+"shénme",
+0
+],
+[
+"再说",
+"zàishuō",
+0
+],
+[
+"一遍。",
+"yíbiàn",
+0
+]
+],
+"en": "What was that?"
+},
+"cv_huh~1": {
+"who": "Shop boy",
+"zh": [
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "What?"
+},
+"cv_none": {
+"who": "Shop boy",
+"zh": [
+[
+"这个",
+"zhège",
+0
+],
+[
+"没有。",
+"méiyǒu",
+0
+]
+],
+"en": "We don't have that."
+},
+"cv_many": {
+"who": "Shop boy",
+"zh": [
+[
+"太多",
+"tàiduō",
+0
+],
+[
+"了！",
+"le",
+0
+],
+[
+"最多",
+"zuìduō",
+0
+],
+[
+"三个。",
+"sāngè",
+0
+]
+],
+"en": "That's too many! Three at most."
+},
+"cv_many~1": {
+"who": "Shop boy",
+"zh": [
+[
+"太多",
+"tàiduō",
+0
+],
+[
+"了！",
+"le",
+0
+],
+[
+"一、",
+"yī",
+0
+],
+[
+"二、",
+"èr",
+0
+],
+[
+"三？",
+"sān",
+0
+]
+],
+"en": "That's too many! One, two or three?"
+},
+"cv_hi": {
+"who": "Shop boy",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+]
+],
+"en": "Hello!"
+},
+"cv_p_latte": {
+"who": "Shop boy",
+"zh": [
+[
+"咖啡",
+"kāfēi",
+1
+],
+[
+"十块",
+"shíkuài",
+0
+],
+[
+"一杯。",
+"yìbēi",
+0
+]
+],
+"en": "Cup of coffee: 10 yuan each."
+},
+"cv_latte_1": {
+"who": "Shop boy",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"一杯",
+"yìbēi",
+0
+],
+[
+"咖啡。",
+"kāfēi",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"十块。",
+"shíkuài",
+0
+]
+],
+"en": "Okay, one cup of coffee. That's 10 yuan."
+},
+"cv_latte_2": {
+"who": "Shop boy",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"两杯",
+"liǎngbēi",
+0
+],
+[
+"咖啡。",
+"kāfēi",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"二十块。",
+"èrshíkuài",
+0
+]
+],
+"en": "Okay, two cups of coffee. That's 20 yuan."
+},
+"cv_latte_3": {
+"who": "Shop boy",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"三杯",
+"sānbēi",
+0
+],
+[
+"咖啡。",
+"kāfēi",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"三十块。",
+"sānshíkuài",
+0
+]
+],
+"en": "Okay, three cups of coffee. That's 30 yuan."
+},
+"w_latte": {
+"who": "Lin",
+"zh": [
+[
+"咖啡",
+"kāfēi",
+0
+]
+],
+"en": "coffee"
+},
+"cv_p_onig": {
+"who": "Shop boy",
+"zh": [
+[
+"饭团",
+"fàntuán",
+1
+],
+[
+"六块",
+"liùkuài",
+0
+],
+[
+"一个。",
+"yígè",
+0
+]
+],
+"en": "Rice ball: 6 yuan each."
+},
+"cv_onig_1": {
+"who": "Shop boy",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"一个",
+"yígè",
+0
+],
+[
+"饭团。",
+"fàntuán",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"六块。",
+"liùkuài",
+0
+]
+],
+"en": "Okay, one rice ball. That's 6 yuan."
+},
+"cv_onig_2": {
+"who": "Shop boy",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"两个",
+"liǎnggè",
+0
+],
+[
+"饭团。",
+"fàntuán",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"十二块。",
+"shí'èrkuài",
+0
+]
+],
+"en": "Okay, two rice balls. That's 12 yuan."
+},
+"cv_onig_3": {
+"who": "Shop boy",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"三个",
+"sāngè",
+0
+],
+[
+"饭团。",
+"fàntuán",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"十八块。",
+"shíbākuài",
+0
+]
+],
+"en": "Okay, three rice balls. That's 18 yuan."
+},
+"w_onig": {
+"who": "Lin",
+"zh": [
+[
+"饭团",
+"fàntuán",
+0
+]
+],
+"en": "rice ball"
+},
+"cv_p_oj": {
+"who": "Shop boy",
+"zh": [
+[
+"橙汁",
+"chéngzhī",
+0
+],
+[
+"七块",
+"qīkuài",
+0
+],
+[
+"一瓶。",
+"yìpíng",
+0
+]
+],
+"en": "Bottle of orange juice: 7 yuan each."
+},
+"cv_oj_1": {
+"who": "Shop boy",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"一瓶",
+"yìpíng",
+0
+],
+[
+"橙汁。",
+"chéngzhī",
+0
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"七块。",
+"qīkuài",
+0
+]
+],
+"en": "Okay, one bottle of orange juice. That's 7 yuan."
+},
+"cv_oj_2": {
+"who": "Shop boy",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"两瓶",
+"liǎngpíng",
+0
+],
+[
+"橙汁。",
+"chéngzhī",
+0
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"十四块。",
+"shísìkuài",
+0
+]
+],
+"en": "Okay, two bottles of orange juice. That's 14 yuan."
+},
+"cv_oj_3": {
+"who": "Shop boy",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"三瓶",
+"sānpíng",
+0
+],
+[
+"橙汁。",
+"chéngzhī",
+0
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"二十一块。",
+"èrshíyīkuài",
+0
+]
+],
+"en": "Okay, three bottles of orange juice. That's 21 yuan."
+},
+"w_oj": {
+"who": "Lin",
+"zh": [
+[
+"橙汁",
+"chéngzhī",
+0
+]
+],
+"en": "orange juice"
+},
 "gi_hello": {
 "who": "Gift seller",
 "zh": [
@@ -20327,6 +24643,303 @@
 ],
 "en": "park"
 },
+"w_doc": {
+"who": "Lin",
+"zh": [
+[
+"文件",
+"wénjiàn",
+0
+]
+],
+"en": "a file"
+},
+"w_iamlin": {
+"who": "Lin",
+"zh": [
+[
+"我是小林。",
+"wǒ shì xiǎolín",
+0
+]
+],
+"en": "I'm Xiao Lin."
+},
+"w_cando": {
+"who": "Lin",
+"zh": [
+[
+"我会说中文和英文。",
+"wǒhuì shuō zhōngwén hé yīngwén",
+0
+]
+],
+"en": "I can speak Chinese and English."
+},
+"w_alittle": {
+"who": "Lin",
+"zh": [
+[
+"会一点。",
+"huì yìdiǎn",
+0
+]
+],
+"en": "A little."
+},
+"w_teno": {
+"who": "Lin",
+"zh": [
+[
+"十点",
+"shídiǎn",
+0
+]
+],
+"en": "ten o'clock"
+},
+"w_meet10": {
+"who": "Lin",
+"zh": [
+[
+"十点开会。",
+"shídiǎn kāihuì",
+0
+]
+],
+"en": "The meeting is at ten."
+},
+"w_coffeehere": {
+"who": "Lin",
+"zh": [
+[
+"这是你们的咖啡。",
+"zhè shì nǐmen de kāfēi",
+0
+]
+],
+"en": "Here is your coffee."
+},
+"w_filehere": {
+"who": "Lin",
+"zh": [
+[
+"这是你的文件。",
+"zhè shì nǐ de wénjiàn",
+0
+]
+],
+"en": "Here is your file."
+},
+"w_whichp": {
+"who": "Lin",
+"zh": [
+[
+"北京来的火车在几号站台？",
+"běijīng lái de huǒchē zài jǐhàozhàntái",
+0
+]
+],
+"en": "Which platform is the train from Beijing?"
+},
+"w_arey": {
+"who": "Lin",
+"zh": [
+[
+"你是大力吗？",
+"nǐ shì dàlì ma",
+0
+]
+],
+"en": "Are you Dali?"
+},
+"w_hotw": {
+"who": "Lin",
+"zh": [
+[
+"我们去吃火锅吧！",
+"wǒmen qù chīhuǒguō ba",
+0
+]
+],
+"en": "Let's go and eat hot pot!"
+},
+"w_dalihappy": {
+"who": "Lin",
+"zh": [
+[
+"他很高兴！",
+"tā hěn gāoxìng",
+0
+]
+],
+"en": "He is very happy!"
+},
+"w_ategood": {
+"who": "Lin",
+"zh": [
+[
+"我们吃得很好。",
+"wǒmen chī dé hěn hǎo",
+0
+]
+],
+"en": "We ate very well."
+},
+"w_twop": {
+"who": "Lin",
+"zh": [
+[
+"两位",
+"liǎngwèi",
+0
+]
+],
+"en": "two people"
+},
+"w_onep": {
+"who": "Lin",
+"zh": [
+[
+"一位",
+"yíwèi",
+0
+]
+],
+"en": "one person"
+},
+"w_spicyw": {
+"who": "Lin",
+"zh": [
+[
+"辣的",
+"là de",
+0
+]
+],
+"en": "spicy"
+},
+"w_notspicy": {
+"who": "Lin",
+"zh": [
+[
+"不辣的",
+"bù là de",
+0
+]
+],
+"en": "not spicy"
+},
+"w_bothw": {
+"who": "Lin",
+"zh": [
+[
+"一半一半",
+"yíbànyíbàn",
+0
+]
+],
+"en": "half and half"
+},
+"w_beefw": {
+"who": "Lin",
+"zh": [
+[
+"牛肉",
+"niúròu",
+0
+]
+],
+"en": "beef"
+},
+"w_lambw": {
+"who": "Lin",
+"zh": [
+[
+"羊肉",
+"yángròu",
+0
+]
+],
+"en": "lamb"
+},
+"w_greens": {
+"who": "Lin",
+"zh": [
+[
+"蔬菜",
+"shūcài",
+0
+]
+],
+"en": "vegetables"
+},
+"w_tofuw": {
+"who": "Lin",
+"zh": [
+[
+"豆腐",
+"dòufu",
+0
+]
+],
+"en": "tofu"
+},
+"w_enough": {
+"who": "Lin",
+"zh": [
+[
+"不要了，谢谢。",
+"búyào le xièxie",
+0
+]
+],
+"en": "No more, thank you."
+},
+"w_beijingw": {
+"who": "Lin",
+"zh": [
+[
+"我要去北京。",
+"wǒ yào qù běijīng",
+0
+]
+],
+"en": "I'm going to Beijing."
+},
+"w_trainticket": {
+"who": "Lin",
+"zh": [
+[
+"买一张票",
+"mǎi yìzhāng piào",
+0
+]
+],
+"en": "buy a ticket"
+},
+"w_likebund": {
+"who": "Lin",
+"zh": [
+[
+"我最喜欢外滩。",
+"wǒ zuì xǐhuan wàitān",
+0
+]
+],
+"en": "I like the Bund best."
+},
+"w_likeyu": {
+"who": "Lin",
+"zh": [
+[
+"我最喜欢豫园。",
+"wǒ zuì xǐhuan yùyuán",
+0
+]
+],
+"en": "I like Yu Garden best."
+},
 "V_0": {
 "who": "Lin",
 "zh": [
@@ -20408,7 +25021,7 @@
 "zh": [
 [
 "没关系。",
-"méiguānxì",
+"méiguānxi",
 0
 ]
 ],
@@ -22752,6 +27365,288 @@
 ],
 "en": "i do not eat meat"
 },
+"V_120": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"来",
+"lái",
+0
+],
+[
+"接",
+"jiē",
+0
+],
+[
+"一个",
+"yígè",
+0
+],
+[
+"朋友。",
+"péngyou",
+0
+]
+],
+"en": "i am picking up a friend"
+},
+"V_121": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"不吃",
+"bùchī",
+0
+],
+[
+"辣",
+"là",
+0
+],
+[
+"的。",
+"de",
+0
+]
+],
+"en": "i do not eat spicy food"
+},
+"V_122": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"辣",
+"là",
+0
+],
+[
+"的。",
+"de",
+0
+]
+],
+"en": "spicy please"
+},
+"V_123": {
+"who": "Lin",
+"zh": [
+[
+"我会",
+"wǒhuì",
+0
+],
+[
+"说",
+"shuō",
+0
+],
+[
+"中文",
+"zhōngwén",
+0
+],
+[
+"和",
+"hé",
+0
+],
+[
+"英文。",
+"yīngwén",
+0
+]
+],
+"en": "i speak chinese and english"
+},
+"V_124": {
+"who": "Lin",
+"zh": [
+[
+"几点",
+"jǐdiǎn",
+0
+],
+[
+"开会？",
+"kāihuì",
+0
+]
+],
+"en": "what time is the meeting"
+},
+"V_125": {
+"who": "Lin",
+"zh": [
+[
+"火车",
+"huǒchē",
+1
+],
+[
+"几点",
+"jǐdiǎn",
+0
+],
+[
+"开？",
+"kāi",
+0
+]
+],
+"en": "when does the train leave"
+},
+"V_126": {
+"who": "Lin",
+"zh": [
+[
+"在",
+"zài",
+0
+],
+[
+"几号站台？",
+"jǐhàozhàntái",
+0
+]
+],
+"en": "which platform"
+},
+"V_127": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"北京。",
+"běijīng",
+0
+]
+],
+"en": "i am going to beijing"
+},
+"V_128": {
+"who": "Lin",
+"zh": [
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"两个",
+"liǎnggè",
+0
+],
+[
+"人。",
+"rén",
+0
+]
+],
+"en": "two people"
+},
+"V_129": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"一个",
+"yígè",
+0
+],
+[
+"人。",
+"rén",
+0
+]
+],
+"en": "just me"
+},
+"V_130": {
+"who": "Lin",
+"zh": [
+[
+"太",
+"tài",
+0
+],
+[
+"辣",
+"là",
+0
+],
+[
+"了！",
+"le",
+0
+]
+],
+"en": "it is too spicy"
+},
+"V_131": {
+"who": "Lin",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"工作",
+"gōngzuò",
+0
+],
+[
+"忙",
+"máng",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "are you busy"
+},
 "w_p_want": {
 "who": "Lin",
 "zh": [
@@ -23521,5 +28416,60 @@
 ]
 ],
 "en": "Austrian"
+},
+"w_p_p_station": {
+"who": "Lin",
+"zh": [
+[
+"火车站",
+"huǒchēzhàn",
+0
+]
+],
+"en": "the railway station"
+},
+"w_p_p_hot": {
+"who": "Lin",
+"zh": [
+[
+"火锅店",
+"huǒguōdiàn",
+0
+]
+],
+"en": "the hot pot restaurant"
+},
+"w_p_p_office": {
+"who": "Lin",
+"zh": [
+[
+"公司",
+"gōngsī",
+0
+]
+],
+"en": "the office"
+},
+"w_p_p_bridge": {
+"who": "Lin",
+"zh": [
+[
+"大桥",
+"dàqiáo",
+0
+]
+],
+"en": "the bridge"
+},
+"w_p_p_cv": {
+"who": "Lin",
+"zh": [
+[
+"便利店",
+"biànlìdiàn",
+0
+]
+],
+"en": "the convenience store"
 }
 }

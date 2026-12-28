@@ -29,6 +29,12 @@ var NPC = {
     paper: { n: "Bookseller", k: "granny", only: "pa_only", sells: "notebook pen book map" },
     xlb: { n: "Dumpling chef", k: "man", only: "xl_only", sells: "xlb tangyuan hottea" },
     gift: { n: "Gift seller", k: "woman", only: "gi_only", sells: "postcard minitower fan gift" },
+    boss: { n: "Manager", k: "man" },
+    lan: { n: "Xiaolan", k: "girl" },
+    rail: { n: "Station lady", k: "woman" },
+    dali: { n: "Dali", k: "boy" },
+    huo: { n: "Waitress", k: "girl" },
+    cv: { n: "Shop boy", k: "boy", only: "cv_only", sells: "coffee onigiri juice" },
     passer: { n: "Passer-by", k: "man" },
   },
   rowsOf = (t) => t.split("\n").filter((l) => l && l[0] !== "#").map((l) => l.split("|")),
@@ -44,7 +50,7 @@ for (let [k, z] of Object.entries({
 })) z.split(" ").forEach((w) => tk("n_" + k, w, w.length < 2 ? 1 : 0));
 for (let [k, z] of Object.entries({
   p_tea: "奶茶店 茶店", p_bun: "包子铺 包子店", p_fruit: "水果店 水果摊", p_cloth: "衣服店 服装店", p_super: "超市", p_cafe: "咖啡店 咖啡馆 咖啡厅", p_bake: "面包房 面包店 蛋糕店", p_flower: "花店", p_paper: "书店 文具店 文具书店",
-  p_yu: "豫园 花园", p_bund: "外滩", p_pier: "码头 轮渡 船", p_pearl: "东方明珠 明珠塔 浦东", p_temple: "寺庙 庙", p_palace: "故宫", p_wc: "洗手间 厕所 卫生间", p_anfu: "安福路", p_park: "公园",
+  p_yu: "豫园 花园", p_bund: "外滩", p_pier: "码头 轮渡 船", p_pearl: "东方明珠 明珠塔 浦东", p_temple: "寺庙 庙", p_palace: "故宫", p_wc: "洗手间 厕所 卫生间", p_anfu: "安福路", p_park: "公园", p_station: "火车站 车站", p_hot: "火锅店 火锅餐厅", p_office: "公司 办公室 上海中心", p_bridge: "大桥 桥", p_cv: "便利店",
   name: "你叫什么名字 你叫什么 您贵姓 你是谁 您叫什么 你的名字 什么名字 怎么称呼 你贵姓",
   me: "我叫 我是 我的名字 我姓",
   where: "在哪里 在哪儿 哪里 哪儿 怎么走 怎么去 哪里有 哪儿有 在哪",
@@ -99,7 +105,7 @@ var readChat = reader(Tk, /^$/),
     };
   },
   charm = (who, k) => {
-    let id = `C_${NPC[who].c || (NPC[who].only ? { super: "super", cloth: "cloth", xlb: "xlb", bake: "bake" }[who] || who : who)}_${k}`;
+    let id = `C_${NPC[who].c || (NPC[who].only ? { super: "super", cloth: "cloth", xlb: "xlb", bake: "bake", cv: "cv" }[who] || who : who)}_${k}`;
     return id in LINES ? id : { name: "G_myname", do: NPC[who].only || "G_walk", like: "G_likes", tell: charm.like(who), ask: "G_ask" }[k];
   },
   // what somebody says back. "strict": only when it is clearly not about the thing they are talking about.
@@ -210,7 +216,7 @@ var PHRASES = rowsOf(DATA.phrases).map(([z, e], n) => ({ id: "V_" + n, z, en: e.
     p_tea: "tea shop|bubble tea shop|milk tea shop", p_bun: "bun shop|bun stall", p_fruit: "fruit stall|fruit shop|fruit stand|fruit seller", p_cloth: "clothes shop|clothing store|clothes store|clothing shop", p_super: "supermarket|shop|store|grocery store",
     p_cafe: "cafe|coffee shop|coffee house", p_bake: "bakery|bread shop|pastry shop", p_flower: "flower shop|florist|flower store", p_paper: "bookshop|book shop|bookstore|book store|stationery shop|stationery store", p_yu: "yu garden|yuyuan garden|yuyuan|garden",
     p_bund: "bund|river|waterfront", p_pier: "pier|ferry|boat|harbour|harbor|dock", p_pearl: "oriental pearl|oriental pearl tower|pearl tower|tower|tv tower", p_temple: "temple", p_palace: "palace|forbidden city",
-    p_wc: "toilet|bathroom|restroom|washroom|wc", p_anfu: "anfu road|anfu", p_park: "park",
+    p_wc: "toilet|bathroom|restroom|washroom|wc", p_anfu: "anfu road|anfu", p_park: "park", p_station: "railway station|train station|station|central station", p_hot: "hot pot restaurant|hotpot restaurant|hot pot place", p_office: "office|skyscraper|shanghai tower", p_bridge: "bridge", p_cv: "convenience store|corner shop",
   },
   COUNTRY = { c_de: "german|germany", c_tr: "turkish|turkey", c_us: "american|america|the us|the usa|the united states", c_uk: "british|english|england|the uk|britain", c_cn: "chinese|china", c_fr: "french|france", c_es: "spanish|spain", c_it: "italian|italy", c_nl: "dutch|the netherlands|holland", c_ca: "canadian|canada", c_au: "australian|australia", c_in: "indian|india", c_ch: "swiss|switzerland", c_at: "austrian|austria" },
   english = (s) =>
@@ -418,6 +424,6 @@ var PHRASES = rowsOf(DATA.phrases).map(([z, e], n) => ({ id: "V_" + n, z, en: e.
   };
 TILES.chat = [
   ["Ask", "yname ydoing ylike tellme howru"],
-  ["Places", "where p_p_bund p_p_yu p_p_pearl p_p_temple p_p_cafe p_p_bake p_p_wc"],
+  ["Places", "where p_p_station p_p_hot p_p_bund p_p_yu p_p_pearl p_p_temple p_p_cafe p_p_bake p_p_wc"],
   ["Say", "hi fine nicemeet likeit thanksw byew"],
 ];

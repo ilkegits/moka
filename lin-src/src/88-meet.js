@@ -224,7 +224,7 @@ async function buyGoods(i, e) {
           ? nowStep().t
           : h && h.shop === e.id
           ? h.todo
-          : { b: "Buy something to eat", f: "Buy some fruit", h: "Buy a tanghulu", s: "Buy what you need", a: "Buy coffee or bread", bk: "Buy something sweet", fl: "Buy some flowers", pa: "Buy a book or a pen", xl: "Buy something warm", gi: "Buy a souvenir" }[t],
+          : { b: "Buy something to eat", f: "Buy some fruit", h: "Buy a tanghulu", s: "Buy what you need", a: "Buy coffee or bread", bk: "Buy something sweet", fl: "Buy some flowers", pa: "Buy a book or a pen", xl: "Buy something warm", gi: "Buy a souvenir", cv: "Buy a drink or a snack" }[t],
       "",
       n.item ? (cost(n) > Q.money ? `${cost(n)} yuan, but you have ${Q.money}` : `${cost(n)} of your ${Q.money} yuan`) : `You have ${Q.money} yuan`,
     );
@@ -254,7 +254,7 @@ async function buyGoods(i, e) {
   (r ? ((r.n += n.n), Q.bag.push(...Q.bag.splice(Q.bag.indexOf(r), 1))) : Q.bag.push({ item: n.item, n: n.n }), trimBag(), save(), await carry());
   (e.id === "cafe" && did("cafe"), e.id === "gift" && did("gift"));
   let o = Q.active.find((l) => roundOf(l).want && fits(roundOf(l).want, Q.bag[Q.bag.length - 1]));
-  bought(`You bought ${tellGoods(n)}`, o ? roundOf(o).bring + "." : "", { a: "l_yum", b: "l_yum", f: "l_fresh", h: "l_fresh", bk: "l_yum", xl: "l_yum", fl: "l_nice", gi: "l_nice" }[t], "Buy more");
+  bought(`You bought ${tellGoods(n)}`, o ? roundOf(o).bring + "." : "", { a: "l_yum", b: "l_yum", f: "l_fresh", h: "l_fresh", bk: "l_yum", xl: "l_yum", cv: "l_yum", fl: "l_nice", gi: "l_nice" }[t], "Buy more");
 }
 async function buyClothes(i, e) {
   let t = freshClothes(Q.money);
@@ -359,7 +359,7 @@ async function makeWish(i) {
   }
 }
 var place = (i, e, t, n) => {
-    ((S.home = i), Object.assign(S, { x: e, z: t, yaw: n, r: n + PI, d: 3.4, lift: 0, told: 1, side: void 0 }), cut(), (S.sh = ""));
+    ((S.home = i), Object.assign(S, { x: e, z: t, yaw: n, r: n + PI, d: 3.4 * EYE.zoom, told: 1, side: void 0 }), cut(), (S.sh = ""));
   },
   enter = (i) => {
     (getOff(1), doorSound(), place(i, HOME[i].x, HOME[i].d / 2 - 1.15, 0), onward());
@@ -368,7 +368,7 @@ var place = (i, e, t, n) => {
     doorSound();
     let i = S.home,
       [e, t] = HOME[i].door;
-    (place(null, e, t, i === "li" ? 0 : PI / 2), onward());
+    (place(null, e, t, HOME[i].out ?? (i === "li" ? 0 : PI / 2)), onward());
   };
 async function knock(i) {
   if ((note("Visit Granny Li"), menu([["Say", "hi imlin neighbor byew"]], "Words"), await wait(350), knockSound(), await wait(900), !i())) return;
@@ -825,9 +825,9 @@ var room = (i, e, t, n) => {
       let m = Math.min(1, e * 9);
       ((t.x += f * m), (t.z += g * m), (t.run = (t.run || 0) + _ * m));
     } else c || (t.r = Math.atan2(S.x - t.x, S.z - t.z));
-    (t.G.position.set(t.x, 0, t.z),
+    (t.G.position.set(t.x, deck(t.x, t.z), t.z),
       (t.G.rotation.y = t.r || 0),
-      t.blob.position.set(t.x, 0.008, t.z),
+      t.blob.position.set(t.x, 0.008 + deck(t.x, t.z), t.z),
       (t.blob.rotation.z = t.r || 0),
       t.pose(_ > 0.02 ? Math.floor((t.run / 0.4) * 4) % 4 : -1, i));
   };

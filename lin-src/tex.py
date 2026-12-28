@@ -40,3 +40,33 @@ sign('sign_pearl', '东方明珠', '#8E3A5A', 240, gap=14); sign('sign_gift', '�
 board('board_bake', [('牛角包', 9), ('蛋挞', 5), ('菠萝包', 7), ('大蛋糕', 38)]); board('board_flower', [('玫瑰', 12), ('向日葵', 10), ('郁金香', 11)])
 board('board_paper', [('本子', 6), ('笔', 3), ('书', 15), ('地图', 5)]); board('board_xlb', [('小笼包', 12), ('汤圆', 8), ('茶', 3)]); board('board_gift', [('明信片', 4), ('小塔', 18), ('扇子', 9)])
 front('sh_qipao', 'sh_dress', '旗袍', .93); front('sh_music', 'sh_vinyl', '音乐', .5); front('sh_cosm', 'sh_perfume', '美容', .1); front('sh_tearoom', 'sh_books', '茶馆', .02); front('sh_photo', 'sh_ice', '甜品', .55)
+
+sign('sign_hot', '火锅', '#A81E1A', 348); sign('sign_cv', '便利店', '#2E9A6A', 348, col='#FFFFFF'); sign('sign_office', '上海中心', '#34506A', 240, gap=14, col='#FFFFFF')
+sign('sign_station', '上海站', '#8E1E1A', 240, gap=22); sign('sign_p1', '1', '#1E5AA0', 100, col='#FFFFFF'); sign('sign_p2', '2', '#1E5AA0', 100, col='#FFFFFF')
+board('board_cv', [('咖啡', 10), ('饭团', 6), ('橙汁', 7)]); board('board_hot', [('牛肉', 18), ('羊肉', 18), ('蔬菜', 8), ('豆腐', 6)])
+def timetable():
+    w, h = 230, 75; im = Image.new('RGB', (w, h), rgb('#101820')); d = ImageDraw.Draw(im); d.rectangle((0, 0, w - 1, h - 1), outline=rgb('#4A5A6A')); d.rectangle((3, 3, w - 4, 17), fill=rgb('#1E5AA0'))
+    for y, row, col in [(4, ('车次', '开往', '时间', '站台'), '#FFFFFF'), (20, ('G12', '北京', '10:00', '2'), '#F6D266'), (38, ('G7', '杭州', '10:35', '1'), '#8EE08A'), (56, ('G29', '西安', '11:20', '2'), '#8EE08A')]:
+        for x, s in zip((10, 66, 126, 188), row): g = text(s, 12, 600); im.paste(rgb(col), (x, y + (13 - g.height) // 2), g)
+    im.save(T('board_train'))
+timetable()
+def view():  # Shanghai from high up, behind the office windows
+    import random; R = random.Random(7); w, h = 416, 100; im = Image.new('RGB', (w, h)); p = im.load(); d = ImageDraw.Draw(im)
+    sky = [rgb(c) for c in ('#7EBAEC', '#A2CEF2', '#C6E0F6', '#E2EEF8')]
+    for y in range(h):
+        for x in range(w): p[x, y] = sky[min(3, int(y / 16 + ((x + y) & 1) * .5))]
+    for x, y, r in ((60, 14, 26), (180, 22, 34), (330, 12, 30)): d.rectangle((x, y, x + r, y + 4), fill=rgb('#FFFFFF')); d.rectangle((x + 6, y - 3, x + r - 8, y), fill=rgb('#FFFFFF'))
+    for layer, (base, cols, lo, hi) in enumerate(((58, ('#A8C0D4', '#B4C8DA'), 6, 26), (64, ('#8AA4BA', '#7E9AB2'), 4, 20))):
+        x = 0
+        while x < w: b = R.randint(6, 15); t = R.randint(lo, hi); d.rectangle((x, base - t, x + b, base), fill=rgb(cols[R.randint(0, 1)])); x += b + R.randint(0, 3)
+    d.rectangle((0, 62, w, 76), fill=rgb('#5A9AC0'))
+    for x in range(0, w, 7): d.rectangle((x + (x // 7 % 3), 64 + (x * 5) % 11, x + 3, 64 + (x * 5) % 11), fill=rgb('#8EC4E0'))
+    for x in (70, 200, 300): d.rectangle((x, 68, x + 12, 70), fill=rgb('#F4F0EC')); d.rectangle((x + 3, 66, x + 8, 68), fill=rgb('#C8323A'))
+    x = 0
+    while x < w:
+        b = R.randint(9, 18); t = R.randint(5, 17); c = R.choice(('#D8C8A4', '#C49A6E', '#B4684A', '#C8BEA8', '#9AA4AC')); d.rectangle((x, 78 - t + 8, x + b, h), fill=rgb(c)); d.rectangle((x, 78 - t + 8, x + b, 78 - t + 9), fill=shade(rgb(c), .7))
+        for wy in range(78 - t + 12, h - 2, 5):
+            for wx in range(x + 2, x + b - 1, 4): d.rectangle((wx, wy, wx + 1, wy + 1), fill=shade(rgb(c), .55))
+        x += b + 1
+    im.save(T('view_city'))
+view()

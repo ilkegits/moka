@@ -5,8 +5,8 @@ from pypinyin import pinyin, Style, load_phrases_dict
 jieba.setLogLevel(logging.ERROR)
 here = os.path.dirname(os.path.abspath(__file__)); at = lambda f: os.path.join(here, 'data', f)
 rows = lambda f: [l.rstrip('\n').split('|') for l in open(at(f)) if l.strip() and l[0] != '#']
-load_phrases_dict({'便宜': [['pián'], ['yi']], '长大': [['zhǎng'], ['dà']], '一杯': [['yì'], ['bēi']], '还有': [['hái'], ['yǒu']], '还是': [['hái'], ['shì']], '还记得': [['hái'], ['jì'], ['de']], '都': [['dōu']], '的': [['de']], '地图': [['dì'], ['tú']], '跟': [['gēn']], '睡觉': [['shuì'], ['jiào']], '还车': [['huán'], ['chē']], '说得': [['shuō'], ['de']], '考得': [['kǎo'], ['de']], '说得很好': [['shuō'], ['de'], ['hěn'], ['hǎo']], '好吃': [['hǎo'], ['chī']], '数': [['shǔ']], '为': [['wèi']], '为谁': [['wèi'], ['shéi']], '谁': [['shéi']], '那里': [['nà'], ['lǐ']], '哪里': [['nǎ'], ['lǐ']], '一起': [['yì'], ['qǐ']], '一定': [['yí'], ['dìng']], '不对': [['bú'], ['duì']], '不是': [['bú'], ['shì']], '不卖': [['bú'], ['mài']], '不敢': [['bù'], ['gǎn']], '不见了': [['bú'], ['jiàn'], ['le']], '走不动': [['zǒu'], ['bu'], ['dòng']], '买不到': [['mǎi'], ['bú'], ['dào']], '不客气': [['bú'], ['kè'], ['qi']], '不高兴': [['bù'], ['gāo'], ['xìng']], '谢谢': [['xiè'], ['xie']], '客气': [['kè'], ['qi']], '东西': [['dōng'], ['xi']], '朋友': [['péng'], ['you']], '漂亮': [['piào'], ['liang']], '喜欢': [['xǐ'], ['huan']], '知道': [['zhī'], ['dào']], '名字': [['míng'], ['zi']], '孙子': [['sūn'], ['zi']], '师父': [['shī'], ['fu']], '奶奶': [['nǎi'], ['nai']], '叔叔': [['shū'], ['shu']], '衣服': [['yī'], ['fu']], '意思': [['yì'], ['si']], '休息': [['xiū'], ['xi']], '告诉': [['gào'], ['su']], '晚上': [['wǎn'], ['shang']], '早上': [['zǎo'], ['shang']], '船上': [['chuán'], ['shang']], '水上': [['shuǐ'], ['shang']], '路上': [['lù'], ['shang']], '上面': [['shàng'], ['miàn']], '认识': [['rèn'], ['shi']], '一样': [['yí'], ['yàng']], '一万': [['yí'], ['wàn']], '一个': [['yí'], ['gè']], '一只': [['yì'], ['zhī']], '一张': [['yì'], ['zhāng']], '一家': [['yì'], ['jiā']], '一直': [['yì'], ['zhí']], '一天': [['yì'], ['tiān']], '一千': [['yì'], ['qiān']], '一封': [['yì'], ['fēng']], '一支': [['yì'], ['zhī']], '一瓶': [['yì'], ['píng']], '一盒': [['yì'], ['hé']], '一本': [['yì'], ['běn']], '一会儿': [['yí'], ['huìr'], ['']], '一下': [['yí'], ['xià']], '一遍': [['yí'], ['biàn']], '一点': [['yì'], ['diǎn']], '一年': [['yì'], ['nián']], '这个': [['zhè'], ['ge']], '哪一天': [['nǎ'], ['yì'], ['tiān']], '哈哈': [['hā'], ['hā']], '干杯': [['gān'], ['bēi']], '佛': [['fó']], '不够': [['bú'], ['gòu']], '不用': [['bú'], ['yòng']], '一共': [['yí'], ['gòng']], '嗯': [['ǹg']], '不好意思': [['bù'], ['hǎo'], ['yì'], ['si']], '早上好': [['zǎo'], ['shang'], ['hǎo']], '不，': [['bù']], '事情': [['shì'], ['qing']], '豆腐': [['dòu'], ['fu']], '孩子们': [['hái'], ['zi'], ['men']], '这条船': [['zhè'], ['tiáo'], ['chuán']], '一只': [['yì'], ['zhī']], '两只': [['liǎng'], ['zhī']], '签': [['qiān']]})
-for w in '王叔叔 李奶奶 陈奶奶 刘阿姨 老周 老陈 小雨 豆豆 小凯 美美 青青 小方 小明 小美 小丽 小文 阿杰 小苏 小花 大龙 小云 安娜 大卫 小林 东方明珠 安福路 豫园 考得 孩子们 最多 这条船 扫码 上上签 平安符 坐好 带好 小笼包 牛角包 菠萝包 珍珠奶茶 奶茶店 包子铺 水果店 衣服店 咖啡店 面包房 花店 文具书店 糖葫芦 明信片 向日葵 郁金香 汤圆 小塔 大蛋糕 肉包子 菜包子 茶叶蛋 方便面 吃饭 做饭 许愿 刚出炉 走不动 不见了 买不到 看看 问问 再见 说你好 还记得 往前 往西 一本书 三百年 四百多年 一万步 一封信 没 她家 我家'.split(): jieba.add_word(w, 9**7)
+load_phrases_dict({'大力': [['dà'], ['lì']], '不辣': [['bú'], ['là']], '吃得': [['chī'], ['de']], '做得': [['zuò'], ['de']], '一半': [['yí'], ['bàn']], '一站': [['yí'], ['zhàn']], '一位': [['yí'], ['wèi']], '便利店': [['biàn'], ['lì'], ['diàn']], '没关系': [['méi'], ['guān'], ['xi']], '差点': [['chà'], ['diǎn']], '工作': [['gōng'], ['zuò']], '重': [['zhòng']], '箱子': [['xiāng'], ['zi']], '便宜': [['pián'], ['yi']], '长大': [['zhǎng'], ['dà']], '一杯': [['yì'], ['bēi']], '还有': [['hái'], ['yǒu']], '还是': [['hái'], ['shì']], '还记得': [['hái'], ['jì'], ['de']], '都': [['dōu']], '的': [['de']], '地图': [['dì'], ['tú']], '跟': [['gēn']], '睡觉': [['shuì'], ['jiào']], '还车': [['huán'], ['chē']], '说得': [['shuō'], ['de']], '考得': [['kǎo'], ['de']], '说得很好': [['shuō'], ['de'], ['hěn'], ['hǎo']], '好吃': [['hǎo'], ['chī']], '数': [['shǔ']], '为': [['wèi']], '为谁': [['wèi'], ['shéi']], '谁': [['shéi']], '那里': [['nà'], ['lǐ']], '哪里': [['nǎ'], ['lǐ']], '一起': [['yì'], ['qǐ']], '一定': [['yí'], ['dìng']], '不对': [['bú'], ['duì']], '不是': [['bú'], ['shì']], '不卖': [['bú'], ['mài']], '不敢': [['bù'], ['gǎn']], '不见了': [['bú'], ['jiàn'], ['le']], '走不动': [['zǒu'], ['bu'], ['dòng']], '买不到': [['mǎi'], ['bú'], ['dào']], '不客气': [['bú'], ['kè'], ['qi']], '不高兴': [['bù'], ['gāo'], ['xìng']], '谢谢': [['xiè'], ['xie']], '客气': [['kè'], ['qi']], '东西': [['dōng'], ['xi']], '朋友': [['péng'], ['you']], '漂亮': [['piào'], ['liang']], '喜欢': [['xǐ'], ['huan']], '知道': [['zhī'], ['dào']], '名字': [['míng'], ['zi']], '孙子': [['sūn'], ['zi']], '师父': [['shī'], ['fu']], '奶奶': [['nǎi'], ['nai']], '叔叔': [['shū'], ['shu']], '衣服': [['yī'], ['fu']], '意思': [['yì'], ['si']], '休息': [['xiū'], ['xi']], '告诉': [['gào'], ['su']], '晚上': [['wǎn'], ['shang']], '早上': [['zǎo'], ['shang']], '船上': [['chuán'], ['shang']], '水上': [['shuǐ'], ['shang']], '路上': [['lù'], ['shang']], '上面': [['shàng'], ['miàn']], '认识': [['rèn'], ['shi']], '一样': [['yí'], ['yàng']], '一万': [['yí'], ['wàn']], '一个': [['yí'], ['gè']], '一只': [['yì'], ['zhī']], '一张': [['yì'], ['zhāng']], '一家': [['yì'], ['jiā']], '一直': [['yì'], ['zhí']], '一天': [['yì'], ['tiān']], '一千': [['yì'], ['qiān']], '一封': [['yì'], ['fēng']], '一支': [['yì'], ['zhī']], '一瓶': [['yì'], ['píng']], '一盒': [['yì'], ['hé']], '一本': [['yì'], ['běn']], '一会儿': [['yí'], ['huìr'], ['']], '一下': [['yí'], ['xià']], '一遍': [['yí'], ['biàn']], '一点': [['yì'], ['diǎn']], '一年': [['yì'], ['nián']], '这个': [['zhè'], ['ge']], '哪一天': [['nǎ'], ['yì'], ['tiān']], '哈哈': [['hā'], ['hā']], '干杯': [['gān'], ['bēi']], '佛': [['fó']], '不够': [['bú'], ['gòu']], '不用': [['bú'], ['yòng']], '一共': [['yí'], ['gòng']], '嗯': [['ǹg']], '不好意思': [['bù'], ['hǎo'], ['yì'], ['si']], '早上好': [['zǎo'], ['shang'], ['hǎo']], '不，': [['bù']], '事情': [['shì'], ['qing']], '豆腐': [['dòu'], ['fu']], '孩子们': [['hái'], ['zi'], ['men']], '这条船': [['zhè'], ['tiáo'], ['chuán']], '一只': [['yì'], ['zhī']], '两只': [['liǎng'], ['zhī']], '签': [['qiān']]})
+for w in '做得 便利店 火车站 火锅店 二号站台 几号站台 新同事 经理 小兰 小红 阿明 大力 饭团 橙汁 四个半小时 一百层 王叔叔 李奶奶 陈奶奶 刘阿姨 老周 老陈 小雨 豆豆 小凯 美美 青青 小方 小明 小美 小丽 小文 阿杰 小苏 小花 大龙 小云 安娜 大卫 小林 东方明珠 安福路 豫园 考得 孩子们 最多 这条船 扫码 上上签 平安符 坐好 带好 小笼包 牛角包 菠萝包 珍珠奶茶 奶茶店 包子铺 水果店 衣服店 咖啡店 面包房 花店 文具书店 糖葫芦 明信片 向日葵 郁金香 汤圆 小塔 大蛋糕 肉包子 菜包子 茶叶蛋 方便面 吃饭 做饭 许愿 刚出炉 走不动 不见了 买不到 看看 问问 再见 说你好 还记得 往前 往西 一本书 三百年 四百多年 一万步 一封信 没 她家 我家'.split(): jieba.add_word(w, 9**7)
 for w in '车像 佛有 船要 船只 有钱 先去 看一 做鱼 先许 花买 会考 有鱼 好了吗 开锁成功 我带 先买 说你好 本书'.split(): jieba.del_word(w)
 old = json.load(open(at('lines.json'))); G = json.load(open(at('gloss.json')))
 D = {}
@@ -83,6 +83,7 @@ SHOPS = {'bk': ('Pastry chef', '欢迎光临！刚出炉的面包！|Welcome! Fr
  'fl': ('Florist', '欢迎光临！今天的花很新鲜！|Welcome! The flowers are fresh today!', '你想买什么花？|What flowers would you like?', [('rose', '玫瑰', '束', 'bunch of roses', 12), ('sunf', '向日葵', '束', 'bunch of sunflowers', 10), ('tulip', '郁金香', '束', 'bunch of tulips', 11)]),
  'pa': ('Bookseller', '你好！请随便看看！|Hello! Have a look around!', '你想买什么？|What would you like to buy?', [('note', '本子', '个', 'notebook', 6), ('pen', '笔', '支', 'pen', 3), ('book_', '书', '本', 'book', 15), ('map_', '地图', '张', 'map', 5)]),
  'xl': ('Dumpling chef', '热的小笼包！刚做好的！|Hot soup dumplings! Freshly made!', '你想吃什么？|What would you like to eat?', [('xlb', '小笼包', '份', 'basket of soup dumplings', 12), ('tang2', '汤圆', '碗', 'bowl of sweet rice balls', 8), ('teac', '热茶', '杯', 'cup of hot tea', 3)]),
+ 'cv': ('Shop boy', '欢迎光临！|Welcome!', '你好，要什么？|Hello, what would you like?', [('latte', '咖啡', '杯', 'cup of coffee', 10), ('onig', '饭团', '个', 'rice ball', 6), ('oj', '橙汁', '瓶', 'bottle of orange juice', 7)]),
  'gi': ('Gift seller', '欢迎来到浦东！|Welcome to Pudong!', '你想买什么礼物？|What gift would you like?', [('card', '明信片', '张', 'postcard', 4), ('tower', '小塔', '个', 'little tower', 18), ('fan', '扇子', '把', 'fan', 9)])}
 def plural(e): return re.sub(r'^(\w+)', lambda m: m[1] + ('es' if m[1][-2:] == 'ch' else 's'), e) if ' of ' in e else e + 's'
 goods = {}
@@ -145,7 +146,34 @@ ferryw|我要去浦东。|I'm going to Pudong.
 ticketw|买一张票|buy a ticket
 goup|我想上去看看。|I'd like to go up and look.
 unlock|解锁|unlock
-parkw|公园|park'''.split('\n')]:
+parkw|公园|park
+doc|文件|a file
+iamlin|我是小林。|I'm Xiao Lin.
+cando|我会说中文和英文。|I can speak Chinese and English.
+alittle|会一点。|A little.
+teno|十点|ten o'clock
+meet10|十点开会。|The meeting is at ten.
+coffeehere|这是你们的咖啡。|Here is your coffee.
+filehere|这是你的文件。|Here is your file.
+whichp|北京来的火车在几号站台？|Which platform is the train from Beijing?
+arey|你是大力吗？|Are you Dali?
+hotw|我们去吃火锅吧！|Let's go and eat hot pot!
+dalihappy|他很高兴！|He is very happy!
+ategood|我们吃得很好。|We ate very well.
+twop|两位|two people
+onep|一位|one person
+spicyw|辣的|spicy
+notspicy|不辣的|not spicy
+bothw|一半一半|half and half
+beefw|牛肉|beef
+lambw|羊肉|lamb
+greens|蔬菜|vegetables
+tofuw|豆腐|tofu
+enough|不要了，谢谢。|No more, thank you.
+beijingw|我要去北京。|I'm going to Beijing.
+trainticket|买一张票|buy a ticket
+likebund|我最喜欢外滩。|I like the Bund best.
+likeyu|我最喜欢豫园。|I like Yu Garden best.'''.split('\n')]:
     out['w_' + k] = {'who': 'Lin', 'zh': [[z, ' '.join(filter(None, [py(w) for w in cut(z)])), 0]], 'en': e}
 for n, (z, e) in enumerate(rows('phrases.txt')): out[f'V_{n}'] = line('Lin', z, e.split('/')[0])
 for k, z, e in rows('parts.txt'): out['w_p_' + k] = {'who': 'Lin', 'zh': [[z, ' '.join(py(w) for w in cut(z)), 0]], 'en': e}

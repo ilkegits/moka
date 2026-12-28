@@ -61,7 +61,14 @@ G_at_paper|书店在安福路的东边。|The book shop is on the east part of A
 G_at_yu|豫园在西边，一直往西走。|Yu Garden is in the west. Keep walking west.
 G_at_bund|外滩在南边，在河边。|The Bund is in the south, by the river.
 G_at_pier|码头在外滩的东边。|The pier is on the east part of the Bund.
-G_at_pearl|东方明珠在河对面，你要坐船。|The Pearl Tower is across the river. You need the ferry.
+G_at_pearl|东方明珠在河对面。你可以坐船，也可以走大桥。|The Pearl Tower is across the river. You can take the ferry or the bridge.
+G_go_cv|你可以去便利店买。|You can buy it at the convenience store.
+G_go_hot|你可以去火锅店吃。|You can eat it at the hot pot restaurant.
+G_at_station|火车站在西边，很远。你可以骑车去。|The railway station is in the west, far away. You can go by bike.
+G_at_hot|火锅店在去火车站的路上。|The hot pot restaurant is on the way to the railway station.
+G_at_office|公司在浦东，在最高的楼里。|The office is in Pudong, in the tallest building.
+G_at_bridge|大桥在外滩的西边。|The bridge is on the west part of the Bund.
+G_at_cv|便利店在浦东，在东方明珠后面。|The convenience store is in Pudong, behind the Pearl Tower.
 G_at_temple|寺庙在小巷的西边。|The temple is west of the alley.
 G_at_palace|故宫在北边。|The palace is in the north.
 G_at_wc|洗手间在那边。|The toilet is over there.
@@ -337,3 +344,87 @@ M7_g|嗨，小林！有事吗？|Hi, Xiao Lin! What's up?
 M7_h|李奶奶请我吃饭？太好了！几点？|Granny Li is inviting me for dinner? Great! What time?
 M7_h2|是几点呢？|What time was it?
 M7_i|六点见！我带一瓶果汁！|See you at six! I'll bring some juice!
+@Manager
+C_boss_name|我姓张，我是经理。|My family name is Zhang. I'm the manager.
+C_boss_do|我在看邮件。今天有很多工作。|I'm reading emails. There is a lot of work today.
+C_boss_like|我喜欢喝茶，也喜欢安静。|I like tea, and I like quiet.
+C_boss_tell|我们在一百层！从这里可以看到整个上海。|We're on the hundredth floor! You can see all of Shanghai from here.
+C_boss_ask|你喜欢你的工作吗？|Do you like your work?
+M8_a|你好！你是新来的小林吗？|Hello! Are you Xiao Lin, the new one?
+M8_b|太好了！你会说中文和英文吗？|Great! Can you speak Chinese and English?
+M8_c|很好！欢迎你！先去认识一下小兰，她在那边。|Very good! Welcome! First go and meet Xiaolan, she's over there.
+M8_i|小林，请进！你有什么给我？|Come in, Xiao Lin! What do you have for me?
+M8_j|谢谢！对了，我们几点开会？|Thank you! By the way, what time is our meeting?
+M8_j2|嗯？会议几点开始？|Hm? What time does the meeting start?
+M8_k|十点！对，我差点忘了！|Ten o'clock! Right, I almost forgot!
+M8_l|你今天做得很好！这是你的工资。|You did very well today! Here is your pay.
+@Xiaolan
+C_lan_name|我叫小兰。|I'm Xiaolan.
+C_lan_do|我在写文件。好累啊！|I'm writing a file. So tiring!
+C_lan_like|我喜欢咖啡。没有咖啡，我不能工作！|I like coffee. Without coffee, I can't work!
+C_lan_tell|下雨的时候，我们在云里面！|When it rains, we're inside the clouds!
+C_lan_ask|你下班以后做什么？|What do you do after work?
+M8_d|嗨！你是新同事吧？你叫什么名字？|Hi! You're the new colleague, right? What's your name?
+M8_e|很高兴认识你！我们今天十点开会。几点？|Nice to meet you! We have a meeting at ten today. What time?
+M8_e2|不对，是十点。几点开会？|No, it's ten. What time is the meeting?
+M8_f|对！开会以前，我们想喝咖啡。你能买两杯吗？|Right! Before the meeting we'd like some coffee. Can you buy two cups?
+M8_f2|便利店在楼后面的街上。给你三十块。|The convenience store is on the street behind this building. Here are 30 yuan.
+M8_g|你回来了！买到咖啡了吗？|You're back! Did you get the coffee?
+M8_h|谢谢！你真好！请把这份文件给经理。|Thank you! You're so kind! Please give this file to the manager.
+@Station lady
+C_rail_name|我姓高，我在火车站工作。|My family name is Gao. I work at the railway station.
+C_rail_do|我在卖票。今天人很多！|I'm selling tickets. It's busy today!
+C_rail_like|我喜欢坐火车，看外面的风景。|I like taking the train and looking at the scenery.
+C_rail_tell|从上海到北京，坐火车只要四个半小时。|From Shanghai to Beijing takes only four and a half hours by train.
+C_rail_ask|你坐过火车吗？|Have you ever taken the train?
+R_a|你好！你要去北京吗？|Hello! Are you going to Beijing?
+R_b|一张票十块。扫码还是现金？|One ticket is 10 yuan. Scan or cash?
+R_c|好的！火车在站台上，请上车！|Okay! The train is at the platform. Please get on!
+R_d|没关系，下次再来！|Never mind, come again another time!
+R_e|没有钱？没关系，今天免费！|No money? Never mind, it's free today!
+R_f|你有票了！请上车！|You have a ticket! Please get on!
+M9_d|你好！请问，你想知道什么？|Hello! What would you like to know?
+M9_e|北京来的火车？在二号站台，已经到了！|The train from Beijing? Platform two, it's already here!
+@Dali
+C_dali_name|我叫大力，我是北京人。|I'm Dali. I'm from Beijing.
+C_dali_do|我来上海玩！|I'm visiting Shanghai!
+C_dali_like|我喜欢吃辣的，越辣越好！|I like spicy food, the spicier the better!
+C_dali_tell|上海真大，楼真高！|Shanghai is so big, and the buildings are so tall!
+C_dali_ask|你去过北京吗？|Have you been to Beijing?
+M9_f|你好！你是谁？是青青的朋友吗？|Hello! Who are you? A friend of Qingqing's?
+M9_g|很高兴认识你！我好饿！我们去吃什么？|Nice to meet you! I'm so hungry! What shall we eat?
+M9_g2|吃什么？火锅怎么样？|What shall we eat? How about hot pot?
+M9_h|太好了！我的箱子很重，我先坐出租车去。火锅店见！|Great! My suitcase is heavy, so I'll take a taxi. See you at the hot pot restaurant!
+M9_p|哇，真香！我最喜欢吃火锅！|Wow, it smells so good! I love hot pot!
+M9_q|上海好玩吗？你最喜欢哪里？|Is Shanghai fun? Which place do you like best?
+M9_r|明天我也去看看！来，干杯！|I'll go and see it tomorrow! Come on, cheers!
+@Waitress
+C_huo_name|我叫小红。|I'm Xiaohong.
+C_huo_do|我在给客人加汤。|I'm adding soup for the guests.
+C_huo_like|我喜欢吃豆腐。火锅里的豆腐最好吃！|I like tofu. Tofu from the hot pot is the best!
+C_huo_tell|一半辣，一半不辣，大家都喜欢！|Half spicy, half not spicy, so everybody is happy!
+C_huo_ask|你喜欢吃辣的吗？|Do you like spicy food?
+H_a|欢迎光临！请问几位？|Welcome! How many people?
+H_b|要辣的还是不辣的？|Spicy or not spicy?
+H_c|好的！你想吃什么？有牛肉、羊肉、蔬菜和豆腐。|Okay! What would you like? We have beef, lamb, vegetables and tofu.
+H_d|好的！还要别的吗？|Okay! Anything else?
+H_e|好的，请坐！小心，很烫！|Okay, please sit down! Careful, it's very hot!
+H_f|好吃吗？|Does it taste good?
+H_g|一共四十块。扫码还是现金？|That's 40 yuan. Scan or cash?
+H_g2|一共八十八块。扫码还是现金？|That's 88 yuan. Scan or cash?
+H_h|谢谢！欢迎下次再来！|Thank you! Please come again!
+H_i|好的，没关系。慢走！|Okay, no problem. Take care!
+H_j|钱不够？没关系，下次再给吧！|Not enough money? Never mind, pay next time!
+@Shop boy
+C_cv_name|我叫阿明。|I'm Aming.
+C_cv_like|我喜欢晚上工作，很安静。|I like working at night. It's quiet.
+cv_only|我们只有咖啡、饭团和橙汁。|We only have coffee, rice balls and orange juice.
+@Qingqing
+M9_a|小林！我的朋友大力今天从北京来！|Xiao Lin! My friend Dali is coming from Beijing today!
+M9_b|可是我要工作。你能去火车站接他吗？|But I have to work. Can you pick him up at the railway station?
+M9_c|谢谢你！给你一百块，请他吃火锅吧！|Thank you! Here are 100 yuan. Treat him to hot pot!
+M9_s|小林，你们吃了吗？大力高兴吗？|Did you eat? Is Dali happy?
+M9_t|太好了！谢谢你帮我！|Great! Thank you for helping me!
+@Voice
+train_go|火车要开了，请坐好。下一站，北京！|The train is leaving. Please take a seat. Next stop, Beijing!
+train_end|北京到了！|We have arrived in Beijing!

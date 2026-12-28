@@ -38,6 +38,14 @@
       person("mei", -80.6, 36.6, PI / 2, 0, 1),
       person("abbot", HOME.temple.x + 1.75, -1.7, -0.5, 0, 1),
       person("gif", 3.4, 118.05, PI, 0, 1),
+      person("boss", HOME.office.x - 2.6, -2.72, 0, 0, 1),
+      person("lan", HOME.office.x + 1.5, 0.9, -0.5, 0, 1),
+      person("rail", -105.6, 42.55, 0, 0, 1),
+      person("cvs", 40.2, 132.55, 0, 0, 1),
+      person("huo", HOME.hot.x + 1.5, 1.7, 0.4, 0, 1),
+      person("dali", -300, 0, 0, 0, 1),
+      person("gu1", HOME.hot.x - 4.12, 0.1, 1.2, -0.28, 1),
+      person("gu2", HOME.hot.x - 2.1, 1.66, -2.4, -0.28, 1),
       person("guide", -10.8, 116.1, PI, 0, 1),
       person("bro", HOME.li.x + 1.15, -0.95, -0.75, -0.3, 1),
       (FRAMES = walkFrames().map((P) => {
@@ -176,6 +184,15 @@
         [[-58, 57], [58, 57]],
         [[58, 36], [-58, 36], [-59.4, 57.6], [58, 57.6]],
         [[-60, 36], [58, 36]],
+        [[-60, 135.2], [60, 135.2]],
+        [[60, 140.8], [-60, 140.8]],
+        [[-46, 64], [-46, 110], [-32, 112], [-32, 135], [-32, 112], [-46, 110]],
+        [[-60, 138], [60, 138]],
+        [[-128, 60], [-62, 60]],
+        [[-126, 54.4], [-115, 46], [-115, 39.6], [-126, 39.6], [-115, 39.6], [-115, 46], [-102, 54.4]],
+        [[-101, 39.2], [-128, 39.2]],
+        [[-46, 62], [-46, 112], [58, 113.6], [-46, 112]],
+        [[33.6, 113], [33.6, 138], [10, 138], [33.6, 138]],
       ],
       d = [
         [0.3, 1, 1],
@@ -202,8 +219,17 @@
         [-30, 57, 1],
         [30, 36, 1],
         [12, 36, 1],
+        [-8, 135.2, 1],
+        [22, 140.8, 1],
+        [-46, 80, 1],
+        [-20, 138, 1],
+        [-90, 60, 1],
+        [-118, 54.4, 1],
+        [-110, 39.2, 1],
+        [-46, 90, 1],
+        [33.6, 124, 1],
       ],
-      riders = { 21: "blue", 22: "yellow", 23: "blue" };
+      riders = { 21: "blue", 22: "yellow", 23: "blue", 27: "yellow", 28: "blue", 31: "yellow" };
     for (let P in BIKE_COLORS) bikeGeo[P] = recolor(BUILT.bike, BIKE_COLORS[P]);
     for (let P of BIKES) ((P.g = add(bikeGeo[P.color], voxMat, P.x, 0, P.z, P.r, { nr: 1 })));
     (m.forEach((P, D) => {
@@ -230,8 +256,8 @@
         r($, ee, W, {
           route: P,
           at: ue,
-          v: riders[D] ? [3.4, 3, 3.7][D - 21] : [0.95, 0.8, 0.62, 0.72, 0.88, 0.8, 1, 0.66, 0.75, 0.84, 0.7, 0.62, 0.9, 0.78, 0.92][D % 15],
-          lane: riders[D] ? 0.9 : [0.45, 0.7, 1.1, 0.6, 0.4, 0.8, 0.25, 0.5, 1.1, 0.6, 1, 0.4, 0.5, 0.4, 0.4][D % 15],
+          v: riders[D] ? 6 + (D % 3) * 0.5 : [0.95, 0.8, 0.62, 0.72, 0.88, 0.8, 1, 0.66, 0.75, 0.84, 0.7, 0.62, 0.9, 0.78, 0.92][D % 15],
+          lane: riders[D] ? 0.7 : [0.45, 0.7, 1.1, 0.6, 0.4, 0.8, 0.25, 0.5, 1.1, 0.6, 1, 0.4, 0.5, 0.4, 0.4][D % 15],
           rest: riders[D] ? 0 : P.length < 4 ? 1.2 : 0,
           wheels: riders[D] ? 1 : 0,
           kind: { lin: "boy", uncle: "man", girl: "girl", clerk: "girl", auntie: "woman" }[W.hair],
@@ -295,7 +321,7 @@
         ),
       });
     for (let P = 0; P < 7; P++) vd.push(add(new THREE.BoxGeometry(0.085, 0.085, 0.085), flat(P % 2 ? "#E8E4DE" : "#F6F2EC", { glow: 1 }), 0, 1, 0, 0.6, { nc: 1, nr: 1 }));
-    (drawMap(), p(), addEventListener("resize", p), (S.at = [0, 2, 0]), (S.rang = -99), mode("third"), guide());
+    (drawMap(), p(), addEventListener("resize", p), (S.at = [0, 2, 0]), (S.rang = -99), Q.eye && (([EYE.el, EYE.zoom] = Q.eye), Object.assign(S, EYE)), mode("third"), guide());
     for (let P of ["tee", "pants"]) Q.wear[P] && !Q.own.some((D) => D.cloth === P && D.color === Q.wear[P]) && Q.own.push({ cloth: P, color: Q.wear[P] });
     {
       let P = HOME.li.x;
@@ -363,7 +389,7 @@
       },
       b = () => [...x.values()],
       R = () => {
-        S.mode === "third" && ((EYE.el = S.el), (EYE.zoom = S.zoom));
+        S.mode === "third" && ((EYE.el = S.el), (EYE.zoom = S.zoom), clearTimeout(R.t), (R.t = setTimeout(() => ((Q.eye = [EYE.el, EYE.zoom]), save()), 700)));
       };
     (canvas.addEventListener("contextmenu", (P) => P.preventDefault()),
       canvas.addEventListener("pointerdown", (P) => {
@@ -480,7 +506,7 @@
       ((S.mode = document.body.dataset.mode = S.last = P ? "third" : "first"),
         eyesLabel(),
         Object.assign(S, P ? EYE : { el: 0.1 }),
-        P && (S.d = 0.8));
+        P && (S.d = 3.4 * EYE.zoom));
     };
     ((el("#eyes").onpointerdown = z),
       (el("#eyes").onclick = (P) => {

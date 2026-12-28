@@ -69,3 +69,8 @@ c_au|澳大利亚人|Australian
 c_in|印度人|Indian
 c_ch|瑞士人|Swiss
 c_at|奥地利人|Austrian
+p_station|火车站|the railway station
+p_hot|火锅店|the hot pot restaurant
+p_office|公司|the office
+p_bridge|大桥|the bridge
+p_cv|便利店|the convenience store

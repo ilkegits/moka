@@ -1,3 +1,78 @@
+// Houses that stand between the camera and the player fade out as a whole, so the camera never has to move.
+var ghostList = [],
+  touching = (a, b) => a !== b && !(a[2] > b[3] || b[2] > a[3]),
+  // how far around a house its things reach; nothing on the sides where a neighbour stands
+  ghostBox = (s) =>
+    (s.box ||= (() => {
+      let near = { x0: 0, x1: 0, z0: 0, z1: 0 };
+      for (let o of SOLIDS) {
+        if (!touching(s, o) || TREES.has(o) || o[3] < 2 || (o[0] >= s[0] && o[1] <= s[1] && o[4] >= s[4] && o[5] <= s[5])) continue;
+        let x = Math.min(s[1], o[1]) - Math.max(s[0], o[0]) > 0.3,
+          z = Math.min(s[5], o[5]) - Math.max(s[4], o[4]) > 0.3;
+        (z && Math.abs(o[1] - s[0]) < 0.7 && (near.x0 = 1), z && Math.abs(o[0] - s[1]) < 0.7 && (near.x1 = 1));
+        (x && Math.abs(o[5] - s[4]) < 0.7 && (near.z0 = 1), x && Math.abs(o[4] - s[5]) < 0.7 && (near.z1 = 1));
+      }
+      let p = (r) => [s[0] - (near.x0 ? 0.02 : r), s[1] + (near.x1 ? 0.02 : r), s[4] - (near.z0 ? 0.02 : r), s[5] + (near.z1 ? 0.02 : r)];
+      return [p(0.45), p(1.35)];
+    })()),
+  // does the line from a to b go through the box? gives the place where it enters
+  through = (s, a, b, r) => {
+    let t0 = 0,
+      t1 = 1;
+    for (let [p, q, lo, hi] of [[a.x, b.x, s[0] - r, s[1] + r], [a.y, b.y, s[2], s[3] + 0.5], [a.z, b.z, s[4] - r, s[5] + r]]) {
+      let d = q - p;
+      if (Math.abs(d) < 1e-6) {
+        if (p < lo || p > hi) return -1;
+        continue;
+      }
+      let u = (lo - p) / d,
+        w = (hi - p) / d;
+      (u > w && ([u, w] = [w, u]), (t0 = Math.max(t0, u)), (t1 = Math.min(t1, w)));
+      if (t0 > t1) return -1;
+    }
+    return t0;
+  },
+  ghosts = (to, y, dt) => {
+    let hit = new Set(),
+      far = to ? Math.hypot(to.x - S.x, to.z - S.z) : 0;
+    SIGHTY.value = far > 1.2 && !deck(S.x, S.z) && !deck(to.x, to.z) ? to.y + 0.3 : 0;
+    // it ends a little behind the player's back
+    if (far > 1.2) SIGHT.value.set(to.x, to.z, S.x + ((to.x - S.x) * 0.6) / far, S.z + ((to.z - S.z) * 0.6) / far);
+    if (to) {
+      let c = Math.cos(S.yaw),
+        n = Math.sin(S.yaw);
+      for (let s of SOLIDS) {
+        if (s[3] < 1.7 || TREES.has(s)) continue;
+        for (let [k, h] of [[0, 1.5], [0, 0.8], [0.3, 1.2], [-0.3, 1.2]]) {
+          let q = through(s, { x: S.x + c * k, y: y + h, z: S.z - n * k }, to, 0.12);
+          if (q < 0) continue;
+          hit.add(s);
+          // a long thin wall opens only where it is in the way
+          if (Math.min(s[1] - s[0], s[5] - s[4]) < 0.9 && Math.max(s[1] - s[0], s[5] - s[4]) > 9) s.at = [S.x + (to.x - S.x) * q, S.z + (to.z - S.z) * q];
+          break;
+        }
+      }
+    }
+    for (let s of hit) ghostList.some((g) => g.s === s) || ghostList.push({ s, f: 0, w: 0 });
+    for (let g of ghostList) {
+      hit.has(g.s) ? (g.w = 0.3) : (g.w -= dt);
+      g.f = clamp(g.f + (g.w > 0 ? dt * 7 : -dt * 5), 0, 1);
+    }
+    ghostList = ghostList.filter((g) => g.f > 0 || g.w > 0);
+    // the ones in the way right now come first
+    ghostList.sort((a, b) => hit.has(b.s) - hit.has(a.s) || b.f - a.f);
+    for (let k = 0; k < 6; k++) {
+      let g = ghostList[k];
+      GHOSTED.value[k] = g ? g.f : 0;
+      if (!g) continue;
+      let [low, up] = ghostBox(g.s).map((r) => [...r]);
+      if (g.s.at) for (let r of [low, up]) g.s[1] - g.s[0] > g.s[5] - g.s[4] ? ((r[0] = Math.max(r[0], g.s.at[0] - 4.5)), (r[1] = Math.min(r[1], g.s.at[0] + 4.5))) : ((r[2] = Math.max(r[2], g.s.at[1] - 4.5)), (r[3] = Math.min(r[3], g.s.at[1] + 4.5)));
+      (GHOST.value[k].set(...low), GHOSTUP.value[k].set(...up));
+    }
+    // whoever stands inside goes with the house
+    S.gone = ghostList.slice(0, 6).filter((g) => g.f > 0.5).map((g) => g.s);
+  },
+  inGhost = (x, z) => S.gone?.some((s) => x > s[0] && x < s[1] && z > s[4] && z < s[5]);
 var angle = (i) => Math.atan2(Math.sin(i), Math.cos(i)),
   // The camera belongs behind the back. While he walks it swings there at an even pace, however he turned;
   // while he stands it stays where it is, so his face can be looked at. Two fingers win for a moment.
@@ -45,9 +120,9 @@ function step(i) {
   let s = Math.max(stick.push, keys.run ? 1 : 0),
     going = a && head !== null && n > 0.16;
   S.go = 0;
-  let r = going ? (S.bike ? BIKE_SPEED * (0.45 + 0.35 * n + 0.2 * s) : 0.8 + (bo - 0.8) * n + (Xm * (perk() > 4 ? 1.18 : 1) - bo) * s * Math.min(1, n * 1.4)) : 0;
+  let r = going ? (S.bike ? BIKE_SPEED * (0.78 + 0.1 * n + 0.12 * s) : 0.8 + (bo - 0.8) * n + (Xm * (perk() > 4 ? 1.12 : 1) - bo) * s * Math.min(1, n * 1.4)) : 0;
   (stepPup(S.T || 0, i),
-    (S.v = S.bike ? Math.max(0, S.v + (r - S.v) * Math.min(1, i * (r ? 2.6 : 5))) : r ? Math.max(0.8, S.v + (r - S.v) * Math.min(1, i * 9)) : 0),
+    (S.v = S.bike ? Math.max(0, S.v + (r - S.v) * Math.min(1, i * (r ? 4 : 5))) : r ? Math.max(0.8, S.v + (r - S.v) * Math.min(1, i * 9)) : 0),
     (S.run += ((S.v > bo ? (S.v - bo) / (Xm - bo) : 0) - S.run) * Math.min(1, i * 7)));
   // a bike rolls where it points, and points where you steer
   if (S.bike && going) S.r += clamp(angle(head - S.r), -3.4 * i, 3.4 * i);
@@ -74,7 +149,7 @@ function step(i) {
   stepBike();
   follow(i, going && !first ? head : null);
   let o = FOLK.lin;
-  (o.position.set(S.x, S.bike ? 0.3 : S.lie || 0, S.z), o.rotation.set(S.go && !S.bike ? 0.15 * S.run : S.bike ? 0.1 : 0, S.r, 0, "YXZ"));
+  (o.position.set(S.x, (S.bike ? 0.3 : S.lie || 0) + deck(S.x, S.z), S.z), o.rotation.set(S.go && !S.bike ? 0.15 * S.run : S.bike ? 0.1 : 0, S.r, 0, "YXZ"));
   {
     let h = null,
       c = 9;
@@ -99,10 +174,10 @@ function step(i) {
   S.told && (ib.t += i);
   for (let h of walkers)
     (h.step(i, a ? (S.near && walkers.find((c) => c.id === S.near.id)) || null : S.busy, [...others(), S], walkable),
-      h.g.position.set(h.x, h.wheels ? 0.3 : 0, h.z),
+      h.g.position.set(h.x, (h.wheels ? 0.3 : 0) + deck(h.x, h.z), h.z),
       h !== S.busy && (h.g.rotation.y = h.r));
   stepTown(i);
-  for (let h of BOATS) ((h.position.x += h.v * i), Math.abs(h.position.x) > 95 && (h.position.x *= -0.99));
+  sailBoats(i);
   (WATER && (WATER.position.x = ((Math.floor((S.T || 0) * 5) / 5) * 0.22) % 4), (CLOUDS.rotation.y += i * 0.0045), CLOUDS.position.set(S.x, 0, S.z));
 }
 // hands on the handlebar: turns an arm around its shoulder
@@ -180,7 +255,7 @@ function pose(i) {
       g = h + Math.sin(r) * 0.1,
       _ = c + Math.cos(r) * 0.1;
     (DOUDOU.rope.position.set((u + g) / 2, 0.51, (f + _) / 2), DOUDOU.rope.lookAt(g, 0.28, _), (DOUDOU.rope.scale.z = Math.hypot(u - g, f - _, 0.46)));
-    for (let m of walkers) m.blob.position.set(m.x, 0.008, m.z);
+    for (let m of walkers) m.blob.position.set(m.x, 0.008 + deck(m.x, m.z), m.z);
     (s.blob.position.set(h, 0.008, c), (s.blob.rotation.z = r));
   }
   {
@@ -223,12 +298,33 @@ function stepTown(i) {
   // what is too far away to be seen well does not have to be drawn
   let all = S.mode === "view" || S.mode === "map",
     close = (x, z, r) => all || (!S.home && (x - S.x) ** 2 + (z - S.z) ** 2 < r * r);
-  for (let b of BIKES) b.g && (b.g.visible = close(b.x, b.z, 38));
-  for (let w of walkers) w.kind && (w.g.visible = close(w.x, w.z, 46));
-  for (let n in FOLK) { let p = FOLK[n].position; n === "lin" || p.x > 90 || (FOLK[n].visible = close(p.x, p.z, 46)); }
+  for (let b of BIKES) b.g && (b.g.visible = b === S.bike ? S.mode !== "first" : close(b.x, b.z, 60));
+  for (let w of walkers) w.kind && (w.g.visible = close(w.x, w.z, 60));
+  for (let n in FOLK) { let p = FOLK[n].position; n === "lin" || (p.x > 90 ? (FOLK[n].visible = !!S.home) : FOLK[n].visible = close(p.x, p.z, 60) && !inGhost(p.x, p.z)); }
   if (S.guests && S.mode !== "talk") {
     let q = FOLK.qing;
     (q.position.set(S.guests[0], 0, S.guests[1]), (q.rotation.y = S.guests[2]), (S.guests = null), FOLK.bro.position.set(HOME.li.x + 1.15, -0.3, -0.95), (FOLK.bro.rotation.y = -0.75), pets());
+  }
+  // the train waits, leaves for the tunnel, and comes back a little later
+  if (TRAIN && !S.rails) {
+    let u = (t * 1) % 58,
+      x = u < 34 ? 0 : u < 43 ? -(((u - 34) / 9) ** 2) * 62 : u < 49 ? -62 : -(((58 - u) / 9) ** 2) * 62;
+    ((TRAIN.position.x = -114 + x), (S.railed = u > 33.5));
+    x && x > -40 && Math.abs(S.x + 114) < 40 && Math.floor(t * 6) !== S.clack && ((S.clack = Math.floor(t * 6)), noise(0, 180, 0.05, 0.09));
+  }
+  if (S.home === "hot") for (let q of STEAM) { let u = (Math.floor(t * 8) / 8 * 0.4 + q.k * 0.25) % 1; q.m.position.set(q.x + Math.sin(u * 7 + q.k) * 0.1, 1 + u * 0.9, q.z + Math.cos(u * 5 + q.k * 2) * 0.06); q.m.scale.setScalar(0.5 + u); }
+  // once over the bridge, from one side to the other
+  if (Math.abs(S.x - BRIDGE.x) < 4) {
+    let side = S.z < 67 ? 1 : S.z > 107 ? 2 : 0;
+    side && (S.bank && S.bank !== side && S.over && did("bridge"), (S.bank = side), (S.over = 0));
+    side || (S.over = 1);
+  } else if (S.z > 70 && S.z < 106) S.over = 0;
+  // Dali waits on the platform, then sits in the restaurant
+  let dali = Q.lv === 9 ? (Q.st === 1 || Q.st === 2 ? 1 : Q.st === 3 ? 2 : 0) : Q.lv > 9 ? 3 : 0;
+  if (S.dali !== dali && S.mode !== "talk") {
+    S.dali = dali;
+    let [x, y, z, r] = [[-300, 0, 0, 0], [-108.4, 0, 38, 0.3], [HOME.hot.x, -0.28, -3.3, 0], [-126, 0, 63.4, PI]][dali];
+    (FOLK.dali.position.set(x, y, z), (FOLK.dali.rotation.y = r), (S.sh = ""));
   }
   let k = FOLK.kai,
     want = Q.lv === 4 && Q.st > 1 ? (Q.st > 5 ? 2 : 1) : 0;
@@ -258,6 +354,7 @@ function draw(i) {
     n,
     s = 0,
     a = 0;
+  /third|end|test|log|map|ride/.test(S.mode) && !S.face ? 0 : ghosts(null, 0, 1);
   if (
     (hr !== !!S.home &&
       ((hr = !!S.home),
@@ -308,45 +405,21 @@ function draw(i) {
       ease = (k) => 1 - Math.exp(-dt * k),
       end = S.mode === "end",
       f = (v, y = S.yaw) => v3(Math.sin(y) * Math.cos(v), Math.sin(v), Math.cos(y) * Math.cos(v)),
-      // by the river the camera comes down a little when it looks over the water
-      low = !S.home && !end ? clamp((S.z - 51.5) / 4, 0, 1) * clamp((0.8 - S.el) / 0.3, 0, 1) * clamp((S.el + 0.1) / 0.3, 0, 1) * clamp(-Math.cos(S.yaw), 0, 1) * 0.3 : 0,
-      full = (end ? S.stand.d : 3.4 + 0.4 * S.run) * S.zoom,
-      d = v3(S.x, (S.lie || 0) + (end ? 0.86 : 1.16), S.z);
+      // the distance and the angle are the player's: nothing in here changes them
+      full = end ? S.stand.d * S.zoom : 3.4 * S.zoom,
+      d = v3(S.x, (S.lie || 0) + deck(S.x, S.z) + (end ? 0.86 : 1.16), S.z);
     S.drawn = i;
-    S.tip = (S.tip || 0) + (low - (S.tip || 0)) * ease(1.6);
-    let u = end ? 0.02 : S.el - S.tip,
+    let u = end ? 0.02 : S.el,
       g = f(u),
       _ = full,
       p = end || S.home || S.boat,
       C = !p && !(S.x > 22.9 && S.z < 9.5); // the open shops are looked into through a cut wall
     t = end ? 42 : 52;
     g.y < 0 && (_ = Math.min(_, (d.y - 0.2) / -g.y));
-    if (!C) S.d += (_ - S.d) * ease(9);
-    else {
-      let v = (k, T, max = _, ax = 0, az = 0) => {
-          let z = f(k, T);
-          for (let U = 0.3; U < max; U += 0.1) if (!clearAir(d.x + ax + z.x * U, d.y + z.y * U, d.z + az + z.z * U, U < 0.7 ? 0 : 0.16)) return Math.max(0.3, U - 0.12);
-          return max;
-        },
-        up = 0;
-      // no room behind him: look over it from higher up
-      if (u > -0.05 && v(u) < 1.6) for (up = 0.1; up < 1.35 - u && v(u + up) < Math.min(_, 2.6); up += 0.08);
-      up > (S.up || 0) ? ((S.up = up), (S.upT = 0.7)) : (S.upT -= dt) < 0 && (S.up = up);
-      S.lift = (S.lift || 0) + ((S.up || 0) - (S.lift || 0)) * ease(4);
-      Math.abs(S.lift) > 0.004 && ((u += S.lift), (g = f(u)));
-      let hard = v(u, S.yaw),
-        soft = hard;
-      // feel a little to both sides, so that a corner is seen before it is in the way
-      for (let k of [0.14, 0.3]) for (let T of [-k, k]) soft = Math.min(soft, v(u, S.yaw + T) + k * 5);
-      for (let k of [0.16, 0.34]) Math.abs(S.turn) > 0.6 && (soft = Math.min(soft, v(u, S.yaw + S.turn * k) + k * 1.5));
-      // and a little ahead in time: a gate he walks through is about to close behind him
-      if (S.go) for (let k of [0.25, 0.5, 0.75]) soft = Math.min(soft, v(u, S.yaw, _, (S.mx || 0) * k, (S.mz || 0) * k) + k * 2.2);
-      soft < S.d - 0.02 ? ((S.d += (soft - S.d) * ease(9)), (S.room = 0.35)) : (S.room = (S.room || 0) - dt) < 0 && (S.d += (soft - S.d) * ease(2.4));
-      S.d > hard && (S.d = Math.max(hard, S.d + (hard - S.d) * ease(26)));
-      S.d > hard + 0.3 && (S.d = hard + 0.3);
-    }
+    S.d = Math.abs(_ - S.d) < 0.01 ? _ : S.d + (_ - S.d) * ease(18);
     let E = 99,
       I = d.clone().addScaledVector(g, S.d);
+    ghosts(C ? I : null, d.y - 1.16, dt);
     for (let v = 3; v < 46 && !S.home; v++) {
       let y = v / 44;
       if (inTree(S.x + (I.x - S.x) * y, 1.2 + (I.y - 1.2) * y, S.z + (I.z - S.z) * y)) {

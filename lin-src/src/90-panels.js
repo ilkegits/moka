@@ -168,7 +168,7 @@ var openLog = () => {
   land = (i, e, t, n = 0) => {
     getOff(1);
     S.boat = 0;
-    ((S.home = null), (S.lift = 0), Object.assign(S, { x: i, z: e, yaw: t + n, r: t + PI, d: 3.4 * EYE.zoom, told: 1, side: void 0 }), cut(), onward());
+    ((S.home = null), Object.assign(S, { x: i, z: e, yaw: t + n, r: t + PI, d: 3.4 * EYE.zoom, told: 1, side: void 0 }), cut(), onward());
   },
   goTo = (i) => {
     let [e, t] = i.at();
@@ -205,9 +205,15 @@ var openLog = () => {
     ["Yu Garden", -80, 44, -61, 36, PI / 2],
     ["Ferry", 45, 67.6, 40, 63.6, PI],
     ["Pearl Tower", -13, 119.5, "tower"],
-    ["Souvenirs", 6, 119, "gift"],
+    ["Souvenirs", 5, 111.4, "gift"],
+    ["Bridge", -46, 87, -46, 62.6, PI],
+    ["Office", 14, 123, "officed"],
+    ["Shop", 40, 131, "cv"],
+    ["Pudong streets", -20, 141, -24, 138, -PI / 2],
+    ["Hot pot", -88, 49, "hotd"],
+    ["Railway station", -115, 45, -115, 55, 0],
   ],
-  MAP = { x0: -95, x1: 71, z0: -33, z1: 127 },
+  MAP = { x0: -140, x1: 71, z0: -33, z1: 157 },
   pin = (i, e) => `left:${((i - MAP.x0) / (MAP.x1 - MAP.x0)) * 100}%;top:${((e - MAP.z0) / (MAP.z1 - MAP.z0)) * 100}%`,
   openMap = () => {
     (stopVoice(), (S.face = 0));
@@ -228,8 +234,6 @@ var openLog = () => {
         if (!t) return;
         let n = PLACES[+t.dataset.i];
         getOff(1);
-        // the other side of the river is a boat ride away
-        if (n[2] > 100 !== S.z > 90 && !(n[2] < 100 && S.z < 90)) return n[2] > 100 ? (pop("Across the river", "<small>Take the ferry from the pier</small>"), goTo(SPOTS.find((s) => s.id === "ticket"))) : ferry(-1);
         typeof n[3] == "string" ? goTo(SPOTS.find((s) => s.id === n[3])) : land(n[3], n[4], n[5]);
       }),
       (el("#map").hidden = !1),
@@ -255,9 +259,9 @@ var openLog = () => {
     (h.forEach((c) => {
       c[0].visible = !1;
     }),
-      Object.assign(o, { left: -110, right: 110, top: 110, bottom: -110, near: 0.5, far: 220 }),
+      Object.assign(o, { left: -150, right: 150, top: 150, bottom: -150, near: 0.5, far: 300 }),
       o.updateProjectionMatrix(),
-      SUN.position.set(a + 41, 90, r + 48),
+      SUN.position.set(a + 62, 135, r + 72),
       SUN.target.position.set(a, 0, r),
       SUN.target.updateMatrixWorld(),
       CUT.value.set(0, 0, 0, 1),

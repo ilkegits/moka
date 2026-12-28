@@ -160,6 +160,12 @@ var fr = 0,
     Meimei: "mei",
     "Old Master": "abbot",
     Guide: "guide",
+    Manager: "boss",
+    Xiaolan: "lan",
+    "Station lady": "rail",
+    Dali: "dali",
+    Waitress: "huo",
+    "Shop boy": "cvs",
   },
   SAVE_KEY = "lin-game-2",
   Q = {
@@ -195,5 +201,7 @@ try {
     old.old = Math.max(1, old.got || 1);
     (old.story = 0), (old.env = null), (old.news = 1), (old.fm = 1);
   }
-  Object.assign(Q, old, { v: 2 });
+  // December 2026: two more story levels, so whoever was past level 7 gets to play them
+  if (old.v === 2 && old.up !== 3) (old.news = 1), old.lv > 7 && ((old.old = Math.max(old.old || 1, old.lv)), (old.lv = 8), (old.st = 0), (old.did = {}));
+  Object.assign(Q, old, { v: 2, up: 3 });
 } catch {}
