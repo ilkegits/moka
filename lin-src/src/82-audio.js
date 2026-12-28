@@ -175,6 +175,8 @@ var fr = 0,
     did: {}, // the small things of this level
     look: {},
     hsk: 1,
+    tod: 180, // see 41: the first evening comes after a minute and a half
+    when: "",
     xp: 0,
     got: 1,
     said: {},
@@ -203,5 +205,6 @@ try {
   }
   // December 2026: two more story levels, so whoever was past level 7 gets to play them
   if (old.v === 2 && old.up !== 3) (old.news = 1), old.lv > 7 && ((old.old = Math.max(old.old || 1, old.lv)), (old.lv = 8), (old.st = 0), (old.did = {}));
+  Object.keys(old).length && old.tod === undefined && (old.tod = 235); // whoever comes back sees the new evening soon
   Object.assign(Q, old, { v: 2, up: 3 });
 } catch {}

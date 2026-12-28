@@ -45,9 +45,11 @@ var v3 = (i, e, t) => new THREE.Vector3(i, e, t),
   shader = (i = {}) => {
     let e = new THREE.MeshLambertMaterial({ map: i.t ? TEXS[i.t] : null, vertexColors: !i.t, side: i.two ? THREE.DoubleSide : THREE.FrontSide, alphaTest: i.cut ? 0.5 : 0 });
     return (
-      (e.defines = { [i.t ? "FLAT" : "VOX"]: "", ...(i.glow ? { GLOW: "" } : {}), ...(i.dith ? { DITH: "" } : {}), ...(i.keep ? {} : { CUTS: "" }), ...(i.keep || i.tree || i.who ? {} : { GHOSTS: "" }) }),
+      (e.defines = { [i.t ? "FLAT" : "VOX"]: "", ...(i.glow ? { GLOW: "" } : {}), ...(i.dith ? { DITH: "" } : {}), ...(i.keep ? {} : { CUTS: "" }), ...(i.keep || i.tree || i.who ? {} : { GHOSTS: "" }), ...(i.who ? { WHO: "" } : {}), ...(i.lamp ? { LAMP: "" } : {}), ...(i.t === "water" ? { SEA: "" } : {}), ...(EM[i.t] ? { EMAP: "" } : {}), ...(i.t === "view_city" ? { INVIEW: "" } : {}) }),
+      (e.night = { id: i.t, lamp: i.lamp }),
       (e.onBeforeCompile = (t) => {
         ((t.uniforms.cut = i.tree ? CUTTREE : CUT),
+          Object.assign(t.uniforms, { nt: NIGHT.nt, lm: NIGHT.lm, lr: NIGHT.lr }, EM[i.t] && { em: { value: EM[i.t] }, gd: { value: new THREE.Vector3(...(PANES[i.t] || [1, 1]), /^tw_/.test(i.t) ? 0.34 : 0.6) } }),
           Object.assign(t.uniforms, { ga: GHOST, gb: GHOSTUP, gf: GHOSTED, sl: SIGHT, sy: SIGHTY }),
           (t.vertexShader = t.vertexShader
             .replace(
@@ -65,7 +67,7 @@ vD=dot(cut.xyz,mvPosition.xyz)+cut.w;vW=(modelMatrix*vec4(transformed,1.)).xyz;`
               "#include <common>",
               `#include <common>
 varying float vD;varying vec3 vW;uniform vec4 ga[6];uniform vec4 gb[6];uniform float gf[6];uniform vec4 sl;uniform float sy;
-`,
+${NIGHTHEAD}`,
             )
             .replace(
               "#include <clipping_planes_fragment>",
@@ -116,7 +118,7 @@ k=L<.08?vec3(.74,.73,.81):vec3(1.);
 #ifdef GLOW
 k=max(k,vec3(.97));
 #endif
-gl_FragColor=vec4(min(own*k,vec3(1.)),id);`,
+vec3 col=min(own*k,vec3(1.));${NIGHTBODY}gl_FragColor=vec4(col,id);`,
             )));
       }),
       (e.customProgramCacheKey = () => JSON.stringify(e.defines) + !!i.cut + !!i.tree),
@@ -162,8 +164,8 @@ gl_FragColor=vec4(min(own*k,vec3(1.)),id);`,
       ((n.fillStyle = i), n.fillRect(0, 0, 2, 2));
       let s = new THREE.CanvasTexture(t);
       ((s.colorSpace = THREE.NoColorSpace), (TEXS[i] = s));
-      let m = shader({ t: i, glow: e.glow });
-      return ((m.plain = i), (m.bright = !!e.glow), m);
+      let m = shader({ t: i, glow: e.glow, lamp: e.glow && EMIT.has(i) });
+      return ((m.night.c = e.glow ? i : ""), (m.plain = i), (m.bright = !!e.glow), m);
     })()),
   INSIDE = [],
   OUTSIDE = [],
@@ -172,6 +174,7 @@ gl_FragColor=vec4(min(own*k,vec3(1.)),id);`,
   mat = (i, e = {}) => (Zw[i + JSON.stringify(e)] ||= shader({ t: i, ...e })),
   LAMPS = [];
 function buildAll() {
+  nightPictures();
   let i = new THREE.PlaneGeometry(420, 240),
     e = i.attributes.uv;
   for (let w = 0; w < 4; w++) e.setXY(w, e.getX(w) * 210, e.getY(w) * 120);
@@ -193,7 +196,7 @@ function buildAll() {
       6,
       { base: 0 },
     ),
-    n = shader({ glow: 1 }),
+    n = shader({ glow: 1, lamp: 1 }),
     s = (w, L, b) => {
       let R = new THREE.Group();
       (R.position.set(w, L, b), add(t, n, 0, 0, 0, 0, { to: R, nc: 1 }), va.add(R), LAMPS.push(R));
@@ -418,6 +421,8 @@ function buildAll() {
     buildTemple(l),
     buildRooms(l),
     (BELL = l.bell),
+    streetLamps(l),
+    lightMap(),
     mergeAll());
   for (let [w, L, b, R, k] of [
     ["cloud", -16, 27, -80, 0.2],
@@ -447,11 +452,17 @@ var CLOUDS = new THREE.Group(),
     c.width = c.height = 64;
     let t = new THREE.CanvasTexture(c);
     ((t.colorSpace = THREE.NoColorSpace), (t.magFilter = t.minFilter = THREE.NearestFilter), (t.generateMipmaps = !1), (TEXS.plain = t));
+    // the same picture with only the colours that shine at night, for the things drawn with glow
+    let c2 = document.createElement("canvas"),
+      g2 = c2.getContext("2d");
+    c2.width = c2.height = 64;
+    ((g2.fillStyle = "#000"), g2.fillRect(0, 0, 64, 64));
+    let night = () => (EM.plain = Object.assign(new THREE.CanvasTexture(c2), { colorSpace: THREE.NoColorSpace, magFilter: THREE.NearestFilter, minFilter: THREE.NearestFilter, generateMipmaps: !1 }));
     return {
-      mats: [shader({ t: "plain" }), shader({ t: "plain", glow: 1 })],
+      mats: [shader({ t: "plain" }), (night(), shader({ t: "plain", glow: 1 }))],
       uv: (col) => {
         let k = (at[col] ??= n++);
-        ((g.fillStyle = col), g.fillRect(k % 64, k >> 6, 1, 1));
+        ((g.fillStyle = col), g.fillRect(k % 64, k >> 6, 1, 1), EMIT.has(col) && ((g2.fillStyle = col), g2.fillRect(k % 64, k >> 6, 1, 1)));
         return [((k % 64) + 0.5) / 64, 1 - ((k >> 6) + 0.5) / 64];
       },
     };
@@ -485,7 +496,9 @@ var CLOUDS = new THREE.Group(),
       for (let g of n) {
         let _ = g.geometry,
           m = _.attributes.position.count,
-          spot = g.material.plain && one.uv(g.material.plain);
+          spot = g.material.plain && one.uv(g.material.plain),
+          // whole pictures further along: looks the same by day, and gives every wall its own lit windows
+          move = PANES[g.material.night?.id] ? Math.floor(wo(g.matrixWorld.elements[12] * 1.7 + g.matrixWorld.elements[13] * 3.1 + g.matrixWorld.elements[14] * 2.3) * 40) : 0;
         c.getNormalMatrix(g.matrixWorld);
         for (let d of s) {
           let p = _.attributes[d],
@@ -494,7 +507,7 @@ var CLOUDS = new THREE.Group(),
             if (d === "position" || d === "normal")
               (h.fromBufferAttribute(p, C), d === "normal" ? h.applyMatrix3(c).normalize() : h.applyMatrix4(g.matrixWorld), h.toArray(r[d], (l + C) * 3));
             else if (d === "uv" && g.material.plain) ((r.uv[(l + C) * 2] = spot[0]), (r.uv[(l + C) * 2 + 1] = spot[1]));
-            else for (let E = 0; E < x; E++) r[d][(l + C) * x + E] = p.getComponent(C, E);
+            else for (let E = 0; E < x; E++) r[d][(l + C) * x + E] = p.getComponent(C, E) + (d === "uv" && !E ? move : 0);
         }
         if (_.index) for (let d = 0; d < _.index.count; d++) o.push(l + _.index.getX(d));
         else for (let d = 0; d < m; d++) o.push(l + d);
@@ -506,19 +519,26 @@ var CLOUDS = new THREE.Group(),
       let f = new THREE.Mesh(u, n[0].material.plain ? one.mats[+n[0].material.bright] : n[0].material);
       ((f.castShadow = n[0].castShadow), (f.receiveShadow = n[0].receiveShadow), scene.add(f), u.computeBoundingBox(), (u.boundingBox.min.x > 90 ? INSIDE : OUTSIDE).push(f));
     }
-    TEXS.plain.needsUpdate = !0;
+    TEXS.plain.needsUpdate = EM.plain.needsUpdate = !0;
     e.forEach((n) => n.removeFromParent());
   },
   ng = { value: 0 },
   zd = new THREE.Mesh(
     new THREE.SphereGeometry(150, 24, 16),
     new THREE.ShaderMaterial({
-      uniforms: { inn: ng },
+      uniforms: { inn: ng, nt: NIGHT.nt },
       side: THREE.BackSide,
       depthWrite: !1,
       vertexShader: "varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
-      fragmentShader: `uniform float inn;varying vec3 d;float b4(vec2 p){vec2 q=mod(floor(p),4.);float x=q.x,y=q.y;vec2 a=mod(q,2.),b=floor(q/2.);float m1=a.x<.5?(a.y<.5?0.:3.):(a.y<.5?2.:1.);float m2=b.x<.5?(b.y<.5?0.:3.):(b.y<.5?2.:1.);return (m1*4.+m2+.5)/16.;}
-void main(){float y=normalize(d).y,v=clamp(1.-(y+.02)/.75,0.,.999)*4.,i=floor(v);if(v-i>b4(gl_FragCoord.xy))i+=1.;vec3 c=i<.5?vec3(90,166,230):i<1.5?vec3(126,186,236):i<2.5?vec3(162,206,242):i<3.5?vec3(198,224,246):vec3(226,238,248);if(inn>.5)c=vec3(42,26,30);gl_FragColor=vec4(c/255.,1.);}`,
+      fragmentShader: `uniform float inn,nt;float hs(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.55);}varying vec3 d;float b4(vec2 p){vec2 q=mod(floor(p),4.);float x=q.x,y=q.y;vec2 a=mod(q,2.),b=floor(q/2.);float m1=a.x<.5?(a.y<.5?0.:3.):(a.y<.5?2.:1.);float m2=b.x<.5?(b.y<.5?0.:3.):(b.y<.5?2.:1.);return (m1*4.+m2+.5)/16.;}
+void main(){float y=normalize(d).y,v=clamp(1.-(y+.02)/.75,0.,.999)*4.,i=floor(v);if(v-i>b4(gl_FragCoord.xy))i+=1.;vec3 c=i<.5?vec3(90,166,230):i<1.5?vec3(126,186,236):i<2.5?vec3(162,206,242):i<3.5?vec3(198,224,246):vec3(226,238,248);
+if(nt>0.){vec3 e=i<.5?vec3(62,84,150):i<1.5?vec3(120,112,170):i<2.5?vec3(196,130,150):i<3.5?vec3(240,160,112):vec3(255,200,136);
+vec3 n=i<.5?vec3(13,16,42):i<1.5?vec3(20,24,60):i<2.5?vec3(32,34,80):i<3.5?vec3(52,46,98):vec3(88,64,110);
+vec3 q=normalize(d);vec2 g=vec2(atan(q.x,q.z)*46.,asin(q.y)*46.),f=fract(g)-.5;float h=hs(floor(g));
+if(y>.06&&h>.955&&max(abs(f.x*cos(asin(q.y))),abs(f.y))<.07+.07*fract(h*91.))n=h>.985?vec3(255,236,190):vec3(178,190,232);
+vec3 mo=normalize(vec3(-.42,.5,.62));float a=dot(q,mo);if(a>.9972){vec3 s=q-mo;n=(length(s-vec3(.02,.015,.0))<.016||length(s-vec3(-.03,-.01,-.02))<.013)?vec3(222,206,160):vec3(255,244,208);}else if(a>.9945)n+=vec3(20,20,30);
+c=nt<.5?mix(c,e,nt*2.):mix(e,n,nt*2.-1.);}
+if(inn>.5)c=vec3(42,26,30);gl_FragColor=vec4(c/255.,1.);}`,
     }),
   );
 zd.free = 1; // stays apart from the merged town: it follows the camera

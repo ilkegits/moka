@@ -213,6 +213,7 @@ function startTraffic() {
     add(new THREE.PlaneGeometry(half * 2 + 0.16, long * 2 + 0.1), flat("#4A4A54"), 0, 0.027, 0, 0, { to: g, rx: -PI / 2, nc: 1, nr: 1 });
     let stop = [];
     for (let s of moto ? [0] : [-0.54, 0.54]) stop.push(add(new THREE.BoxGeometry(moto ? 0.18 : 0.28, moto ? 0.1 : 0.17, 0.06), flat("#FF4A3A", { glow: 1 }), s, moto ? 0.72 : 0.66, moto ? -0.845 : -1.71, 0, { to: body, nc: 1, nr: 1 }));
+    headlights(g, moto);
     scene.add(g);
     CARS.push({ g, body, stop, moto, half, long, way: ROUTES[route], s: at * ROUTES[route].length * LANE_STEP, v: 0, top: moto ? 8.4 : kind === "van" ? 6.4 : 7.2 + (CARS.length % 3) * 0.4, x: 0, z: 0, r: 0, lean: 0, up: 1, held: 0, beep: 0 });
   }

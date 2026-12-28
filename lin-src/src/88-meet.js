@@ -467,6 +467,7 @@ async function sleep() {
     return;
   let e = newRounds();
   (Q.day++,
+    (Q.tod = 0), // a new morning
     (S.no = {}),
     did("sleep"),
     hideEnvelopes(),

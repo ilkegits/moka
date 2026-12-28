@@ -289,6 +289,8 @@ function pose(i) {
     BELL.rotation.x = s * 0.16 * Math.sin((i - S.rang) * 7);
   }
   S.T = i;
+  stepNight(clamp(i - (NIGHT.t ?? i), 0, 0.1));
+  NIGHT.t = i;
 }
 // the small lives: carp, Doudou when he is lost, Kai on his way to Yu Garden
 function stepTown(i) {

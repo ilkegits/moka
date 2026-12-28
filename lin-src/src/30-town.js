@@ -119,6 +119,7 @@ function buildTown(i) {
       });
     },
     w = (b, R, k, T, z, U) => {
+      b === "asphalt" && ROADS.push([R, k, T, z]);
       let j = new THREE.PlaneGeometry(k - R, z - T),
         B = j.attributes.uv;
       for (let P = 0; P < 4; P++) B.setXY(P, (B.getX(P) * (k - R)) / 2, (B.getY(P) * (z - T)) / 2);

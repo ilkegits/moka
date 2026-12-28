@@ -340,7 +340,7 @@ function landmarks(i, tools, sh, my) {
     }
     // --- on the street: lamps with flat tops and red knots, black bollards, trees, camellias, signs, people's benches
     for (let [x, z] of [[71, -14.6], [76, -9.4], [71, -3], [76, 2.4], [71, 8.6]]) {
-      (add(mn(0.06, 0.09, 4.3, 8), flat("#4A505C"), x, 2.15, z), add(mn(0.5, 0.2, 0.22, 12), flat("#4A505C"), x, 4.36, z), add(mn(0.4, 0.4, 0.05, 12), flat("#FFF4D8", G), x, 4.5, z, 0, { nc: 1 }), post(x, z, 0.28), cube("#4A505C", 0.05, 0.05, 1.3, x, 3.5, z));
+      (add(mn(0.06, 0.09, 4.3, 8), flat("#4A505C"), x, 2.15, z), add(mn(0.5, 0.2, 0.22, 12), flat("#4A505C"), x, 4.36, z), add(mn(0.4, 0.4, 0.05, 12), flat("#FFF4D8", G), x, 4.5, z, 0, { nc: 1 }), add(mn(0.34, 0.3, 0.05, 12), flat("#FFF4D8", G), x, 4.23, z, 0, { nc: 1 }), post(x, z, 0.28), cube("#4A505C", 0.05, 0.05, 1.3, x, 3.5, z));
       for (let e of [-1, 1]) (cube("#D8282A", 0.09, 0.42, 0.42, x, 3.05, z + e * 0.6, 0, { glow: 1 }).rotation.x = W / 2, cube("#D8282A", 0.07, 0.62, 0.12, x, 2.55, z + e * 0.6, 0, { glow: 1 }), cube("#F6C24A", 0.11, 0.12, 0.12, x, 3.05, z + e * 0.6, 0, { glow: 1 }));
     }
     for (let z of [Z0 + 0.4, Z1 - 0.4]) for (let x of [70.7, 72, 73.5, 75, 76.3]) (cube("#26262C", 0.2, 0.8, 0.2, x, 0.4, z), cube("#E8E4DA", 0.22, 0.1, 0.22, x, 0.62, z), post(x, z, 0.2));

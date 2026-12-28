@@ -234,7 +234,7 @@
         [10, 19.6, 0],
         [12, -22, 0],
         [19.4, 30, 2],
-        [-10, 38.9, 1],
+        [-14, 38.9, 1],
         [-3, 63.4, 1],
         [9, 33.2, 0],
         [13, 63.2, 0],
@@ -371,7 +371,7 @@
         6,
         { base: 17, s: 2.3 },
       ),
-      shader({ glow: 1, keep: 1 }),
+      shader({ glow: 1, keep: 1, lamp: 1 }),
       1.12,
       1.98,
       -1.2,
@@ -569,6 +569,15 @@
       }),
         P());
     }
+    {
+      let P = () => document.querySelectorAll("#when button").forEach((D) => D.setAttribute("aria-pressed", D.dataset.w === Q.when));
+      ((el("#when").onclick = (D) => {
+        let W = D.target.closest("button");
+        // back to "by itself" goes on from what it looks like now
+        W && ((Q.when = W.dataset.w), Q.when && (Q.tod = Q.when === "night" ? DAY.dark : 0), save(), P());
+      }),
+        P());
+    }
     ((el("#away").onclick = onward), (el("#shut").onclick = onward), hud());
     let z = () => {
       if (/ride|view/.test(S.mode)) return void (S.skip = 1);
@@ -633,6 +642,7 @@
         scene: scene,
         FOLK: FOLK,
         SOLIDS: SOLIDS,
+        night: NIGHT,
         gl: gl,
         HOMEY: PETS,
         lvl: perk,
