@@ -93,18 +93,8 @@ function farSide(i, tools, sh, my) {
     for (let k = 0; k < 6; k++) cube("#E8E4D8", 0.42, 0.004, 2, x - 1.9 + k * 0.76, 0.02, 138, 0, { nc: 1 });
   }
   // west block, between the river and the street
-  let x = -61.6;
-  for (let [w, h, l] of [[7.4, 3.1, "wdvw"], [6.6, 2.9, "vew"], [6.2, 3.2, "wdv"], [5.6, 3, "vew"]]) {
-    (house(x, x + w, 118.2, 124.4, h), face(PI, 118.2, x + 0.3, x + w - 0.3, l), (x += w + 0.25));
-  }
-  (b(-61.6, -53.6, S0, 0, 7.6, { ...brick, gh: 3, g: [["", 0.3], ["sh_door", 2], ["sh_books", 4], ["", 1.7]], up: up("up_brick", 2), sides: [-1, 1], roof: 1.3 }),
-    b(-53.4, -46.4, S0, 0, 7.6, { ...cream, gh: 3, g: [["", 0.5], ["sh_photo", 4], ["sh_door", 2]], up: up("up_cream", 3), sides: [-1, 1] }),
-    b(-41.4, -35.2, S0, 0, 7.6, { ...grey, gh: 3, g: [["", 0.1], ["sh_door", 2], ["sh_music", 4]], up: up("up_grey", 2), sides: [-1, 1], roof: 1.2 }));
-  face(PI / 2, -35, 118.6, 124, "wv");
-  // a little yard with washing in the middle of the block
-  (ground("court", -46.2, -41.6, 126, S0, 0.015), open(-45.9, -41.9, 128.6, S0 + 1), bench(-43.9, 129.2), smallTree(-45.2, 131.4, 2), house(-46.4, -41.4, 124.6, 128, 2.8));
-  cube("#3A302C", 4.6, 0.02, 0.02, -43.9, 2.75, 131.5, 0, { nc: 1 });
-  ["#C8504A", "#F4EFE2", "#3A72B4", "#E8B84A"].forEach((c, k) => cube(c, 0.62, 0.72, 0.03, -45.2 + k * 0.9, 2.38, 131.5, 0, { nc: 1 }));
+  let x;
+  // (the west block is the plaza in 36)
   // east block
   x = 37;
   for (let [w, h, l] of [[6.6, 3, "wdv"], [6.2, 3.2, "vew"], [7, 2.9, "wdvw"], [4.6, 3.1, "vd"]]) {

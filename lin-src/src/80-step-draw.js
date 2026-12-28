@@ -306,6 +306,14 @@ function stepTown(i) {
     let q = FOLK.qing;
     (q.position.set(S.guests[0], 0, S.guests[1]), (q.rotation.y = S.guests[2]), (S.guests = null), FOLK.bro.position.set(HOME.li.x + 1.15, -0.3, -0.95), (FOLK.bro.rotation.y = -0.75), pets());
   }
+  // the flag on the river cafe, and its barista: the same one as on Anfu Road, always in the cafe where you are
+  if (FLAG && Math.floor(t * 8) !== S.wind && S.z > 40) {
+    S.wind = Math.floor(t * 8);
+    let p = FLAG.geometry.attributes.position;
+    for (let k = 0; k < p.count; k++) { let u = 1 + p.getX(k); p.setZ(k, Math.sin(S.wind * 0.55 - u * 2.6) * 0.13 * u); }
+    p.needsUpdate = !0;
+  }
+  if (S.mode !== "talk" && S.bar !== atRiver()) { S.bar = atRiver(); let [x, z] = S.bar ? RIVER.bar : [-9, 32]; ((FOLK.barista.position.x = x + 0.22), (FOLK.barista.position.z = z - 1.4)); }
   // two trains take turns, once a minute. Track 1: Beijing, stands 30 s. Track 2: Suzhou, then Hangzhou, stands while track 1 is empty.
   // The boards count the minutes to the moment a train stops, so they are always true: 1 or 2 (0 means it stands there now)
   if (TRAIN) {

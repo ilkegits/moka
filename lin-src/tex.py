@@ -60,6 +60,36 @@ timetable()
 STREET = dict(col='#FFFFFF')  # the street signs
 sign('sign_north', '北街', '#1E5AA0', 140, gap=18, **STREET); sign('sign_south', '南街', '#1E5AA0', 140, gap=18, **STREET); sign('sign_east', '东路', '#1E5AA0', 140, gap=18, **STREET); sign('sign_west', '西路', '#1E5AA0', 140, gap=18, **STREET)
 sign('sign_square', '市中心', '#1E5AA0', 208, gap=18, **STREET); sign('sign_tunnel', '过江隧道', '#1E5AA0', 240, gap=14, **STREET)
+def plaza():  # pale granite slabs with dark slanted ones in between
+    import random; R = random.Random(4); im = Image.new('RGB', (160, 160)); p = im.load(); d = ImageDraw.Draw(im)
+    for r in range(8):
+        y = r * 20; off = (r * 27) % 40
+        for c in range(-1, 5):
+            x = c * 40 + off; k = R.choice((.95, 1, 1.04)); d.rectangle((x, y, x + 39, y + 19), fill=shade(rgb('#B9B8B6'), k)); d.line((x, y, x, y + 19), fill=rgb('#A2A19F'))
+        d.line((0, y, 159, y), fill=rgb('#A2A19F'))
+    for x, y in ((14, 0), (94, 40), (30, 80), (110, 120)): d.polygon([(x + 10, y + 1), (x + 50, y + 1), (x + 40, y + 19), (x, y + 19)], fill=rgb('#8A8986'))
+    for y in range(160):
+        for x in range(160):
+            if R.random() < .06: p[x, y] = shade(p[x, y], .95)
+    im.save(T('plaza'))
+def pearl():  # one ball of the tower, unrolled: silver cap with round windows, red net, dark ring, red net, silver bowl
+    w, h = 240, 96; im = Image.new('RGB', (w, h), rgb('#E6E6E8')); d = ImageDraw.Draw(im)
+    d.rectangle((0, 58, w, h), fill=rgb('#C2C2C8'))
+    for x in range(0, w, 12): d.line((x, 0, x, 28), fill=rgb('#C2C2C6')); d.rectangle((x + 4, 24, x + 7, 27), fill=rgb('#4A4048')); d.rectangle((x + 4, 68, x + 7, 71), fill=rgb('#7A4A54')); d.line((x, 72, x, h), fill=rgb('#A0A0A6'))
+    for a, b, c in ((33, 45, '#E05A6A'), (49, 60, '#C44458')):
+        d.rectangle((0, a, w, b), fill=rgb(c))
+        for x in range(0, w, 12): d.line((x, b, x + 6, a), fill=rgb('#FFD8DC' if a < 40 else '#F0A8B4')); d.line((x + 6, a, x + 12, b), fill=rgb('#FFD8DC' if a < 40 else '#F0A8B4'))
+        d.line((0, a, w, a), fill=rgb('#7A2434')); d.line((0, b, w, b), fill=rgb('#7A2434'))
+    d.rectangle((0, 46, w, 48), fill=rgb('#4A2A34')); im.save(T('pearl'))
+def flag():
+    import math; im = Image.new('RGB', (60, 40), rgb('#DE2910')); d = ImageDraw.Draw(im)
+    def star(x, y, r, turn): d.polygon([(x + (r if k % 2 == 0 else r * .4) * math.sin(turn + k * math.pi / 5), y - (r if k % 2 == 0 else r * .4) * math.cos(turn + k * math.pi / 5)) for k in range(10)], fill=rgb('#FFDE00'))
+    star(10, 10, 6.5, 0)
+    for x, y in ((20, 4), (24, 8), (24, 14), (20, 18)): star(x, y, 2.6, math.atan2(10 - x, y - 10))
+    im.save(T('flag'))
+def cloud():
+    im = Image.new('RGBA', (80, 40), (0, 0, 0, 0)); g = text('云朵', 32, 900); im.paste(rgb('#B0322E') + (255,), ((80 - g.width) // 2, (40 - g.height) // 2), g); im.save(T('sign_cloud'))
+plaza(); pearl(); flag(); cloud()
 def view():  # Shanghai from high up, behind the office windows
     import random; R = random.Random(7); w, h = 416, 100; im = Image.new('RGB', (w, h)); p = im.load(); d = ImageDraw.Draw(im)
     sky = [rgb(c) for c in ('#7EBAEC', '#A2CEF2', '#C6E0F6', '#E2EEF8')]
