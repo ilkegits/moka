@@ -317,7 +317,7 @@ var openLog = () => {
       SUN.target.position.set(a, 0, r),
       SUN.target.updateMatrixWorld(),
       CUT.value.set(0, 0, 0, 1),
-      CUTTREE.value.set(0, 0, 0, 1),
+      TREEGONE.value.forEach((v) => v.set(0, 0, 0, 0)),
       (gl.shadowMap.needsUpdate = !0),
       gl.setPixelRatio(1),
       gl.setSize(e * 10, t * 10, !1),

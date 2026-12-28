@@ -5,15 +5,17 @@ var ghostList = [],
   // how far around a house its things reach; nothing on the sides where another house stands
   ghostBox = (s) =>
     (s.box ||= (() => {
-      let near = { x0: 0, x1: 0, z0: 0, z1: 0 };
+      // the eaves hang over the gap to the next house: they go too, but never a piece of its wall
+      let near = {},
+        gap = (k, d) => (near[k] = Math.min(near[k] ?? 9, Math.max(0.02, d - 0.02)));
       for (let o of SOLIDS) {
         if (!touching(s, o) || TREES.has(o) || o[3] < 2.4 || o[2] > 0.5 || Math.min(o[1] - o[0], o[5] - o[4]) < 1.6 || (o[0] >= s[0] && o[1] <= s[1] && o[4] >= s[4] && o[5] <= s[5])) continue;
         let x = Math.min(s[1], o[1]) - Math.max(s[0], o[0]) > 0.3,
           z = Math.min(s[5], o[5]) - Math.max(s[4], o[4]) > 0.3;
-        (z && Math.abs(o[1] - s[0]) < 0.7 && (near.x0 = 1), z && Math.abs(o[0] - s[1]) < 0.7 && (near.x1 = 1));
-        (x && Math.abs(o[5] - s[4]) < 0.7 && (near.z0 = 1), x && Math.abs(o[4] - s[5]) < 0.7 && (near.z1 = 1));
+        (z && Math.abs(o[1] - s[0]) < 0.7 && gap("x0", s[0] - o[1]), z && Math.abs(o[0] - s[1]) < 0.7 && gap("x1", o[0] - s[1]));
+        (x && Math.abs(o[5] - s[4]) < 0.7 && gap("z0", s[4] - o[5]), x && Math.abs(o[4] - s[5]) < 0.7 && gap("z1", o[4] - s[5]));
       }
-      let p = (r) => [s[0] - (near.x0 ? 0.02 : r), s[1] + (near.x1 ? 0.02 : r), s[4] - (near.z0 ? 0.02 : r), s[5] + (near.z1 ? 0.02 : r)];
+      let p = (r) => [s[0] - (near.x0 ?? r), s[1] + (near.x1 ?? r), s[4] - (near.z0 ?? r), s[5] + (near.z1 ?? r)];
       return [p(0.45), p(2.3)];
     })()),
   // does the line from a to b go through the box? gives the place where it enters
@@ -66,10 +68,28 @@ var ghostList = [],
       let g = ghostList[k],
         [low, up] = g ? ghostBox(g.s) : [[1, 0, 1, 0], [1, 0, 1, 0]];
       (GHOST.value[k].set(...low), GHOSTUP.value[k].set(...up));
+      GHOSTTO.value[k] = g && Math.max(g.s[1] - g.s[0], g.s[5] - g.s[4]) < 20 ? -99 : 0.02;
     }
     // whoever stands inside goes with the house
     S.gone = ghostList.filter((g) => g.f > 0.5).map((g) => g.s);
   },
+  // a tree in the way goes as a whole, crown and trunk: half a tree leaves loose leaves in the air
+  treesAway = (to, y, dt) => {
+    if (to && !treePairs) {
+      treePairs = [];
+      for (let k = 1; k < SOLIDS.length; k++) TREES.has(SOLIDS[k]) && TREES.has(SOLIDS[k - 1]) && SOLIDS[k][2] === 0 && SOLIDS[k - 1][2] > 0 && treePairs.push({ c: SOLIDS[k - 1], t: SOLIDS[k], w: 0 });
+    }
+    let gone = [];
+    for (let q of treePairs || []) {
+      let x = (q.t[0] + q.t[1]) / 2,
+        z = (q.t[4] + q.t[5]) / 2;
+      q.w = to && [1.5, 0.8, 0.2].some((h) => through(q.c, { x: S.x, y: y + h, z: S.z }, to, 0.3) >= 0 || through(q.t, { x: S.x, y: y + h, z: S.z }, to, 0.15) >= 0) ? 0.3 : q.w - dt;
+      q.w > 0 && gone.push([Math.hypot(x - S.x, z - S.z), x, z, (q.c[1] - q.c[0]) / 2, q.t[3]]);
+    }
+    gone.sort((a, b) => a[0] - b[0]);
+    TREEGONE.value.forEach((v, k) => (gone[k] ? v.set(...gone[k].slice(1)) : v.set(0, 0, 0, 0)));
+  },
+  treePairs,
   inGhost = (x, z) => S.gone?.some((s) => x > s[0] && x < s[1] && z > s[4] && z < s[5]);
 var angle = (i) => Math.atan2(Math.sin(i), Math.cos(i)),
   // The camera belongs behind the back. While he walks it swings there at an even pace, however he turned;
@@ -374,9 +394,8 @@ function draw(i) {
   ((e.visible = !0), (HANDS.visible = !1), pose(i));
   let t,
     n,
-    s = 0,
-    a = 0;
-  /third|end|test|log|map|ride/.test(S.mode) && !S.face ? 0 : ghosts(null, 0, 1);
+    s = 0;
+  /third|end|test|log|map|ride/.test(S.mode) && !S.face ? 0 : (ghosts(null, 0, 1), treesAway(null, 0, 1));
   if (
     (hr !== !!S.home &&
       ((hr = !!S.home),
@@ -442,13 +461,7 @@ function draw(i) {
     let E = 99,
       I = d.clone().addScaledVector(g, S.d);
     ghosts(C ? I : null, d.y - 1.16, dt);
-    for (let v = 3; v < 46 && !S.home; v++) {
-      let y = v / 44;
-      if (inTree(S.x + (I.x - S.x) * y, 1.2 + (I.y - 1.2) * y, S.z + (I.z - S.z) * y)) {
-        a = 1;
-        break;
-      }
-    }
+    treesAway(S.home ? null : I, d.y - 1.16, dt);
     if (!C && !p)
       for (let [v, y] of [
         [0, 1.5],
@@ -498,7 +511,7 @@ function draw(i) {
       g = new THREE.Plane(v3(-u, 0, -f), S.x * u + S.z * f + h).applyMatrix4(cam.matrixWorldInverse);
     c.value.set(g.normal.x, g.normal.y, g.normal.z, g.constant);
   };
-  if ((a ? r(0.55, CUTTREE) : CUTTREE.value.set(0, 0, 0, 1), S.home && S.mode !== "talk" && S.mode !== "first" && !S.face)) {
+  if ((S.home && S.mode !== "talk" && S.mode !== "first" && !S.face)) {
     let h = HOME[S.home],
       c = Math.sin(S.yaw),
       u = Math.cos(S.yaw),
