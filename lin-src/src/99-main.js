@@ -699,7 +699,7 @@
         land: land,
         PLACES: PLACES,
         CUT: CUT,
-        view: { PEEK, SIGHT, SIGHTY, list: () => ghostList, tex: Vs, SCREEN, trains: () => [TRAIN, TRAIN2] },
+        view: { deck, arm: ARM, air: AIRMAP, freeWay, tex: Vs, SCREEN, trains: () => [TRAIN, TRAIN2] },
         dress: dress,
         pause: (P) => {
           U = P;

@@ -1,24 +1,4 @@
-// A house between the camera and the player opens up completely, in a circle that grows from the player to the edge of the screen.
-// Nothing of it stays in the picture (no dots), and the camera never has to move.
-var ghostList = [],
-  touching = (a, b) => a !== b && !(a[2] > b[3] || b[2] > a[3]),
-  // how far around a house its things reach; nothing on the sides where another house stands
-  ghostBox = (s) =>
-    (s.box ||= (() => {
-      // the eaves hang over the gap to the next house: they go too, but never a piece of its wall
-      let near = {},
-        gap = (k, d) => (near[k] = Math.min(near[k] ?? 9, Math.max(0.02, d - 0.02)));
-      for (let o of SOLIDS) {
-        if (!touching(s, o) || TREES.has(o) || o[3] < 2.4 || o[2] > 0.5 || Math.min(o[1] - o[0], o[5] - o[4]) < 1.6 || (o[0] >= s[0] && o[1] <= s[1] && o[4] >= s[4] && o[5] <= s[5])) continue;
-        let x = Math.min(s[1], o[1]) - Math.max(s[0], o[0]) > 0.3,
-          z = Math.min(s[5], o[5]) - Math.max(s[4], o[4]) > 0.3;
-        (z && Math.abs(o[1] - s[0]) < 0.7 && gap("x0", s[0] - o[1]), z && Math.abs(o[0] - s[1]) < 0.7 && gap("x1", o[0] - s[1]));
-        (x && Math.abs(o[5] - s[4]) < 0.7 && gap("z0", s[4] - o[5]), x && Math.abs(o[4] - s[5]) < 0.7 && gap("z1", o[4] - s[5]));
-      }
-      let p = (r) => [s[0] - (near.x0 ?? r), s[1] + (near.x1 ?? r), s[4] - (near.z0 ?? r), s[5] + (near.z1 ?? r)];
-      return [p(0.45), p(2.3)];
-    })()),
-  // does the line from a to b go through the box? gives the place where it enters
+var // does the line from a to b go through the box? gives the place where it enters
   through = (s, a, b, r) => {
     let t0 = 0,
       t1 = 1;
@@ -34,44 +14,6 @@ var ghostList = [],
       if (t0 > t1) return -1;
     }
     return t0;
-  },
-  ghosts = (to, y, dt) => {
-    let hit = new Set(),
-      far = to ? Math.hypot(to.x - S.x, to.z - S.z) : 0;
-    SIGHTY.value = far > 1.2 && !deck(S.x, S.z) && !deck(to.x, to.z) ? to.y + 0.3 : 0;
-    // it ends a little behind the player's back
-    if (far > 1.2) SIGHT.value.set(to.x, to.z, S.x + ((to.x - S.x) * 0.6) / far, S.z + ((to.z - S.z) * 0.6) / far);
-    if (to) {
-      let c = Math.cos(S.yaw),
-        n = Math.sin(S.yaw);
-      for (let s of SOLIDS) {
-        if (s[3] < 1.7 || TREES.has(s)) continue;
-        for (let [k, h] of [[0, 1.5], [0, 0.8], [0.3, 1.2], [-0.3, 1.2]]) {
-          let q = through(s, { x: S.x + c * k, y: y + h, z: S.z - n * k }, to, 0.12);
-          if (q < 0) continue;
-          hit.add(s);
-          break;
-        }
-      }
-    }
-    for (let s of hit) ghostList.some((g) => g.s === s) || ghostList.push({ s, f: 0, w: 0 });
-    for (let g of ghostList) {
-      hit.has(g.s) ? (g.w = 0.3) : (g.w -= dt);
-      g.f = clamp(g.f + (g.w > 0 ? dt * 7 : -dt * 5), 0, 1);
-    }
-    ghostList = ghostList.filter((g) => g.f > 0 || g.w > 0);
-    let open = ghostList.reduce((m, g) => Math.max(m, g.f), 0);
-    PEEK.value.set(S.x, y + 1, S.z, open * (2 - open));
-    // only the houses in the way are opened (these first), never a bench or a bike that stands near them
-    ghostList.sort((a, b) => hit.has(b.s) - hit.has(a.s) || b.f - a.f);
-    for (let k = 0; k < 6; k++) {
-      let g = ghostList[k],
-        [low, up] = g ? ghostBox(g.s) : [[1, 0, 1, 0], [1, 0, 1, 0]];
-      (GHOST.value[k].set(...low), GHOSTUP.value[k].set(...up));
-      GHOSTTO.value[k] = g && Math.max(g.s[1] - g.s[0], g.s[5] - g.s[4]) < 20 ? -99 : 0.02;
-    }
-    // whoever stands inside goes with the house
-    S.gone = ghostList.filter((g) => g.f > 0.5).map((g) => g.s);
   },
   // a tree in the way goes as a whole, crown and trunk: half a tree leaves loose leaves in the air
   treesAway = (to, y, dt) => {
@@ -89,8 +31,7 @@ var ghostList = [],
     gone.sort((a, b) => a[0] - b[0]);
     TREEGONE.value.forEach((v, k) => (gone[k] ? v.set(...gone[k].slice(1)) : v.set(0, 0, 0, 0)));
   },
-  treePairs,
-  inGhost = (x, z) => S.gone?.some((s) => x > s[0] && x < s[1] && z > s[4] && z < s[5]);
+  treePairs;
 var angle = (i) => Math.atan2(Math.sin(i), Math.cos(i)),
   // The camera belongs behind the back. While he walks it swings there at an even pace, however he turned;
   // while he stands it stays where it is, so his face can be looked at. Two fingers win for a moment.
@@ -324,7 +265,7 @@ function stepTown(i) {
   { let on = close(-40, 0, 45); on && stepSmoke(t); for (let q of SMOKE) q.m.visible = on; }
   for (let b of BIKES) b.g && (b.g.visible = b === S.bike ? S.mode !== "first" : close(b.x, b.z, 60));
   for (let w of walkers) w.kind && (w.g.visible = close(w.x, w.z, 60));
-  for (let n in FOLK) { let p = FOLK[n].position; n === "lin" || (p.x > 90 ? (FOLK[n].visible = !!S.home) : FOLK[n].visible = close(p.x, p.z, 60) && !inGhost(p.x, p.z)); }
+  for (let n in FOLK) { let p = FOLK[n].position; n === "lin" || (p.x > 90 ? (FOLK[n].visible = !!S.home) : FOLK[n].visible = close(p.x, p.z, 60)); }
   if (S.guests && S.mode !== "talk") {
     let q = FOLK.qing;
     (q.position.set(S.guests[0], 0, S.guests[1]), (q.rotation.y = S.guests[2]), (S.guests = null), FOLK.bro.position.set(HOME.li.x + 1.15, -0.3, -0.95), (FOLK.bro.rotation.y = -0.75), pets());
@@ -393,9 +334,8 @@ function draw(i) {
   let e = FOLK.lin;
   ((e.visible = !0), (HANDS.visible = !1), pose(i));
   let t,
-    n,
-    s = 0;
-  /third|end|test|log|map|ride/.test(S.mode) && !S.face ? 0 : (ghosts(null, 0, 1), treesAway(null, 0, 1));
+    n;
+  /third|end|test|log|map|ride/.test(S.mode) && !S.face ? 0 : treesAway(null, 0, 1);
   if (
     (hr !== !!S.home &&
       ((hr = !!S.home),
@@ -453,37 +393,16 @@ function draw(i) {
     let u = end ? 0.02 : S.el,
       g = f(u),
       _ = full,
-      p = end || S.home || S.boat,
-      C = !p && !(S.x > 22.9 && S.x < 29 && S.z < 9.5 && S.z > -13); // the open shops are looked into through a cut wall
+      p = end || S.home || S.boat;
     t = end ? 42 : 52;
     g.y < 0 && (_ = Math.min(_, (d.y - 0.2) / -g.y));
-    S.d = Math.abs(_ - S.d) < 0.01 ? _ : S.d + (_ - S.d) * ease(18);
-    let E = 99,
-      I = d.clone().addScaledVector(g, S.d);
-    ghosts(C ? I : null, d.y - 1.16, dt);
-    treesAway(S.home ? null : I, d.y - 1.16, dt);
-    if (!C && !p)
-      for (let [v, y] of [
-        [0, 1.5],
-        [0, 0.6],
-        [0.26, 1.1],
-        [-0.26, 1.1],
-      ]) {
-        let w = S.x + Math.cos(S.yaw) * v,
-          L = S.z - Math.sin(S.yaw) * v;
-        for (let b = 3; b < 46; b++) {
-          let R = b / 44,
-            k = R * S.d;
-          if (k >= E) break;
-          if (!air(w + (I.x - w) * R, y + (I.y - y) * R, L + (I.z - L) * R)) {
-            E = k;
-            break;
-          }
-        }
-      }
+    if (!p) (offWall(d, dt), ([u, _] = cameraArm(d, S.yaw, u, _, dt)), (g = f(u)));
+    // quickly in front of a wall, gently back again
+    if (!p) _ < S.d - 0.02 ? (ARM.hold = 0.3) : (ARM.hold -= dt) > 0 && (_ = Math.min(_, S.d)); // past a post or a corner it does not go in and out
+    S.d = Math.abs(_ - S.d) < 0.01 ? _ : S.d + (_ - S.d) * ease(p ? 18 : _ < S.d ? 15 : 4);
+    treesAway(S.home ? null : d.clone().addScaledVector(g, S.d), deck(S.x, S.z), dt);
     if (
-      ((s = E < S.d + 0.25 ? Math.max(0, S.d - E + 0.16) : 0),
-      (t = fovFor(t)),
+      ((t = fovFor(t)),
       S.zoom > 1 && (t = Math.min(t, 62)),
       S.d < 0.62 && (e.visible = !1),
       Math.abs(u) > 1.5 ? cam.up.set(-Math.sin(S.yaw), 0, -Math.cos(S.yaw)) : cam.up.set(0, 1, 0),
@@ -517,7 +436,7 @@ function draw(i) {
       u = Math.cos(S.yaw),
       f = Math.min(c ? ((c > 0 ? h.w / 2 : -h.w / 2) - (S.x - h.x)) / c : 99, u ? ((u > 0 ? h.d / 2 : -h.d / 2) - S.z) / u : 99);
     r(Math.max(0.35, f - 0.7), CUT);
-  } else s ? (Math.abs(S.el) > 1 || S.mode === "end" ? CUT.value.set(0, 0, -1, -s) : r((S.d - s) * Math.cos(S.el), CUT)) : S.mode === "third" && !S.home ? CUT.value.set(0, 0, -1, -Math.min(1.3, S.d * 0.3)) : CUT.value.set(0, 0, 0, 1); // nothing right in front of the lens
+  } else CUT.value.set(0, 0, 0, 1);
   {
     let h = arrow.position.clone().project(cam),
       c = -Math.sin(S.yaw) * (arrow.position.x - cam.position.x) - Math.cos(S.yaw) * (arrow.position.z - cam.position.z) > 0,
@@ -529,6 +448,7 @@ function draw(i) {
           : "";
     u !== S.way && ((S.way = u), (el("#way").dataset.side = u));
   }
+  NEARBY.value = S.mode === "third" && !S.home ? 1.1 : 0;
   zd.position.copy(cam.position);
   let o = Math.round(S.z / 4) * 4,
     l = Math.round(S.x / 4) * 4;

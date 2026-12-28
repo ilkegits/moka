@@ -33,63 +33,48 @@ var v3 = (i, e, t) => new THREE.Vector3(i, e, t),
     );
   },
   CUT = { value: new THREE.Vector4(0, 0, 0, 1) },
+  // thin things closer to the lens than this are not drawn; only while walking behind the player
+  NEARBY = { value: 0 },
   // trees in the way, gone as a whole: x, z, half the crown, top of the trunk (0: none)
   TREEGONE = { value: Array.from({ length: 4 }, () => new THREE.Vector4()) },
-  // houses between the camera and the player: [x0, x1, z0, z1] near the ground, and the same with room for awnings higher up
-  // the line from the camera to the player: posts and trunks on it open up as well (x, z of both; w: how high, 0 is off)
-  SIGHT = { value: new THREE.Vector4() },
-  SIGHTY = { value: 0 },
-  // the round opening through whatever hides the player: who is behind it, and how wide it is (0: closed)
-  PEEK = { value: new THREE.Vector4() },
-  // the houses it goes through: around the ground floor, and higher up where the eaves are
-  GHOST = { value: Array.from({ length: 6 }, () => new THREE.Vector4()) },
-  GHOSTUP = { value: Array.from({ length: 6 }, () => new THREE.Vector4()) },
-  // a house goes as a whole (-99); of a very long one only what is on this side of the player (0.02)
-  GHOSTTO = { value: [0, 0, 0, 0, 0, 0] },
   va = scene,
   shader = (i = {}) => {
     let e = new THREE.MeshLambertMaterial({ map: i.t ? TEXS[i.t] : null, vertexColors: !i.t, side: i.two ? THREE.DoubleSide : THREE.FrontSide, alphaTest: i.cut ? 0.5 : 0 });
     return (
-      (e.defines = { [i.t ? "FLAT" : "VOX"]: "", ...(i.glow ? { GLOW: "" } : {}), ...(i.dith ? { DITH: "" } : {}), ...(i.keep || i.tree ? {} : { CUTS: "" }), ...(i.keep || i.tree || i.who ? {} : { GHOSTS: "" }), ...(i.who ? { WHO: "" } : {}), ...(i.lamp ? { LAMP: "" } : {}), ...(i.tree ? { TREE: "" } : {}), ...(i.t === "water" ? { SEA: "" } : {}), ...(EM[i.t] ? { EMAP: "" } : {}), ...(i.t === "view_city" ? { INVIEW: "" } : {}) }),
+      (e.defines = { [i.t ? "FLAT" : "VOX"]: "", ...(i.glow ? { GLOW: "" } : {}), ...(i.dith ? { DITH: "" } : {}), ...(i.keep || i.tree ? {} : { CUTS: "" }), ...(i.keep || i.tree || i.who ? {} : { TRUNK: "" }), ...(i.who ? { WHO: "" } : {}), ...(i.lamp ? { LAMP: "" } : {}), ...(i.tree ? { TREE: "" } : {}), ...(i.t === "water" ? { SEA: "" } : {}), ...(EM[i.t] ? { EMAP: "" } : {}), ...(i.t === "view_city" ? { INVIEW: "" } : {}) }),
       (e.night = { id: i.t, lamp: i.lamp }),
       (e.onBeforeCompile = (t) => {
         ((t.uniforms.cut = CUT),
           Object.assign(t.uniforms, { nt: NIGHT.nt, lm: NIGHT.lm, lr: NIGHT.lr }, EM[i.t] && { em: { value: EM[i.t] }, gd: { value: new THREE.Vector3(...(PANES[i.t] || [1, 1]), /^tw_/.test(i.t) ? 0.34 : 0.6) } }),
-          Object.assign(t.uniforms, { sl: SIGHT, sy: SIGHTY, pw: PEEK, ga: GHOST, gb: GHOSTUP, gt: TREEGONE, gw: GHOSTTO }),
+          Object.assign(t.uniforms, { gt: TREEGONE, nb: NEARBY }),
           (t.vertexShader = t.vertexShader
             .replace(
               "#include <common>",
               `#include <common>
-varying float vD;uniform vec4 cut;varying vec3 vW;`,
+varying float vD;uniform vec4 cut;varying vec3 vW;attribute float thin;varying float vN;`,
             )
             .replace(
               "#include <project_vertex>",
               `#include <project_vertex>
-vD=dot(cut.xyz,mvPosition.xyz)+cut.w;vW=(modelMatrix*vec4(transformed,1.)).xyz;`,
+vD=dot(cut.xyz,mvPosition.xyz)+cut.w;vN=thin;vW=(modelMatrix*vec4(transformed,1.)).xyz;`,
             )),
           (t.fragmentShader = t.fragmentShader
             .replace(
               "#include <common>",
               `#include <common>
-varying float vD;varying vec3 vW;uniform vec4 sl;uniform float sy;uniform vec4 pw;uniform vec4 ga[6];uniform vec4 gb[6];uniform vec4 gt[4];uniform float gw[6];
+varying float vD;varying float vN;varying vec3 vW;uniform vec4 gt[4];uniform float nb;
 ${NIGHTHEAD}`,
             )
             .replace(
               "#include <clipping_planes_fragment>",
               `#ifdef CUTS
-if(vD<0.)discard;
+if(vD<0.||vN>.5&&distance(vW,cameraPosition)<nb)discard;
 #endif
 #ifdef TREE
 for(int i=0;i<4;i++)if(gt[i].w>0.&&max(abs(vW.x-gt[i].x),abs(vW.z-gt[i].y))<gt[i].z+.6)discard;
 #endif
-#ifdef GHOSTS
-// only the floor itself stays, not the feet of what stood on it
-bool cutable=vW.y>.07||abs(normalize(cross(dFdx(vW),dFdy(vW))).y)<.5;
-for(int i=0;i<4;i++)if(cutable&&vW.y<gt[i].w&&max(abs(vW.x-gt[i].x),abs(vW.z-gt[i].y))<.5)discard;
-// low things (a bench) stay whole: they are under the line from the lens to the shoes
-if(sy>0.&&cutable&&vW.y<sy){vec2 a=sl.zw-sl.xy;float h=dot(vW.xz-sl.xy,a)/dot(a,a);if(h<1.&&h>-.1&&vW.y>(sy-.3)*(1.-h)+.5*h&&length(vW.xz-sl.xy-a*h)<.14+.36*max(h,0.))discard;}
-if(pw.w>0.&&cutable){vec3 a=cameraPosition-pw.xyz,b=vW-pw.xyz;float h=dot(b,a)/dot(a,a);float l=length(a),e=length(b-a*h)/max(1.-h,.1);
-if(e<1.1*l*pw.w)for(int i=0;i<6;i++){vec4 g=vW.y>1.7&&h>.02?gb[i]:ga[i];if(h>gw[i]&&vW.x>g.x&&vW.x<g.y&&vW.z>g.z&&vW.z<g.w)discard;}}
+#ifdef TRUNK
+if(vW.y>.07)for(int i=0;i<4;i++)if(vW.y<gt[i].w&&max(abs(vW.x-gt[i].x),abs(vW.z-gt[i].y))<.5)discard;
 #endif`,
             )),
           i.t ||
@@ -484,6 +469,7 @@ var CLOUDS = new THREE.Group(),
     let one = oneColour();
     scene.updateMatrixWorld(!0);
     let i = new Map(),
+      all = [],
       e = [],
       t = new Set([BELL]);
     (scene.traverse((n) => {
@@ -493,15 +479,18 @@ var CLOUDS = new THREE.Group(),
       scene.traverse((n) => {
         if (!n.isMesh || t.has(n)) return;
         if (!n.visible) return e.push(n);
+        all.push(n);
         if (n.geometry.attributes.position.count > 9e3) return;
         let a = n.matrixWorld.elements,
           r = [n.material.plain ? "plain" + n.material.bright : n.material.uuid, n.castShadow, n.receiveShadow, Math.floor(a[12] / 18), Math.floor(a[14] / 18)].join();
         ((i.get(r) || i.set(r, []).get(r)).push(n), e.push(n));
       }));
+    AIRMAP.fill(all);
     for (let n of i.values()) {
       let s = n[0].geometry.attributes.uv ? ["position", "normal", "uv"] : ["position", "normal", "color", "kind"],
         a = n.reduce((g, _) => g + _.geometry.attributes.position.count, 0),
         r = Object.fromEntries(s.map((g) => [g, new Float32Array(a * n[0].geometry.attributes[g].itemSize)])),
+        thin = new Float32Array(a),
         o = [],
         l = 0,
         h = v3(0, 0, 0),
@@ -522,12 +511,14 @@ var CLOUDS = new THREE.Group(),
             else if (d === "uv" && g.material.plain) ((r.uv[(l + C) * 2] = spot[0]), (r.uv[(l + C) * 2 + 1] = spot[1]));
             else for (let E = 0; E < x; E++) r[d][(l + C) * x + E] = p.getComponent(C, E) + (d === "uv" && !E ? move : 0);
         }
+        g.thin && thin.fill(1, l, l + m);
         if (_.index) for (let d = 0; d < _.index.count; d++) o.push(l + _.index.getX(d));
         else for (let d = 0; d < m; d++) o.push(l + d);
         l += m;
       }
       let u = new THREE.BufferGeometry();
       for (let g of s) u.setAttribute(g, new THREE.BufferAttribute(r[g], r[g].length / a));
+      u.setAttribute("thin", new THREE.BufferAttribute(thin, 1));
       u.setIndex(o);
       let f = new THREE.Mesh(u, n[0].material.plain ? one.mats[+n[0].material.bright] : n[0].material);
       ((f.castShadow = n[0].castShadow), (f.receiveShadow = n[0].receiveShadow), scene.add(f), u.computeBoundingBox(), (u.boundingBox.min.x > 90 ? INSIDE : OUTSIDE).push(f));
