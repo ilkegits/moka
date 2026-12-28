@@ -234,7 +234,7 @@ var openLog = () => {
     let i = target();
     ((el("#pins").innerHTML =
       PLACES.map(([e, t, n], s) => `<button data-i="${s}" style="${pin(t, n)}">${e}</button>`).join("") +
-      SPOTS.filter((e) => !e.shop && !e.door && !e.inn && !/^(bike|ferry2?|passer|doudou)$/.test(e.id) && shown(e))
+      SPOTS.filter((e) => !e.shop && !e.door && !e.inn && !/^(bike|ferry2?|passer|doudou|hail)$/.test(e.id) && shown(e))
         .map((e) => {
           let [t, n] = e.at();
           return `<u class="${e === i ? "next" : ""}" style="${pin(t, n)}"></u>`;
@@ -253,12 +253,20 @@ var openLog = () => {
       (el("#map").hidden = !1),
       mode("map"),
       zoomMap(1, null));
+    let way = navMap(i);
     // the map is bigger than the screen: start where you are
     let [a, b] = S.home ? HOME[S.home].door : [S.x, S.z],
       s = el("#scroll"),
       w = el("#sheet");
     s.scrollLeft = ((a - MAP.x0) / (MAP.x1 - MAP.x0)) * w.offsetWidth - s.clientWidth / 2;
     s.scrollTop = ((b - MAP.z0) / (MAP.z1 - MAP.z0)) * w.offsetHeight - s.clientHeight / 2;
+    el("#map header > span").textContent = way ? `${way.long} m to go. Tap a place to go there` : "Tap a place to go there";
+    if (!way) return;
+    // so near or so far that the whole way is on the screen
+    let [k, q] = [(MAP.x1 - MAP.x0) / (way.x1 - way.x0 + 34), (MAP.z1 - MAP.z0) / (way.z1 - way.z0 + 34)];
+    zoomMap(Math.min(k * s.clientWidth, (q * s.clientHeight * (MAP.x1 - MAP.x0)) / (MAP.z1 - MAP.z0), 1100) / mapWide, null);
+    s.scrollLeft = (((way.x0 + way.x1) / 2 - MAP.x0) / (MAP.x1 - MAP.x0)) * w.offsetWidth - s.clientWidth / 2;
+    s.scrollTop = (((way.z0 + way.z1) / 2 - MAP.z0) / (MAP.z1 - MAP.z0)) * w.offsetHeight - s.clientHeight / 2;
   },
   // how wide the town is drawn on the map panel, from all of it at once to every name readable
   mapWide = 860,
@@ -271,6 +279,7 @@ var openLog = () => {
       u = (s.scrollLeft + x) / old,
       v = (s.scrollTop + y) / w.offsetHeight;
     mapWide = clamp(mapWide * f, Math.min(s.clientWidth, 1000), 1700);
+    el("#pins").style.setProperty("--thin", 226 / mapWide);
     w.style.width = mapWide + "px";
     ((s.scrollLeft = u * mapWide - x), (s.scrollTop = v * w.offsetHeight - y));
     // names that would lie on top of each other: the first in the list stays

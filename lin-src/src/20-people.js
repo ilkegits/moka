@@ -288,6 +288,16 @@ HAIRS.cook = (i, e, t) =>
     : e > 11 && e < 26 && (t < -1 || (De(i) > 11 && t < 3)) && inEll(i, e, t, 0, 18, -1, 13.8, 15, 13.6)
       ? HAIR
       : 0;
+// a guard's cap: wide on top, a dark band, a gold badge and a peak
+HAIRS.guard = (i, e, t) => {
+  let r = Math.hypot(i, t + 0.5);
+  if (e >= -1 && e < 10 && r < (e < 2 ? 13.5 + e * 1.6 : e < 6 ? 17.4 : 17.4 - (e - 5) * 0.5)) return t > 12 && De(i) < 2.6 && e > 4 ? "#E8B84A" : e < 1 ? "#34425E" : "#26324E";
+  if (e >= 10 && e < 14 && r < 15.2) return e === 10 ? "#E8B84A" : "#161E30";
+  if (e > 12 && e < 16 && t > 8 && inEll(i, e, t, 0, 14, 8, 13, 2.2, 14)) return "#12161F";
+  return e > 11 && e < 26 && (t < -1 || (De(i) > 11 && t < 3)) && inEll(i, e, t, 0, 18, -1, 13.8, 15, 13.6) ? HAIR : 0;
+};
+// very short hair
+HAIRS.crop = (i, e, t) => (e <= 25 && inEll(i, e, t, 0, 17, -0.6, 13.9, 13.4, 14) && !(t > 5 && e > 12 + (De(i) > 8 ? 2 : 0)) && !(t > 1 && e > 19) ? ((i + e * 2 + t + 90) % 7 < 1 ? HAIR2 : HAIR) : 0);
 HAIRS.monk = (i, e, t) => (e <= 22 && inEll(i, e, t, 0, 17, -0.6, 13, 12.4, 13.6) && !(t > 7 && e > 17) ? (e < 13 && (i + e + t) % 3 === 0 ? "#E0B492" : SKIN) : 0);
 var pw = [
     [41, 6],

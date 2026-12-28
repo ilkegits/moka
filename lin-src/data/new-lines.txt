@@ -431,3 +431,48 @@ train_go|火车要开了，请坐好。下一站，北京！|The train is leavin
 train_end|北京到了！|We have arrived in Beijing!
 @Lin
 w_brr|好冷！|So cold!
+@Taxi driver
+C_cab_name|我姓王，叫我王师傅吧！|My name is Wang. Just call me Driver Wang!
+C_cab_do|我在开出租车。|I drive a taxi.
+C_cab_like|我喜欢开车，也喜欢跟客人聊天。|I like driving, and I like talking with my customers.
+C_cab_tell|晚上去外滩看看吧，非常漂亮！|Go and see the Bund in the evening. It's very beautiful!
+d_hi|你好！今天客人很多，我很忙！你忙吗？|Hello! There are many customers today. I'm very busy! Are you busy?
+d_busy|是啊，大家都很忙！|Yes, everybody is busy!
+d_free|真好！我也想休息！|Lucky you! I'd like a rest too!
+d_help|我不能离开我的车。你能帮我买东西吗？|I can't leave my car. Can you buy something for me?
+d_no|没关系，下次吧！|No problem, maybe next time!
+d_w0|我还没吃饭。请帮我买两个肉包子！|I haven't eaten yet. Please buy me two meat buns!
+d_w1|我很困。请帮我买一杯咖啡！|I'm very sleepy. Please buy me a cup of coffee!
+d_w2|我很渴。请帮我买两瓶水！|I'm very thirsty. Please buy me two bottles of water!
+d_r0|两个肉包子，谢谢！|Two meat buns, please!
+d_r1|一杯咖啡，谢谢！|One cup of coffee, please!
+d_r2|两瓶水，谢谢！|Two bottles of water, please!
+d_wrong|不是这个。|Not this one.
+d_back|你回来了！这是什么？|You're back! What is this?
+d_thanks|太好了！谢谢你！下次坐我的车，不要钱！|Great! Thank you! Your next ride with me is free!
+TX_hi|你好！你去哪里？|Hello! Where are you going?
+TX_where|你去哪里？|Where are you going?
+TX_go|好的！请上车！|Okay! Please get in!
+TX_near|很近！你可以走路去。|It's very near! You can walk there.
+TX_no|好的，再见！|Okay, goodbye!
+TX_p8|到了！一共八块。扫码还是现金？|Here we are! That's 8 yuan. Scan or cash?
+TX_p12|到了！一共十二块。扫码还是现金？|Here we are! That's 12 yuan. Scan or cash?
+TX_p18|到了！一共十八块。扫码还是现金？|Here we are! That's 18 yuan. Scan or cash?
+TX_free|到了！今天不要钱！|Here we are! No charge today!
+TX_bye|谢谢！慢走！|Thank you! Take care!
+TX_poor|钱不够？没关系，下次再给吧！|Not enough money? Never mind, pay next time!
+@Guard
+GU_a|停！这里不能骑车！|Stop! You can't ride a bike here!
+GU_b|罚款十块！|The fine is ten yuan!
+GU_c|好吧，这次五块。下次请走路进去！|All right, five yuan this time. Next time, please walk in!
+GU_d|谢谢。下次小心！|Thank you. Be careful next time!
+GU_e|没有钱？算了，下次小心！|No money? Never mind, be careful next time!
+GU_f|不行！这里不能骑车！|No way! You can't ride a bike here!
+C_guard_name|我姓张。|My name is Zhang.
+C_guard_do|我在看门。|I'm watching the gate.
+C_guard_like|我喜欢安静的地方。|I like quiet places.
+C_guard_tell|里面很漂亮。请走路进去！|It's beautiful inside. Please walk in!
+@*
+SH_bike|不好意思，店里不能骑车！|Sorry, you can't ride a bike in the shop!
+G_at_jingan|静安寺在小巷的西边，很近。|Jing'an Temple is west of the alley, very near.
+G_at_nanjing|南京路在小巷的东边。|Nanjing Road is east of the alley.

@@ -14,6 +14,7 @@ Ct("hi", "你好 您好 大爷好 嗨 早上好");
 Ct("again", "再说一遍 再说一次 听不懂 没听懂 什么意思 慢一点 不懂 不明白 什么");
 Ct("dunno", "不知道 我不知道 不清楚");
 Ct("can", "会 我会 会说 会一点 一点点 一点 会一点点 会说一点");
+Ct("free", "不忙 我不忙 不太忙 我不太忙 不是很忙");
 Ct("cannot", "不会 我不会 不会说");
 Ct("ate", "吃了 我吃了 吃过了 吃饱了 已经吃了");
 Ct("hungry", "没吃 还没吃 没有吃 还没有 没有 还没 我饿了 饿了 饿");
@@ -32,7 +33,7 @@ Ct("left", "左边 左 左面 左转 往左 左手边");
 Ct("back", "后面 后边 往回走 往后走");
 Ct("there", "那边 那里 在那边 那儿 这边 这里 旁边");
 Ct("x", "我 你 在 的 了 吧 啊 很 就 它 他 走 然后 奶茶店 包子铺 故宫 寺庙 许愿 外滩 船 安福路 想要 请 先 再 您 说 中文", 1);
-var readTalk = reader(Lw, /^(can|cannot|ate|hungry|cute|dis|name|front|right|left|back|there|yes|health|love|joy|peace)$/),
+var readTalk = reader(Lw, /^(can|cannot|ate|hungry|free|cute|dis|name|front|right|left|back|there|yes|health|love|joy|peace)$/),
   JOBS = {
     lost: {
       who: "Traveller",
@@ -53,6 +54,25 @@ var readTalk = reader(Lw, /^(can|cannot|ate|hungry|cute|dis|name|front|right|lef
       ],
       wrong: { left: "t_left", right: "t_right", back: "t_back" },
       test: "front right left straight where lostw",
+    },
+    driver: {
+      who: "Taxi driver",
+      title: "Lunch for the taxi driver",
+      reward: 10,
+      give: 20,
+      hello: "d_hi",
+      small: { free: "d_free", any: "d_busy" },
+      ask: "d_help",
+      no: "d_no",
+      back: "d_back",
+      thanks: "d_thanks",
+      tiles: { small: "busyw notbusy hi", ask: "okw noprob cant", give: "givey yours meat cafe water" },
+      rounds: [
+        { offer: "Buy the driver his lunch", wish: "d_w0", todo: "Buy two meat buns", bring: "Bring the buns to the taxi driver", want: { item: "meat", n: 2 }, shop: "bun", test: "meat two" },
+        { offer: "Buy the driver a coffee", wish: "d_w1", todo: "Buy one cup of coffee", bring: "Bring the coffee to the taxi driver", want: { item: "latte", n: 1 }, shop: "cafe", test: "cafe one" },
+        { offer: "Buy the driver some water", wish: "d_w2", todo: "Buy two bottles of water", bring: "Bring the water to the taxi driver", want: { item: "water", n: 2 }, shop: "super", test: "water twob" },
+      ],
+      test: "taxiw busyw givey",
     },
     uncle: {
       who: "Uncle",
@@ -348,7 +368,7 @@ var readTalk = reader(Lw, /^(can|cannot|ate|hungry|cute|dis|name|front|right|lef
       test: "bund boat pretty",
     },
   },
-  GIVERS = ["lost", "uncle", "monk", "girl", "kai", "nana", "qing", "zhou"],
+  GIVERS = ["lost", "driver", "uncle", "monk", "girl", "kai", "nana", "qing", "zhou"],
   Am = (i, e) => i.small[Object.keys(i.small).find((t) => e.includes(t)) || "any"],
   Tm = (i) => (i.includes("no") || i.includes("cannot") ? "no" : i.includes("yes") || i.includes("can") ? "yes" : ""),
   Cm = (i, e, t) => {

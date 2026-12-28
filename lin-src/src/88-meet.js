@@ -141,6 +141,7 @@ var finishJob = (i) => {
   (closeMic(), hush(), (Q.active = Q.active.filter((s) => s !== i)), (Q.done[i] = 1), (Q.money += e.reward), Q.seen.includes(i) || Q.seen.push(i));
   let t = testWords(i);
   S.last_ = t;
+  i === "driver" && (Q.free = 1); // the next ride is on him
   (did("job"),
     GIVERS.filter(isOpen).every((s) => Q.done[s]) && newRounds(),
     save(),

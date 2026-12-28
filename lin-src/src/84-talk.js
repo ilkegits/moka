@@ -475,12 +475,12 @@ var save = () => {
   // everybody can be talked to, always; a ring only marks shops, doors, and people who want something
   shown = (i) => (i.when ? i.when() : i.bike ? !S.bike : !0),
   marked = (i) => {
-    if (!shown(i) || i.id === "passer") return !1;
+    if (!shown(i) || i.id === "passer" || i.id === "hail") return !1;
     if (i.shop || i.extra) return !0;
     return nowStep()?.at === i.id || isActive(i.id) || (GIVERS.includes(i.id) && isOpen(i.id) && !Q.done[i.id] && !inStory(i.id));
   },
   folkOf = (i) =>
-    FOLK[{ lost: "traveller", uncle: "uncle", girl: "girl", monk: "monk", kai: "kai", nana: "nana", qing: "qing", zhou: "zhou", photo: "tourist", wish: "novice", chen: "chen", mei: "mei", tower: "guide", abbot: "abbot", boss: "boss", lan: "lan", rail: "rail", dali: "dali", huo: "huo" }[i]],
+    FOLK[{ lost: "traveller", uncle: "uncle", girl: "girl", monk: "monk", kai: "kai", nana: "nana", qing: "qing", zhou: "zhou", photo: "tourist", wish: "novice", chen: "chen", mei: "mei", tower: "guide", abbot: "abbot", boss: "boss", lan: "lan", rail: "rail", dali: "dali", huo: "huo", driver: "driver", cabby: TAXI.who, guard: "guard" }[i]],
   // where the yellow arrow points
   bridgeEnd = (side) => ({ id: "bridge", at: () => [BRIDGE.x, side < 0 ? 67.4 : 106.8] }),
   target = (i) => {
@@ -501,7 +501,7 @@ var save = () => {
     if (at === "bridge") return bridgeEnd(S.z > 87 ? 1 : -1);
     if (at && !S.home && !over && at !== "ferry" && at !== "ticket" && S.z > 90 !== far && at !== "job" && at !== "env" && at !== "bike") {
       let walk = S.bike || Math.abs(S.x - BRIDGE.x) < Math.abs(S.x - PIER.x);
-      if (walk) return bridgeEnd(far ? -1 : 1);
+      if (walk) return { ...bridgeEnd(far ? -1 : 1), to: SPOTS.find((p) => p.id === at) };
       at = far ? (Q.ticket ? "ferry" : "ticket") : "ferry2";
     }
     if (at === "job") at = nextGiver() || GIVERS.find((g) => isActive(g));

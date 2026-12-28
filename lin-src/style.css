@@ -67,6 +67,7 @@ ruby{display:inline-ruby;white-space:nowrap}.w{display:inline-block}ruby{font:60
 #pop{top:calc(64px + env(safe-area-inset-top))}
 [data-fall] :is(#eyes,#goal){display:none!important}
 #cash{margin:0;font-weight:700;color:#FFD678}
+#route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}#route path{fill:none;stroke:#FFD23C;stroke-width:calc(5px*var(--thin,.2));stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;animation:route .9s ease-out}#route .edge{stroke:#3A100C;stroke-width:calc(10px*var(--thin,.2))}@keyframes route{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){#route path{animation:none}}#far .turn{width:15px;height:15px;margin-right:5px;vertical-align:-2px;fill:#FFD678}
 #mz{display:flex;gap:6px}#mz button{width:46px;height:44px;padding:0;background:#F6CC6C;color:#4A160E;border:3px solid #3A100C;font-size:24px;line-height:1}#map header{gap:10px}#map header>span{flex:1;text-align:center}#scroll{touch-action:pan-x pan-y;display:grid}#scroll #sheet{margin:auto}
 @media(max-width:380px){#map header>span{font-size:12px}}
 </style></head>

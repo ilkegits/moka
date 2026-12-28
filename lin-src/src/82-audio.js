@@ -166,6 +166,8 @@ var fr = 0,
     Dali: "dali",
     Waitress: "huo",
     "Shop boy": "cvs",
+    Guard: "guard",
+    get "Taxi driver"() { return TAXI.who; },
   },
   SAVE_KEY = "lin-game-2",
   Q = {

@@ -215,7 +215,7 @@ function startTraffic() {
     for (let s of moto ? [0] : [-0.54, 0.54]) stop.push(add(new THREE.BoxGeometry(moto ? 0.18 : 0.28, moto ? 0.1 : 0.17, 0.06), flat("#FF4A3A", { glow: 1 }), s, moto ? 0.72 : 0.66, moto ? -0.845 : -1.71, 0, { to: body, nc: 1, nr: 1 }));
     headlights(g, moto);
     scene.add(g);
-    CARS.push({ g, body, stop, moto, half, long, way: ROUTES[route], s: at * ROUTES[route].length * LANE_STEP, v: 0, top: moto ? 8.4 : kind === "van" ? 6.4 : 7.2 + (CARS.length % 3) * 0.4, x: 0, z: 0, r: 0, lean: 0, held: 0, beep: 0 });
+    CARS.push({ taxi: kind === "taxi", halt: null, g, body, stop, moto, half, long, way: ROUTES[route], s: at * ROUTES[route].length * LANE_STEP, v: 0, top: moto ? 8.4 : kind === "van" ? 6.4 : 7.2 + (CARS.length % 3) * 0.4, x: 0, z: 0, r: 0, lean: 0, held: 0, beep: 0 });
   }
   CARS.forEach(placeCar);
 }
@@ -271,6 +271,8 @@ function stepTraffic(dt) {
       if (l.on === 2 || (l.on === 1 && gap < (c.v * c.v) / (2 * B))) continue;
       obey(gap, 0, l);
     }
+    // a taxi that somebody has stopped, or that has arrived (86-taxi)
+    if (c.halt !== null) { let gap = gapTo(c, c.halt); obey(gap > n * LANE_STEP * 0.5 ? 0 : gap, 0, HALT); }
     // what is close enough to matter, and what stands on the way in front
     let look = (c.v * c.v) / (2 * B) + 4,
       reach2 = (look + 4) ** 2,

@@ -17,3 +17,9 @@ Rules from ilkem: no answer lists; talks start with a button; the microphone sta
 - Cars are always whole (`CARMAT`). Only the one the camera is inside of is not drawn.
 - 43-splash.js: riding a bike over the open end of a ferry pier is a fall into the river, then back at the last dry place (`S.dry`).
 - While walking only the goal line stands at the top. Level and money are in the Missions panel; the money shows for 4.5 s when it changes.
+
+## The way, bikes, taxis
+- 44-nav.js: the way to the goal. The ground is cut into squares of 50 cm and the walk from every square is worked out once per goal, a little in every frame. From it come the words next to the goal ("Left in 18 m", "Turn around"), the big arrow sign at the next corner or crossing (drawn over everything, `top`), and the line on the map, which is made new each time the map opens. New ground, blocks and posts count by themselves.
+- 86-rules.js: `NOBIKE` lists where bikes are not allowed. A gate has the guard (one man, who always stands at the gate nearest to the player) and a sign, and the fine is 10 yuan, 5 for who says sorry; walking away still costs it. A shop only tells you, and puts the bike outside.
+- 86-taxi.js: stop any taxi that comes towards you, or take the one that waits on the Bund, and say a place from `CABTO`. The ride is the real car on its real round, with the middle left out. It stops at the kerb with the shortest walk to the goal, so a place far from every road still works. The waiting driver has a job (54); each round gives one free ride (`Q.free`).
+- `font/zx.woff2` holds only the character of "fine", which the main font file does not have.

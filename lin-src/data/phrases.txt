@@ -131,3 +131,8 @@
 我一个人。|just me/one person/table for one/a table for one/only me
 太辣了！|it is too spicy/too spicy/this is too spicy
 你工作忙吗？|are you busy/is your work busy/are you busy at work
+我没看到牌子。|i did not see the sign/i did not see a sign/sorry i did not see the sign
+我走路进去。|i will walk in/i will walk/i will leave my bike outside
+请停车。|stop here/please stop here/stop the car/stop here please
+我不忙。|i am not busy/no i am not busy
+这是罚款吗？|is this a fine/is that a fine

@@ -61,6 +61,9 @@
     cvs: person0("clerk", "lin", { brow: "#2A2020", smile: 1 }, { ...apron("#3E9A72", "#2E7A5A", "#1E5A42"), "#F7F3EC": "#2E8A62" }),
     gu1: person0("uncle", "uncle", { brow: "#2A2024" }, robe("#8A6A3E", "#6E5430", "#523E22")),
     gu2: person0("lin", "clerk", LADY, { ...jacket("#9A5A8A", "#74406A", 1), "#D8404A": "#F4F0EC" }),
+    driver: person0("lin", "uncle", { brow: "#2A2024" }, jacket("#3E5E8A", "#2C466A")),
+    cabby: person0("lin", "crop", { brow: "#2A2024", smile: 1 }, jacket("#5E7A6A", "#46604F")),
+    guard: person0("lin", "guard", { brow: "#2A2024" }, jacket("#26324E", "#1A2438")),
     guide: person0("lin", "girl", LADY, { ...jacket("#B8607C", "#8E3A5A", 1), "#E8485A": "#B8607C" }),
   });
 }

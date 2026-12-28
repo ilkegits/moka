@@ -246,3 +246,45 @@
 不吃|not eat
 几号站台|which platform
 做得|did (it) ...
+出租车|taxi
+师傅|driver (polite)
+罚款|fine
+骑车|ride a bike
+静安寺|Jing'an Temple
+南京路|Nanjing Road
+停|stop
+停车|stop the car; park
+到了|here we are
+店里|in the shop
+推车|push the bike
+推|push
+牌子|sign
+进去|go in
+走路|walk
+上车|get in the car
+要钱|cost money
+开车|drive
+司机|driver
+坐车|take a taxi or bus
+客人|customer
+离开|leave
+困|sleepy
+很困|very sleepy
+口渴|thirsty
+很渴|very thirsty
+很近|very near
+算了|never mind
+这次|this time
+下次|next time
+外面|outside
+不能|cannot
+里面|inside
+很忙|very busy
+不忙|not busy
+热闹|lively
+好的|okay
+好吧|all right
+回来了|came back
+还没|not yet
+王师傅|Driver Wang
+看门|watch the gate

@@ -1,0 +1,107 @@
+// Where bikes are not allowed. Gardens, temples and the station have a guard at the gate: that costs money.
+// In a shop somebody just tells you, and the bike waits outside.
+var NOBIKE = [
+    // [x0, x1, z0, z1], where the guard stands and looks, where the sign stands
+    { id: "yu", box: [-92.8, -64.2, 26.4, 50], guard: [-62.9, 33.75, 1.571], sign: [-61.7, 40.2, 1.571] },
+    { id: "jingan", box: [-50.4, -34, -19, 13], guard: [-37.6, 15.1, 0], sign: [-43.6, 15.3, 0] },
+    { id: "temple", box: [-15.3, -9.7, -14.3, 2.3], guard: [-17.2, -8.1, -1.571], sign: [-17, -3.9, -1.571] },
+    { id: "station", box: [-129, -101, 33.7, 41.2], guard: [-111.4, 42.3, 0], sign: [-119.4, 42.2, 0] },
+    { id: "cloth", shop: "seller", box: [22.9, 27.1, -11.6, -6.4] },
+    { id: "super", shop: "cashier", box: [22.9, 27.9, 1.4, 8.6] },
+    { id: "river", shop: "barista", box: [-19, -7, 66.9, 72] },
+  ],
+  inBox = (b, x, z, m = 0) => x > b[0] - m && x < b[1] + m && z > b[2] - m && z < b[3] + m,
+  FINE = 10,
+  GUARD = { id: "guard", say: "Talk to the guard", r: 1.4, at: () => whereIs("guard"), talk: (i) => (S.owe ? bikeFine(i) : chat(i, GUARD)) },
+  // in every step: did somebody ride in where it is not allowed? Then back to the last place outside
+  stepRules = () => {
+    // one guard for the whole town: he always stands at the gate that is nearest to you
+    if (S.mode !== "talk" && !S.home) {
+      let d = (q) => Math.hypot(q.guard[0] - S.x, q.guard[1] - S.z),
+        near = NOBIKE.filter((q) => q.guard).sort((a, b) => d(a) - d(b))[0],
+        now = GUARD.post;
+      if (near !== now && (!now || d(near) + 12 < d(now))) placeGuard(near);
+    }
+    // whoever walks away from a fine pays it anyway
+    if (S.owe && /third|first/.test(S.mode)) payOwed();
+    if (!S.bike || S.boat || !/third|first/.test(S.mode)) return;
+    let z = NOBIKE.find((q) => inBox(q.box, S.x, S.z));
+    if (!z) {
+      if (!NOBIKE.some((q) => inBox(q.box, S.x, S.z, 0.9)) && deck(S.x, S.z) < 0.05) S.legal = [S.x, S.z];
+      return;
+    }
+    let [x, y] = S.legal && Math.hypot(S.legal[0] - S.x, S.legal[1] - S.z) < 9 ? S.legal : z.guard ? [z.guard[0], z.guard[1] + 1] : [S.x, S.z];
+    ((S.x = x), (S.z = y), getOff(1), S.last === "first" && ((S.last = "third"), eyesLabel()));
+    if (z.shop) {
+      onward();
+      let id = "SH_bike";
+      (pop(ruby(LINES[id].zh), `<small>${LINES[id].en} Your bike is outside.</small>`), ding(392, 0, 0.07));
+      return void speakOne(id, z.shop, `${id}.${z.shop === "barista" ? "boy" : "girl"}`);
+    }
+    placeGuard(z);
+    S.owe = FINE;
+    whistle();
+    meet(GUARD);
+  },
+  placeGuard = (q) => {
+    GUARD.post = q;
+    let g = FOLK.guard;
+    (g.position.set(q.guard[0], 0, q.guard[1]), (g.rotation.y = q.guard[2]), (S.sh = ""));
+  },
+  payOwed = () => {
+    let n = Math.min(S.owe, Q.money);
+    ((S.owe = 0), (Q.money -= n), save());
+    n && pop(`-${n} yuan`, `<small>${S.owed === "taxi" ? "The taxi ride" : "The fine. No bikes in here"}</small>`);
+    S.owed = "";
+  },
+  whistle = () => [0, 0.3].forEach((t) => {
+    if (!AC || AC.state !== "running") return;
+    for (let f of [2350, 2420]) {
+      let o = AC.createOscillator(), g = AC.createGain(), a = AC.currentTime + t;
+      ((o.type = "triangle"), (o.frequency.value = f), g.gain.setValueAtTime(0, a), g.gain.linearRampToValueAtTime(0.05, a + 0.02), g.gain.setValueAtTime(0.05, a + 0.2), g.gain.linearRampToValueAtTime(0, a + 0.25), o.connect(g).connect(AC.destination), o.start(a), o.stop(a + 0.27));
+    }
+  }),
+  paysNow = (z) => /扫|码|现金|微信|支付|手机|给你|给您|卡/.test(z);
+// "You can't ride here!" Whoever says sorry pays half
+async function bikeFine(i) {
+  let sorry = 0,
+    show = () => note("No bikes in here", `The fine is ${S.owe} yuan`, `You have ${Q.money} yuan`);
+  show();
+  menu([["Words", "sorryw nosign walkit scan cash"], ["Say", "hi okw thanksw byew"]], "Words");
+  let say = ["GU_a", "GU_b"];
+  for (;;) {
+    let heard = await listen(i, speak(say));
+    if (!i()) return;
+    let z = heard.join("|"),
+      t = understand(heard);
+    if (!sorry && (t.has("sorry") || /对不起|不好意思|抱歉|没看到|不知道/.test(z))) {
+      ((sorry = 1), (S.owe = FINE / 2), show(), (say = ["GU_c"]));
+      continue;
+    }
+    if (paysNow(z) || t.has("yes", "bye")) {
+      let poor = Q.money < S.owe,
+        n = poor ? 0 : S.owe;
+      ((S.owe = 0), (Q.money -= n), save(), ding(659), ding(523, 0.12), (el("#talk").hidden = !0));
+      await speak([poor ? "GU_e" : "GU_d"]);
+      return await wait(250), i() && leave();
+    }
+    say = t.has("again") ? (sorry ? ["GU_c"] : ["GU_a", "GU_b"]) : [...(t.has("no") ? ["GU_f"] : answer("guard", heard) || ["G_huh"]), sorry ? "GU_c" : "GU_b"];
+  }
+}
+NPC.guard = { n: "Guard", k: "man" };
+SPOTS.push(GUARD);
+
+// the signs at the gates; called while the town is built
+function ruleSigns(i, my) {
+  let { add, plane, mat, flat, into } = i,
+    { cube } = my;
+  for (let q of NOBIKE) {
+    if (!q.sign) continue;
+    let [x, z, r] = q.sign;
+    post(x, z, 0.2);
+    into(x, 0, z, r, () => {
+      (cube("#8E9298", 0.08, 2.1, 0.08, 0, 1.05, 0), cube("#F4F0EC", 0.78, 0.78, 0.05, 0, 1.75, 0.05));
+      add(plane("nobike", 0.74, 0.74, { fit: 1 }), mat("nobike", { glow: 1 }), 0, 1.75, 0.085, 0, { nc: 1 });
+    });
+  }
+}

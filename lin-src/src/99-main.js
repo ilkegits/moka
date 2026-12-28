@@ -42,6 +42,9 @@
       person("lan", HOME.office.x + 1.5, 0.9, -0.5, 0, 1),
       person("rail", -105.6, 42.55, 0, 0, 1),
       person("cvs", 40.2, 132.55, 0, 0, 1),
+      person("driver", STANDAT[0] + 3.1, 53.1, PI, 0, 1),
+      person("cabby", -300, 0, 0, 0, 1),
+      person("guard", -62.9, 33.75, 1.571, 0, 1),
       person("huo", HOME.hot.x + 1.5, 1.7, 0.4, 0, 1),
       person("dali", -300, 0, 0, 0, 1),
       person("gu1", HOME.hot.x - 4.12, 0.1, 1.2, -0.28, 1),
@@ -386,6 +389,7 @@
       0,
       { nc: 1, nr: 1 },
     );
+    navSign();
     let p = () => {
       let P = devicePixelRatio || 1,
         D = P < 2 ? P * 2 : 2;
@@ -681,6 +685,11 @@
         walkers: walkers,
         folk: FOLK,
         target: target,
+        nav: NAV,
+        way: { navStart, navRun, navPath, navLength, kerbFor, placeOf, CABTO },
+        taxi: TAXI,
+        nearTaxi: nearTaxi,
+        bans: NOBIKE,
         test: test,
         log: openLog,
         meet: meet,

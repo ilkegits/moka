@@ -108,6 +108,7 @@ function step(i) {
   S.sail && S.sail(i);
   stepSplash(i);
   stepBike();
+  stepRules();
   follow(i, going && !first ? head : null);
   let o = FOLK.lin;
   (o.position.set(S.x, (S.bike ? 0.3 : S.lie || 0) + (S.dip || 0) + deck(S.x, S.z), S.z), o.rotation.set(S.tip ? S.tip : S.go && !S.bike ? 0.15 * S.run : S.bike ? 0.1 : 0, S.r, 0, "YXZ"));
@@ -119,6 +120,7 @@ function step(i) {
         if (!shown(u)) continue;
         let [f, g] = u.at(),
           _ = Math.hypot(S.x - f, S.z - g) + (u.id === "passer" ? 0.5 : 0); // whoever has a name comes first
+        if (u.id === "hail") _ = 8.5; // and everybody before a taxi that drives by
         _ < u.r && _ < c && ((h = u), (c = _));
       }
     h !== S.near && ((S.near = h), (el("#act").hidden = !h), h && (el("#act span").textContent = h.say));
@@ -129,9 +131,10 @@ function step(i) {
     let [h, c] = l.at();
     S.at = [h, l.id === "doudou" ? 1.1 : 2, c];
     let u = Math.round(Math.hypot(S.x - h, S.z - c)),
-      f = arrow.visible && !S.home && S.told && u > 3 ? `${u} m away` : "";
-    f !== S.far && ((S.far = f), (el("#far").textContent = f));
+      f = arrow.visible && !S.home && S.told && u > 3 ? NAV.html || `${u} m` : "";
+    f !== S.far && ((S.far = f), (el("#far").innerHTML = f));
   }
+  stepNav(i, arrow.visible ? l : null);
   S.told && (ib.t += i);
   for (let h of walkers)
     (h.step(i, a ? (S.near && walkers.find((c) => c.id === S.near.id)) || null : S.busy, [...others(), S], (x, z) => walkable(x, z) && carFree(x, z, h.x, h.z, 1)),
@@ -139,6 +142,7 @@ function step(i) {
       h !== S.busy && (h.g.rotation.y = h.r));
   stepTown(i);
   stepTraffic(i);
+  stepTaxi(i);
   sailBoats(i);
   (WATER && (WATER.position.x = ((Math.floor((S.T || 0) * 5) / 5) * 0.22) % 4), (CLOUDS.rotation.y += i * 0.0045), CLOUDS.position.set(S.x, 0, S.z));
 }
@@ -225,6 +229,7 @@ function pose(i) {
     arrow.position.set(s, a + (Math.floor(i * 2.5) % 2) * PX * 3, r);
   }
   arrow.rotation.y = (Math.floor(i * 5) * PI) / 8;
+  drawNav(i);
   let t = S.mode === "third" || S.mode === "first",
     n = [0, 1, 2, 1][Math.floor(i * 4) % 4];
   (rings.forEach((s) => {
@@ -390,10 +395,11 @@ function draw(i) {
       full = end ? S.stand.d * S.zoom : 3.4 * S.zoom,
       d = v3(S.x, (S.lie || 0) + deck(S.x, S.z) + (end ? 0.86 : 1.16), S.z);
     S.drawn = i;
+    if (S.cab) e.visible = !1; // sits in the taxi
     let u = end ? 0.02 : S.el,
       g = f(u),
       _ = full,
-      p = end || S.home || S.boat;
+      p = end || S.home || (S.boat && !S.cab);
     t = end ? 42 : 52;
     g.y < 0 && (_ = Math.min(_, (d.y - 0.2) / -g.y));
     if (!p) (offWall(d, dt), ([u, _] = cameraArm(d, S.yaw, u, _, dt)), (g = f(u)));
@@ -438,11 +444,13 @@ function draw(i) {
     r(Math.max(0.35, f - 0.7), CUT);
   } else CUT.value.set(0, 0, 0, 1);
   {
-    let h = arrow.position.clone().project(cam),
-      c = -Math.sin(S.yaw) * (arrow.position.x - cam.position.x) - Math.cos(S.yaw) * (arrow.position.z - cam.position.z) > 0,
+    // the way leads there: the next corner, not the goal behind the houses
+    let to = NAV.aim ? v3(NAV.aim[0], 1.2, NAV.aim[1]) : arrow.position,
+      h = to.clone().project(cam),
+      c = -Math.sin(S.yaw) * (to.x - cam.position.x) - Math.cos(S.yaw) * (to.z - cam.position.z) > 0,
       u =
         arrow.visible && !(c && Math.abs(h.x) < 0.92)
-          ? Math.cos(S.yaw) * (arrow.position.x - cam.position.x) - Math.sin(S.yaw) * (arrow.position.z - cam.position.z) > 0
+          ? Math.cos(S.yaw) * (to.x - cam.position.x) - Math.sin(S.yaw) * (to.z - cam.position.z) > 0
             ? "right"
             : "left"
           : "";

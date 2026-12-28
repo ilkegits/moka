@@ -13804,6 +13804,1339 @@
 ],
 "en": "We have arrived in Beijing!"
 },
+"w_brr": {
+"who": "Lin",
+"zh": [
+[
+"好冷！",
+"hǎo lěng",
+0
+]
+],
+"en": "So cold!"
+},
+"C_cab_name": {
+"who": "Taxi driver",
+"zh": [
+[
+"我姓",
+"wǒxìng",
+0
+],
+[
+"王，",
+"wáng",
+0
+],
+[
+"叫",
+"jiào",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"王师傅",
+"wáng shīfu",
+0
+],
+[
+"吧！",
+"ba",
+0
+]
+],
+"en": "My name is Wang. Just call me Driver Wang!"
+},
+"C_cab_do": {
+"who": "Taxi driver",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"开",
+"kāi",
+0
+],
+[
+"出租车。",
+"chūzūchē",
+1
+]
+],
+"en": "I drive a taxi."
+},
+"C_cab_like": {
+"who": "Taxi driver",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"开车，",
+"kāichē",
+0
+],
+[
+"也",
+"yě",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"跟",
+"gēn",
+0
+],
+[
+"客人",
+"kèrén",
+0
+],
+[
+"聊天。",
+"liáotiān",
+0
+]
+],
+"en": "I like driving, and I like talking with my customers."
+},
+"C_cab_tell": {
+"who": "Taxi driver",
+"zh": [
+[
+"晚上",
+"wǎnshang",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"外滩",
+"wàitān",
+0
+],
+[
+"看看",
+"kànkan",
+0
+],
+[
+"吧，",
+"ba",
+0
+],
+[
+"非常",
+"fēicháng",
+0
+],
+[
+"漂亮！",
+"piàoliang",
+0
+]
+],
+"en": "Go and see the Bund in the evening. It's very beautiful!"
+},
+"d_hi": {
+"who": "Taxi driver",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+],
+[
+"今天",
+"jīntiān",
+0
+],
+[
+"客人",
+"kèrén",
+0
+],
+[
+"很多，",
+"hěnduō",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"很忙！",
+"hěnmáng",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"忙",
+"máng",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Hello! There are many customers today. I'm very busy! Are you busy?"
+},
+"d_busy": {
+"who": "Taxi driver",
+"zh": [
+[
+"是",
+"shì",
+0
+],
+[
+"啊，",
+"a",
+0
+],
+[
+"大家",
+"dàjiā",
+0
+],
+[
+"都",
+"dōu",
+0
+],
+[
+"很忙！",
+"hěnmáng",
+0
+]
+],
+"en": "Yes, everybody is busy!"
+},
+"d_free": {
+"who": "Taxi driver",
+"zh": [
+[
+"真好！",
+"zhēnhǎo",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"也",
+"yě",
+0
+],
+[
+"想",
+"xiǎng",
+0
+],
+[
+"休息！",
+"xiūxi",
+0
+]
+],
+"en": "Lucky you! I'd like a rest too!"
+},
+"d_help": {
+"who": "Taxi driver",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"不能",
+"bùnéng",
+0
+],
+[
+"离开",
+"líkāi",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"车。",
+"chē",
+1
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"能",
+"néng",
+0
+],
+[
+"帮",
+"bāng",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"买",
+"mǎi",
+0
+],
+[
+"东西",
+"dōngxi",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "I can't leave my car. Can you buy something for me?"
+},
+"d_no": {
+"who": "Taxi driver",
+"zh": [
+[
+"没关系，",
+"méiguānxi",
+0
+],
+[
+"下次",
+"xiàcì",
+0
+],
+[
+"吧！",
+"ba",
+0
+]
+],
+"en": "No problem, maybe next time!"
+},
+"d_w0": {
+"who": "Taxi driver",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"还没",
+"háiméi",
+0
+],
+[
+"吃饭。",
+"chīfàn",
+0
+],
+[
+"请",
+"qǐng",
+0
+],
+[
+"帮",
+"bāng",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"买",
+"mǎi",
+0
+],
+[
+"两个",
+"liǎnggè",
+0
+],
+[
+"肉包子！",
+"ròubāozi",
+1
+]
+],
+"en": "I haven't eaten yet. Please buy me two meat buns!"
+},
+"d_w1": {
+"who": "Taxi driver",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"很困。",
+"hěnkùn",
+0
+],
+[
+"请",
+"qǐng",
+0
+],
+[
+"帮",
+"bāng",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"买",
+"mǎi",
+0
+],
+[
+"一杯",
+"yìbēi",
+0
+],
+[
+"咖啡！",
+"kāfēi",
+1
+]
+],
+"en": "I'm very sleepy. Please buy me a cup of coffee!"
+},
+"d_w2": {
+"who": "Taxi driver",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"很渴。",
+"hěnkě",
+0
+],
+[
+"请",
+"qǐng",
+0
+],
+[
+"帮",
+"bāng",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"买",
+"mǎi",
+0
+],
+[
+"两瓶",
+"liǎngpíng",
+0
+],
+[
+"水！",
+"shuǐ",
+1
+]
+],
+"en": "I'm very thirsty. Please buy me two bottles of water!"
+},
+"d_r0": {
+"who": "Taxi driver",
+"zh": [
+[
+"两个",
+"liǎnggè",
+0
+],
+[
+"肉包子，",
+"ròubāozi",
+1
+],
+[
+"谢谢！",
+"xièxie",
+0
+]
+],
+"en": "Two meat buns, please!"
+},
+"d_r1": {
+"who": "Taxi driver",
+"zh": [
+[
+"一杯",
+"yìbēi",
+0
+],
+[
+"咖啡，",
+"kāfēi",
+1
+],
+[
+"谢谢！",
+"xièxie",
+0
+]
+],
+"en": "One cup of coffee, please!"
+},
+"d_r2": {
+"who": "Taxi driver",
+"zh": [
+[
+"两瓶",
+"liǎngpíng",
+0
+],
+[
+"水，",
+"shuǐ",
+1
+],
+[
+"谢谢！",
+"xièxie",
+0
+]
+],
+"en": "Two bottles of water, please!"
+},
+"d_wrong": {
+"who": "Taxi driver",
+"zh": [
+[
+"不是",
+"búshì",
+0
+],
+[
+"这个。",
+"zhège",
+0
+]
+],
+"en": "Not this one."
+},
+"d_back": {
+"who": "Taxi driver",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"回来了！",
+"huíláile",
+0
+],
+[
+"这",
+"zhè",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "You're back! What is this?"
+},
+"d_thanks": {
+"who": "Taxi driver",
+"zh": [
+[
+"太好了！",
+"tàihǎole",
+0
+],
+[
+"谢谢",
+"xièxie",
+0
+],
+[
+"你！",
+"nǐ",
+0
+],
+[
+"下次",
+"xiàcì",
+0
+],
+[
+"坐",
+"zuò",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"车，",
+"chē",
+1
+],
+[
+"不要",
+"búyào",
+0
+],
+[
+"钱！",
+"qián",
+0
+]
+],
+"en": "Great! Thank you! Your next ride with me is free!"
+},
+"TX_hi": {
+"who": "Taxi driver",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"哪里？",
+"nǎlǐ",
+0
+]
+],
+"en": "Hello! Where are you going?"
+},
+"TX_where": {
+"who": "Taxi driver",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"哪里？",
+"nǎlǐ",
+0
+]
+],
+"en": "Where are you going?"
+},
+"TX_go": {
+"who": "Taxi driver",
+"zh": [
+[
+"好的！",
+"hǎode",
+0
+],
+[
+"请",
+"qǐng",
+0
+],
+[
+"上车！",
+"shàngchē",
+0
+]
+],
+"en": "Okay! Please get in!"
+},
+"TX_near": {
+"who": "Taxi driver",
+"zh": [
+[
+"很近！",
+"hěnjìn",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"可以",
+"kěyǐ",
+0
+],
+[
+"走路",
+"zǒulù",
+0
+],
+[
+"去。",
+"qù",
+0
+]
+],
+"en": "It's very near! You can walk there."
+},
+"TX_no": {
+"who": "Taxi driver",
+"zh": [
+[
+"好的，",
+"hǎode",
+0
+],
+[
+"再见！",
+"zàijiàn",
+0
+]
+],
+"en": "Okay, goodbye!"
+},
+"TX_p8": {
+"who": "Taxi driver",
+"zh": [
+[
+"到了！",
+"dàole",
+0
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"八块。",
+"bākuài",
+0
+],
+[
+"扫码",
+"sǎomǎ",
+0
+],
+[
+"还是",
+"háishì",
+0
+],
+[
+"现金？",
+"xiànjīn",
+0
+]
+],
+"en": "Here we are! That's 8 yuan. Scan or cash?"
+},
+"TX_p12": {
+"who": "Taxi driver",
+"zh": [
+[
+"到了！",
+"dàole",
+0
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"十二块。",
+"shí'èrkuài",
+0
+],
+[
+"扫码",
+"sǎomǎ",
+0
+],
+[
+"还是",
+"háishì",
+0
+],
+[
+"现金？",
+"xiànjīn",
+0
+]
+],
+"en": "Here we are! That's 12 yuan. Scan or cash?"
+},
+"TX_p18": {
+"who": "Taxi driver",
+"zh": [
+[
+"到了！",
+"dàole",
+0
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"十八块。",
+"shíbākuài",
+0
+],
+[
+"扫码",
+"sǎomǎ",
+0
+],
+[
+"还是",
+"háishì",
+0
+],
+[
+"现金？",
+"xiànjīn",
+0
+]
+],
+"en": "Here we are! That's 18 yuan. Scan or cash?"
+},
+"TX_free": {
+"who": "Taxi driver",
+"zh": [
+[
+"到了！",
+"dàole",
+0
+],
+[
+"今天",
+"jīntiān",
+0
+],
+[
+"不要",
+"búyào",
+0
+],
+[
+"钱！",
+"qián",
+0
+]
+],
+"en": "Here we are! No charge today!"
+},
+"TX_bye": {
+"who": "Taxi driver",
+"zh": [
+[
+"谢谢！",
+"xièxie",
+0
+],
+[
+"慢走！",
+"mànzǒu",
+0
+]
+],
+"en": "Thank you! Take care!"
+},
+"TX_poor": {
+"who": "Taxi driver",
+"zh": [
+[
+"钱",
+"qián",
+0
+],
+[
+"不够？",
+"búgòu",
+0
+],
+[
+"没关系，",
+"méiguānxi",
+0
+],
+[
+"下次",
+"xiàcì",
+0
+],
+[
+"再",
+"zài",
+0
+],
+[
+"给",
+"gěi",
+0
+],
+[
+"吧！",
+"ba",
+0
+]
+],
+"en": "Not enough money? Never mind, pay next time!"
+},
+"GU_a": {
+"who": "Guard",
+"zh": [
+[
+"停！",
+"tíng",
+0
+],
+[
+"这里",
+"zhèlǐ",
+0
+],
+[
+"不能",
+"bùnéng",
+0
+],
+[
+"骑车！",
+"qíchē",
+0
+]
+],
+"en": "Stop! You can't ride a bike here!"
+},
+"GU_b": {
+"who": "Guard",
+"zh": [
+[
+"罚款",
+"fákuǎn",
+0
+],
+[
+"十块！",
+"shíkuài",
+0
+]
+],
+"en": "The fine is ten yuan!"
+},
+"GU_c": {
+"who": "Guard",
+"zh": [
+[
+"好吧，",
+"hǎoba",
+0
+],
+[
+"这次",
+"zhècì",
+0
+],
+[
+"五块。",
+"wǔkuài",
+0
+],
+[
+"下次",
+"xiàcì",
+0
+],
+[
+"请",
+"qǐng",
+0
+],
+[
+"走路",
+"zǒulù",
+0
+],
+[
+"进去！",
+"jìnqù",
+0
+]
+],
+"en": "All right, five yuan this time. Next time, please walk in!"
+},
+"GU_d": {
+"who": "Guard",
+"zh": [
+[
+"谢谢。",
+"xièxie",
+0
+],
+[
+"下次",
+"xiàcì",
+0
+],
+[
+"小心！",
+"xiǎoxīn",
+0
+]
+],
+"en": "Thank you. Be careful next time!"
+},
+"GU_e": {
+"who": "Guard",
+"zh": [
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"钱？",
+"qián",
+0
+],
+[
+"算了，",
+"suànle",
+0
+],
+[
+"下次",
+"xiàcì",
+0
+],
+[
+"小心！",
+"xiǎoxīn",
+0
+]
+],
+"en": "No money? Never mind, be careful next time!"
+},
+"GU_f": {
+"who": "Guard",
+"zh": [
+[
+"不行！",
+"bùxíng",
+0
+],
+[
+"这里",
+"zhèlǐ",
+0
+],
+[
+"不能",
+"bùnéng",
+0
+],
+[
+"骑车！",
+"qíchē",
+0
+]
+],
+"en": "No way! You can't ride a bike here!"
+},
+"C_guard_name": {
+"who": "Guard",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"姓张。",
+"xìngzhāng",
+0
+]
+],
+"en": "My name is Zhang."
+},
+"C_guard_do": {
+"who": "Guard",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"看门。",
+"kānmén",
+0
+]
+],
+"en": "I'm watching the gate."
+},
+"C_guard_like": {
+"who": "Guard",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"安静",
+"ānjìng",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"地方。",
+"dìfang",
+0
+]
+],
+"en": "I like quiet places."
+},
+"C_guard_tell": {
+"who": "Guard",
+"zh": [
+[
+"里面",
+"lǐmiàn",
+0
+],
+[
+"很漂亮。",
+"hěnpiàoliang",
+0
+],
+[
+"请",
+"qǐng",
+0
+],
+[
+"走路",
+"zǒulù",
+0
+],
+[
+"进去！",
+"jìnqù",
+0
+]
+],
+"en": "It's beautiful inside. Please walk in!"
+},
+"SH_bike": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"店里",
+"diànlǐ",
+0
+],
+[
+"不能",
+"bùnéng",
+0
+],
+[
+"骑车！",
+"qíchē",
+0
+]
+],
+"en": "Sorry, you can't ride a bike in the shop!"
+},
+"G_at_jingan": {
+"who": "*",
+"zh": [
+[
+"静安寺",
+"jìng'ānsì",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"小巷",
+"xiǎoxiàng",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"西边，",
+"xībiān",
+0
+],
+[
+"很近。",
+"hěnjìn",
+0
+]
+],
+"en": "Jing'an Temple is west of the alley, very near."
+},
+"G_at_nanjing": {
+"who": "*",
+"zh": [
+[
+"南京路",
+"nánjīnglù",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"小巷",
+"xiǎoxiàng",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"东边。",
+"dōngbiān",
+0
+]
+],
+"en": "Nanjing Road is east of the alley."
+},
 "w_n_coat": {
 "who": "Lin",
 "zh": [
@@ -24969,6 +26302,72 @@
 ],
 "en": "buy a ticket"
 },
+"w_taxiw": {
+"who": "Lin",
+"zh": [
+[
+"出租车！",
+"chūzūchē",
+0
+]
+],
+"en": "Taxi!"
+},
+"w_busyw": {
+"who": "Lin",
+"zh": [
+[
+"我很忙。",
+"wǒ hěnmáng",
+0
+]
+],
+"en": "I'm busy."
+},
+"w_notbusy": {
+"who": "Lin",
+"zh": [
+[
+"我不忙。",
+"wǒ bùmáng",
+0
+]
+],
+"en": "I'm not busy."
+},
+"w_sorryw": {
+"who": "Lin",
+"zh": [
+[
+"对不起！",
+"duìbùqǐ",
+0
+]
+],
+"en": "I'm sorry!"
+},
+"w_nosign": {
+"who": "Lin",
+"zh": [
+[
+"我没看到牌子。",
+"wǒ méi kàndào páizi",
+0
+]
+],
+"en": "I didn't see the sign."
+},
+"w_walkit": {
+"who": "Lin",
+"zh": [
+[
+"我走路进去。",
+"wǒ zǒulù jìnqù",
+0
+]
+],
+"en": "I'll walk in."
+},
 "w_likebund": {
 "who": "Lin",
 "zh": [
@@ -27698,6 +29097,111 @@
 ],
 "en": "are you busy"
 },
+"V_132": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"没",
+"méi",
+0
+],
+[
+"看到",
+"kàndào",
+0
+],
+[
+"牌子。",
+"páizi",
+0
+]
+],
+"en": "i did not see the sign"
+},
+"V_133": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"走路",
+"zǒulù",
+0
+],
+[
+"进去。",
+"jìnqù",
+0
+]
+],
+"en": "i will walk in"
+},
+"V_134": {
+"who": "Lin",
+"zh": [
+[
+"请",
+"qǐng",
+0
+],
+[
+"停车。",
+"tíngchē",
+0
+]
+],
+"en": "stop here"
+},
+"V_135": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"不忙。",
+"bùmáng",
+0
+]
+],
+"en": "i am not busy"
+},
+"V_136": {
+"who": "Lin",
+"zh": [
+[
+"这",
+"zhè",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"罚款",
+"fákuǎn",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "is this a fine"
+},
 "w_p_want": {
 "who": "Lin",
 "zh": [
@@ -28523,15 +30027,26 @@
 ],
 "en": "the convenience store"
 },
-"w_brr": {
+"w_p_p_jingan": {
 "who": "Lin",
 "zh": [
 [
-"好冷！",
-"hǎo lěng",
+"静安寺",
+"jìng'ānsì",
 0
 ]
 ],
-"en": "So cold!"
+"en": "Jing'an Temple"
+},
+"w_p_p_nanjing": {
+"who": "Lin",
+"zh": [
+[
+"南京路",
+"nánjīnglù",
+0
+]
+],
+"en": "Nanjing Road"
 }
 }

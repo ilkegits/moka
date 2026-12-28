@@ -30,6 +30,7 @@ const range = [...json('font/zd.json')].map(c => 'U+' + c.codePointAt(0).toStrin
 const hash = f => crypto.createHash('sha1').update(fs.readFileSync(f)).digest('hex').slice(0, 10);
 const css = `@font-face{font-family:Satoshi;font-weight:300 900;src:url(data:font/woff2;base64,${b64(at('font/satoshi.woff2'))})}
 @font-face{font-family:Zh;font-weight:600;src:url(data:font/woff2;base64,${b64(at('font/zh.woff2'))})}
+@font-face{font-family:Zh;font-weight:600;src:url(data:font/woff2;base64,${b64(at('font/zx.woff2'))});unicode-range:U+7f5a}
 @font-face{font-family:Zh;font-weight:600;src:url(zd.woff2?v=${hash(at('font/zd.woff2'))});unicode-range:${range}}\n` + read('style.css').replace(/<\/?style>|<\/head>/g, '');
 fs.writeFileSync(path.join(out, 'index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="robots" content="noindex"><meta name="theme-color" content="#8E2620"><title>Lin in 3D</title><style>${css}</style></head>
 ${read('page.html')}<script>window.TEX=${JSON.stringify(tex)}</script><script src="game.js?v=${hash(path.join(out, 'game.js'))}"></script></body></html>`);

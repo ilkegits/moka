@@ -169,7 +169,7 @@ var hasPup = () => Q.pup || (Q.old || 0) >= 7,
           },
         },
       ],
-      tasks: [{ id: "photo", t: "Take a photo for the tourist", at: "photo" }, { id: "english", t: "Use In English in a talk", at: "passer0" }],
+      tasks: [{ id: "photo", t: "Take a photo for the tourist", at: "photo" }, { id: "english", t: "Use In English in a talk", at: "passer0" }, { id: "taxi", t: "Take a taxi", at: "cab" }],
       gift: ["A cat moves in with you", "Grandma has small jobs for you"],
     },
     4: {

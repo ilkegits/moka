@@ -41,7 +41,7 @@ var v3 = (i, e, t) => new THREE.Vector3(i, e, t),
   shader = (i = {}) => {
     let e = new THREE.MeshLambertMaterial({ map: i.t ? TEXS[i.t] : null, vertexColors: !i.t, side: i.two ? THREE.DoubleSide : THREE.FrontSide, alphaTest: i.cut ? 0.5 : 0 });
     return (
-      (e.defines = { [i.t ? "FLAT" : "VOX"]: "", ...(i.glow ? { GLOW: "" } : {}), ...(i.dith ? { DITH: "" } : {}), ...(i.keep || i.tree ? {} : { CUTS: "" }), ...(i.keep || i.tree || i.who ? {} : { TRUNK: "" }), ...(i.who ? { WHO: "" } : {}), ...(i.lamp ? { LAMP: "" } : {}), ...(i.tree ? { TREE: "" } : {}), ...(i.t === "water" ? { SEA: "" } : {}), ...(EM[i.t] ? { EMAP: "" } : {}), ...(i.t === "view_city" ? { INVIEW: "" } : {}) }),
+      (e.defines = { [i.t ? "FLAT" : "VOX"]: "", ...(i.glow ? { GLOW: "" } : {}), ...(i.dith ? { DITH: "" } : {}), ...(i.keep || i.tree ? {} : { CUTS: "" }), ...(i.keep || i.tree || i.who ? {} : { TRUNK: "" }), ...(i.who ? { WHO: "" } : {}), ...(i.lamp ? { LAMP: "" } : {}), ...(i.top ? { TOP: "" } : {}), ...(i.tree ? { TREE: "" } : {}), ...(i.t === "water" ? { SEA: "" } : {}), ...(EM[i.t] ? { EMAP: "" } : {}), ...(i.t === "view_city" ? { INVIEW: "" } : {}) }),
       (e.night = { id: i.t, lamp: i.lamp }),
       (e.onBeforeCompile = (t) => {
         ((t.uniforms.cut = CUT),
@@ -56,6 +56,9 @@ varying float vD;uniform vec4 cut;varying vec3 vW;attribute float thin;varying f
             .replace(
               "#include <project_vertex>",
               `#include <project_vertex>
+#ifdef TOP
+gl_Position.z=gl_Position.z*.02-gl_Position.w*.97;
+#endif
 vD=dot(cut.xyz,mvPosition.xyz)+cut.w;vN=thin;vW=(modelMatrix*vec4(transformed,1.)).xyz;`,
             )),
           (t.fragmentShader = t.fragmentShader
