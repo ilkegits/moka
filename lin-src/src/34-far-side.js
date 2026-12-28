@@ -6,8 +6,8 @@ var BRIDGE = { x: -46, w: 2.6, a: 65.9, b: 108.3, h: 2.3 },
   MINS = [], // the minutes on the departure boards: [mesh, row]
   setBoards = () => {},
   STEAM = [],
-  // how high the ground is; only the bridge goes up and down
-  deck = (x, z) => (Math.abs(x - BRIDGE.x) < 3.4 && z > BRIDGE.a && z < BRIDGE.b ? BRIDGE.h * Math.sin((Math.PI * (z - BRIDGE.a)) / (BRIDGE.b - BRIDGE.a)) : 0),
+  // how high the ground is; the bridge goes up and down, and there are steps in Jing'an Temple (39)
+  deck = (x, z) => (Math.abs(x - BRIDGE.x) < 3.4 && z > BRIDGE.a && z < BRIDGE.b ? BRIDGE.h * Math.sin((Math.PI * (z - BRIDGE.a)) / (BRIDGE.b - BRIDGE.a)) : hill(x, z)),
   // the boats turn around before they come to the bridge
   sailBoats = (dt) => {
     for (let b of BOATS) {

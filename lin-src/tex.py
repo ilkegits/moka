@@ -307,3 +307,98 @@ def view():  # Shanghai from high up, behind the office windows
         x += b + 1
     im.save(T('view_city'))
 view()
+def jingan():  # Jing'an Temple, after photos
+    import random, math; R = random.Random(21)
+    def clear(w, h): im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); return im, ImageDraw.Draw(im)
+    def blocks(d, w, h, c, bw=40, bh=20):
+        for y in range(0, h, bh):
+            for x in range(-(y // bh % 2) * (bw // 2), w, bw): d.rectangle((x, y, x + bw - 1, y + bh - 1), fill=shade(rgb(c), R.choice((.95, .98, 1, 1.03))), outline=shade(rgb(c), .86))
+    im, d = pic(160, 160, '#C2B49A'); blocks(d, 160, 160, '#C6B89E'); im.save(T('ja_stone'))
+    im, d = pic(160, 160, '#A89E94'); blocks(d, 160, 160, '#ACA298', 80, 40)
+    for k in range(260): d.point((R.randint(0, 159), R.randint(0, 159)), fill=rgb('#968C82'))
+    im.save(T('ja_floor'))
+    im, d = pic(160, 32, '#CFC8BA'); d.rectangle((0, 0, 160, 5), fill=rgb('#E8E2D6')); d.rectangle((0, 27, 160, 32), fill=rgb('#A8A092')); im.save(T('ja_step'))
+    # a closed arch: pale stone round it, a red lattice door inside
+    im, d = clear(168, 200); d.pieslice((0, 0, 167, 167), 180, 360, fill=rgb('#DDD2BC')); d.rectangle((0, 84, 167, 199), fill=rgb('#DDD2BC'))
+    d.pieslice((14, 14, 153, 153), 180, 360, fill=rgb('#3A1A16')); d.rectangle((14, 84, 153, 199), fill=rgb('#3A1A16'))
+    for x in (22, 88):
+        d.rectangle((x, 72, x + 57, 199), fill=rgb('#8E2E22')); d.rectangle((x + 6, 78, x + 51, 146), fill=rgb('#F0C070'))
+        for q in range(x + 6, x + 52, 9): d.line((q, 78, q, 146), fill=rgb('#6E1E18'), width=3)
+        for q in range(78, 147, 11): d.line((x + 6, q, x + 51, q), fill=rgb('#6E1E18'), width=3)
+        d.rectangle((x + 8, 156, x + 49, 190), outline=rgb('#C8782E'), width=3)
+    for a in range(20, 170, 20): d.line((84 - math.cos(math.radians(a)) * 70, 84 - math.sin(math.radians(a)) * 70, 84 - math.cos(math.radians(a)) * 83, 84 - math.sin(math.radians(a)) * 83), fill=rgb('#B8AC94'), width=2)
+    im.save(T('ja_arch'))
+    # the two corners over the open way through, so that it becomes an arch
+    im, d = clear(216, 80); d.rectangle((0, 0, 216, 80), fill=rgb('#DDD2BC')); d.ellipse((8, 8, 207, 207), fill=(0, 0, 0, 0)); d.arc((4, 4, 211, 211), 180, 360, fill=rgb('#B8AC94'), width=4); im.save(T('ja_span'))
+    # white stone railing with little lotus heads
+    im, d = clear(160, 60)
+    for x in (0, 80): 
+        d.rectangle((x + 2, 14, x + 13, 60), fill=rgb('#F4F2EC')); d.rectangle((x + 10, 14, x + 13, 60), fill=rgb('#CBC7BC')); d.ellipse((x + 1, 0, x + 14, 14), fill=rgb('#F4F2EC'))
+        d.rectangle((x + 14, 20, x + 81, 27), fill=rgb('#F4F2EC')); d.rectangle((x + 14, 27, x + 81, 29), fill=rgb('#CBC7BC')); d.rectangle((x + 14, 40, x + 81, 60), fill=rgb('#E8E4DA')); d.rectangle((x + 22, 45, x + 73, 55), outline=rgb('#BDB8AC'), width=2)
+        d.rectangle((x + 42, 27, x + 52, 40), fill=rgb('#DEDACF'))
+    im.save(T('ja_rail'))
+    # dark red wood with lattice windows, one bay
+    im, d = pic(200, 176, '#5E241C'); d.rectangle((0, 0, 14, 176), fill=rgb('#7E3024')); d.rectangle((186, 0, 200, 176), fill=rgb('#7E3024'))
+    for x in (20, 74, 128):
+        d.rectangle((x, 18, x + 51, 168), fill=rgb('#7A2C20')); d.rectangle((x + 6, 24, x + 45, 112), fill=rgb('#E8AE5E'))
+        for q in range(x + 6, x + 46, 8): d.line((q, 24, q, 112), fill=rgb('#5A1A14'), width=2)
+        for q in range(24, 113, 11): d.line((x + 6, q, x + 45, q), fill=rgb('#5A1A14'), width=2)
+        d.rectangle((x + 7, 122, x + 44, 160), outline=rgb('#A85A2C'), width=2)
+    d.rectangle((0, 0, 200, 12), fill=rgb('#A8782A'))
+    for x in range(4, 200, 16): d.rectangle((x, 3, x + 7, 9), fill=rgb('#E8B84A'))
+    im.save(T('ja_win'))
+    # great hall: tall doors
+    im, d = pic(224, 304, '#6A241C'); d.rectangle((0, 0, 224, 46), fill=rgb('#8A5A24'))
+    for x in range(0, 224, 28): d.rectangle((x + 4, 6, x + 23, 22), fill=rgb('#E0AE3A')); d.rectangle((x + 8, 24, x + 19, 40), fill=rgb('#C88A2A'))
+    for x in (8, 78, 148):
+        d.rectangle((x, 54, x + 66, 304), fill=rgb('#8A2E22')); d.rectangle((x + 8, 62, x + 58, 200), fill=rgb('#E8A850'))
+        for q in range(-140, 60, 13): d.line((x + 8, 62 + q + 70, x + 58, 112 + q + 70), fill=rgb('#5E1C16'), width=2) if 62 <= 62 + q + 70 and 112 + q + 70 <= 200 else None; d.line((x + 58, 62 + q + 70, x + 8, 112 + q + 70), fill=rgb('#5E1C16'), width=2) if 62 <= 62 + q + 70 and 112 + q + 70 <= 200 else None
+        d.rectangle((x + 8, 62, x + 58, 200), outline=rgb('#D8982E'), width=3); d.rectangle((x + 8, 212, x + 58, 290), outline=rgb('#D8982E'), width=3); d.ellipse((x + 20, 234, x + 46, 268), outline=rgb('#D8982E'), width=3)
+    im.save(T('ja_door'))
+    # through the open middle door: the big silver Buddha in candle light
+    im, d = pic(224, 304, '#3A1410')
+    for x in (0, 206): d.rectangle((x, 0, x + 18, 304), fill=rgb('#8A2E22'))
+    d.rectangle((0, 0, 224, 24), fill=rgb('#A8782A')); d.ellipse((30, 30, 194, 214), fill=rgb('#8A5418')); d.ellipse((40, 40, 184, 204), fill=rgb('#C88A2A')); d.ellipse((52, 52, 172, 192), fill=rgb('#6E2A18'))
+    S1, S2, S3 = rgb('#E4E8EC'), rgb('#BCC4CC'), rgb('#8E98A4')
+    d.ellipse((38, 172, 186, 226), fill=S2); d.polygon([(74, 122), (150, 122), (166, 204), (58, 204)], fill=S1); d.polygon([(126, 122), (150, 122), (166, 204), (138, 204)], fill=S2)
+    d.line((92, 124, 130, 196), fill=S3, width=4); d.ellipse((88, 66, 136, 124), fill=S1); d.pieslice((86, 58, 138, 106), 180, 360, fill=S3); d.ellipse((102, 48, 122, 68), fill=S3)
+    for x in (98, 116): d.line((x, 96, x + 9, 96), fill=rgb('#4A525C'), width=2)
+    d.line((106, 112, 118, 112), fill=rgb('#4A525C'), width=2); d.ellipse((92, 178, 132, 200), fill=S1, outline=S3, width=2)
+    for x in range(34, 186, 22): d.pieslice((x, 206, x + 26, 250), 180, 360, fill=rgb('#F0C04A'), outline=rgb('#A8701E'))
+    d.rectangle((26, 230, 198, 304), fill=rgb('#A82A20')); d.rectangle((26, 230, 198, 238), fill=rgb('#E8B84A'))
+    for x in (46, 78, 146, 178): d.rectangle((x - 3, 212, x + 3, 230), fill=rgb('#E8503A')); d.rectangle((x - 2, 204, x + 2, 211), fill=rgb('#FFE890'))
+    put(im, '佛', 112, 270, 34, '#F6D266'); im.save(T('ja_buddha'))
+    im, d = pic(96, 40, '#4A2018')  # brackets under a roof
+    for x in range(0, 96, 24): d.polygon([(x + 2, 2), (x + 22, 2), (x + 17, 16), (x + 7, 16)], fill=rgb('#D8A23A')); d.rectangle((x + 8, 16, x + 15, 30), fill=rgb('#A8702A')); d.rectangle((x + 4, 9, x + 19, 12), fill=rgb('#8A3A24'))
+    d.rectangle((0, 34, 96, 40), fill=rgb('#8A5A24')); im.save(T('ja_eave'))
+    im, d = pic(96, 96, '#C8902A')  # gold tiers with small niches
+    for y in range(0, 96, 24):
+        d.rectangle((0, y, 96, y + 4), fill=rgb('#F8DC7A')); d.rectangle((0, y + 20, 96, y + 23), fill=rgb('#94641A'))
+        for x in range(0, 96, 24): d.rectangle((x + 5, y + 7, x + 18, y + 19), fill=rgb('#E8B43C')); d.rectangle((x + 9, y + 10, x + 14, y + 19), fill=rgb('#8A5A18'))
+    im.save(T('ja_tier'))
+    im, d = pic(96, 48, '#C08A28')  # lotus petals
+    for x in (-24, 0, 24, 48, 72): d.ellipse((x + 13, 4, x + 35, 60), fill=rgb('#D8A032'), outline=rgb('#8E5E18'), width=2)
+    for x in (0, 24, 48, 72): d.ellipse((x, -8, x + 23, 40), fill=rgb('#F2C850'), outline=rgb('#94641A'), width=2)
+    im.save(T('ja_lotus'))
+    im, d = clear(120, 120); d.ellipse((0, 0, 119, 119), fill=rgb('#7E3024')); d.ellipse((9, 9, 110, 110), fill=rgb('#F0BE6A'))  # round window
+    for q in range(-40, 160, 20): d.line((q, 9, q, 110), fill=rgb('#7E3024'), width=3) if 14 < q < 106 else None; d.line((14, q, 106, q), fill=rgb('#7E3024'), width=3) if 14 < q < 106 else None
+    m = Image.new('L', (120, 120), 0); ImageDraw.Draw(m).ellipse((0, 0, 119, 119), fill=255); im.putalpha(m); im.save(T('ja_round'))
+    for name, s, w, h, z, bg in (('ja_sign', '静安寺', 264, 84, 62, '#1E1A1C'), ('ja_hall', '大雄宝殿', 288, 76, 52, '#1C2A4A'), ('ja_burn', '福慧宝鼎', 200, 60, 40, '#33403E')):
+        im, d = pic(w, h, bg); d.rectangle((3, 3, w - 4, h - 4), outline=rgb('#E0AE3A'), width=4 if name != 'ja_burn' else 0); put(im, s, w // 2, h // 2, z, '#F6D266'); im.save(T(name))
+    im, d = pic(64, 256, '#C9C3B6'); put(im, '正法久住', 32, 20, 44, '#4A3A24', 56); im.save(T('ja_pillar'))
+    # the city behind: blue-green glass in a copper frame, plain copper, white flats, red panels
+    im, d = pic(160, 120, '#2E7E8E')
+    for x in range(0, 160, 40):
+        for y in range(0, 120, 40): d.rectangle((x + 2, y + 2, x + 37, y + 37), fill=rgb(R.choice(('#3E9CAA', '#2E8494', '#54B0BA', '#24707E'))))
+    d.rectangle((0, 112, 160, 120), fill=rgb('#B8783E')); im.save(T('ja_teal'))
+    im, d = pic(80, 80, '#C88A52')
+    for x in range(0, 80, 20): d.line((x, 0, x, 80), fill=rgb('#9E6434'), width=2); d.line((0, x, 80, x), fill=rgb('#9E6434'), width=2)
+    im.save(T('ja_copper'))
+    im, d = pic(160, 60, '#E4E4E2')
+    for x in (10, 90): d.rectangle((x, 12, x + 28, 44), fill=rgb('#5A6672')); d.line((x + 14, 12, x + 14, 44), fill=rgb('#E4E4E2'), width=2); d.rectangle((x + 40, 18, x + 58, 40), fill=rgb('#7A8692')); d.rectangle((x + 40, 44, x + 56, 53), fill=rgb('#B8BABC'))
+    d.line((0, 58, 160, 58), fill=rgb('#C4C6C8'), width=2); im.save(T('ja_flat'))
+    im, d = pic(160, 80, '#C8483A')
+    for y in range(0, 80, 10): d.line((0, y, 160, y), fill=rgb('#B03C30')); 
+    for y in range(0, 80, 20): d.line((y * 2 % 80, y, y * 2 % 80, y + 20), fill=rgb('#A8362C')); d.line((y * 2 % 80 + 80, y, y * 2 % 80 + 80, y + 20), fill=rgb('#A8362C'))
+    im.save(T('ja_red'))
+jingan()

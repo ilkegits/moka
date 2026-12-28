@@ -302,6 +302,7 @@ function stepTown(i) {
   // what is too far away to be seen well does not have to be drawn
   let all = S.mode === "view" || S.mode === "map",
     close = (x, z, r) => all || (!S.home && (x - S.x) ** 2 + (z - S.z) ** 2 < r * r);
+  { let on = close(-40, 0, 45); on && stepSmoke(t); for (let q of SMOKE) q.m.visible = on; }
   for (let b of BIKES) b.g && (b.g.visible = b === S.bike ? S.mode !== "first" : close(b.x, b.z, 60));
   for (let w of walkers) w.kind && (w.g.visible = close(w.x, w.z, 60));
   for (let n in FOLK) { let p = FOLK[n].position; n === "lin" || (p.x > 90 ? (FOLK[n].visible = !!S.home) : FOLK[n].visible = close(p.x, p.z, 60) && !inGhost(p.x, p.z)); }

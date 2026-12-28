@@ -142,8 +142,8 @@ function ringStreets(i, tools, sh, my) {
 
   // West road, from North street to the quiet street by the garden
   (ground("cobble", -57, -50.9, -26.9, 32.4, 0.0125), open(-56.4, -51.3, -26.9, 33.5));
-  for (let [a, c] of [[-50.9, -30]]) (row(PI, -19, a, c, 6), row(0, 14, a, c, 6), row(PI, 22, a, c, 3.4));
-  (row(-W, -50.9, -12.8, 7.8, 6), fill(-44.7, -30, -12.8, 7.8), face(-W, -50.9, -18.6, -13.4, "wv"), face(-W, -50.9, 8.4, 13.6, "vw"), face(-W, -50.9, 26, 31.4, "wd"));
+  for (let [a, c] of [[-50.9, -30]]) ((nth += 6), row(PI, 22, a, c, 3.4)); // Jing'an Temple (39) stands between North street and the square
+  ((nth += 3), face(-W, -50.9, 26, 31.4, "wd"));
   (row(W, -57, -29.3, 7.8, 6.4), solid(-62, -57, 25.8, 28.1, 0, 3), cube("#8A8C90", 5, 3, 2.3, -59.5, 1.5, 26.95));
   // and the lane to the station
   (ground("cobble", -97.6, -93.4, 21.8, 53, 0.0125), open(-97.2, -93.8, 14.4, 53));
@@ -151,7 +151,7 @@ function ringStreets(i, tools, sh, my) {
   (cube("#D8CCB0", 0.4, 2.4, 8, -98.3, 1.2, 37.4), cube("#F0E6CC", 0.6, 0.16, 8.2, -98.3, 2.44, 37.4), solid(-98.6, -98, 33.4, 41.5, 0, 2.5));
   for (let [x, z] of [[-27, -25.9], [-38, -25.9], [-47, -25.9], [-34, 21], [-45, 15.2], [-86.6, 21.2]]) smallTree(x, z, x);
   for (let [x, z] of [[-34, -20], [-46, -20], [-29, 14.9], [-40, 21.1], [-94.3, 32], [-94.3, 44]]) light(x, z);
-  (bench(-42, -26, 0), bench(-33, 15.1, 0), bench(-72, 15.2, 0), scooter(-51.9, -4, "#5E9A6E"), scooter(-56, 5, "#E8B84A"));
+  (bench(-42, -26, 0), bench(-72, 15.2, 0), scooter(-51.9, -4, "#5E9A6E"), scooter(-56, 5, "#E8B84A"));
   (lanterns(-57, -50.9, -10), lanterns(-57, -50.9, 3), lanterns(-97.6, -93.4, 24));
   (pole(-51.7, 21, 0, "sign_west", 1.15), pole(-92.6, 15, 0, "sign_station", 1.7), pole(-57.8, -20, 0, "sign_north", 1.15), pole(-49, 15, 0, "sign_square", 1.7));
 

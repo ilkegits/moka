@@ -494,7 +494,7 @@ var save = () => {
     if (room && S.home !== room) at = { temple: "temple", office: "officed", hot: "hotd" }[room];
     // across the river there is a ferry in the east and a bridge in the west
     let far = /^(chen|tower|gift|officed|cv)$/.test(at),
-      over = deck(S.x, S.z) > 0;
+      over = S.z > BRIDGE.a && deck(S.x, S.z) > 0;
     if (at === "bridge") return bridgeEnd(S.z > 87 ? 1 : -1);
     if (at && !S.home && !over && at !== "ferry" && at !== "ticket" && S.z > 90 !== far && at !== "job" && at !== "env" && at !== "bike") {
       let walk = S.bike || Math.abs(S.x - BRIDGE.x) < Math.abs(S.x - PIER.x);
