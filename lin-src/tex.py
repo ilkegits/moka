@@ -90,6 +90,152 @@ def flag():
 def cloud():
     im = Image.new('RGBA', (80, 40), (0, 0, 0, 0)); g = text('云朵', 32, 900); im.paste(rgb('#B0322E') + (255,), ((80 - g.width) // 2, (40 - g.height) // 2), g); im.save(T('sign_cloud'))
 plaza(); pearl(); flag(); cloud()
+# ---- the bazaar, Nanjing Road and the brick house (37-landmarks.js)
+def pic(w, h, c): im = Image.new('RGB', (w, h), rgb(c)); return im, ImageDraw.Draw(im)
+def put(im, s, x, y, size, c, down=0):  # text centred on x; down: one character under the other
+    c = rgb(c)
+    if down:
+        for k, ch in enumerate(s): g = text(ch, size); im.paste(c, (x - g.width // 2, y + k * down + (size - g.height) // 2), g)
+    else: g = text(s, size); im.paste(c, (x - g.width // 2, y - g.height // 2), g)
+def fret(d, x0, y0, x1, y1, c, n=1):  # Chinese lattice: a frame, crossed bars and small squares
+    c = rgb(c); d.rectangle((x0, y0, x1, y1), outline=c, width=2); w = x1 - x0; h = y1 - y0
+    for a in (.28, .72): d.line((x0 + w * a, y0, x0 + w * a, y1), fill=c, width=2); d.line((x0, y0 + h * a, x1, y0 + h * a), fill=c, width=2)
+    d.rectangle((x0 + w * .4, y0 + h * .4, x0 + w * .6, y0 + h * .6), outline=c, width=2)
+def bazaar():
+    import random
+    im, d = pic(200, 184, '#6E221C')  # a floor: four lattice windows, light behind them
+    d.rectangle((0, 0, 200, 14), fill=rgb('#4E1814')); d.rectangle((0, 128, 200, 184), fill=rgb('#5E1E1A'))
+    for k in range(4):
+        x = 8 + k * 47; d.rectangle((x, 22, x + 42, 124), fill=rgb('#F6DDA6' if k % 3 else '#E8C27E')); fret(d, x, 22, x + 42, 72, '#5A1A16'); fret(d, x, 74, x + 42, 124, '#5A1A16')
+        d.rectangle((x, 134, x + 42, 176), outline=rgb('#8A3A2A'), width=2)
+    im.save(T('bz_win'))
+    im, d = pic(200, 60, '#E8A83E'); c = rgb('#6E221C')  # balcony: fretwork with a warm light in it
+    for x in range(0, 200, 50):
+        d.rectangle((x, 0, x + 5, 60), fill=c); d.rectangle((x + 12, 12, x + 44, 47), outline=c, width=3); d.line((x + 28, 6, x + 28, 54), fill=c, width=3); d.line((x + 6, 29, x + 50, 29), fill=c, width=3); d.rectangle((x + 21, 22, x + 35, 37), fill=rgb('#F6C866'), outline=c, width=3)
+    d.rectangle((0, 0, 200, 6), fill=c); d.rectangle((0, 53, 200, 60), fill=c); im.save(T('bz_rail'))
+    im = Image.new('RGBA', (200, 30), (0, 0, 0, 0)); d = ImageDraw.Draw(im); c = rgb('#5E1E1A') + (255,)
+    d.rectangle((0, 0, 200, 5), fill=c)
+    for x in range(0, 200, 20): d.rectangle((x, 0, x + 3, 28), fill=c); d.line((x, 14, x + 20, 14), fill=c, width=3); d.rectangle((x + 8, 6, x + 13, 22), outline=c, width=2)
+    d.line((0, 27, 200, 27), fill=c, width=3); im.save(T('bz_fret'))
+    im, d = pic(48, 48, '#7E2A1E')
+    for x in range(0, 48, 12): d.rectangle((x, 0, x + 6, 48), fill=rgb('#B84A28')); d.line((x + 7, 0, x + 7, 48), fill=rgb('#4E1814'))
+    d.rectangle((0, 22, 48, 25), fill=rgb('#E88A3A')); im.save(T('bz_under'))
+    R = random.Random(8)
+    for n, (bg, things) in enumerate((('#FBEBC8', ('#C8323A', '#E8B23A', '#8A5230')), ('#E4F0EE', ('#3E8A8A', '#E8646A', '#F6D266')), ('#F8D8C8', ('#D8282A', '#F6C24A', '#5E8E44')))):
+        im, d = pic(212, 248, '#5E1E1A'); d.rectangle((10, 58, 202, 236), fill=rgb(bg))
+        for y in (112, 158, 204):  # shelves full of small things
+            d.rectangle((10, y, 202, y + 4), fill=rgb('#A8683A')); x = 14
+            while x < 190:
+                w = R.randint(9, 20); h = R.randint(14, 34); (d.ellipse if R.random() < .4 else d.rectangle)((x, y - h, x + w, y), fill=rgb(R.choice(things))); d.rectangle((x + 3, y - h + 5, x + 5, y - 4), fill=rgb('#FFF6E0')); x += w + R.randint(3, 9)
+        for x in (10, 73, 137, 198): d.rectangle((x, 58, x + 5, 236), fill=rgb('#5E1E1A'))
+        for x in (15, 78, 142): fret(d, x, 14, x + 56, 52, '#D89A3A')
+        d.rectangle((0, 236, 212, 248), fill=rgb('#8E8A84')); im.save(T('bz_shop%d' % (n + 1)))
+    im, d = pic(256, 60, '#D8A23A'); d.rectangle((3, 3, 252, 56), outline=rgb('#7A4A12'), width=3); put(im, '金银楼', 128, 30, 40, '#3A1A10'); im.save(T('bz_gold'))
+    for name, s in (('bz_tea', '老茶馆'), ('bz_silk', '丝绸店')):
+        im, d = pic(208, 56, '#241A18'); d.rectangle((3, 3, 204, 52), outline=rgb('#C8922E'), width=2); put(im, s, 104, 28, 36, '#F6CC5A'); im.save(T(name))
+    for name, s in (('bz_v1', '点心铺'), ('bz_v2', '茶叶店'), ('bz_v3', '剪纸')):
+        im, d = pic(58, 200, '#2E2826'); d.rectangle((3, 3, 54, 196), outline=rgb('#C8922E'), width=2); st = 180 // len(s); put(im, s, 29, 10 + (st - 40) // 2, 40, '#F6CC5A', st); im.save(T(name))
+    im, d = pic(80, 110, '#D8282A'); d.rectangle((3, 3, 76, 106), outline=rgb('#F6C24A'), width=2)
+    d.ellipse((22, 14, 58, 46), fill=rgb('#F6C24A')); d.rectangle((38, 46, 42, 56), fill=rgb('#F6C24A'))
+    for x in (30, 40, 50): d.line((x, 16, x, 44), fill=rgb('#D8782A'))
+    put(im, '灯会', 40, 80, 30, '#FFF0C8'); im.save(T('bz_post'))
+def nanjing():
+    import random; R = random.Random(5)
+    def grain(im, k=.06):
+        p = im.load()
+        for y in range(im.height):
+            for x in range(im.width):
+                if R.random() < .1: p[x, y] = shade(p[x, y], 1 - k)
+    im, d = pic(160, 160, '#B4A49E')
+    for y in range(0, 160, 20):
+        for x in range(0, 160, 40): d.rectangle((x + (y // 20 % 2) * 20, y, x + (y // 20 % 2) * 20 + 39, y + 19), fill=shade(rgb('#B8A49C'), R.choice((.94, 1, 1.05))), outline=rgb('#9C8C88'))
+    d.rectangle((70, 0, 89, 160), fill=rgb('#A87468')); grain(im); im.save(T('nj_walk'))
+    # ground floor: a big shop window between stone piers
+    im, d = pic(240, 320, '#C8B89C')
+    for y in range(0, 320, 32): d.line((0, y, 240, y), fill=rgb('#AC9C82'), width=2)
+    d.rectangle((26, 46, 214, 304), fill=rgb('#3A3230')); d.rectangle((34, 54, 206, 304), fill=rgb('#F8E4B8')); d.rectangle((34, 54, 206, 100), fill=rgb('#5A7486'))
+    for x in (38, 96, 152): d.rectangle((x, 58, x + 50, 96), outline=rgb('#8EA8B6'), width=2)
+    for x, c in ((56, '#C8504A'), (104, '#3A5A8A'), (150, '#E8B84A')):  # dressed dolls in the window
+        d.ellipse((x + 10, 150, x + 24, 168), fill=rgb('#E8C8A8')); d.rectangle((x + 4, 170, x + 30, 222), fill=rgb(c)); d.rectangle((x + 8, 222, x + 15, 282), fill=rgb('#4A3A40')); d.rectangle((x + 19, 222, x + 26, 282), fill=rgb('#4A3A40'))
+    d.rectangle((34, 282, 206, 304), fill=rgb('#A8784A')); d.rectangle((14, 28, 226, 44), fill=rgb('#DCCDB0')); d.rectangle((0, 304, 240, 320), fill=rgb('#8E8272')); im.save(T('nj_stone'))
+    # brown brick ribs with dark windows; one floor
+    im, d = pic(240, 224, '#8E5C44')
+    for y in range(0, 224, 8): d.line((0, y, 240, y), fill=rgb('#80503C'))
+    for x in (28, 108, 188):
+        x -= 4; d.rectangle((x, 0, x + 36, 224), fill=rgb('#3E342E')); d.rectangle((x + 4, 24, x + 32, 150), fill=rgb('#5E7482')); d.rectangle((x + 17, 24, x + 19, 150), fill=rgb('#2E2826')); d.line((x + 4, 80, x + 32, 80), fill=rgb('#2E2826'), width=3); d.rectangle((x + 4, 100, x + 32, 150), fill=rgb('#F2D29A' if x > 100 else '#4E6472'))
+        for y in range(160, 216, 14): d.line((x + 4, y, x + 18, y + 10), fill=rgb('#6E6258'), width=2); d.line((x + 32, y, x + 18, y + 10), fill=rgb('#6E6258'), width=2)
+    for x in (0, 78, 158, 232): d.rectangle((x, 0, x + 7, 224), fill=rgb('#A87058'))
+    im.save(T('nj_brown'))
+    im, d = pic(224, 236, '#A06C56')
+    for y in range(0, 236, 10): d.line((0, y, 224, y), fill=rgb('#94604C'))
+    for x in (18, 122): d.rectangle((x, 50, x + 84, 176), fill=rgb('#5E5048')); d.rectangle((x + 5, 55, x + 79, 171), fill=rgb('#A8CCD4')); d.line((x + 42, 55, x + 42, 171), fill=rgb('#5E5048'), width=4); d.rectangle((x + 5, 55, x + 79, 90), fill=rgb('#C8E0E4'))
+    im.save(T('nj_brick2'))
+    # white: tall windows with frames, a small balcony
+    im, d = pic(240, 240, '#E6E2D8')
+    for y in range(0, 240, 30): d.line((0, y, 240, y), fill=rgb('#D8D2C6'))
+    for x in (30, 140):
+        d.rectangle((x - 8, 34, x + 78, 206), fill=rgb('#F4F0E8')); d.rectangle((x, 44, x + 70, 190), fill=rgb('#4E5A68')); d.rectangle((x + 33, 44, x + 37, 190), fill=rgb('#E6E2D8')); d.line((x, 90, x + 70, 90), fill=rgb('#E6E2D8'), width=4); d.rectangle((x - 12, 28, x + 82, 38), fill=rgb('#CEC8BC')); d.rectangle((x - 10, 196, x + 80, 206), fill=rgb('#C4BEB2'))
+        d.rectangle((x + 40, 94, x + 70, 190), fill=rgb('#F2D29A' if x < 100 else '#5E6C7A'))
+        for q in range(x - 6, x + 78, 9): d.line((q, 164, q, 196), fill=rgb('#2E2C34'), width=2)
+        d.line((x - 8, 163, x + 78, 163), fill=rgb('#2E2C34'), width=3)
+    d.rectangle((0, 0, 240, 10), fill=rgb('#F4F0E8')); d.rectangle((116, 10, 126, 240), fill=rgb('#F4F0E8')); d.line((127, 10, 127, 240), fill=rgb('#CEC8BC'), width=2); im.save(T('nj_white'))
+    im, d = pic(240, 336, '#DACDB4')
+    for y in range(0, 336, 24):
+        d.line((0, y, 240, y), fill=rgb('#CABC9F'))
+        for x in range(y // 24 % 2 * 30, 240, 60): d.line((x, y, x, y + 24), fill=rgb('#CABC9F'))
+    d.rectangle((0, 0, 14, 336), fill=rgb('#E8DCC6')); d.rectangle((90, 60, 150, 270), fill=rgb('#B8A98E')); d.rectangle((98, 68, 142, 262), fill=rgb('#4E5A64')); d.line((98, 160, 142, 160), fill=rgb('#B8A98E'), width=6); im.save(T('nj_cream'))
+    im, d = pic(216, 288, '#2E343C')
+    for x in range(0, 216, 54):
+        for y in range(0, 288, 72): d.rectangle((x + 3, y + 3, x + 50, y + 68), fill=rgb(R.choice(('#6E94A8', '#84A8B8', '#F2D29A', '#5E8094')))); d.line((x + 8, y + 56, x + 40, y + 10), fill=rgb('#A8C8D4'), width=3)
+    im.save(T('nj_glass'))
+    im, d = pic(48, 60, '#DCE0E4')
+    for x in (6, 27): d.rectangle((x, 16, x + 14, 44), fill=rgb('#9AAAB8')); d.line((x, 30, x + 14, 30), fill=rgb('#DCE0E4'))
+    d.line((0, 58, 48, 58), fill=rgb('#C4CCD4'), width=2); im.save(T('nj_hotel'))
+    # three big posters: a red car in a yellow field, flowers and a perfume bottle, a dancer's scarf; nobody's brand
+    im, d = pic(196, 336, '#7AB8E0'); d.ellipse((20, 40, 110, 80), fill=rgb('#F4F8FA')); d.ellipse((90, 60, 190, 96), fill=rgb('#F4F8FA')); d.polygon([(0, 150), (196, 100), (196, 336), (0, 336)], fill=rgb('#E8B44A')); d.polygon([(0, 200), (196, 170), (196, 336), (0, 336)], fill=rgb('#D8923A'))
+    d.polygon([(46, 186), (66, 158), (120, 156), (146, 184)], fill=rgb('#A81E22')); d.polygon([(56, 184), (70, 164), (116, 162), (134, 182)], fill=rgb('#3A4A5A')); d.rounded_rectangle((24, 182, 174, 220), 10, fill=rgb('#D8282A'))
+    for x in (40, 128): d.ellipse((x, 204, x + 32, 236), fill=rgb('#26262C')); d.ellipse((x + 9, 213, x + 23, 227), fill=rgb('#C4CCD4'))
+    d.rectangle((0, 270, 196, 336), fill=rgb('#F6F2EA')); put(im, '新车', 98, 303, 44, '#2E3A4A'); im.save(T('nj_ad1'))
+    im, d = pic(196, 408, '#F0A8B8')
+    for k in range(46): x = R.randint(-10, 196); y = R.randint(190, 400); r = R.randint(12, 28); d.ellipse((x - r, y - r, x + r, y + r), fill=rgb(R.choice(('#E8506E', '#D8304E', '#F6C8D0', '#F07A92')))); d.ellipse((x - 5, y - 5, x + 5, y + 5), fill=rgb('#F6D266'))
+    d.rounded_rectangle((62, 120, 134, 250), 12, fill=rgb('#F8E8D8')); d.rounded_rectangle((70, 160, 126, 242), 8, fill=rgb('#F6C26A')); d.rectangle((84, 88, 112, 120), fill=rgb('#D8A23A')); put(im, '香水', 98, 46, 42, '#8E1E3A'); im.save(T('nj_ad2'))
+    im, d = pic(196, 408, '#22304E')
+    for k in range(60): x = R.randint(0, 195); y = R.randint(0, 260); d.point((x, y), fill=rgb('#F4F0D8'))
+    d.ellipse((60, 60, 150, 150), fill=rgb('#F8EBC0'))
+    for k in range(9): d.arc((-60 + k * 9, 150 + k * 7, 200 + k * 9, 330 + k * 9), 190, 350, fill=rgb('#E8646A' if k % 2 else '#F0A0A0'), width=9)
+    put(im, '丝巾', 98, 366, 42, '#F6D88A'); im.save(T('nj_ad3'))
+    im, d = pic(760, 232, '#17181E'); d.rectangle((0, 0, 760, 8), fill=rgb('#D8482A')); d.rectangle((0, 224, 760, 232), fill=rgb('#D8482A'))
+    for cx in (380,): 
+        d.rectangle((cx - 34, 10, cx + 34, 222), fill=rgb('#8E98A4')); d.ellipse((cx - 84, 32, cx + 84, 200), fill=rgb('#B8C2CC')); d.ellipse((cx - 68, 48, cx + 68, 184), fill=rgb('#1E3E3A'))
+        for k in range(12):
+            import math; a = k * math.pi / 6; d.ellipse((cx + math.sin(a) * 56 - 4, 116 - math.cos(a) * 56 - 4, cx + math.sin(a) * 56 + 4, 116 - math.cos(a) * 56 + 4), fill=rgb('#F4F0E8'))
+        d.line((cx, 116, cx - 26, 92), fill=rgb('#F4F0E8'), width=7); d.line((cx, 116, cx + 38, 86), fill=rgb('#F4F0E8'), width=5)
+    put(im, '手表', 150, 116, 84, '#F08A4A'); put(im, '手表', 610, 116, 84, '#F08A4A'); im.save(T('nj_clockad'))
+    for name, s, bg, c in (('nj_v1', '百货大楼', '#22262E', '#F4F0E8'), ('nj_v2', '食品商店', '#A81E2A', '#F6E0A0'), ('nj_v3', '衣服鞋子', '#F6F2EA', '#26262C')):
+        im, d = pic(72, 300, bg); d.rectangle((3, 3, 68, 296), outline=rgb(c), width=2); put(im, s, 36, 22, 46, c, 68); im.save(T(name))
+    im, d = pic(180, 60, '#1E5AA0'); d.rectangle((3, 3, 176, 56), outline=rgb('#F4F0E8'), width=2); put(im, '南京路', 90, 30, 38, '#FFFFFF'); im.save(T('sign_nj'))
+    im, d = pic(80, 120, '#1E5AA0'); d.rectangle((3, 3, 76, 116), outline=rgb('#F4F0E8'), width=2); put(im, '外滩', 40, 32, 30, '#FFFFFF'); d.polygon([(40, 58), (60, 82), (46, 82), (46, 106), (34, 106), (34, 82), (20, 82)], fill=rgb('#FFFFFF')); im.save(T('nj_bund'))
+    im, d = pic(64, 64, '#E8E4DA'); d.ellipse((3, 3, 60, 60), fill=rgb('#D8282A')); d.rectangle((13, 26, 50, 37), fill=rgb('#FFFFFF')); im.save(T('nj_stop'))
+def brickhouse():
+    import random; R = random.Random(9)
+    stone = lambda w, h: pic(w, h, '#D6CAB2')
+    im, d = stone(230, 296)  # arch with a shop door
+    for y in range(0, 296, 37): d.line((0, y, 230, y), fill=rgb('#BCB098'), width=2)
+    d.pieslice((40, 60, 190, 210), 180, 360, fill=rgb('#A89C86')); d.rectangle((40, 135, 190, 296), fill=rgb('#A89C86')); d.pieslice((50, 70, 180, 200), 180, 360, fill=rgb('#4A2A24')); d.rectangle((50, 135, 180, 296), fill=rgb('#4A2A24'))
+    d.rectangle((60, 146, 112, 284), fill=rgb('#F2D29A')); d.rectangle((118, 146, 170, 284), fill=rgb('#F8E2B4')); d.pieslice((62, 82, 168, 188), 190, 350, fill=rgb('#6E8A98')); d.rectangle((60, 138, 170, 146), fill=rgb('#7A4A34')); d.rectangle((60, 216, 170, 220), fill=rgb('#7A4A34')); d.polygon([(104, 60), (126, 60), (122, 84), (108, 84)], fill=rgb('#D8CEB8')); im.save(T('wk_arch'))
+    def window(d, x0, y0, x1, y1):
+        d.rectangle((x0 - 5, y0 - 5, x1 + 5, y1 + 7), fill=rgb('#D8CEB8')); d.rectangle((x0, y0, x1, y1), fill=rgb('#3A4A52'))
+        for k in range(4):
+            for q in range(4): a = x0 + 3 + k * (x1 - x0 - 2) // 4; b = y0 + 3 + q * (y1 - y0 - 2) // 4; d.rectangle((a, b, a + (x1 - x0) // 4 - 4, b + (y1 - y0) // 4 - 4), fill=rgb(R.choice(('#C8DCE0', '#B4CCD2', '#DCE8E8', '#A8C0C8'))))
+    im, d = stone(230, 216)
+    for y in range(0, 216, 36): d.line((0, y, 230, y), fill=rgb('#BCB098'), width=2)
+    window(d, 68, 40, 162, 168); im.save(T('wk_stone'))
+    im, d = stone(80, 72); d.rectangle((8, 14, 72, 58), outline=rgb('#A89C86'), width=3); im.save(T('wk_plain'))
+    im, d = pic(230, 220, '#A85236')
+    for y in range(0, 220, 8):
+        for x in range(-(y // 8 % 2) * 9, 230, 18): d.rectangle((x, y, x + 16, y + 6), fill=shade(rgb('#AE5638'), R.choice((.86, .94, 1, 1.06))))
+    window(d, 66, 44, 164, 176); im.save(T('wk_brick'))
+bazaar(); nanjing(); brickhouse()
 def view():  # Shanghai from high up, behind the office windows
     import random; R = random.Random(7); w, h = 416, 100; im = Image.new('RGB', (w, h)); p = im.load(); d = ImageDraw.Draw(im)
     sky = [rgb(c) for c in ('#7EBAEC', '#A2CEF2', '#C6E0F6', '#E2EEF8')]

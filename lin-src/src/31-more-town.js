@@ -125,9 +125,7 @@ function moreTown(i, tools, sh) {
     b(52.2, 56.4, SOUTH, PI, 4.5, { ...brick, gh: 3, g: [["sh_books", 4]], up: up("up_brick", 2), sides: [-1, 1], roof: 1.3 }),
     house(52.4, 56.3, 44.7, 52, 3),
     face(PI / 2, 56.3, 45, 51.4, "wdv"),
-    house(62.5, 69, 45, 52, 3.1),
-    face(-PI / 2, 62.5, 40.4, 44.4, "wd"),
-    face(-PI / 2, 62.5, 45.4, 51.6, "wdw"));
+    0);
   // the park
   (cube("#7EA05A", 8.4, 0.04, 6.2, 47.9, 0.01, 43.2, 0, { nc: 1 }), ground("court", 46.8, 49, 40, 45.4, 0.04), open(44, 51.9, 39, 45.6));
   (house(43.8, 52.2, 46.5, 51.8, 2.8), face(PI, 44.97, 45.1, 52.1, "wvww"), bigTree(45.4, 42.4), bigTree(50.6, 44), bench(47.9, 44.2, PI), bench(45.9, 43.9, PI));
@@ -353,7 +351,7 @@ function moreTown(i, tools, sh) {
   (cube("#3E2A52", 5, 0.7, 3.4, 3.2, 3.35, 118.2), solid(0.7, 5.7, 116.6, 120, 0, 3.8));
 
   let my = { cube, B, bigTree, smallTree, bench, pole, flowers, stall, goods, board, rack, scooter };
-  (farSide(i, tools, sh, my), ringStreets(i, tools, sh, my), riverside(i, tools, sh, my));
+  (farSide(i, tools, sh, my), ringStreets(i, tools, sh, my), riverside(i, tools, sh, my), landmarks(i, tools, sh, my));
 
   // ---- the shared bikes
   for (let [x, z, r, c] of [[3.4, 21.1, 0, "byb"], [26.2, 32.6, 0, "bbyy"], [-25.8, 39.3, 0, "ybyb"], [21, 61.7, 0, "byyb"], [-32, 61.7, 0, "yby"], [36.2, 61.7, 0, "bbyb"], [-60.2, 39.4, 0, "bby"], [34, 110, 0, "ybb"], [-17.8, 115.9, 0, "bbyy"], [21.6, -17.4, PI / 2, "byb"], [60.4, 39.2, 0, "ybb"], [-52, 61.7, 0, "byb"], [-52, 110.2, 0, "yby"], [-80, 61.7, 0, "byyb"], [-29.6, 135, 0, "bbyb"], [36, 141, 0, "yby"], [8, 141, 0, "byb"], [28, 20.9, 0, "byb"], [73.5, 63.9, 0, "byyb"], [-28, 20.9, 0, "yby"], [-61, 20.9, 0, "bby"], [-68.8, 114, PI / 2, "yby"], [-36, 161.1, 0, "byb"], [58, 161.1, 0, "ybb"]]) {
