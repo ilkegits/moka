@@ -1,0 +1,10 @@
+# Lin's street game: source
+
+This folder is the newest source of https://ilkegits.github.io/moka/lin/ . Everything in `../lin/` is made from it, so change things here, not there.
+The older `game-lin` folder on ilkem's PC does not have the changes from December 2026.
+
+- Build: `npm install`, then `node build.mjs`. It writes `../lin/` and names lines without a voice or a word meaning.
+- `src/` is joined in number order into one scope. World: 10 to 33. Jobs and shops: 40 to 58. Camera: 80. Talking: 84, 85 (what people understand and answer, "In English"), 88. Bikes, ferry, tower: 86. Levels: 87. Your look: 89.
+- New lines: write them in `data/new-lines.txt`, `nouns.txt` or `phrases.txt`, then `python lines.py` (needs pypinyin, jieba), `python voices.py` (needs edge-tts), `python fonts.py <Noto Sans SC ttf>`, and build. If the text of a line changes, delete its old clip in `../lin/voice/` first.
+
+Rules from ilkem: no answer lists; talks start with a button; the microphone starts only on a tap; the camera never looks inside houses; the HSK onboarding is designed together with ilkem.

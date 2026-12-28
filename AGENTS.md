@@ -30,3 +30,7 @@ ilkem's standing rule: when a change is finished and verified, **commit it and p
 4. Wait until `gh api repos/ilkegits/moka/pages/builds/latest` reports `built` for the pushed commit, then confirm the live `version.json` shows the new version.
 
 Still ask before force-pushes, rewriting history, or publishing anywhere other than this repo.
+
+## Lin's street game
+
+The 3D Chinese street game at https://ilkegits.github.io/moka/lin/ also lives in this repo. ilkem calls it "the Chinese game", not ShiHanzi. Its source is `lin-src/` (read `lin-src/README.md`); `lin/` is built from it. Game changes do not bump the ShiHanzi2 version.

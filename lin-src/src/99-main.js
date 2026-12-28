@@ -1,0 +1,604 @@
+(async () => {
+  try {
+    (await Xw(),
+      (SUN = new THREE.DirectionalLight("#ffffff", PI)),
+      (SUN.castShadow = !0),
+      SUN.shadow.mapSize.set(2048, 2048),
+      Object.assign(SUN.shadow.camera, { left: -13, right: 13, top: 13, bottom: -13, near: 0.5, far: 32 }),
+      (SUN.shadow.normalBias = 0.025),
+      (SUN.shadow.bias = -8e-4),
+      (gl.shadowMap.autoUpdate = !1),
+      scene.add(SUN, SUN.target),
+      buildAll());
+    let i = person("lin", 0, 0, PI),
+      e = person("clerk", 3.5, -1.2, -PI / 2, -0.1, 1);
+    (person("uncle", -20.7, 7, 1.2),
+      person("baker", -10.72, 23.4, PI, -0.1, 1),
+      person("auntie", 8.5, 21.78, PI, 0, 1),
+      person("girl", -4, 17.6, PI / 2, 0, 1),
+      person("traveller", -0.95, 8.6, 0.35, 0, 1),
+      person("seller", 26, -9, -PI / 2, 0, 1),
+      person("kai", 25.2, -7.1, -1.9, 0, 1),
+      person("cashier", 25, 1.75, 0, 0, 1),
+      person("nana", 17.6, 1.6, 1.1, 0, 1),
+      person("tang", -12, -24.85, 0, 0, 1),
+      person("tourist", 1.75, -21, -0.2, 0, 1),
+      person("monk", -9.95, -3.2, -1.3, 0, 1),
+      person("barista", -8.78, 30.6, 0, -0.1, 1),
+      person("qing", 4.3, 32.85, 0.3, 0, 1),
+      person("zhou", -7.4, 64.6, 0.35, 0, 1),
+      person("novice", -11.3, -11.2, -0.6, 0, 1),
+      person("li", HOME.li.x, -1.42, 0, -0.34, 1),
+      person("bake", 33, 30.55, 0, 0, 1),
+      person("flo", 42.8, 30.55, 0, 0, 1),
+      person("shu", 53.8, 30.55, 0, 0, 1),
+      person("long", -59.1, 30.55, 0, 0, 1),
+      person("tick", 43.4, 63.55, PI, 0, 1),
+      person("chen", -8.6, 112.2, PI + 0.5, 0, 1),
+      person("mei", -80.6, 36.6, PI / 2, 0, 1),
+      person("abbot", HOME.temple.x + 1.75, -1.7, -0.5, 0, 1),
+      person("gif", 3.4, 118.05, PI, 0, 1),
+      person("guide", -10.8, 116.1, PI, 0, 1),
+      person("bro", HOME.li.x + 1.15, -0.95, -0.75, -0.3, 1),
+      (FRAMES = walkFrames().map((P) => {
+        let D = { y: P.y };
+        for (let W of ["legs", "armL", "armR"]) ((D[W] = add(P[W], voxMat, 0, 0, 0, 0, { to: i })), (D[W].visible = !1));
+        return D;
+      })),
+      (HANDS = new THREE.Group()),
+      scene.add(HANDS),
+      (HANDS.l = add(handGeo(-1), voxMat, 0, 0, 0, 0, { to: HANDS, nc: 1, nr: 1 })),
+      (HANDS.r = add(handGeo(1), voxMat, 0, 0, 0, 0, { to: HANDS, nc: 1, nr: 1 })),
+      (HANDS.c = add(handGeo(1, 1), voxMat, 0, 0, 0, 0, { to: HANDS, nc: 1, nr: 1 })),
+      (cupArm = add(cupArmGeo(), voxMat, 0, 0, 0, 0, { to: i })),
+      (clerkArm = add(armGeo("clerk"), voxMat, 0, 0, 0, 0, { to: e, nr: 1 })),
+      (MOUTHS = {}));
+    for (let P of Object.keys(FOLK).filter((D) => D !== "lin")) ((MOUTHS[P] = add(mouthGeo(P), voxMat, 0, 0, 0, 0, { to: FOLK[P], nr: 1 })), (MOUTHS[P].visible = !1));
+    let t = new THREE.CircleGeometry(0.24, 10),
+      n = (P = 1) => {
+        let D = add(t, flat("#807E80"), 0, 0.008, 0, 0, { rx: -PI / 2, nc: 1, nr: 1 });
+        return (D.scale.set(P, 0.72, 1), D);
+      },
+      s = (P, D, W) =>
+        FRAMES.map((ee) => {
+          let oe = {};
+          for (let me of ["legs", "armL", "armR"])
+            ((oe[me] = add(recolor(ee[me].geometry, me === "legs" ? D : W), voxMat, 0, 0, 0, 0, { to: P, nc: 1, nr: 1 })),
+              (oe[me].visible = !1),
+              me === "legs" && (oe[me].position.y = ee.y));
+          return oe;
+        }),
+      a = (P, D) => {
+        let W = walker({ g: P, r: P.rotation.y, x: P.position.x, z: P.position.z, blob: n(), ...D });
+        return ((P.walk = W), walkers.push(W), W);
+      },
+      r = (P, D, W, ee) => {
+        ((P.w ||= FRAMES.map((oe) => ({
+          legs: recolor(oe.legs.geometry, legTint(W.leg)),
+          armL: recolor(oe.armL.geometry, armTint(W.arm)),
+          armR: recolor(oe.armR.geometry, armTint(W.arm)),
+        }))),
+          a(D, {
+            ...ee,
+            fr: P.w.map((oe, me) =>
+              Object.fromEntries(
+                Object.entries(oe).map(([$, le]) => {
+                  let pe = add(le, voxMat, 0, 0, 0, 0, { to: D, nc: 1, nr: 1 });
+                  return ((pe.visible = !1), $ === "legs" && (pe.position.y = FRAMES[me].y), [$, pe]);
+                }),
+              ),
+            ),
+          }));
+      };
+    for (let [P, D, W] of [
+      [
+        "girl",
+        "girl",
+        {
+          route: [
+            [-18.5, 17.8],
+            [18.5, 17.8],
+          ],
+          v: 0.72,
+          lane: 0.8,
+          rest: 1.5,
+        },
+      ],
+      ["traveller", "lost", { path: [], v: 1.1 }],
+    ]) {
+      let ee = LOOKS[P],
+        oe = FOLK[P];
+      (oe.traverse((me) => {
+        me.castShadow = !1;
+      }),
+        a(oe, { id: D, fr: s(oe, legTint(ee), armTint(ee.sleeve)), ...W }));
+    }
+    let o = {},
+      l = FOLK.lin.P,
+      h = { lin: FOLK.lin.P, girl: FOLK.girl.P, uncle: FOLK.uncle.P, auntie: FOLK.auntie.P, clerk: FOLK.clerk.P },
+      c = [
+        [-19.5, -22.6],
+        [-19.5, 17.4],
+        [19.5, 17.4],
+        [19.5, -22.6],
+      ],
+      u = [...c].reverse(),
+      f = [
+        [-19.5, 17.4],
+        [19.5, 17.4],
+        [19.5, 57],
+        [-19.5, 57],
+      ],
+      g = [
+        [-19.4, 36],
+        [19.4, 36],
+      ],
+      _ = [
+        [-19, 63.55],
+        [19, 63.55],
+      ],
+      m = [
+        [
+          [0, 16.6],
+          [0, -21.5],
+        ],
+        c,
+        u,
+        [
+          [0, -21.5],
+          [-19.4, -21.5],
+          [-19.4, -4],
+          [-19.4, -21.5],
+        ],
+        u,
+        [
+          [19.4, 16],
+          [19.4, -21],
+        ],
+        c,
+        [
+          [-15, 19.2],
+          [15, 19.2],
+        ],
+        u,
+        f,
+        g,
+        _,
+        g,
+        _,
+        [...f].reverse(),
+        [[-61, 32.9], [61, 32.9]],
+        [[-61, 39.1], [61, 39.1]],
+        [[-61, 63.4], [61, 63.4]],
+        [[59.4, 36], [59.4, 63], [59.4, 36], [30, 36]],
+        [[-90, 47], [-66, 47], [-66, 28], [-90, 28]],
+        [[-28, 112.6], [36, 112.6]],
+        [[-58, 57], [58, 57]],
+        [[58, 36], [-58, 36], [-59.4, 57.6], [58, 57.6]],
+        [[-60, 36], [58, 36]],
+      ],
+      d = [
+        [0.3, 1, 1],
+        [-19, 2, 1],
+        [19, 9, 1],
+        [-8, -21.9, 1],
+        [-3, 16.9, 2],
+        [19.8, -6, 0],
+        [4, 17.8, 2],
+        [10, 19.6, 0],
+        [12, -22, 0],
+        [19.4, 30, 2],
+        [-10, 36.6, 1],
+        [-3, 63.4, 1],
+        [9, 35.4, 0],
+        [13, 63.2, 0],
+        [-19.4, 44, 3],
+        [34, 32.9, 0],
+        [-40, 39.1, 1],
+        [46, 63.4, 0],
+        [59.4, 44, 1],
+        [-78, 47, 1],
+        [10, 112.6, 1],
+        [-30, 57, 1],
+        [30, 36, 1],
+        [12, 36, 1],
+      ],
+      riders = { 21: "blue", 22: "yellow", 23: "blue" };
+    for (let P in BIKE_COLORS) bikeGeo[P] = recolor(BUILT.bike, BIKE_COLORS[P]);
+    for (let P of BIKES) ((P.g = add(bikeGeo[P.color], voxMat, P.x, 0, P.z, P.r, { nr: 1 })));
+    (m.forEach((P, D) => {
+      let W = CROWD[D % CROWD.length],
+        ee = new THREE.Group(),
+        oe = {},
+        me = h[W.hair],
+        $ = (o[D % CROWD.length] ||= { m: {}, w: null }),
+        le = (Ae, gt, H) => add(($.m[H] ||= recolor(Ae, gt)), voxMat, 0, 0, 0, 0, { to: ee, nc: 1, nr: 1 });
+      ((oe.head = le(me.head.geometry, W.head, 0)),
+        (oe.shut = le(me.shut.geometry, W.head, 1)),
+        (oe.body = le(l.body.geometry, W.body, 2)),
+        (oe.legs = le(l.legs.geometry, legTint(W.leg), 3)),
+        (oe.armR = le(l.armR.geometry, armTint(W.arm), 4)),
+        (oe.armL = le(l.armL.geometry, armTint(W.arm), 5)),
+        (oe.shut.visible = !1),
+        (ee.P = oe),
+        (ee.ph = D * 1.3 + 3));
+      let [pe, Ee, ue] = d[D];
+      (ee.position.set(pe, 0, Ee),
+        (ee.rotation.y = D % 2 ? 0 : PI),
+        scene.add(ee),
+        (FOLK["p" + D] = ee),
+        r($, ee, W, {
+          route: P,
+          at: ue,
+          v: riders[D] ? [3.4, 3, 3.7][D - 21] : [0.95, 0.8, 0.62, 0.72, 0.88, 0.8, 1, 0.66, 0.75, 0.84, 0.7, 0.62, 0.9, 0.78, 0.92][D % 15],
+          lane: riders[D] ? 0.9 : [0.45, 0.7, 1.1, 0.6, 0.4, 0.8, 0.25, 0.5, 1.1, 0.6, 1, 0.4, 0.5, 0.4, 0.4][D % 15],
+          rest: riders[D] ? 0 : P.length < 4 ? 1.2 : 0,
+          wheels: riders[D] ? 1 : 0,
+          kind: { lin: "boy", uncle: "man", girl: "girl", clerk: "girl", auntie: "woman" }[W.hair],
+        }));
+      if (riders[D]) add(bikeGeo[riders[D]], voxMat, 0, -0.3, 0, -Math.PI / 2, { to: ee, nr: 1 });
+    }),
+      [0, 1].forEach((P) => {
+        let D = new THREE.Group(),
+          W = {},
+          ee = FOLK.monk.P;
+        for (let $ in ee) W[$] = add(ee[$].geometry, voxMat, 0, 0, 0, 0, { to: D, nc: 1, nr: 1 });
+        ((W.shut.visible = !1), (D.P = W), (D.ph = P * 2 + 1));
+        let oe = LOOKS.monk,
+          me = [
+            [-14.4, -3.4],
+            [-14.4, -9.6],
+            [-10.9, -9.6],
+            [-10.9, -4.4],
+          ];
+        (D.position.set(...(P ? [-10.9, 0, -8] : [-14.4, 0, -4])),
+          scene.add(D),
+          (FOLK["m" + P] = D),
+          r((o.monk ||= { m: {}, w: null }), D, { leg: oe.legs, arm: ["#DE9232", "#A85E1A"] }, { route: me, at: P ? 3 : 1, v: 0.5, lane: 0 }));
+      }));
+    {
+      let P = makeDog({ vox: vox, M: (D) => shader({ ...D, keep: 1 }), add: add, sc: scene });
+      ((P.blob = n(0.6)),
+        P.blob.scale.set(0.55, 1.25, 1),
+        (DOUDOU = { d: P, w: walkers[0], rope: add(new THREE.BoxGeometry(0.014, 0.014, 1), flat("#C8323A"), 0, 0, 0, 0, { nc: 1, nr: 1 }) }));
+    }
+    arrow = add(
+      vox(
+        (P, D, W) => {
+          let ee = Math.max(Math.abs(P), Math.abs(W));
+          return D < 9 ? (ee < 3 ? (D < 1 ? "#FCE9A0" : "#F6D266") : 0) : ee < 8 - (D - 9) ? (D < 10 ? "#FCE9A0" : "#E8B850") : 0;
+        },
+        [-8, 8],
+        [0, 17],
+        [-8, 8],
+        6,
+        { base: 17, s: 2.3 },
+      ),
+      shader({ glow: 1, keep: 1 }),
+      1.12,
+      1.98,
+      -1.2,
+      0,
+      { nc: 1, nr: 1 },
+    );
+    let p = () => {
+      let P = devicePixelRatio || 1,
+        D = P < 2 ? P * 2 : 2;
+      size(Math.round(canvas.clientWidth * D), Math.round(canvas.clientHeight * D));
+    };
+    for (let P in FOLK) P !== "lin" && !FOLK[P].walk && STILL.push(FOLK[P].position);
+    for (let P of SPOTS)
+      rings.push({
+        p: P,
+        m: [0, 1, 2].map((D) =>
+          add(plane("ring" + D, P.inn ? 0.75 : 1.1, P.inn ? 0.75 : 1.1, { fit: 1 }), mat("ring" + D, { glow: 1, keep: 1, cut: 1 }), 0, 0.024, 0, 0, { rx: -PI / 2, nc: 1, nr: 1 }),
+        ),
+      });
+    for (let P = 0; P < 7; P++) vd.push(add(new THREE.BoxGeometry(0.085, 0.085, 0.085), flat(P % 2 ? "#E8E4DE" : "#F6F2EC", { glow: 1 }), 0, 1, 0, 0.6, { nc: 1, nr: 1 }));
+    (drawMap(), p(), addEventListener("resize", p), (S.at = [0, 2, 0]), (S.rang = -99), mode("third"), guide());
+    for (let P of ["tee", "pants"]) Q.wear[P] && !Q.own.some((D) => D.cloth === P && D.color === Q.wear[P]) && Q.own.push({ cloth: P, color: Q.wear[P] });
+    {
+      let P = HOME.li.x;
+      add(nm(), voxMat, P - 0.34, 0.73, -0.62, 0.4, { nc: 1, nr: 1 });
+      for (let [D, W] of [
+        ["green", "#A8B850"],
+        ["black", "#8E3A1E"],
+        ["water", "#D8ECF2"],
+      ])
+        ((lr[D] = add(jc(W), voxMat, P + 0.16, 0.73, -0.24, 0, { nc: 1, nr: 1 })), (lr[D].visible = !1));
+      add(jc("#A8B850"), voxMat, P + 0.34, 0.73, -0.85, 0, { nc: 1, nr: 1 });
+    }
+    {
+      let P = HOME.lin.x,
+        D = (me) =>
+          vox(
+            ($, le, pe) => (Math.abs(pe) > 1 ? 0 : le < 5 || Math.hypot($, le - 5) > 5 ? (Math.hypot($, le - 9) < 2.6 ? "#F6CC6C" : "#D8322E") : le === 5 ? "#8E1E1A" : "#E8483C"),
+            [-7, 7],
+            [0, 20],
+            [-1, 1],
+            6,
+            { base: 20, s: 1.5 },
+          ),
+        W = D();
+      for (let me = 0; me < 5; me++) vg.push(add(W, shader({ glow: 1, keep: 1 }), 0, 0.6, 0, 0, { nc: 1, nr: 1 }));
+      PETS.cat = add(LOOSE.cat, voxMat, P - 2.1, 0.56, -0.75, 0.9, { nc: 1, nr: 1 });
+      let ee = "#8CD0E8",
+        oe = vox(
+          (me, $, le) => {
+            let pe = Math.abs(me) > 12 || Math.abs(le) > 6;
+            if ($ < 2) return "#E8D8A0";
+            if ($ > 15) return pe ? "#5E3A24" : 0;
+            if (pe) return Math.abs(me) > 12 && Math.abs(le) > 6 ? "#5E3A24" : 0;
+            if (le < -5) return $ > 13 || (me * 7 + $ * 3) % 23 === 0 ? "#D8F2FA" : ee;
+            let Ee = (ue, Ae, gt, H) =>
+              Math.hypot((me - ue) / 2.6, ($ - Ae) / 1.7, (le - gt) / 1.4) < 1 || (Math.abs(me - ue + 3.4) < 1 && Math.abs($ - Ae) < 2 && Math.abs(le - gt) < 1) ? H : 0;
+            return Ee(5, 10, 2, "#F0782E") || Ee(-4, 6, 3, "#F6C64A") || Ee(0, 12, -1, "#E8485A") || ((me === -9 || me === 9) && $ < 9 && Math.abs(le) < 2 ? "#3E9A5A" : 0);
+          },
+          [-13, 13],
+          [0, 17],
+          [-7, 7],
+          6,
+          { base: 17, s: 1.7 },
+        );
+      ((PETS.tank = add(oe, voxMat, P + 1.2, 1.77, -2.26, 0, { nc: 1, nr: 1 })),
+        (PETS.pup = makeDog({ vox: vox, M: (me) => shader({ ...me, keep: 1 }), add: add, sc: scene })),
+        PETS.pup.G.scale.setScalar(0.72),
+        (PETS.pup.blob = n(0.45)),
+        PETS.pup.blob.scale.set(0.4, 0.85, 1),
+        hideEnvelopes(),
+        pets());
+    }
+    (showShelf(), await carry(), dress());
+    let LOOKABLE = () => /^(third|first|ride|view)$/.test(S.mode),
+      WALKABLE = () => /^(third|first)$/.test(S.mode),
+      x = (S.hands = new Map()),
+      C = 0,
+      E = 0,
+      I = 46,
+      v = 104,
+      y = 0,
+      w = 0,
+      L = () => {
+        ((stick.id = null), (stick.fx = void 0), (stick.push = 0), (y = 0));
+      },
+      b = () => [...x.values()],
+      R = () => {
+        S.mode === "third" && ((EYE.el = S.el), (EYE.zoom = S.zoom));
+      };
+    (canvas.addEventListener("contextmenu", (P) => P.preventDefault()),
+      canvas.addEventListener("pointerdown", (P) => {
+        (wakeAudio(),
+          LOOKABLE() &&
+            (canvas.setPointerCapture(P.pointerId),
+            x.set(P.pointerId, [P.clientX, P.clientY]),
+            (C = 0),
+            x.size === 1 && P.button === 0 && WALKABLE() ? ((stick.id = P.pointerId), (stick.fx = stick.ox = P.clientX), (stick.fy = stick.oy = P.clientY), (stick.push = y = 0), (w = P.timeStamp)) : L()));
+      }),
+      canvas.addEventListener("pointermove", (P) => {
+        let D = x.get(P.pointerId);
+        if (!D) return;
+        let W = P.clientX,
+          ee = P.clientY,
+          oe = W - D[0],
+          me = ee - D[1];
+        if ((x.set(P.pointerId, [W, ee]), P.pointerId === stick.id)) {
+          ((stick.fx = W), (stick.fy = ee));
+          let pe = W - stick.ox,
+            Ee = ee - stick.oy,
+            ue = Math.hypot(pe, Ee);
+          ue > v && ((stick.ox += pe * (1 - v / ue)), (stick.oy += Ee * (1 - v / ue)));
+          let Ae = clamp(P.timeStamp - w, 4, 60);
+          ((w = P.timeStamp), (y += (Math.hypot(oe, me) / Ae - y) * Math.min(1, Ae / 14)));
+          let gt = clamp((ue - 58) / (v - 62), 0, 1),
+            H = clamp((y - 0.28) / 0.5, 0, 1);
+          stick.push = ue < I * 0.7 ? 0 : Math.max(stick.push * (ue < I ? 0.8 : 1), gt, H);
+          return;
+        }
+        if ((x.size === 1 && P.pointerType !== "mouse" && WALKABLE()) || !LOOKABLE()) return;
+        let $ = x.size > 1 ? 0.5 : 1,
+          le = S.mode === "first" ? -1.3 : S.mode === "view" ? -0.4 : -1.1;
+        S.look_ = 0.8;
+        if (((S.yaw -= oe * 0.0085 * $), (S.el = clamp(S.el + me * 0.0072 * $, le, S.mode === "first" ? 1.3 : 1.54)), x.size > 1)) {
+          let [pe, Ee] = b(),
+            ue = Math.hypot(pe[0] - Ee[0], pe[1] - Ee[1]),
+            Ae = Math.atan2(pe[1] - Ee[1], pe[0] - Ee[0]);
+          (C && ue > 40 && (S.yaw += Math.atan2(Math.sin(Ae - E), Math.cos(Ae - E))), (E = Ae), C && S.mode === "third" && (S.zoom = clamp((S.zoom * C) / ue, 0.5, 3.4)), (C = ue));
+        }
+        R();
+      }));
+    for (let P of ["pointerup", "pointercancel"])
+      canvas.addEventListener(P, (D) => {
+        (D.pointerId === stick.id && L(), x.delete(D.pointerId), (C = 0));
+      });
+    canvas.addEventListener(
+      "wheel",
+      (P) => {
+        (P.preventDefault(), (S.zoom = clamp(S.zoom * Math.exp(P.deltaY * 0.001), 0.5, 3.4)), R());
+      },
+      { passive: !1 },
+    );
+    let k = { ArrowUp: "u", KeyW: "u", ArrowDown: "d", KeyS: "d", ArrowLeft: "l", KeyA: "l", ArrowRight: "r", KeyD: "r" };
+    (addEventListener("keydown", (P) => {
+      keys.run = P.shiftKey ? 1 : 0;
+      let D = k[P.code];
+      D
+        ? (S.mode === "third" || S.mode === "first") && (P.preventDefault(), (keys[D] = 1), wakeAudio())
+        : P.code === "KeyV" && (S.mode === "third" || S.mode === "first")
+          ? z()
+          : P.code === "Escape" && S.mode === "talk"
+            ? leave()
+            : P.code === "Escape" && /log|map|look/.test(S.mode)
+              ? onward()
+              : (P.code === "KeyB" && S.bike) ? getOff() : (P.code === "KeyE" || (P.code === "Enter" && document.activeElement?.tagName !== "BUTTON")) && S.near
+                ? meet(S.near)
+                : P.code === "KeyM" && /third|first/.test(S.mode) && openMap();
+    }),
+      addEventListener("keyup", (P) => {
+        keys.run = P.shiftKey ? 1 : 0;
+        let D = k[P.code];
+        D && (keys[D] = 0);
+      }),
+      addEventListener("blur", () => {
+        for (let P in keys) keys[P] = 0;
+      }));
+    let T = () => {
+      (el("#tune").setAttribute("aria-checked", !Q.still), (el("#tune em").textContent = Q.still ? "Off" : "On"));
+    };
+    (T(),
+      (el("#tune").onclick = () => {
+        (wakeAudio(), (Q.still = Q.still ? 0 : 1), save(), T());
+      }),
+      document.addEventListener("visibilitychange", () => {
+        AC && (document.hidden ? AC.suspend() : AC.resume());
+      }),
+      (el("#leave").onclick = leave),
+      (el("#gear").onclick = () => {
+        (stopVoice(), (S.face = 0), (el("#set").hidden = !1), mode("log"));
+      }),
+      (el("#shut2").onclick = el("#shut3").onclick = onward),
+      (el("#act").onclick = () => {
+        (wakeAudio(), S.near && meet(S.near));
+      }),
+      (el("#jobs").onclick = el("#lvl").onclick = openLog),
+      (el("#ok").onclick = () => {
+        (wakeAudio(), ((Q.intro = 1), (Q.news = 0), save()), onward());
+      }),
+      (el("#maps").onclick = openMap));
+    {
+      let P = () => document.querySelectorAll("#hsk button").forEach((D) => D.setAttribute("aria-pressed", +D.dataset.h === Q.hsk));
+      ((el("#hsk").onclick = (D) => {
+        let W = D.target.closest("button");
+        W && ((Q.hsk = +W.dataset.h), save(), P());
+      }),
+        P());
+    }
+    ((el("#away").onclick = onward), (el("#shut").onclick = onward), hud());
+    let z = () => {
+      if (/ride|view/.test(S.mode)) return void (S.skip = 1);
+      if (S.bike) return getOff();
+      let P = S.mode === "first";
+      ((S.mode = document.body.dataset.mode = S.last = P ? "third" : "first"),
+        eyesLabel(),
+        Object.assign(S, P ? EYE : { el: 0.1 }),
+        P && (S.d = 0.8));
+    };
+    ((el("#eyes").onpointerdown = z),
+      (el("#eyes").onclick = (P) => {
+        P.detail || z();
+      }),
+      scene.traverse((P) => {
+        P.isMesh && ((P.was = P.visible), (P.visible = !0), (P.frustumCulled = !1));
+      }),
+      size(64, 64));
+    {
+      let P = S.mode;
+      (draw(0),
+        scene.traverse((D) => {
+          D.isMesh && (D.visible = !0);
+        }),
+        gl.setRenderTarget(SCREEN),
+        gl.render(scene, cam),
+        gl.setRenderTarget(null),
+        (S.mode = P));
+    }
+    (scene.traverse((P) => {
+      P.isMesh && ((P.visible = P.was), (P.frustumCulled = !0));
+    }),
+      p(),
+      (window.G = Object.assign(API, {
+        tint: recolor,
+        pets: pets,
+        toChinese: toChinese,
+        understand: understand,
+        answer: answer,
+        helper: helper,
+        NPC: NPC,
+        NOUNS: NOUNS,
+        LEVELS: LEVELS,
+        nowStep: nowStep,
+        did: did,
+        BIKES: BIKES,
+        ferry: ferry,
+        getOff: getOff,
+        openLog: openLog,
+        avatar: avatar,
+        checkLevel: checkLevel,
+        LINES: LINES,
+        STOCK: STOCK,
+        near: () => S.near,
+        spots: SPOTS,
+        INSIDE: INSIDE,
+        scene: scene,
+        FOLK: FOLK,
+        SOLIDS: SOLIDS,
+        gl: gl,
+        HOMEY: PETS,
+        lvl: perk,
+        onward: onward,
+        enter: enter,
+        goOut: goOut,
+        carry: carry,
+        cam: cam,
+        clearAir: clearAir,
+        sees: () =>
+          [1.4, 0.9, 0.45].every((P) => {
+            let D = cam.position;
+            for (let W = 0.04; W < 0.97; W += 0.02) if (!clearAir(D.x + (S.x - D.x) * W, D.y + (P - D.y) * W, D.z + (S.z - D.z) * W, 0)) return !1;
+            return !0;
+          }),
+        lookUp: lookUp,
+        DICT: DICT,
+        alone: alone,
+        HOME: HOME,
+        tune: TUNE,
+        stick: stick,
+        EYE: EYE,
+        ac: () => AC,
+        Q: Q,
+        PEOPLE: SPOTS,
+        walkers: walkers,
+        folk: FOLK,
+        target: target,
+        test: test,
+        log: openLog,
+        meet: meet,
+        save: save,
+        S: S,
+        R: gl,
+        sc: scene,
+        size: size,
+        draw: draw,
+        step: step,
+        air: air,
+        walkable: walkable,
+        clear: clear,
+        map: openMap,
+        go: goTo,
+        land: land,
+        PLACES: PLACES,
+        CUT: CUT,
+        dress: dress,
+        pause: (P) => {
+          U = P;
+        },
+      })));
+    let U = !1;
+    try {
+      ((AC = new (window.AudioContext || window.webkitAudioContext)()), loadMusic());
+    } catch {}
+    ((!Q.intro || Q.news) && welcome(), el("#engb").onclick = () => helper.open(el("#eng").hidden), el("#speak2").onclick = helper.hear, el("#go2").onclick = helper.go, (el("#ask2").onkeydown = (P) => { P.stopPropagation(); P.key === "Enter" && helper.go(); }), (el("#look3").onclick = avatar), eyesLabel(), document.body.classList.add("ready"), (window.READY = 1));
+    let j = performance.now();
+    window.F = [];
+    let B = 0;
+    (function P(D) {
+      requestAnimationFrame(P);
+      let W = B ? D - B : 16;
+      (B && F.push(W),
+        F.length > 400 && F.shift(),
+        (B = D),
+        !U && !document.hidden && (step(Math.min(0.05, W / 1e3)), draw((performance.now() - j) / 1e3), envelopes((performance.now() - j) / 1e3), stepMusic()));
+    })(0);
+  } catch (i) {
+    (console.error(i), (el("#load").textContent = "The alley could not load in this browser. Open this file in Chrome on your computer."), (window.READY = 2));
+  }
+})();

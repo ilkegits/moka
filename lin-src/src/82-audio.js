@@ -1,0 +1,199 @@
+var fr = 0,
+  Ma = 0,
+  ys = 0,
+  xa = 0,
+  SUN,
+  size = (i, e) => {
+    ((fr = i), (Ma = e), gl.setPixelRatio(1), gl.setSize(fr, Ma, !1), (ys = 0));
+  },
+  Md = 3.42,
+  pixelSize = (i) => {
+    let e = Math.min(600, 256 * Math.max(1, i / Md) ** 0.92),
+      t = Ma / e,
+      n = ys && Math.abs(t - Vs.k.value) < 0.65 ? Vs.k.value : Math.max(1, Math.round(t)),
+      s = Math.ceil(fr / n),
+      a = Math.ceil(Ma / n);
+    (s !== ys || a !== xa || n !== Vs.k.value) &&
+      ((ys = s), (xa = a), (Vs.k.value = n), SCREEN.setSize(ys, xa), SCREEN2.setSize(ys, xa), Vs.s.value.set(ys, xa), Vs.f.value.set(fr / (n * ys), Ma / (n * xa)));
+  },
+  AC,
+  voiceNow,
+  BUFS = {},
+  wakeAudio = () => {
+    ((AC ||= new (window.AudioContext || window.webkitAudioContext)()), AC.state === "suspended" && AC.resume());
+  },
+  footstep = () => {
+    if (!AC || AC.state !== "running") return;
+    let i = (AC.sampleRate * 0.07) | 0,
+      e = AC.createBuffer(1, i, AC.sampleRate),
+      t = e.getChannelData(0);
+    for (let r = 0; r < i; r++) t[r] = (Math.random() * 2 - 1) * (1 - r / i) ** 3;
+    let n = AC.createBufferSource(),
+      s = AC.createBiquadFilter(),
+      a = AC.createGain();
+    ((n.buffer = e), (s.type = "lowpass"), (s.frequency.value = 620 + Math.random() * 160), (a.gain.value = 0.16), n.connect(s).connect(a).connect(AC.destination), n.start());
+  },
+  ding = (i, e = 0, t = 0.09) => {
+    if (!AC || AC.state !== "running") return;
+    let n = AC.createOscillator(),
+      s = AC.createGain(),
+      a = AC.currentTime + e;
+    ((n.type = "triangle"),
+      (n.frequency.value = i),
+      s.gain.setValueAtTime(0, a),
+      s.gain.linearRampToValueAtTime(t, a + 0.012),
+      s.gain.exponentialRampToValueAtTime(8e-4, a + 0.5),
+      n.connect(s).connect(AC.destination),
+      n.start(a),
+      n.stop(a + 0.55));
+  },
+  ob = 106.6667,
+  TUNE = { buf: null, gain: null, at: 0, now: -1, rounds: 0 },
+  stepMusic = () => {
+    if (!AC || AC.state !== "running" || !TUNE.buf) return;
+    if (
+      (TUNE.gain || ((TUNE.gain = AC.createGain()), (TUNE.gain.gain.value = 0), TUNE.gain.connect(AC.destination), (TUNE.at = AC.currentTime + 0.1)), AC.currentTime > TUNE.at - 5)
+    ) {
+      let e = AC.createBufferSource();
+      ((e.buffer = TUNE.buf), e.connect(TUNE.gain), e.start(Math.max(TUNE.at, AC.currentTime)), (TUNE.at = Math.max(TUNE.at, AC.currentTime) + ob), TUNE.rounds++);
+    }
+    let i = Q.still || (S.ears && /talk|test/.test(S.mode)) ? 0 : voiceNow ? 0.1 : /talk|test/.test(S.mode) ? 0.16 : 0.48;
+    i !== TUNE.now && ((TUNE.now = i), TUNE.gain.gain.cancelScheduledValues(AC.currentTime), TUNE.gain.gain.setTargetAtTime(i, AC.currentTime, i < 0.1 ? 0.08 : 0.5));
+  },
+  loadMusic = () =>
+    fetch("music.mp3")
+      .then((i) => i.arrayBuffer())
+      .then((i) => AC.decodeAudioData(i))
+      .then((i) => {
+        TUNE.buf = i;
+      })
+      .catch(() => {}),
+  stopVoice = () => {
+    try {
+      voiceNow?.stop();
+    } catch {}
+    ((voiceNow = null), (S.speak = null));
+  },
+  VOICES = new Set(DATA.voices.split(" ")),
+  loadVoice = (i) =>
+    (BUFS[i] ||= fetch(`voice/${i}.mp3?v=${DATA.stamp}`)
+      .then((e) => (e.ok ? e.arrayBuffer() : Promise.reject(e.status)))
+      .then((e) => AC.decodeAudioData(e))
+      .catch((e) => ((BUFS[i] = null), Promise.reject(e)))),
+  // fetch the clips somebody may say soon, so nobody waits for the first word
+  warmVoices = (i) => AC && i.forEach((e) => VOICES.has(e) && loadVoice(e).catch(() => {})),
+  speakOne = async (i, e, clip = i) => {
+    if ((stopVoice(), !VOICES.has(clip))) {
+      try {
+        let n = new SpeechSynthesisUtterance(LINES[i].zh.map((s) => s[0]).join(""));
+        ((n.lang = "zh-CN"), (n.rate = 0.85), speechSynthesis.cancel(), speechSynthesis.speak(n));
+      } catch {}
+      return wait(500 + 210 * LINES[i].zh.map((s) => s[0]).join("").length);
+    }
+    let t = 1.4;
+    try {
+      wakeAudio();
+      let n = (await loadVoice(clip));
+      t = n.duration;
+      let s = (voiceNow = AC.createBufferSource());
+      ((s.buffer = n), s.connect(AC.destination), s.start(), (S.speak = e), await wait(t * 1e3), voiceNow === s && stopVoice());
+    } catch {
+      await wait(t * 1e3);
+    }
+  },
+  wait = (i) => new Promise((e) => setTimeout(e, i)),
+  GLOSS = DATA.gloss,
+  rg = 0,
+  hideMeaning = () => {
+    (clearTimeout(rg), (el("#mean").hidden = !0), document.querySelector(".w.on")?.classList.remove("on"));
+  },
+  showMeaning = (i) => {
+    let e = GLOSS[i.dataset.z],
+      t = el("#mean"),
+      n = i.classList.contains("on");
+    if ((hideMeaning(), !e || n)) return;
+    (i.classList.add("on"), (t.textContent = e), (t.hidden = !1));
+    let s = i.getBoundingClientRect(),
+      a = el("main").getBoundingClientRect(),
+      r = t.offsetWidth,
+      o = clamp(s.left + s.width / 2 - a.left - r / 2, 8, a.width - r - 8);
+    ((t.style.left = o + "px"),
+      (t.style.top = s.top - a.top - t.offsetHeight - 7 + "px"),
+      t.style.setProperty("--tip", clamp(s.left + s.width / 2 - a.left - o, 12, r - 12) + "px"),
+      (rg = setTimeout(hideMeaning, 2600)));
+  },
+  talkId = 0,
+  Zl = 0,
+  ruby = (i) =>
+    i
+      .map(
+        ([e, t, n]) => `<span class="w" data-z="${e.replace(/[，。！？：、 ]/g, "")}"><ruby class="${n ? "key" : ""}" lang="zh-CN">${e}<rt lang="zh-Latn">${t}</rt></ruby></span>`,
+      )
+      .join(""),
+  cap = (i) => i[0].toUpperCase() + i.slice(1),
+  VOICE_FOLK = {
+    Clerk: "clerk",
+    Uncle: "uncle",
+    Baker: "baker",
+    "Fruit seller": "auntie",
+    Xiaoyu: "girl",
+    Traveller: "traveller",
+    "Shop assistant": "seller",
+    Cashier: "cashier",
+    "Tanghulu man": "tang",
+    Grandma: "nana",
+    Kai: "kai",
+    "Granny Li": "li",
+    Master: "monk",
+    "Young monk": "novice",
+    Tourist: "tourist",
+    Barista: "barista",
+    Qingqing: "qing",
+    "Grandpa Zhou": "zhou",
+    "Pastry chef": "bake",
+    Florist: "flo",
+    Bookseller: "shu",
+    "Dumpling chef": "long",
+    "Gift seller": "gif",
+    "Ticket lady": "tick",
+    "Mr Chen": "chen",
+    Meimei: "mei",
+    "Old Master": "abbot",
+    Guide: "guide",
+  },
+  SAVE_KEY = "lin-game-2",
+  Q = {
+    v: 2,
+    lv: 1, // the level, and how far its long mission is
+    st: 0,
+    did: {}, // the small things of this level
+    look: {},
+    hsk: 1,
+    xp: 0,
+    got: 1,
+    said: {},
+    story: 0,
+    env: null,
+    r: {},
+    day: 0,
+    own: [],
+    shelf: [],
+    wear: {},
+    kai: {},
+    money: 20,
+    round: 0,
+    done: {},
+    active: [],
+    known: {},
+    seen: [],
+    bag: [],
+  };
+try {
+  let old = JSON.parse(localStorage.getItem(SAVE_KEY) || "{}");
+  // games from before the long missions keep their money, clothes and rewards, and start the new story at level 1
+  if (Object.keys(old).length && !old.v) {
+    old.old = Math.max(1, old.got || 1);
+    (old.story = 0), (old.env = null), (old.news = 1), (old.fm = 1);
+  }
+  Object.assign(Q, old, { v: 2 });
+} catch {}

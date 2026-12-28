@@ -1,0 +1,280 @@
+function test(i) {
+  let e = ++talkId,
+    t = () => e === talkId,
+    n = [...i],
+    s = {},
+    a = el("#test");
+  el("#prog").hidden = !0;
+  let r = 0,
+    o = 0,
+    l = 0;
+  (hush(), (el("#end").hidden = el("#log").hidden = !0), (a.hidden = !1), (S.face = S.face || 0), mode("test"));
+  let h = (m) => LINES["w_" + m].zh[0][0].replace(/[。，！？]/g, ""),
+    c = (m) =>
+      m
+        .map((d) => [Math.random(), d])
+        .sort((d, p) => d[0] - p[0])
+        .map((d) => d[1]),
+    u = async (m, d) => {
+      ((l = 0),
+        stopMic(),
+        d in s || (s[d] = m && !o),
+        m ? (ding(784), ding(1175, 0.09)) : n.push(d),
+        (el("#ask").className = m ? "yes" : "no"),
+        (el("#ask").innerHTML = `${ruby(LINES["w_" + d].zh)}<small>${Km(d)}</small>`),
+        (el("#hear2").hidden = el("#tools").hidden = el("#picks").hidden = !0),
+        (el("#tip").textContent = m ? "" : "This one comes back at the end."),
+        await speakOne("w_" + d, "Lin"),
+        await wait(m ? 350 : 1100),
+        t() && (r++, (o = 0), r < n.length && r < i.length * 3 ? g() : _()));
+    },
+    f = async () => {
+      if (!t() || !l) return;
+      (stopVoice(), wakeAudio(), sayLabel("Listening...", "Say it in Chinese", 1, "#hear2"));
+      let m = n[r],
+        d = await hear((p) => {
+          t() && l && p && sayLabel("Listening...", p, 1, "#hear2");
+        });
+      if (!(!t() || !l || n[r] !== m)) {
+        if (d.heard) {
+          S.mic = 1;
+          let p = Math.max(...d.heard.map((x) => alike(h(m), x)));
+          if ((sayLabel("Speak", "", 0, "#hear2"), p >= 0.74)) return u(!0, m);
+          if ((o++, o > 1)) return u(!1, m);
+          el("#tip").textContent = `I heard: ${d.heard[0]}. Try once more.`;
+          return;
+        }
+        if (d.why === "stopped") return sayLabel("Speak", "", 0, "#hear2");
+        (d.why !== "silence" && (S.mic = 0), sayLabel(...(d.why === "silence" ? MIC_WHY.silence : ["Speak", "The microphone is not working. Use Pick it."]), 0, "#hear2"));
+      }
+    },
+    g = () => {
+      l = 1;
+      let m = n[r];
+      ((el("#count").textContent = `Word ${Math.min(r + 1, n.length)} of ${n.length}`),
+        (el("#ask").className = ""),
+        (el("#ask").innerHTML = `<strong>${Km(m)}</strong>`),
+        (el("#tip").textContent = "How do you say this in Chinese?"),
+        (el("#picks").hidden = !0),
+        (el("#tools").hidden = !1),
+        (el("#hear2").hidden = !CAN_HEAR),
+        sayLabel("Speak", "", 0, "#hear2"),
+        (el("#hear2").onclick = () => (el("#hear2").classList.contains("live") ? stopMic() : f())),
+        (el("#skip").onclick = () => {
+          l && ((o = 1), u(!1, m));
+        }),
+        (el("#pick").onclick = () => {
+          (stopMic(),
+            (el("#tools").hidden = el("#hear2").hidden = !0),
+            (el("#picks").hidden = !1),
+            (el("#picks").innerHTML = c([m, ...c(i.filter((d) => d !== m)).slice(0, 3)])
+              .map((d) => `<button data-q="${d}">${ruby(LINES["w_" + d].zh)}</button>`)
+              .join("")));
+        }),
+        (el("#picks").onclick = (d) => {
+          let p = d.target.closest("button");
+          p && l && (p.dataset.q !== m && (o = 1), u(p.dataset.q === m, m));
+        }));
+    },
+    _ = () => {
+      closeMic();
+      let m = i.filter((x) => s[x]),
+        d = m.filter((x) => !Q.known[x]);
+      (i.forEach((x) => {
+        s[x] ? (Q.known[x] = 1) : delete Q.known[x];
+      }),
+        (Q.money += d.length));
+      (save(),
+        (a.hidden = !0),
+        mode("end"),
+        (el("#quip").hidden = !1),
+        (el("#quip").innerHTML = i.map((x) => `<span class="res ${s[x] ? "ok" : ""}">${ruby(LINES["w_" + x].zh)}</span>`).join("")),
+        (el("#end b").textContent = m.length === i.length ? "You know all these words" : `You know ${m.length} of ${i.length} words`),
+        (el("#why").textContent =
+          (d.length ? `${d.length} yuan for ${d.length > 1 ? `${d.length} new words` : "a new word"}. ` : "") + (m.length < i.length ? "The pale ones need more practice." : "")),
+        (el("#again").textContent = "Test again"),
+        (el("#walk").textContent = "Go on"),
+        (el("#again").onclick = () => test(i)),
+        (el("#walk").onclick = onward),
+        (el("#end").hidden = !1),
+        m.length === i.length && [659, 784, 1047, 1319].forEach((x, C) => ding(x, C * 0.12)));
+    };
+  ((API.answer = (m) => {
+    let d = n[r];
+    u(alike(h(d), m) >= 0.74, d);
+  }),
+    (API.word = () => h(n[r])),
+    (el("#stop").onclick = () => {
+      (talkId++, stopMic(), closeMic(), onward());
+    }),
+    g());
+}
+var openLog = () => {
+    stopVoice();
+    let i = (a) => {
+        let r = roundOf(a),
+          o = isActive(a)
+            ? r.want && bagIndex(r.want, Q.bag) >= 0
+              ? r.bring
+              : r.todo
+            : Q.done[a]
+              ? "Done. Sleep at home for a new one"
+              : isOpen(a)
+                ? `Earns ${r.reward} yuan`
+                : `Opens at level ${fo[a]}`,
+          l = Q.done[a] || !isOpen(a);
+        return `<li><button data-id="${a}" ${l ? "disabled" : ""}><span><b>${r.title}</b><span>${o}</span></span>${l ? "" : "<em>Go</em>"}</button></li>`;
+      },
+      e = [...new Set(Q.seen.flatMap(testWords))],
+      t = e.filter((a) => Q.known[a]).length;
+    ((el("#rows").innerHTML = [...Q.active]
+      .reverse()
+      .concat(
+        GIVERS.filter((a) => !isActive(a) && !Q.done[a] && isOpen(a)),
+        GIVERS.filter((a) => !isOpen(a)).sort((a, r) => fo[a] - fo[r]),
+        GIVERS.filter((a) => Q.done[a]),
+      )
+      .map(i)
+      .join("")),
+      (el("#rows").onclick = (a) => {
+        let r = a.target.closest("button");
+        if (!r) return;
+        let o = r.dataset.id;
+        ((Q.fm = 0), isActive(o) ? ((S.pick = null), (Q.active = [...Q.active.filter((l) => l !== o), o])) : ((S.pick = o), (S.no[o] = 0)), save(), onward());
+      }));
+    let L = nowLevel(),
+      p = progress(),
+      row = (done, on, text, sub, id) => `<li class="${done ? "ok" : on ? "on" : "off"}">${id && !done ? `<button data-go="${id}">` : "<div>"}<span>${text}${sub ? `<small>${sub}</small>` : ""}</span>${id && !done ? "<em>Go</em></button>" : "</div>"}</li>`;
+    S.no ||= {};
+    ((el("#head").innerHTML = `<div><b>Level ${Q.lv}: ${L.title}</b><i><u style="width:${(p.done / p.all) * 100}%"></u></i><small>${p.done} of ${p.all} done</small></div>`),
+      (el("#steps").innerHTML =
+        L.steps.map((s, k) => (k > Q.st + 1 ? "" : row(k < Q.st, k === Q.st, k > Q.st ? "Then: " + s.t[0].toLowerCase() + s.t.slice(1) : s.t, k === Q.st ? s.sub : "", k === Q.st ? "main" : ""))).join("") +
+        (L.steps.length - Q.st > 2 ? row(0, 0, `${L.steps.length - Q.st - 2} more after that`) : "") +
+        L.tasks.map((t) => row(taskDone(t), 1, t.t, t.n > 1 && !taskDone(t) ? `${Q.did[t.id] || 0} of ${t.n}` : "Any time in this level")).join("")),
+      (el("#steps").onclick = (a) => {
+        a.target.closest("[data-go]") && ((Q.fm = 1), (S.pick = null), save(), onward());
+      }),
+      (el("#today").textContent = `${Object.keys(Q.said).length} word${Object.keys(Q.said).length === 1 ? "" : "s"} spoken. Red envelopes today: ${Q.env ? Q.env.l.filter((a) => a[2]).length : 0} of 5.`),
+      (el("#sum").textContent = e.length ? `You know ${t} of ${e.length} words from your missions.` : "Finish a mission to test its words."),
+      (el("#testall").hidden = !e.length),
+      (el("#testall").onclick = () => {
+        let a = e.filter((r) => !Q.known[r]);
+        test((a.length ? a : e).slice(0, 8));
+      }),
+      (S.face = 0),
+      (el("#log").hidden = !1),
+      mode("log"));
+  },
+  land = (i, e, t, n = 0) => {
+    getOff(1);
+    S.boat = 0;
+    ((S.home = null), (S.lift = 0), Object.assign(S, { x: i, z: e, yaw: t + n, r: t + PI, d: 3.4 * EYE.zoom, told: 1, side: void 0 }), cut(), onward());
+  },
+  goTo = (i) => {
+    let [e, t] = i.at();
+    if (i.face !== void 0) return land(e, t, i.face);
+    let n = i.look ? Math.atan2(i.cam[0] - i.look[0], i.cam[2] - i.look[2]) : FOLK && folkOf(i.id).rotation.y;
+    for (let s of [1.15, 0.9, 1.4])
+      for (let a of [0, 0.3, -0.3, 0.6, -0.6, 1, -1, 1.5, -1.5, 2.2, -2.2, PI]) {
+        let r = n + a,
+          o = e + Math.sin(r) * s,
+          l = t + Math.cos(r) * s;
+        if (clear(o, l) && walkable(o, l)) return land(o, l, r, i.shop ? 0.1 : 0.34);
+      }
+    land(e, t, n);
+  },
+  PLACES = [
+    ["Palace", 0, -29, 0, -21.5, 0],
+    ["Tanghulu", -12, -23, "tang"],
+    ["Temple", -12.5, -7.5, -18.6, -6, -PI / 2],
+    ["Tea shop", 4, -1.4, "tea"],
+    ["Clothes", 25, -9, "cloth"],
+    ["Supermarket", 26, 5, "super"],
+    ["Buns", -11.5, 22.4, "bun"],
+    ["Fruit", 9.5, 22.4, "fruit"],
+    ["Anfu Road", 13, 36, 12, 36, -PI / 2],
+    ["The Bund", -4, 62.5, -1, 63.6, PI],
+    ["Cafe", -10, 30.5, "cafe"],
+    ["My home", -0.4, 14.8, "home"],
+    ["Granny Li", -23, 3.4, "knock"],
+    ["Bakery", 32, 30, "bake"],
+    ["Flowers", 42.5, 31, "flower"],
+    ["Books", 53.6, 30, "paper"],
+    ["Park", 47.9, 43.4, 47.9, 38.8, PI],
+    ["Soup dumplings", -55.6, 30, "xlb"],
+    ["Yu Garden", -80, 44, -61, 36, PI / 2],
+    ["Ferry", 45, 67.6, 40, 63.6, PI],
+    ["Pearl Tower", -13, 119.5, "tower"],
+    ["Souvenirs", 6, 119, "gift"],
+  ],
+  MAP = { x0: -95, x1: 71, z0: -33, z1: 127 },
+  pin = (i, e) => `left:${((i - MAP.x0) / (MAP.x1 - MAP.x0)) * 100}%;top:${((e - MAP.z0) / (MAP.z1 - MAP.z0)) * 100}%`,
+  openMap = () => {
+    (stopVoice(), (S.face = 0));
+    let i = target();
+    ((el("#pins").innerHTML =
+      PLACES.map(([e, t, n], s) => `<button data-i="${s}" style="${pin(t, n)}">${e}</button>`).join("") +
+      SPOTS.filter((e) => !e.shop && !e.door && !e.inn && !/^(bike|ferry2?|passer|doudou)$/.test(e.id) && shown(e))
+        .map((e) => {
+          let [t, n] = e.at();
+          return `<u class="${e === i ? "next" : ""}" style="${pin(t, n)}"></u>`;
+        })
+        .join("") +
+      BIKES.filter((b, k) => k % 3 === 0 && b !== S.bike).map((b) => `<i style="${pin(b.x, b.z)}"></i>`).join("") +
+      (i && (i.shop || i.door || !SPOTS.includes(i) || /^(bike|ferry2?|doudou)$/.test(i.id)) ? `<u class="next" style="${pin(...i.at())}"></u>` : "") +
+      `<s style="${pin(...(S.home ? HOME[S.home].door : [S.x, S.z]))};--r:${Math.round(((PI - S.r) * 180) / PI)}deg"></s>`),
+      (el("#pins").onclick = (e) => {
+        let t = e.target.closest("button");
+        if (!t) return;
+        let n = PLACES[+t.dataset.i];
+        getOff(1);
+        // the other side of the river is a boat ride away
+        if (n[2] > 100 !== S.z > 90 && !(n[2] < 100 && S.z < 90)) return n[2] > 100 ? (pop("Across the river", "<small>Take the ferry from the pier</small>"), goTo(SPOTS.find((s) => s.id === "ticket"))) : ferry(-1);
+        typeof n[3] == "string" ? goTo(SPOTS.find((s) => s.id === n[3])) : land(n[3], n[4], n[5]);
+      }),
+      (el("#map").hidden = !1),
+      mode("map"));
+    // the map is bigger than the screen: start where you are
+    let [a, b] = S.home ? HOME[S.home].door : [S.x, S.z],
+      s = el("#scroll"),
+      w = el("#sheet");
+    s.scrollLeft = ((a - MAP.x0) / (MAP.x1 - MAP.x0)) * w.offsetWidth - s.clientWidth / 2;
+    s.scrollTop = ((b - MAP.z0) / (MAP.z1 - MAP.z0)) * w.offsetHeight - s.clientHeight / 2;
+  },
+  drawMap = () => {
+    let e = MAP.x1 - MAP.x0,
+      t = MAP.z1 - MAP.z0,
+      n = new THREE.OrthographicCamera(-e / 2, e / 2, t / 2, -t / 2, 1, 90),
+      s = el("#map canvas"),
+      a = (MAP.x0 + MAP.x1) / 2,
+      r = (MAP.z0 + MAP.z1) / 2,
+      o = SUN.shadow.camera,
+      l = [o.left, o.right, o.top, o.bottom, o.far];
+    (n.position.set(a, 60, r), n.up.set(0, 0, -1), n.lookAt(a, 0, r));
+    let h = [...Object.values(FOLK), ...walkers.map((c) => c.blob), CLOUDS, zd, arrow, HANDS, ...rings.flatMap((c) => c.m)].map((c) => [c, c.visible]);
+    (h.forEach((c) => {
+      c[0].visible = !1;
+    }),
+      Object.assign(o, { left: -110, right: 110, top: 110, bottom: -110, near: 0.5, far: 220 }),
+      o.updateProjectionMatrix(),
+      SUN.position.set(a + 41, 90, r + 48),
+      SUN.target.position.set(a, 0, r),
+      SUN.target.updateMatrixWorld(),
+      CUT.value.set(0, 0, 0, 1),
+      CUTTREE.value.set(0, 0, 0, 1),
+      (gl.shadowMap.needsUpdate = !0),
+      gl.setPixelRatio(1),
+      gl.setSize(e * 10, t * 10, !1),
+      gl.setRenderTarget(null),
+      gl.clear(),
+      gl.render(scene, n),
+      (s.width = (e * 10) / 2),
+      (s.height = (t * 10) / 2),
+      s.getContext("2d").drawImage(canvas, 0, 0, s.width, s.height),
+      h.forEach(([c, u]) => {
+        c.visible = u;
+      }),
+      ([o.left, o.right, o.top, o.bottom, o.far] = l),
+      o.updateProjectionMatrix(),
+      (S.sh = ""));
+  };

@@ -1,0 +1,8 @@
+{
+  "name": "lin-street-game",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": { "three": "0.188.0" },
+  "devDependencies": { "esbuild": "^0.25.0", "prettier": "^3.0.0" }
+}

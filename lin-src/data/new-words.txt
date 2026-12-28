@@ -1,0 +1,203 @@
+# word | meaning : pieces that are not in the big dictionary, so that a tap on them explains them
+没|not
+听懂|understand (by ear)
+一遍|once more
+真的|really
+下次|next time
+那就好|that's good, then
+今天天气|today's weather
+三点|three o'clock
+好大|so big
+卖东西|to sell things
+买不到|can't buy
+包子铺|bun shop
+水果店|fruit shop
+衣服店|clothes shop
+咖啡店|coffee shop
+面包房|bakery
+花店|flower shop
+文具书店|book and paper shop
+豫园|Yu Garden
+东方明珠|Oriental Pearl Tower
+小巷|alley
+南边|south
+东边|east
+西边|west
+北边|north
+往西|to the west
+河边|by the river
+码头|pier
+坐船|to go by boat
+坐船去|go by boat
+开锁|to unlock
+注意安全|be careful, stay safe
+还车|to give the bike back
+浦东|Pudong (east of the river)
+我姓|my family name is
+姓李|to be called Li (family name)
+姓张|to be called Zhang (family name)
+王|Wang (a family name)
+陈|Chen (a family name)
+孙|Sun (a family name)
+刘|Liu (a family name)
+周|Zhou (a family name)
+马|Ma (a family name); horse
+王叔叔|Uncle Wang
+陈奶奶|Grandma Chen
+李奶奶|Granny Li
+刘阿姨|Auntie Liu
+看人|to watch people
+下棋|to play chess
+这条|this (street)
+六十年|sixty years
+小雨|Xiaoyu (a name: light rain)
+遛狗|to walk the dog
+三岁|three years old
+有没有|do you have (or not)?
+大卫|David
+上海|Shanghai
+太大|too big
+很漂亮|very beautiful
+漂亮|beautiful
+小凯|Kai
+太贵|too expensive
+买菜|to buy food
+青青|Qingqing (a name)
+一张|one (flat thing)
+一家|one (shop)
+画画|to paint
+开船|to steer a boat
+师父|Master (a monk or teacher)
+看看|to have a look
+很大|very big
+佛|Buddha
+老陈|Old Chen
+老周|Old Zhou
+一万步|ten thousand steps
+小虫子|little bug
+看过|have seen
+美美|Meimei (a name)
+四百多年|more than 400 years
+念经|to read holy texts
+钟声|the sound of a bell
+三百年|three hundred years
+许愿|to make a wish
+先|first
+小方|Xiaofang (a name)
+安娜|Anna
+太美|so beautiful
+小明|Xiaoming (a name)
+上船|to get on the boat
+船只|boats
+有票|to have a ticket
+看到|to see
+小美|Xiaomei (a name)
+小丽|Xiaoli (a name)
+小文|Xiaowen (a name)
+小花|Xiaohua (a name: little flower)
+小苏|Xiaosu (a name)
+小云|Xiaoyun (a name)
+阿杰|Ajie (a name)
+大龙|Dalong (a name: big dragon)
+一天|one day
+五杯|five cups
+刚出炉|straight from the oven
+一本书|one book
+一千个|one thousand
+热茶|hot tea
+五百|five hundred
+新来|new here
+好喝|good to drink
+走不动|can't walk any further
+六十块|60 yuan
+送到|to take to
+她家|her home
+还有|and also
+愿|wish
+多大|how old
+八十岁|eighty years old
+不对|not right
+带给|to bring to
+放在|to put on
+平安符|lucky charm
+三支|three (sticks)
+一支|one (stick)
+说出|to say out loud
+愿望|wish
+想要|to want
+听到|to hear
+签|fortune stick
+上上签|the luckiest stick
+实现|to come true
+一会儿|a little while
+买好|to have bought
+拿到|to take to
+不敢|to not dare
+水上|on the water
+茶楼|teahouse
+老朋友|old friend
+四十年|forty years
+一封信|a letter
+哪一天|which day
+太高兴|so happy
+还记得|still remembers
+记住|to remember
+不见了|gone, lost
+小小的|small, tiny
+问问|to ask
+一只|one (animal)
+想买|want to buy
+吃饭|to have a meal
+六点|six o'clock
+五点|five o'clock
+几点|what time
+我家|my home
+请吃|please eat
+嗨|hi
+太少|too little
+太多|too many
+做好|made, ready
+刚|just now
+来到|to come to
+往|towards
+一直|straight on, always
+像|to look like
+鱼|fish
+怎么样|how was it?
+买好了吗|have you bought it?
+安福路|Anfu Road
+坐好|to sit properly
+每天|every day
+有钱|to have money
+带好|to keep it with you
+刷码|to scan a code
+考得|to do (in an exam)
+孩子们|the children
+最多|at most
+这条船|this boat
+码|a code
+扫码|to scan the code
+很想|to miss very much
+许|to make (a wish)
+这条路|this street
+小李|Xiaoli (a name)
+很快|very fast
+学中文|to learn Chinese
+英文|English
+好运|good luck
+便宜一点|a bit cheaper
+随便看看|to just look around
+试一下|to try
+拍照|to take a photo
+不吃肉|don't eat meat
+说慢一点|speak a bit slower
+听不懂|can't understand
+学|to learn
+考试顺利|good luck in the exam
+渴|thirsty
+为什么|why
+迷路|lost
+不好|not good
+我会|I can
+生日快乐|happy birthday
+祝你好运|good luck

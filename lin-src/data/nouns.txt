@@ -1,0 +1,109 @@
+# key | Chinese | English names | measure word | shop that sells it (or nothing)
+coat|大衣|coat;overcoat|件|
+jacket|外套|jacket|件|
+sweater|毛衣|sweater;jumper;pullover|件|
+shirt|衬衫|shirt|件|
+dress|裙子|dress;skirt|条|
+shoes|鞋子|shoes;shoe;sneakers|双|
+socks|袜子|socks|双|
+hat|帽子|hat;cap|顶|
+scarf|围巾|scarf|条|
+gloves|手套|gloves|双|
+tee|T恤|t shirt;tshirt;tee|件|cloth
+pants|裤子|trousers;pants;jeans|条|cloth
+clothes|衣服|clothes;clothing|件|cloth
+bag|包|bag;backpack|个|
+umbrella|雨伞|umbrella|把|
+glasses|眼镜|glasses;sunglasses|副|
+watch|手表|watch|块|
+phone|手机|phone;mobile phone;cell phone|个|
+charger|充电器|charger;phone charger|个|
+computer|电脑|computer;laptop|台|
+notebook|本子|notebook;exercise book|个|paper
+pen|笔|pen;pencil|支|paper
+book|书|book|本|paper
+map|地图|map|张|paper
+paper|纸|paper|张|
+newspaper|报纸|newspaper|份|
+postcard|明信片|postcard|张|gift
+minitower|小塔|little tower;model tower;tower model|个|gift
+fan|扇子|fan|把|gift
+gift|礼物|gift;present;souvenir|个|gift
+toy|玩具|toy|个|
+camera|照相机|camera|台|
+milktea|奶茶|milk tea|杯|tea
+bubbletea|珍珠奶茶|bubble tea;boba;pearl milk tea|杯|tea
+fruittea|果茶|fruit tea|杯|tea
+matcha|抹茶|matcha|杯|tea
+coffee|咖啡|coffee;latte|杯|cafe
+hottea|茶|tea;hot tea|杯|xlb
+water|水|water;bottle of water|瓶|super
+milk|牛奶|milk;carton of milk|盒|super
+cola|可乐|cola;coke;coca cola|瓶|
+juice|果汁|juice;orange juice;apple juice|杯|
+beer|啤酒|beer|瓶|
+wine|红酒|wine|瓶|
+soymilk|豆浆|soy milk;soya milk|杯|bun
+meatbun|肉包子|meat bun;pork bun|个|bun
+veggiebun|菜包子|veggie bun;vegetable bun|个|bun
+bun|包子|bun;steamed bun|个|bun
+teaegg|茶叶蛋|tea egg|个|bun
+apple|苹果|apple|个|fruit
+banana|香蕉|banana|根|fruit
+orange|橘子|orange;tangerine|个|fruit
+melon|西瓜|watermelon;melon|个|fruit
+fruit|水果|fruit|个|fruit
+strawberry|草莓|strawberry|个|
+grape|葡萄|grape;grapes|个|
+pear|梨|pear|个|
+peach|桃子|peach|个|
+mango|芒果|mango|个|
+lemon|柠檬|lemon|个|
+tanghulu|糖葫芦|tanghulu;candied fruit;candied hawthorn|串|tang
+egg|鸡蛋|egg|盒|super
+instant|方便面|instant noodles;instant noodle|包|super
+chips|薯片|chips;crisps;potato chips|包|super
+bread|面包|bread;bread roll|个|cafe
+cake|小蛋糕|cake;small cake;little cake|个|cafe
+bigcake|大蛋糕|big cake;birthday cake|个|bake
+croissant|牛角包|croissant|个|bake
+tart|蛋挞|egg tart|个|bake
+pine|菠萝包|pineapple bun|个|bake
+donut|甜甜圈|donut;doughnut|个|
+pastry|点心|pastry;pastries;snack;snacks|个|bake
+rose|玫瑰|rose|束|flower
+sunflower|向日葵|sunflower|束|flower
+tulip|郁金香|tulip|束|flower
+flower|花|flower;bouquet;bunch of flowers|束|flower
+xlb|小笼包|soup dumpling;xiaolongbao|份|xlb
+tangyuan|汤圆|tangyuan;sweet rice balls;rice balls|碗|xlb
+dumplings|饺子|dumpling;jiaozi|份|
+noodles|面条|noodles;noodle soup|碗|
+rice|米饭|rice|碗|
+friedrice|炒饭|fried rice|份|
+soup|汤|soup|碗|
+fish|鱼|fish|条|
+meat|肉|meat;pork;beef|份|
+chicken|鸡肉|chicken|份|
+vegetable|菜|vegetable;vegetables|份|
+tofu|豆腐|tofu|份|
+hamburger|汉堡|hamburger;burger|个|
+pizza|披萨|pizza|个|
+fries|薯条|fries;french fries|份|
+icecream|冰淇淋|ice cream|个|
+chocolate|巧克力|chocolate|块|
+candy|糖|candy;sweets;sugar|个|
+yogurt|酸奶|yogurt;yoghurt|杯|
+medicine|药|medicine|份|
+ticket|票|ticket|张|
+bike|自行车|bike;bicycle|辆|
+car|车|car|辆|
+taxi|出租车|taxi;cab|辆|
+dog|狗|dog;puppy|只|
+cat|猫|cat;kitten|只|
+toilet|洗手间|toilet;bathroom;restroom;washroom|个|
+chair|椅子|chair|把|
+table|桌子|table;desk|张|
+bed|床|bed|张|
+key|钥匙|key|把|
+photo|照片|photo;picture|张|

@@ -1,0 +1,339 @@
+# id | Chinese | English.   @Name = who says the lines below.   @* = everybody can say these (one clip per kind of voice)
+@*
+G_hi|你好！|Hello!
+G_hi2|你好！又见面了！|Hello! We meet again!
+G_huh|不好意思，我没听懂。|Sorry, I didn't understand.
+G_huh2|你可以再说一遍吗？|Can you say that again?
+G_nice|太好了！|Great!
+G_really|真的吗？|Really?
+G_metoo|我也喜欢！|I like that too!
+G_ok|好的！|Okay!
+G_thanks|谢谢！|Thank you!
+G_welcome|不客气！|You're welcome!
+G_bye|再见！|Goodbye!
+G_bye2|慢走，下次见！|Take care, see you next time!
+G_fine|我很好，谢谢！你呢？|I'm fine, thank you! And you?
+G_good|那就好！|Good to hear!
+G_noprob|没关系。|That's all right.
+G_cn|你的中文很好！|Your Chinese is very good!
+G_meet|认识你很高兴！|Nice to meet you!
+G_haha|哈哈，谢谢你！|Haha, thank you!
+G_fun|很有意思！|How interesting!
+G_dunno|不好意思，我不知道。|Sorry, I don't know.
+G_rest|那你休息一下吧！|Then have a little rest!
+G_eat|那你去吃点东西吧！|Then go and eat something!
+G_water|那你多喝热水！|Then drink plenty of hot water!
+G_cold|对，今天很冷！|Yes, it's cold today!
+G_weather|今天天气很好！|The weather is nice today!
+G_here|我住在这里。|I live here.
+G_age|哈哈，我不告诉你！|Haha, I won't tell you!
+G_time|现在三点。|It's three o'clock.
+G_flower|你的花真好看！是给谁的？|Your flowers are lovely! Who are they for?
+G_cake|好大的蛋糕！今天是谁的生日？|What a big cake! Whose birthday is it?
+G_food|好香！你买了什么？|That smells good! What did you buy?
+G_drink|你也喜欢喝奶茶吗？|Do you like milk tea too?
+G_tee|你的新衣服很好看！|Your new clothes look great!
+G_pup|你的小狗真可爱！|Your puppy is so cute!
+G_carry|你拿的是什么？|What's that you're carrying?
+G_nosell|我不卖东西。|I don't sell things.
+G_nowhere|这里可能买不到。|You probably can't buy that around here.
+G_go_tea|你可以去奶茶店买。|You can buy it at the tea shop.
+G_go_bun|你可以去包子铺买。|You can buy it at the bun shop.
+G_go_fruit|你可以去水果店买。|You can buy it at the fruit stall.
+G_go_tang|糖葫芦在故宫前面。|The tanghulu man is in front of the palace.
+G_go_super|你可以去超市买。|You can buy it at the supermarket.
+G_go_cloth|你可以去衣服店买。|You can buy it at the clothes shop.
+G_go_cafe|你可以去咖啡店买。|You can buy it at the cafe.
+G_go_bake|你可以去面包房买。|You can buy it at the bakery.
+G_go_flower|你可以去花店买。|You can buy it at the flower shop.
+G_go_paper|你可以去文具书店买。|You can buy it at the book and paper shop.
+G_go_xlb|你可以去豫园门口买。|You can buy it at the gate of Yu Garden.
+G_go_gift|东方明珠旁边有。|They have it next to the Pearl Tower.
+G_at_tea|奶茶店在小巷里。|The tea shop is in the alley.
+G_at_bun|包子铺在小巷的南边。|The bun shop is at the south end of the alley.
+G_at_fruit|水果店在小巷的南边。|The fruit stall is at the south end of the alley.
+G_at_cloth|衣服店在小巷的东边。|The clothes shop is east of the alley.
+G_at_super|超市在小巷的东边。|The supermarket is east of the alley.
+G_at_cafe|咖啡店在安福路上。|The cafe is on Anfu Road.
+G_at_bake|面包房在安福路的东边。|The bakery is on the east part of Anfu Road.
+G_at_flower|花店在安福路的东边。|The flower shop is on the east part of Anfu Road.
+G_at_paper|书店在安福路的东边。|The book shop is on the east part of Anfu Road.
+G_at_yu|豫园在西边，一直往西走。|Yu Garden is in the west. Keep walking west.
+G_at_bund|外滩在南边，在河边。|The Bund is in the south, by the river.
+G_at_pier|码头在外滩的东边。|The pier is on the east part of the Bund.
+G_at_pearl|东方明珠在河对面，你要坐船。|The Pearl Tower is across the river. You need the ferry.
+G_at_temple|寺庙在小巷的西边。|The temple is west of the alley.
+G_at_palace|故宫在北边。|The palace is in the north.
+G_at_wc|洗手间在那边。|The toilet is over there.
+G_at_bike|车在路边，扫码就可以骑。|The bikes are by the road. Scan one and ride.
+G_at_anfu|安福路在南边。|Anfu Road is in the south.
+G_at_park|公园在安福路的东边。|The park is on the east part of Anfu Road.
+G_myname|我叫小李。|I'm Xiaoli.
+G_walk|我在散步。|I'm taking a walk.
+G_likes|我喜欢吃面包！|I like bread!
+G_tell|这条路很漂亮。|This street is beautiful.
+G_ask|你喜欢上海吗？|Do you like Shanghai?
+G_bike|你的自行车很快！|Your bike is fast!
+G_give|这是给我的吗？谢谢你！|Is this for me? Thank you!
+@Voice
+bike_on|开锁成功！请注意安全！|Unlocked! Ride safely!
+bike_off|还车成功！谢谢！|Bike returned! Thank you!
+ferry_go|船要开了，请坐好！|The boat is leaving. Please sit down!
+ferry_end|浦东到了！|We have arrived in Pudong!
+ferry_back|外滩到了！|We have arrived at the Bund!
+@Uncle
+C_uncle_name|我姓王。大家叫我王叔叔。|My family name is Wang. Everyone calls me Uncle Wang.
+C_uncle_do|我在喝茶，看人。每天都这样。|I'm drinking tea and watching people. Every day.
+C_uncle_like|我喜欢喝茶，也喜欢下棋。|I like drinking tea, and I like playing chess.
+C_uncle_tell|我在这条小巷里住了六十年。|I've lived in this alley for sixty years.
+C_uncle_ask|你喜欢喝茶吗？|Do you like drinking tea?
+@Xiaoyu
+C_girl_name|我叫小雨。它叫豆豆！|I'm Xiaoyu. This is Doudou!
+C_girl_do|我在遛狗。豆豆每天要走一个小时。|I'm walking the dog. Doudou needs an hour every day.
+C_girl_like|我喜欢狗，也喜欢糖葫芦！|I like dogs, and I like tanghulu!
+C_girl_tell|豆豆今年三岁。它什么都吃！|Doudou is three years old. He eats everything!
+C_girl_ask|你有没有狗？|Do you have a dog?
+@Traveller
+C_lost_name|我叫大卫。你呢？|I'm David. And you?
+C_lost_do|我在旅游。上海太大了！|I'm travelling. Shanghai is so big!
+C_lost_like|我喜欢中国菜，特别是包子！|I like Chinese food, especially buns!
+C_lost_tell|昨天我坐船去了浦东，很漂亮。|Yesterday I took the ferry to Pudong. It's beautiful.
+C_lost_ask|你是哪里人？|Where are you from?
+@Kai
+C_kai_name|我叫小凯。|I'm Kai.
+C_kai_do|我在看衣服。都太贵了。|I'm looking at clothes. They're all too expensive.
+C_kai_like|我喜欢音乐，还喜欢一个女孩……|I like music, and I like a girl...
+C_kai_tell|我女朋友很喜欢豫园。那里有鱼！|My girlfriend loves Yu Garden. There are fish!
+C_kai_ask|你喜欢什么颜色？|What colour do you like?
+@Grandma
+C_nana_name|叫我陈奶奶吧。|Call me Grandma Chen.
+C_nana_do|我要去买菜。今天做鱼！|I'm going to buy food. Fish today!
+C_nana_like|我喜欢做饭给孩子吃。|I like cooking for the children.
+C_nana_tell|我孙子在上学。他很聪明！|My grandson is at school. He's very clever!
+C_nana_ask|你会做饭吗？|Can you cook?
+@Qingqing
+C_qing_name|我叫青青。|I'm Qingqing.
+C_qing_do|我在卖画。每一张都是我画的。|I'm selling paintings. I painted every one.
+C_qing_like|我喜欢安福路。这里的树很漂亮。|I like Anfu Road. The trees here are beautiful.
+C_qing_tell|东边有一家新的面包房，蛋挞很好吃！|There's a new bakery in the east. The egg tarts are great!
+C_qing_ask|你喜欢画画吗？|Do you like painting?
+@Grandpa Zhou
+C_zhou_name|我姓周。|My family name is Zhou.
+C_zhou_do|我在看船。以前我也开船。|I'm watching the boats. I used to steer one.
+C_zhou_like|我喜欢河，喜欢风。|I like the river and the wind.
+C_zhou_tell|三十年前，河对面什么都没有！|Thirty years ago there was nothing across the river!
+C_zhou_ask|你坐过船吗？|Have you been on a boat?
+@Master
+C_monk_name|叫我师父就可以了。|Just call me Master.
+C_monk_do|我在走路，也在想事情。|I'm walking, and I'm thinking.
+C_monk_like|我喜欢安静。|I like quiet.
+C_monk_tell|你可以进去看看。里面有一个很大的佛。|You can go inside. There's a very big Buddha.
+C_monk_ask|你今天开心吗？|Are you happy today?
+@Mr Chen
+C_chen_name|我姓陈。朋友叫我老陈。|My family name is Chen. Friends call me Old Chen.
+C_chen_do|我在散步。每天走一万步！|I'm taking a walk. Ten thousand steps a day!
+C_chen_like|我喜欢看外滩。晚上最漂亮。|I like looking at the Bund. It's prettiest at night.
+C_chen_tell|从上面看，车像小虫子一样。|From up there, the cars look like little bugs.
+C_chen_ask|你上去看过吗？|Have you been up there?
+@Meimei
+C_mei_name|我叫美美。|I'm Meimei.
+C_mei_do|我在看鱼。它们好漂亮！|I'm watching the fish. They're so pretty!
+C_mei_like|我喜欢花，还喜欢小笼包。|I like flowers, and I like soup dumplings.
+C_mei_tell|这个花园有四百多年了！|This garden is more than four hundred years old!
+C_mei_ask|你喜欢这里吗？|Do you like it here?
+@Old Master
+C_abbot_name|我是这里的老师父。|I'm the old master here.
+C_abbot_do|我在念经。|I'm reading the holy texts.
+C_abbot_like|我喜欢早上的钟声。|I like the sound of the bell in the morning.
+C_abbot_tell|这个佛有三百年了。|This Buddha is three hundred years old.
+C_abbot_ask|你想许愿吗？|Would you like to make a wish?
+@Guide
+C_guide_name|我叫小方，我在这里工作。|I'm Xiaofang. I work here.
+C_guide_like|我喜欢晚上的灯。|I like the lights in the evening.
+@Tourist
+C_photo_name|我叫安娜。|I'm Anna.
+C_photo_like|我喜欢拍照。故宫太美了！|I like taking photos. The palace is so beautiful!
+@Young monk
+C_wish_name|师父叫我小明。|Master calls me Xiaoming.
+C_wish_like|我喜欢吃菜包子！|I like veggie buns!
+@Ticket lady
+C_ferry_name|我姓李。|My family name is Li.
+C_ferry_like|我喜欢水，喜欢船。|I like water, and I like boats.
+T_a|你好！你要去浦东吗？|Hello! Are you going to Pudong?
+T_b|一张票两块。扫码还是现金？|One ticket is 2 yuan. Scan or cash?
+T_c|好的！船在那边，请上船！|Okay! The boat is over there. Please go on board!
+T_d|那你要去哪里？这条船去浦东。|Then where are you going? The boat only goes to Pudong.
+T_e|没有钱？没关系，今天免费！|No money? Never mind, it's free today!
+T_f|你有票了！请上船！|You have a ticket! Please go on board!
+@Guide
+Gd_a|你好！你要上去看看吗？|Hello! Would you like to go up and look?
+Gd_b|请进！上面可以看到外滩！|Come in! You can see the Bund from up there!
+Gd_c|好的，下次再来！|Okay, come again another time!
+@Clerk
+C_tea_name|我叫小美。|I'm Xiaomei.
+C_tea_like|我最喜欢珍珠奶茶！|Bubble tea is my favourite!
+tea_only|我们只有奶茶、果茶、抹茶和咖啡。|We only have milk tea, fruit tea, matcha and coffee.
+@Baker
+C_bun_name|我姓张。|My family name is Zhang.
+C_bun_like|我喜欢吃肉包子，当然！|I like meat buns, of course!
+b_only|我们只有包子、茶叶蛋和豆浆。|We only have buns, tea eggs and soy milk.
+b_list|有肉包子、菜包子、茶叶蛋和豆浆。|We have meat buns, veggie buns, tea eggs and soy milk.
+@Fruit seller
+C_fruit_name|叫我刘阿姨吧。|Call me Auntie Liu.
+C_fruit_like|我最喜欢西瓜，又大又甜！|Watermelon is my favourite, big and sweet!
+f_only|我们只有苹果、香蕉、橘子和西瓜。|We only have apples, bananas, oranges and watermelons.
+@Tanghulu man
+C_tang_name|我姓马。|My family name is Ma.
+C_tang_like|我喜欢看孩子们笑。|I like seeing the children laugh.
+h_only|我们只有糖葫芦：山楂、草莓和葡萄。|We only have tanghulu: hawthorn, strawberry and grape.
+@Cashier
+C_super_name|我叫小丽。|I'm Xiaoli.
+C_super_like|我喜欢薯片！|I like chips!
+s_only|我们只有水、牛奶、鸡蛋、方便面和薯片。|We only have water, milk, eggs, instant noodles and chips.
+@Shop assistant
+C_cloth_name|我叫小文。|I'm Xiaowen.
+C_cloth_like|我喜欢红色的衣服。|I like red clothes.
+y_only|我们只有T恤和裤子。|We only have T-shirts and trousers.
+@Barista
+C_cafe_name|我叫阿杰。|I'm Ajie.
+C_cafe_like|我一天喝五杯咖啡！|I drink five cups of coffee a day!
+a_only|我们只有咖啡、面包和小蛋糕。|We only have coffee, bread and small cakes.
+@Pastry chef
+C_bake_name|我叫小苏。这是我的店！|I'm Xiaosu. This is my shop!
+C_bake_like|我最喜欢刚出炉的蛋挞！|I love egg tarts straight from the oven!
+bk_only|我们只有牛角包、蛋挞、菠萝包和大蛋糕。|We only have croissants, egg tarts, pineapple buns and big cakes.
+@Florist
+C_flower_name|我叫小花。真的！|I'm Xiaohua, "little flower". Really!
+C_flower_like|我喜欢向日葵。看到它就开心！|I like sunflowers. They make me happy!
+fl_only|我们只有玫瑰、向日葵和郁金香。|We only have roses, sunflowers and tulips.
+@Bookseller
+C_paper_name|我姓书。哈哈，不是，我姓孙！|My name is Mr Book. Haha, no, it's Sun!
+C_paper_like|我一天看一本书。|I read a book a day.
+pa_only|我们只有书、本子、笔和地图。|We only have books, notebooks, pens and maps.
+@Dumpling chef
+C_xlb_name|我叫大龙！|I'm Dalong, "big dragon"!
+C_xlb_like|我喜欢做小笼包，每天做一千个！|I like making soup dumplings, a thousand a day!
+xl_only|我们只有小笼包、汤圆和热茶。|We only have soup dumplings, sweet rice balls and hot tea.
+@Gift seller
+C_gift_name|我叫小云。|I'm Xiaoyun.
+C_gift_like|我喜欢明信片。我有五百张！|I like postcards. I have five hundred!
+gi_only|我们只有明信片、小塔和扇子。|We only have postcards, little towers and fans.
+@Uncle
+M1_a|你好！你是新来的吧？你叫什么名字？|Hello! You're new here, right? What's your name?
+M1_b|欢迎你！我姓王。你吃早饭了吗？|Welcome! I'm Mr Wang. Have you had breakfast?
+M1_c|请你去包子铺，买两个肉包子。一个给我，一个给你！|Please go to the bun shop and buy two meat buns. One for me, one for you!
+M1_r|两个肉包子，谢谢！|Two meat buns, thank you!
+M1_d|你回来了！包子买好了吗？|You're back! Did you get the buns?
+M1_e|真好吃！你看，那边的女孩叫小雨。你去跟她说你好吧！|Delicious! Look, the girl over there is Xiaoyu. Go and say hello to her!
+M1_k|你有奶茶了！好喝吗？|You've got a drink! Is it good?
+M1_l|哈哈！现在你是我们的邻居了。这是给你的！|Haha! Now you're our neighbour. This is for you!
+@Xiaoyu
+M1_f|你好！我是小雨。你是谁？|Hello! I'm Xiaoyu. Who are you?
+M1_g|认识你很高兴！豆豆一直看你的包子。可以给它吃吗？|Nice to meet you! Doudou keeps looking at your bun. Can he have it?
+M1_h|哈哈，豆豆现在很喜欢你！|Haha, now Doudou likes you a lot!
+M1_i|没关系，你吃吧！|That's fine, you eat it!
+M1_j|大家都喜欢小巷里的奶茶店。你也去买一杯吧！|Everyone likes the tea shop in the alley. Go and get a drink too!
+@Uncle
+M2_a|小林，你知道吗？今天是李奶奶的生日！|Xiao Lin, did you know? It's Granny Li's birthday today!
+M2_b|我的腿很疼，走不动。你能帮我买一个大蛋糕吗？|My leg hurts, I can't walk far. Can you buy a big cake for me?
+M2_c|面包房在安福路的东边。她也喜欢红色的玫瑰。|The bakery is on the east part of Anfu Road. She likes red roses, too.
+M2_d|给你六十块。请你送到她家去！|Here are 60 yuan. Please take them to her home!
+@Granny Li
+C_li_name|叫我李奶奶吧。|Call me Granny Li.
+C_li_do|我在喝茶。|I'm drinking tea.
+C_li_like|我喜欢喝茶，喜欢朋友来玩。|I like tea, and I like it when friends visit.
+M2_e|小林！你怎么来了？|Xiao Lin! What brings you here?
+M2_f|哇，蛋糕！还有玫瑰！谢谢你，小林！|Wow, a cake! And roses! Thank you, Xiao Lin!
+M2_g|等一下，我先许一个愿……|Wait, I'll make a wish first...
+M2_h|好了！你猜，我今年多大了？|Done! Guess how old I am?
+M2_i|哈哈，对！我八十岁了！|Haha, right! I'm eighty!
+M2_j|哈哈，不对！我八十岁了！|Haha, no! I'm eighty!
+M2_k|这些饺子是我做的。请你带给王叔叔。|I made these dumplings. Please take them to Uncle Wang.
+@Uncle
+M2_l|好香！这是什么？|That smells good! What is it?
+M2_m|李奶奶做的饺子！明天我去看她。谢谢你！|Granny Li's dumplings! I'll visit her tomorrow. Thank you!
+@Grandma
+M3_a|小林，我的孙子明天考试。我好担心！|Xiao Lin, my grandson has an exam tomorrow. I'm so worried!
+M3_b|你能去寺庙帮他许愿吗？|Can you go to the temple and make a wish for him?
+M3_c|先买三个苹果，要放在佛的前面。给你二十块。|First buy three apples to put in front of the Buddha. Here are 20 yuan.
+M3_l|你回来了！这是什么？|You're back! What's this?
+M3_m|平安符！太好了，我不担心了！|A lucky charm! Wonderful, I'm not worried any more!
+M3_n|他一定会考得很好。这是给你的！|He'll do very well. This is for you!
+@Old Master
+M3_d|你好！你想许愿吗？|Hello! Would you like to make a wish?
+M3_e|请把苹果放在桌子上。|Please put the apples on the table.
+M3_f|这是三支香。你为谁许愿？|Here are three sticks of incense. Who is your wish for?
+M3_g|好。请跟我一起数：一、二、三。|Good. Please count with me: one, two, three.
+M3_h|现在，说出你的愿望。|Now say your wish.
+M3_h2|你想要什么？健康？快乐？还是考试顺利？|What do you wish for? Health? Joy? A good exam?
+M3_i|佛听到了。请拿一支签。|The Buddha heard you. Please take a fortune stick.
+M3_j|上上签！最好的！你的愿望会实现。|The luckiest stick of all! Your wish will come true.
+M3_k|这个平安符给你。要带好！|This lucky charm is for you. Keep it safe!
+M3_bye|没关系。你可以坐一会儿。|That's fine. You can sit for a while.
+@Kai
+M4_a|小林！今天我要去豫园约会，我好紧张！|Xiao Lin! I have a date at Yu Garden today. I'm so nervous!
+M4_b|她喜欢黄色的花。你能帮我买向日葵吗？|She likes yellow flowers. Can you buy sunflowers for me?
+M4_c|给你十五块。买好了，请拿到豫园来！|Here are 15 yuan. When you have them, please bring them to Yu Garden!
+M4_d|你来了！花买好了吗？|You're here! Did you get the flowers?
+M4_e|真好看！可是我不敢说话。你先去问她喜欢吃什么，好吗？|Beautiful! But I'm too shy. Can you ask her first what she likes to eat?
+M4_e2|她叫美美，在水上的茶楼里。|She's called Meimei. She's in the teahouse on the water.
+M4_i|怎么样？她喜欢吃什么？|So? What does she like to eat?
+M4_i2|嗯？她到底喜欢吃什么？|Hm? What does she like to eat?
+M4_j|小笼包！你也买好了？你太聪明了！我现在就去找她！|Soup dumplings! And you got some already? You're so clever! I'm going to her now!
+@Meimei
+M4_f|你好！你是小凯的朋友吗？|Hello! Are you a friend of Kai's?
+M4_f2|你想问我什么？|What do you want to ask me?
+M4_g|我最喜欢吃小笼包！门口的小笼包很有名。|I like soup dumplings best! The ones at the gate are famous.
+M4_l|小凯送我花，还有小笼包！是你帮他的吧？|Kai gave me flowers and soup dumplings! You helped him, didn't you?
+M4_m|谢谢你！今天我们很开心！|Thank you! We're very happy today!
+@Grandpa Zhou
+M5_a|小林，你看，河对面是浦东。我的老朋友住在那里。|Look, Xiao Lin, across the river is Pudong. My old friend lives there.
+M5_b|我们四十年没见面了。你能帮我送一封信吗？|We haven't met for forty years. Can you take a letter to him?
+M5_c|他叫老陈，在东方明珠下面。你要坐船过去。|He's called Old Chen. He's below the Pearl Tower. You need to take the ferry.
+M5_k|你回来了！老陈说什么？|You're back! What did Old Chen say?
+M5_k2|他说什么？他哪一天来？|What did he say? Which day is he coming?
+M5_l|他想我！星期天他要来！|He misses me! He's coming on Sunday!
+M5_m|谢谢你，小林！今天我太高兴了！|Thank you, Xiao Lin! I'm so happy today!
+@Mr Chen
+M5_d|你好，年轻人。你找谁？|Hello, young one. Who are you looking for?
+M5_d2|我姓陈。你找我吗？|My name is Chen. Are you looking for me?
+M5_e|一封信？给我的？是谁写的？|A letter? For me? Who wrote it?
+M5_f|是老周！他还记得我！|It's Old Zhou! He still remembers me!
+M5_g|请告诉他：我很想他。星期天我去外滩看他。|Please tell him: I miss him. I'll come to the Bund on Sunday to see him.
+M5_h|你记住了吗？我哪一天去？|Will you remember? Which day am I coming?
+M5_i|对！谢谢你！你也上去看看吧，上面很漂亮！|Right! Thank you! Go up the tower too, it's beautiful up there!
+M5_j|不对，是星期天。哪一天？|No, it's Sunday. Which day?
+@Xiaoyu
+M6_a|小林！豆豆不见了！你看到它了吗？|Xiao Lin! Doudou is gone! Have you seen him?
+M6_b|它是黄色的，小小的。你能帮我找它吗？|He's yellow and small. Can you help me find him?
+M6_c|水果店的刘阿姨什么都知道。你去问问她吧！|Auntie Liu at the fruit stall knows everything. Go and ask her!
+M6_i|豆豆！你回来了！|Doudou! You're back!
+M6_j|谢谢你，小林！你是我最好的朋友！|Thank you, Xiao Lin! You're my best friend!
+M6_k|我朋友有一只小狗，没有家。你想要它吗？|My friend has a puppy without a home. Would you like him?
+@Fruit seller
+M6_d|小林，你好！你要买水果吗？|Hello, Xiao Lin! Do you want to buy fruit?
+M6_d2|你在找什么？|What are you looking for?
+M6_e|一只黄色的小狗？我看到了！它往安福路跑了。去问问花店吧！|A little yellow dog? I saw him! He ran to Anfu Road. Go and ask at the flower shop!
+@Florist
+M6_f|欢迎光临！你想买花吗？|Welcome! Would you like to buy flowers?
+M6_f2|你在找什么？|What are you looking for?
+M6_g|小狗？它吃了我的花！然后往公园跑了。|The little dog? He ate my flowers! Then he ran to the park.
+M6_h|它很害怕。你买一个面包给它吃吧！|He's scared. Buy some bread for him!
+@Granny Li
+M7_a|小林！今天晚上我想请大家吃饭！|Xiao Lin! Tonight I want to invite everyone for dinner!
+M7_b|我要一盒鸡蛋和三个苹果。你能帮我买吗？|I need a box of eggs and three apples. Can you buy them for me?
+M7_c|也请你告诉王叔叔和青青：六点在我家吃饭！|Please also tell Uncle Wang and Qingqing: dinner is at six at my home!
+M7_j|大家都来了！请坐，请吃！|Everyone is here! Please sit down and eat!
+M7_l|小林，你喜欢住在这里吗？|Xiao Lin, do you like living here?
+M7_m|这里就是你的家。来，干杯！|This is your home now. Come on, cheers!
+@Uncle
+M7_d|小林！有什么事吗？|Xiao Lin! What is it?
+M7_e|吃饭？太好了！几点？|Dinner? Great! What time?
+M7_e2|几点？五点？六点？|What time? Five? Six?
+M7_f|好，六点！我一定来！|Okay, six o'clock! I'll be there!
+M7_k|李奶奶做的菜最好吃！|Granny Li's food is the best!
+@Qingqing
+M7_g|嗨，小林！有事吗？|Hi, Xiao Lin! What's up?
+M7_h|李奶奶请我吃饭？太好了！几点？|Granny Li is inviting me for dinner? Great! What time?
+M7_h2|是几点呢？|What time was it?
+M7_i|六点见！我带一瓶果汁！|See you at six! I'll bring some juice!

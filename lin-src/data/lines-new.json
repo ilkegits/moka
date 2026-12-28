@@ -1,0 +1,23525 @@
+{
+"G_hi": {
+"who": "*",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+]
+],
+"en": "Hello!"
+},
+"G_hi2": {
+"who": "*",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+],
+[
+"又",
+"yòu",
+0
+],
+[
+"见面",
+"jiànmiàn",
+0
+],
+[
+"了！",
+"le",
+0
+]
+],
+"en": "Hello! We meet again!"
+},
+"G_huh": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"没",
+"méi",
+0
+],
+[
+"听懂。",
+"tīngdǒng",
+0
+]
+],
+"en": "Sorry, I didn't understand."
+},
+"G_huh2": {
+"who": "*",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"可以",
+"kěyǐ",
+0
+],
+[
+"再说",
+"zàishuō",
+0
+],
+[
+"一遍",
+"yíbiàn",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Can you say that again?"
+},
+"G_nice": {
+"who": "*",
+"zh": [
+[
+"太好了！",
+"tàihǎole",
+0
+]
+],
+"en": "Great!"
+},
+"G_really": {
+"who": "*",
+"zh": [
+[
+"真的",
+"zhēnde",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Really?"
+},
+"G_metoo": {
+"who": "*",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"也",
+"yě",
+0
+],
+[
+"喜欢！",
+"xǐhuan",
+0
+]
+],
+"en": "I like that too!"
+},
+"G_ok": {
+"who": "*",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的！",
+"de",
+0
+]
+],
+"en": "Okay!"
+},
+"G_thanks": {
+"who": "*",
+"zh": [
+[
+"谢谢！",
+"xièxie",
+0
+]
+],
+"en": "Thank you!"
+},
+"G_welcome": {
+"who": "*",
+"zh": [
+[
+"不",
+"bú",
+0
+],
+[
+"客气！",
+"kèqi",
+0
+]
+],
+"en": "You're welcome!"
+},
+"G_bye": {
+"who": "*",
+"zh": [
+[
+"再见！",
+"zàijiàn",
+0
+]
+],
+"en": "Goodbye!"
+},
+"G_bye2": {
+"who": "*",
+"zh": [
+[
+"慢走，",
+"mànzǒu",
+0
+],
+[
+"下次",
+"xiàcì",
+0
+],
+[
+"见！",
+"jiàn",
+0
+]
+],
+"en": "Take care, see you next time!"
+},
+"G_fine": {
+"who": "*",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"很",
+"hěn",
+0
+],
+[
+"好，",
+"hǎo",
+0
+],
+[
+"谢谢！",
+"xièxie",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"呢？",
+"ne",
+0
+]
+],
+"en": "I'm fine, thank you! And you?"
+},
+"G_good": {
+"who": "*",
+"zh": [
+[
+"那就好！",
+"nàjiùhǎo",
+0
+]
+],
+"en": "Good to hear!"
+},
+"G_noprob": {
+"who": "*",
+"zh": [
+[
+"没关系。",
+"méiguānxì",
+0
+]
+],
+"en": "That's all right."
+},
+"G_cn": {
+"who": "*",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"中文",
+"zhōngwén",
+0
+],
+[
+"很",
+"hěn",
+0
+],
+[
+"好！",
+"hǎo",
+0
+]
+],
+"en": "Your Chinese is very good!"
+},
+"G_meet": {
+"who": "*",
+"zh": [
+[
+"认识",
+"rènshi",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"很",
+"hěn",
+0
+],
+[
+"高兴！",
+"gāoxìng",
+0
+]
+],
+"en": "Nice to meet you!"
+},
+"G_haha": {
+"who": "*",
+"zh": [
+[
+"哈哈，",
+"hāhā",
+0
+],
+[
+"谢谢",
+"xièxie",
+0
+],
+[
+"你！",
+"nǐ",
+0
+]
+],
+"en": "Haha, thank you!"
+},
+"G_fun": {
+"who": "*",
+"zh": [
+[
+"很",
+"hěn",
+0
+],
+[
+"有意思！",
+"yǒuyìsi",
+0
+]
+],
+"en": "How interesting!"
+},
+"G_dunno": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"不",
+"bù",
+0
+],
+[
+"知道。",
+"zhīdào",
+0
+]
+],
+"en": "Sorry, I don't know."
+},
+"G_rest": {
+"who": "*",
+"zh": [
+[
+"那",
+"nà",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"休息",
+"xiūxi",
+0
+],
+[
+"一下",
+"yíxià",
+0
+],
+[
+"吧！",
+"ba",
+0
+]
+],
+"en": "Then have a little rest!"
+},
+"G_eat": {
+"who": "*",
+"zh": [
+[
+"那",
+"nà",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"吃",
+"chī",
+0
+],
+[
+"点",
+"diǎn",
+0
+],
+[
+"东西",
+"dōngxi",
+0
+],
+[
+"吧！",
+"ba",
+0
+]
+],
+"en": "Then go and eat something!"
+},
+"G_water": {
+"who": "*",
+"zh": [
+[
+"那",
+"nà",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"多",
+"duō",
+0
+],
+[
+"喝",
+"hē",
+0
+],
+[
+"热水！",
+"rèshuǐ",
+0
+]
+],
+"en": "Then drink plenty of hot water!"
+},
+"G_cold": {
+"who": "*",
+"zh": [
+[
+"对，",
+"duì",
+0
+],
+[
+"今天",
+"jīntiān",
+0
+],
+[
+"很",
+"hěn",
+0
+],
+[
+"冷！",
+"lěng",
+0
+]
+],
+"en": "Yes, it's cold today!"
+},
+"G_weather": {
+"who": "*",
+"zh": [
+[
+"今天天气",
+"jīntiāntiānqì",
+0
+],
+[
+"很",
+"hěn",
+0
+],
+[
+"好！",
+"hǎo",
+0
+]
+],
+"en": "The weather is nice today!"
+},
+"G_here": {
+"who": "*",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"住",
+"zhù",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"这里。",
+"zhèlǐ",
+0
+]
+],
+"en": "I live here."
+},
+"G_age": {
+"who": "*",
+"zh": [
+[
+"哈哈，",
+"hāhā",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"不",
+"bú",
+0
+],
+[
+"告诉",
+"gàosu",
+0
+],
+[
+"你！",
+"nǐ",
+0
+]
+],
+"en": "Haha, I won't tell you!"
+},
+"G_time": {
+"who": "*",
+"zh": [
+[
+"现在",
+"xiànzài",
+0
+],
+[
+"三点。",
+"sāndiǎn",
+0
+]
+],
+"en": "It's three o'clock."
+},
+"G_flower": {
+"who": "*",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"花",
+"huā",
+1
+],
+[
+"真",
+"zhēn",
+0
+],
+[
+"好看！",
+"hǎokàn",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"给",
+"gěi",
+0
+],
+[
+"谁",
+"shéi",
+0
+],
+[
+"的？",
+"de",
+0
+]
+],
+"en": "Your flowers are lovely! Who are they for?"
+},
+"G_cake": {
+"who": "*",
+"zh": [
+[
+"好大",
+"hǎodà",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"蛋糕！",
+"dàngāo",
+0
+],
+[
+"今天",
+"jīntiān",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"谁",
+"shéi",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"生日？",
+"shēngrì",
+0
+]
+],
+"en": "What a big cake! Whose birthday is it?"
+},
+"G_food": {
+"who": "*",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"香！",
+"xiāng",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"买",
+"mǎi",
+0
+],
+[
+"了",
+"le",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "That smells good! What did you buy?"
+},
+"G_drink": {
+"who": "*",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"也",
+"yě",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"喝",
+"hē",
+0
+],
+[
+"奶茶",
+"nǎichá",
+1
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Do you like milk tea too?"
+},
+"G_tee": {
+"who": "*",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"新",
+"xīn",
+0
+],
+[
+"衣服",
+"yīfu",
+1
+],
+[
+"很",
+"hěn",
+0
+],
+[
+"好看！",
+"hǎokàn",
+0
+]
+],
+"en": "Your new clothes look great!"
+},
+"G_pup": {
+"who": "*",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"小狗",
+"xiǎogǒu",
+0
+],
+[
+"真",
+"zhēn",
+0
+],
+[
+"可爱！",
+"kě'ài",
+0
+]
+],
+"en": "Your puppy is so cute!"
+},
+"G_carry": {
+"who": "*",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"拿",
+"ná",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "What's that you're carrying?"
+},
+"G_nosell": {
+"who": "*",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"不",
+"bú",
+0
+],
+[
+"卖东西。",
+"màidōngxi",
+0
+]
+],
+"en": "I don't sell things."
+},
+"G_nowhere": {
+"who": "*",
+"zh": [
+[
+"这里",
+"zhèlǐ",
+0
+],
+[
+"可能",
+"kěnéng",
+0
+],
+[
+"买不到。",
+"mǎibúdào",
+0
+]
+],
+"en": "You probably can't buy that around here."
+},
+"G_go_tea": {
+"who": "*",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"可以",
+"kěyǐ",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"奶茶店",
+"nǎichádiàn",
+0
+],
+[
+"买。",
+"mǎi",
+0
+]
+],
+"en": "You can buy it at the tea shop."
+},
+"G_go_bun": {
+"who": "*",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"可以",
+"kěyǐ",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"包子铺",
+"bāozipù",
+0
+],
+[
+"买。",
+"mǎi",
+0
+]
+],
+"en": "You can buy it at the bun shop."
+},
+"G_go_fruit": {
+"who": "*",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"可以",
+"kěyǐ",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"水果店",
+"shuǐguǒdiàn",
+0
+],
+[
+"买。",
+"mǎi",
+0
+]
+],
+"en": "You can buy it at the fruit stall."
+},
+"G_go_tang": {
+"who": "*",
+"zh": [
+[
+"糖葫芦",
+"tánghúlú",
+1
+],
+[
+"在",
+"zài",
+0
+],
+[
+"故宫",
+"gùgōng",
+0
+],
+[
+"前面。",
+"qiánmiàn",
+0
+]
+],
+"en": "The tanghulu man is in front of the palace."
+},
+"G_go_super": {
+"who": "*",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"可以",
+"kěyǐ",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"超市",
+"chāoshì",
+0
+],
+[
+"买。",
+"mǎi",
+0
+]
+],
+"en": "You can buy it at the supermarket."
+},
+"G_go_cloth": {
+"who": "*",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"可以",
+"kěyǐ",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"衣服店",
+"yīfudiàn",
+0
+],
+[
+"买。",
+"mǎi",
+0
+]
+],
+"en": "You can buy it at the clothes shop."
+},
+"G_go_cafe": {
+"who": "*",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"可以",
+"kěyǐ",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"咖啡店",
+"kāfēidiàn",
+0
+],
+[
+"买。",
+"mǎi",
+0
+]
+],
+"en": "You can buy it at the cafe."
+},
+"G_go_bake": {
+"who": "*",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"可以",
+"kěyǐ",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"面包房",
+"miànbāofáng",
+0
+],
+[
+"买。",
+"mǎi",
+0
+]
+],
+"en": "You can buy it at the bakery."
+},
+"G_go_flower": {
+"who": "*",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"可以",
+"kěyǐ",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"花店",
+"huādiàn",
+0
+],
+[
+"买。",
+"mǎi",
+0
+]
+],
+"en": "You can buy it at the flower shop."
+},
+"G_go_paper": {
+"who": "*",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"可以",
+"kěyǐ",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"文具书店",
+"wénjùshūdiàn",
+0
+],
+[
+"买。",
+"mǎi",
+0
+]
+],
+"en": "You can buy it at the book and paper shop."
+},
+"G_go_xlb": {
+"who": "*",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"可以",
+"kěyǐ",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"豫园",
+"yùyuán",
+0
+],
+[
+"门口",
+"ménkǒu",
+0
+],
+[
+"买。",
+"mǎi",
+0
+]
+],
+"en": "You can buy it at the gate of Yu Garden."
+},
+"G_go_gift": {
+"who": "*",
+"zh": [
+[
+"东方明珠",
+"dōngfāngmíngzhū",
+0
+],
+[
+"旁边",
+"pángbiān",
+0
+],
+[
+"有。",
+"yǒu",
+0
+]
+],
+"en": "They have it next to the Pearl Tower."
+},
+"G_at_tea": {
+"who": "*",
+"zh": [
+[
+"奶茶店",
+"nǎichádiàn",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"小巷",
+"xiǎoxiàng",
+0
+],
+[
+"里。",
+"lǐ",
+0
+]
+],
+"en": "The tea shop is in the alley."
+},
+"G_at_bun": {
+"who": "*",
+"zh": [
+[
+"包子铺",
+"bāozipù",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"小巷",
+"xiǎoxiàng",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"南边。",
+"nánbiān",
+0
+]
+],
+"en": "The bun shop is at the south end of the alley."
+},
+"G_at_fruit": {
+"who": "*",
+"zh": [
+[
+"水果店",
+"shuǐguǒdiàn",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"小巷",
+"xiǎoxiàng",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"南边。",
+"nánbiān",
+0
+]
+],
+"en": "The fruit stall is at the south end of the alley."
+},
+"G_at_cloth": {
+"who": "*",
+"zh": [
+[
+"衣服店",
+"yīfudiàn",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"小巷",
+"xiǎoxiàng",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"东边。",
+"dōngbiān",
+0
+]
+],
+"en": "The clothes shop is east of the alley."
+},
+"G_at_super": {
+"who": "*",
+"zh": [
+[
+"超市",
+"chāoshì",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"小巷",
+"xiǎoxiàng",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"东边。",
+"dōngbiān",
+0
+]
+],
+"en": "The supermarket is east of the alley."
+},
+"G_at_cafe": {
+"who": "*",
+"zh": [
+[
+"咖啡店",
+"kāfēidiàn",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"安福路",
+"ānfúlù",
+0
+],
+[
+"上。",
+"shàng",
+0
+]
+],
+"en": "The cafe is on Anfu Road."
+},
+"G_at_bake": {
+"who": "*",
+"zh": [
+[
+"面包房",
+"miànbāofáng",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"安福路",
+"ānfúlù",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"东边。",
+"dōngbiān",
+0
+]
+],
+"en": "The bakery is on the east part of Anfu Road."
+},
+"G_at_flower": {
+"who": "*",
+"zh": [
+[
+"花店",
+"huādiàn",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"安福路",
+"ānfúlù",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"东边。",
+"dōngbiān",
+0
+]
+],
+"en": "The flower shop is on the east part of Anfu Road."
+},
+"G_at_paper": {
+"who": "*",
+"zh": [
+[
+"书店",
+"shūdiàn",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"安福路",
+"ānfúlù",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"东边。",
+"dōngbiān",
+0
+]
+],
+"en": "The book shop is on the east part of Anfu Road."
+},
+"G_at_yu": {
+"who": "*",
+"zh": [
+[
+"豫园",
+"yùyuán",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"西边，",
+"xībiān",
+0
+],
+[
+"一直",
+"yìzhí",
+0
+],
+[
+"往西",
+"wǎngxī",
+0
+],
+[
+"走。",
+"zǒu",
+0
+]
+],
+"en": "Yu Garden is in the west. Keep walking west."
+},
+"G_at_bund": {
+"who": "*",
+"zh": [
+[
+"外滩",
+"wàitān",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"南边，",
+"nánbiān",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"河边。",
+"hébiān",
+0
+]
+],
+"en": "The Bund is in the south, by the river."
+},
+"G_at_pier": {
+"who": "*",
+"zh": [
+[
+"码头",
+"mǎtóu",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"外滩",
+"wàitān",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"东边。",
+"dōngbiān",
+0
+]
+],
+"en": "The pier is on the east part of the Bund."
+},
+"G_at_pearl": {
+"who": "*",
+"zh": [
+[
+"东方明珠",
+"dōngfāngmíngzhū",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"河",
+"hé",
+0
+],
+[
+"对面，",
+"duìmiàn",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"坐船。",
+"zuòchuán",
+0
+]
+],
+"en": "The Pearl Tower is across the river. You need the ferry."
+},
+"G_at_temple": {
+"who": "*",
+"zh": [
+[
+"寺庙",
+"sìmiào",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"小巷",
+"xiǎoxiàng",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"西边。",
+"xībiān",
+0
+]
+],
+"en": "The temple is west of the alley."
+},
+"G_at_palace": {
+"who": "*",
+"zh": [
+[
+"故宫",
+"gùgōng",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"北边。",
+"běibiān",
+0
+]
+],
+"en": "The palace is in the north."
+},
+"G_at_wc": {
+"who": "*",
+"zh": [
+[
+"洗手间",
+"xǐshǒujiān",
+1
+],
+[
+"在",
+"zài",
+0
+],
+[
+"那边。",
+"nàbiān",
+0
+]
+],
+"en": "The toilet is over there."
+},
+"G_at_bike": {
+"who": "*",
+"zh": [
+[
+"车",
+"chē",
+1
+],
+[
+"在",
+"zài",
+0
+],
+[
+"路边，",
+"lùbiān",
+0
+],
+[
+"扫码",
+"sǎomǎ",
+0
+],
+[
+"就",
+"jiù",
+0
+],
+[
+"可以",
+"kěyǐ",
+0
+],
+[
+"骑。",
+"qí",
+0
+]
+],
+"en": "The bikes are by the road. Scan one and ride."
+},
+"G_at_anfu": {
+"who": "*",
+"zh": [
+[
+"安福路",
+"ānfúlù",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"南边。",
+"nánbiān",
+0
+]
+],
+"en": "Anfu Road is in the south."
+},
+"G_at_park": {
+"who": "*",
+"zh": [
+[
+"公园",
+"gōngyuán",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"安福路",
+"ānfúlù",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"东边。",
+"dōngbiān",
+0
+]
+],
+"en": "The park is on the east part of Anfu Road."
+},
+"G_myname": {
+"who": "*",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"叫",
+"jiào",
+0
+],
+[
+"小李。",
+"xiǎolǐ",
+0
+]
+],
+"en": "I'm Xiaoli."
+},
+"G_walk": {
+"who": "*",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"散步。",
+"sànbù",
+0
+]
+],
+"en": "I'm taking a walk."
+},
+"G_likes": {
+"who": "*",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"吃",
+"chī",
+0
+],
+[
+"面包！",
+"miànbāo",
+1
+]
+],
+"en": "I like bread!"
+},
+"G_tell": {
+"who": "*",
+"zh": [
+[
+"这条路",
+"zhètiáolù",
+0
+],
+[
+"很漂亮。",
+"hěnpiàoliang",
+0
+]
+],
+"en": "This street is beautiful."
+},
+"G_ask": {
+"who": "*",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"上海",
+"shànghǎi",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Do you like Shanghai?"
+},
+"G_bike": {
+"who": "*",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"自行车",
+"zìxíngchē",
+1
+],
+[
+"很快！",
+"hěnkuài",
+0
+]
+],
+"en": "Your bike is fast!"
+},
+"G_give": {
+"who": "*",
+"zh": [
+[
+"这",
+"zhè",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"给",
+"gěi",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"吗？",
+"ma",
+0
+],
+[
+"谢谢",
+"xièxie",
+0
+],
+[
+"你！",
+"nǐ",
+0
+]
+],
+"en": "Is this for me? Thank you!"
+},
+"bike_on": {
+"who": "Voice",
+"zh": [
+[
+"开锁",
+"kāisuǒ",
+0
+],
+[
+"成功！",
+"chénggōng",
+0
+],
+[
+"请",
+"qǐng",
+0
+],
+[
+"注意安全！",
+"zhùyì'ānquán",
+0
+]
+],
+"en": "Unlocked! Ride safely!"
+},
+"bike_off": {
+"who": "Voice",
+"zh": [
+[
+"还车",
+"huánchē",
+0
+],
+[
+"成功！",
+"chénggōng",
+0
+],
+[
+"谢谢！",
+"xièxie",
+0
+]
+],
+"en": "Bike returned! Thank you!"
+},
+"ferry_go": {
+"who": "Voice",
+"zh": [
+[
+"船",
+"chuán",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"开",
+"kāi",
+0
+],
+[
+"了，",
+"le",
+0
+],
+[
+"请",
+"qǐng",
+0
+],
+[
+"坐好！",
+"zuòhǎo",
+0
+]
+],
+"en": "The boat is leaving. Please sit down!"
+},
+"ferry_end": {
+"who": "Voice",
+"zh": [
+[
+"浦东",
+"pǔdōng",
+0
+],
+[
+"到",
+"dào",
+0
+],
+[
+"了！",
+"le",
+0
+]
+],
+"en": "We have arrived in Pudong!"
+},
+"ferry_back": {
+"who": "Voice",
+"zh": [
+[
+"外滩",
+"wàitān",
+0
+],
+[
+"到",
+"dào",
+0
+],
+[
+"了！",
+"le",
+0
+]
+],
+"en": "We have arrived at the Bund!"
+},
+"C_uncle_name": {
+"who": "Uncle",
+"zh": [
+[
+"我姓",
+"wǒxìng",
+0
+],
+[
+"王。",
+"wáng",
+0
+],
+[
+"大家",
+"dàjiā",
+0
+],
+[
+"叫",
+"jiào",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"王叔叔。",
+"wángshūshu",
+0
+]
+],
+"en": "My family name is Wang. Everyone calls me Uncle Wang."
+},
+"C_uncle_do": {
+"who": "Uncle",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"喝茶，",
+"hēchá",
+0
+],
+[
+"看人。",
+"kànrén",
+0
+],
+[
+"每天",
+"měitiān",
+0
+],
+[
+"都",
+"dōu",
+0
+],
+[
+"这样。",
+"zhèyàng",
+0
+]
+],
+"en": "I'm drinking tea and watching people. Every day."
+},
+"C_uncle_like": {
+"who": "Uncle",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"喝茶，",
+"hēchá",
+0
+],
+[
+"也",
+"yě",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"下棋。",
+"xiàqí",
+0
+]
+],
+"en": "I like drinking tea, and I like playing chess."
+},
+"C_uncle_tell": {
+"who": "Uncle",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"这条",
+"zhètiáo",
+0
+],
+[
+"小巷",
+"xiǎoxiàng",
+0
+],
+[
+"里",
+"lǐ",
+0
+],
+[
+"住",
+"zhù",
+0
+],
+[
+"了",
+"le",
+0
+],
+[
+"六十年。",
+"liùshínián",
+0
+]
+],
+"en": "I've lived in this alley for sixty years."
+},
+"C_uncle_ask": {
+"who": "Uncle",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"喝茶",
+"hēchá",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Do you like drinking tea?"
+},
+"C_girl_name": {
+"who": "Xiaoyu",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"叫",
+"jiào",
+0
+],
+[
+"小雨。",
+"xiǎoyǔ",
+0
+],
+[
+"它",
+"tā",
+0
+],
+[
+"叫",
+"jiào",
+0
+],
+[
+"豆豆！",
+"dòudòu",
+0
+]
+],
+"en": "I'm Xiaoyu. This is Doudou!"
+},
+"C_girl_do": {
+"who": "Xiaoyu",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"遛狗。",
+"liúgǒu",
+0
+],
+[
+"豆豆",
+"dòudòu",
+0
+],
+[
+"每天",
+"měitiān",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"走",
+"zǒu",
+0
+],
+[
+"一个",
+"yígè",
+0
+],
+[
+"小时。",
+"xiǎoshí",
+0
+]
+],
+"en": "I'm walking the dog. Doudou needs an hour every day."
+},
+"C_girl_like": {
+"who": "Xiaoyu",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"狗，",
+"gǒu",
+1
+],
+[
+"也",
+"yě",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"糖葫芦！",
+"tánghúlú",
+1
+]
+],
+"en": "I like dogs, and I like tanghulu!"
+},
+"C_girl_tell": {
+"who": "Xiaoyu",
+"zh": [
+[
+"豆豆",
+"dòudòu",
+0
+],
+[
+"今年",
+"jīnnián",
+0
+],
+[
+"三岁。",
+"sānsuì",
+0
+],
+[
+"它",
+"tā",
+0
+],
+[
+"什么",
+"shénme",
+0
+],
+[
+"都",
+"dōu",
+0
+],
+[
+"吃！",
+"chī",
+0
+]
+],
+"en": "Doudou is three years old. He eats everything!"
+},
+"C_girl_ask": {
+"who": "Xiaoyu",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"有没有",
+"yǒuméiyǒu",
+0
+],
+[
+"狗？",
+"gǒu",
+1
+]
+],
+"en": "Do you have a dog?"
+},
+"C_lost_name": {
+"who": "Traveller",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"叫",
+"jiào",
+0
+],
+[
+"大卫。",
+"dàwèi",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"呢？",
+"ne",
+0
+]
+],
+"en": "I'm David. And you?"
+},
+"C_lost_do": {
+"who": "Traveller",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"旅游。",
+"lǚyóu",
+0
+],
+[
+"上海",
+"shànghǎi",
+0
+],
+[
+"太大",
+"tàidà",
+0
+],
+[
+"了！",
+"le",
+0
+]
+],
+"en": "I'm travelling. Shanghai is so big!"
+},
+"C_lost_like": {
+"who": "Traveller",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"中国",
+"zhōngguó",
+0
+],
+[
+"菜，",
+"cài",
+1
+],
+[
+"特别",
+"tèbié",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"包子！",
+"bāozi",
+1
+]
+],
+"en": "I like Chinese food, especially buns!"
+},
+"C_lost_tell": {
+"who": "Traveller",
+"zh": [
+[
+"昨天",
+"zuótiān",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"坐船去",
+"zuòchuánqù",
+0
+],
+[
+"了",
+"le",
+0
+],
+[
+"浦东，",
+"pǔdōng",
+0
+],
+[
+"很漂亮。",
+"hěnpiàoliang",
+0
+]
+],
+"en": "Yesterday I took the ferry to Pudong. It's beautiful."
+},
+"C_lost_ask": {
+"who": "Traveller",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"哪里",
+"nǎlǐ",
+0
+],
+[
+"人？",
+"rén",
+0
+]
+],
+"en": "Where are you from?"
+},
+"C_kai_name": {
+"who": "Kai",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"叫",
+"jiào",
+0
+],
+[
+"小凯。",
+"xiǎokǎi",
+0
+]
+],
+"en": "I'm Kai."
+},
+"C_kai_do": {
+"who": "Kai",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"看",
+"kàn",
+0
+],
+[
+"衣服。",
+"yīfu",
+1
+],
+[
+"都",
+"dōu",
+0
+],
+[
+"太贵",
+"tàiguì",
+0
+],
+[
+"了。",
+"le",
+0
+]
+],
+"en": "I'm looking at clothes. They're all too expensive."
+},
+"C_kai_like": {
+"who": "Kai",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"音乐，",
+"yīnyuè",
+0
+],
+[
+"还",
+"hái",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"一个",
+"yígè",
+0
+],
+[
+"女孩……",
+"nǚhái",
+0
+]
+],
+"en": "I like music, and I like a girl..."
+},
+"C_kai_tell": {
+"who": "Kai",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"女朋友",
+"nǚpéngyǒu",
+0
+],
+[
+"很",
+"hěn",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"豫园。",
+"yùyuán",
+0
+],
+[
+"那里",
+"nàlǐ",
+0
+],
+[
+"有",
+"yǒu",
+0
+],
+[
+"鱼！",
+"yú",
+1
+]
+],
+"en": "My girlfriend loves Yu Garden. There are fish!"
+},
+"C_kai_ask": {
+"who": "Kai",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"什么",
+"shénme",
+0
+],
+[
+"颜色？",
+"yánsè",
+0
+]
+],
+"en": "What colour do you like?"
+},
+"C_nana_name": {
+"who": "Grandma",
+"zh": [
+[
+"叫",
+"jiào",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"陈奶奶",
+"chénnǎinai",
+0
+],
+[
+"吧。",
+"ba",
+0
+]
+],
+"en": "Call me Grandma Chen."
+},
+"C_nana_do": {
+"who": "Grandma",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"买菜。",
+"mǎicài",
+0
+],
+[
+"今天",
+"jīntiān",
+0
+],
+[
+"做",
+"zuò",
+0
+],
+[
+"鱼！",
+"yú",
+1
+]
+],
+"en": "I'm going to buy food. Fish today!"
+},
+"C_nana_like": {
+"who": "Grandma",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"做饭",
+"zuòfàn",
+0
+],
+[
+"给",
+"gěi",
+0
+],
+[
+"孩子",
+"háizi",
+0
+],
+[
+"吃。",
+"chī",
+0
+]
+],
+"en": "I like cooking for the children."
+},
+"C_nana_tell": {
+"who": "Grandma",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"孙子",
+"sūnzi",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"上学。",
+"shàngxué",
+0
+],
+[
+"他",
+"tā",
+0
+],
+[
+"很",
+"hěn",
+0
+],
+[
+"聪明！",
+"cōngmíng",
+0
+]
+],
+"en": "My grandson is at school. He's very clever!"
+},
+"C_nana_ask": {
+"who": "Grandma",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"会",
+"huì",
+0
+],
+[
+"做饭",
+"zuòfàn",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Can you cook?"
+},
+"C_qing_name": {
+"who": "Qingqing",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"叫",
+"jiào",
+0
+],
+[
+"青青。",
+"qīngqīng",
+0
+]
+],
+"en": "I'm Qingqing."
+},
+"C_qing_do": {
+"who": "Qingqing",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"卖",
+"mài",
+0
+],
+[
+"画。",
+"huà",
+0
+],
+[
+"每",
+"měi",
+0
+],
+[
+"一张",
+"yìzhāng",
+0
+],
+[
+"都",
+"dōu",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"画",
+"huà",
+0
+],
+[
+"的。",
+"de",
+0
+]
+],
+"en": "I'm selling paintings. I painted every one."
+},
+"C_qing_like": {
+"who": "Qingqing",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"安福路。",
+"ānfúlù",
+0
+],
+[
+"这里",
+"zhèlǐ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"树",
+"shù",
+0
+],
+[
+"很漂亮。",
+"hěnpiàoliang",
+0
+]
+],
+"en": "I like Anfu Road. The trees here are beautiful."
+},
+"C_qing_tell": {
+"who": "Qingqing",
+"zh": [
+[
+"东边",
+"dōngbiān",
+0
+],
+[
+"有",
+"yǒu",
+0
+],
+[
+"一家",
+"yìjiā",
+0
+],
+[
+"新",
+"xīn",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"面包房，",
+"miànbāofáng",
+0
+],
+[
+"蛋挞",
+"dàntà",
+1
+],
+[
+"很",
+"hěn",
+0
+],
+[
+"好吃！",
+"hǎochī",
+0
+]
+],
+"en": "There's a new bakery in the east. The egg tarts are great!"
+},
+"C_qing_ask": {
+"who": "Qingqing",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"画画",
+"huàhuà",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Do you like painting?"
+},
+"C_zhou_name": {
+"who": "Grandpa Zhou",
+"zh": [
+[
+"我姓",
+"wǒxìng",
+0
+],
+[
+"周。",
+"zhōu",
+0
+]
+],
+"en": "My family name is Zhou."
+},
+"C_zhou_do": {
+"who": "Grandpa Zhou",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"看",
+"kàn",
+0
+],
+[
+"船。",
+"chuán",
+0
+],
+[
+"以前",
+"yǐqián",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"也",
+"yě",
+0
+],
+[
+"开船。",
+"kāichuán",
+0
+]
+],
+"en": "I'm watching the boats. I used to steer one."
+},
+"C_zhou_like": {
+"who": "Grandpa Zhou",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"河，",
+"hé",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"风。",
+"fēng",
+0
+]
+],
+"en": "I like the river and the wind."
+},
+"C_zhou_tell": {
+"who": "Grandpa Zhou",
+"zh": [
+[
+"三十年",
+"sānshínián",
+0
+],
+[
+"前，",
+"qián",
+0
+],
+[
+"河",
+"hé",
+0
+],
+[
+"对面",
+"duìmiàn",
+0
+],
+[
+"什么",
+"shénme",
+0
+],
+[
+"都",
+"dōu",
+0
+],
+[
+"没有！",
+"méiyǒu",
+0
+]
+],
+"en": "Thirty years ago there was nothing across the river!"
+},
+"C_zhou_ask": {
+"who": "Grandpa Zhou",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"坐",
+"zuò",
+0
+],
+[
+"过",
+"guò",
+0
+],
+[
+"船",
+"chuán",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Have you been on a boat?"
+},
+"C_monk_name": {
+"who": "Master",
+"zh": [
+[
+"叫",
+"jiào",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"师父",
+"shīfu",
+0
+],
+[
+"就",
+"jiù",
+0
+],
+[
+"可以",
+"kěyǐ",
+0
+],
+[
+"了。",
+"le",
+0
+]
+],
+"en": "Just call me Master."
+},
+"C_monk_do": {
+"who": "Master",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"走路，",
+"zǒulù",
+0
+],
+[
+"也",
+"yě",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"想",
+"xiǎng",
+0
+],
+[
+"事情。",
+"shìqing",
+0
+]
+],
+"en": "I'm walking, and I'm thinking."
+},
+"C_monk_like": {
+"who": "Master",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"安静。",
+"ānjìng",
+0
+]
+],
+"en": "I like quiet."
+},
+"C_monk_tell": {
+"who": "Master",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"可以",
+"kěyǐ",
+0
+],
+[
+"进去",
+"jìnqù",
+0
+],
+[
+"看看。",
+"kànkàn",
+0
+],
+[
+"里面",
+"lǐmiàn",
+0
+],
+[
+"有",
+"yǒu",
+0
+],
+[
+"一个",
+"yígè",
+0
+],
+[
+"很大",
+"hěndà",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"佛。",
+"fó",
+0
+]
+],
+"en": "You can go inside. There's a very big Buddha."
+},
+"C_monk_ask": {
+"who": "Master",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"今天",
+"jīntiān",
+0
+],
+[
+"开心",
+"kāixīn",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Are you happy today?"
+},
+"C_chen_name": {
+"who": "Mr Chen",
+"zh": [
+[
+"我姓",
+"wǒxìng",
+0
+],
+[
+"陈。",
+"chén",
+0
+],
+[
+"朋友",
+"péngyou",
+0
+],
+[
+"叫",
+"jiào",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"老陈。",
+"lǎochén",
+0
+]
+],
+"en": "My family name is Chen. Friends call me Old Chen."
+},
+"C_chen_do": {
+"who": "Mr Chen",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"散步。",
+"sànbù",
+0
+],
+[
+"每天",
+"měitiān",
+0
+],
+[
+"走",
+"zǒu",
+0
+],
+[
+"一万步！",
+"yíwànbù",
+0
+]
+],
+"en": "I'm taking a walk. Ten thousand steps a day!"
+},
+"C_chen_like": {
+"who": "Mr Chen",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"看",
+"kàn",
+0
+],
+[
+"外滩。",
+"wàitān",
+0
+],
+[
+"晚上",
+"wǎnshang",
+0
+],
+[
+"最",
+"zuì",
+0
+],
+[
+"漂亮。",
+"piàoliang",
+0
+]
+],
+"en": "I like looking at the Bund. It's prettiest at night."
+},
+"C_chen_tell": {
+"who": "Mr Chen",
+"zh": [
+[
+"从",
+"cóng",
+0
+],
+[
+"上面",
+"shàngmiàn",
+0
+],
+[
+"看，",
+"kàn",
+0
+],
+[
+"车",
+"chē",
+1
+],
+[
+"像",
+"xiàng",
+0
+],
+[
+"小虫子",
+"xiǎochóngzi",
+0
+],
+[
+"一样。",
+"yíyàng",
+0
+]
+],
+"en": "From up there, the cars look like little bugs."
+},
+"C_chen_ask": {
+"who": "Mr Chen",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"上去",
+"shàngqù",
+0
+],
+[
+"看过",
+"kànguò",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Have you been up there?"
+},
+"C_mei_name": {
+"who": "Meimei",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"叫",
+"jiào",
+0
+],
+[
+"美美。",
+"měiměi",
+0
+]
+],
+"en": "I'm Meimei."
+},
+"C_mei_do": {
+"who": "Meimei",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"看",
+"kàn",
+0
+],
+[
+"鱼。",
+"yú",
+1
+],
+[
+"它们",
+"tāmen",
+0
+],
+[
+"好",
+"hǎo",
+0
+],
+[
+"漂亮！",
+"piàoliang",
+0
+]
+],
+"en": "I'm watching the fish. They're so pretty!"
+},
+"C_mei_like": {
+"who": "Meimei",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"花，",
+"huā",
+1
+],
+[
+"还",
+"hái",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"小笼包。",
+"xiǎolóngbāo",
+1
+]
+],
+"en": "I like flowers, and I like soup dumplings."
+},
+"C_mei_tell": {
+"who": "Meimei",
+"zh": [
+[
+"这个",
+"zhège",
+0
+],
+[
+"花园",
+"huāyuán",
+0
+],
+[
+"有",
+"yǒu",
+0
+],
+[
+"四百多年",
+"sìbǎiduōnián",
+0
+],
+[
+"了！",
+"le",
+0
+]
+],
+"en": "This garden is more than four hundred years old!"
+},
+"C_mei_ask": {
+"who": "Meimei",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"这里",
+"zhèlǐ",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Do you like it here?"
+},
+"C_abbot_name": {
+"who": "Old Master",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"这里",
+"zhèlǐ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"老",
+"lǎo",
+0
+],
+[
+"师父。",
+"shīfu",
+0
+]
+],
+"en": "I'm the old master here."
+},
+"C_abbot_do": {
+"who": "Old Master",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"念经。",
+"niànjīng",
+0
+]
+],
+"en": "I'm reading the holy texts."
+},
+"C_abbot_like": {
+"who": "Old Master",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"早上",
+"zǎoshang",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"钟声。",
+"zhōngshēng",
+0
+]
+],
+"en": "I like the sound of the bell in the morning."
+},
+"C_abbot_tell": {
+"who": "Old Master",
+"zh": [
+[
+"这个",
+"zhège",
+0
+],
+[
+"佛",
+"fó",
+0
+],
+[
+"有",
+"yǒu",
+0
+],
+[
+"三百年",
+"sānbǎinián",
+0
+],
+[
+"了。",
+"le",
+0
+]
+],
+"en": "This Buddha is three hundred years old."
+},
+"C_abbot_ask": {
+"who": "Old Master",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"想",
+"xiǎng",
+0
+],
+[
+"许愿",
+"xǔyuàn",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Would you like to make a wish?"
+},
+"C_guide_name": {
+"who": "Guide",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"叫",
+"jiào",
+0
+],
+[
+"小方，",
+"xiǎofāng",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"这里",
+"zhèlǐ",
+0
+],
+[
+"工作。",
+"gōngzuò",
+0
+]
+],
+"en": "I'm Xiaofang. I work here."
+},
+"C_guide_like": {
+"who": "Guide",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"晚上",
+"wǎnshang",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"灯。",
+"dēng",
+0
+]
+],
+"en": "I like the lights in the evening."
+},
+"C_photo_name": {
+"who": "Tourist",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"叫",
+"jiào",
+0
+],
+[
+"安娜。",
+"ānnà",
+0
+]
+],
+"en": "I'm Anna."
+},
+"C_photo_like": {
+"who": "Tourist",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"拍照。",
+"pāizhào",
+0
+],
+[
+"故宫",
+"gùgōng",
+0
+],
+[
+"太美",
+"tàiměi",
+0
+],
+[
+"了！",
+"le",
+0
+]
+],
+"en": "I like taking photos. The palace is so beautiful!"
+},
+"C_wish_name": {
+"who": "Young monk",
+"zh": [
+[
+"师父",
+"shīfu",
+0
+],
+[
+"叫",
+"jiào",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"小明。",
+"xiǎomíng",
+0
+]
+],
+"en": "Master calls me Xiaoming."
+},
+"C_wish_like": {
+"who": "Young monk",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"吃",
+"chī",
+0
+],
+[
+"菜包子！",
+"càibāozi",
+1
+]
+],
+"en": "I like veggie buns!"
+},
+"C_ferry_name": {
+"who": "Ticket lady",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"姓李。",
+"xìnglǐ",
+0
+]
+],
+"en": "My family name is Li."
+},
+"C_ferry_like": {
+"who": "Ticket lady",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"水，",
+"shuǐ",
+1
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"船。",
+"chuán",
+0
+]
+],
+"en": "I like water, and I like boats."
+},
+"T_a": {
+"who": "Ticket lady",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"浦东",
+"pǔdōng",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Hello! Are you going to Pudong?"
+},
+"T_b": {
+"who": "Ticket lady",
+"zh": [
+[
+"一张",
+"yìzhāng",
+0
+],
+[
+"票",
+"piào",
+1
+],
+[
+"两块。",
+"liǎngkuài",
+0
+],
+[
+"扫码",
+"sǎomǎ",
+0
+],
+[
+"还是",
+"háishì",
+0
+],
+[
+"现金？",
+"xiànjīn",
+0
+]
+],
+"en": "One ticket is 2 yuan. Scan or cash?"
+},
+"T_c": {
+"who": "Ticket lady",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的！",
+"de",
+0
+],
+[
+"船",
+"chuán",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"那边，",
+"nàbiān",
+0
+],
+[
+"请",
+"qǐng",
+0
+],
+[
+"上船！",
+"shàngchuán",
+0
+]
+],
+"en": "Okay! The boat is over there. Please go on board!"
+},
+"T_d": {
+"who": "Ticket lady",
+"zh": [
+[
+"那",
+"nà",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"哪里？",
+"nǎlǐ",
+0
+],
+[
+"这条船",
+"zhètiáochuán",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"浦东。",
+"pǔdōng",
+0
+]
+],
+"en": "Then where are you going? The boat only goes to Pudong."
+},
+"T_e": {
+"who": "Ticket lady",
+"zh": [
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"钱？",
+"qián",
+0
+],
+[
+"没关系，",
+"méiguānxì",
+0
+],
+[
+"今天",
+"jīntiān",
+0
+],
+[
+"免费！",
+"miǎnfèi",
+0
+]
+],
+"en": "No money? Never mind, it's free today!"
+},
+"T_f": {
+"who": "Ticket lady",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"有票",
+"yǒupiào",
+0
+],
+[
+"了！",
+"le",
+0
+],
+[
+"请",
+"qǐng",
+0
+],
+[
+"上船！",
+"shàngchuán",
+0
+]
+],
+"en": "You have a ticket! Please go on board!"
+},
+"Gd_a": {
+"who": "Guide",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"上去",
+"shàngqù",
+0
+],
+[
+"看看",
+"kànkàn",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Hello! Would you like to go up and look?"
+},
+"Gd_b": {
+"who": "Guide",
+"zh": [
+[
+"请进！",
+"qǐngjìn",
+0
+],
+[
+"上面",
+"shàngmiàn",
+0
+],
+[
+"可以",
+"kěyǐ",
+0
+],
+[
+"看到",
+"kàndào",
+0
+],
+[
+"外滩！",
+"wàitān",
+0
+]
+],
+"en": "Come in! You can see the Bund from up there!"
+},
+"Gd_c": {
+"who": "Guide",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"下次",
+"xiàcì",
+0
+],
+[
+"再",
+"zài",
+0
+],
+[
+"来！",
+"lái",
+0
+]
+],
+"en": "Okay, come again another time!"
+},
+"C_tea_name": {
+"who": "Clerk",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"叫",
+"jiào",
+0
+],
+[
+"小美。",
+"xiǎoměi",
+0
+]
+],
+"en": "I'm Xiaomei."
+},
+"C_tea_like": {
+"who": "Clerk",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"最",
+"zuì",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"珍珠奶茶！",
+"zhēnzhūnǎichá",
+1
+]
+],
+"en": "Bubble tea is my favourite!"
+},
+"tea_only": {
+"who": "Clerk",
+"zh": [
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"只有",
+"zhǐyǒu",
+0
+],
+[
+"奶茶、",
+"nǎichá",
+1
+],
+[
+"果茶、",
+"guǒchá",
+1
+],
+[
+"抹茶",
+"mǒchá",
+1
+],
+[
+"和",
+"hé",
+0
+],
+[
+"咖啡。",
+"kāfēi",
+1
+]
+],
+"en": "We only have milk tea, fruit tea, matcha and coffee."
+},
+"C_bun_name": {
+"who": "Baker",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"姓张。",
+"xìngzhāng",
+0
+]
+],
+"en": "My family name is Zhang."
+},
+"C_bun_like": {
+"who": "Baker",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"吃",
+"chī",
+0
+],
+[
+"肉包子，",
+"ròubāozi",
+1
+],
+[
+"当然！",
+"dāngrán",
+0
+]
+],
+"en": "I like meat buns, of course!"
+},
+"b_only": {
+"who": "Baker",
+"zh": [
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"只有",
+"zhǐyǒu",
+0
+],
+[
+"包子、",
+"bāozi",
+1
+],
+[
+"茶叶蛋",
+"cháyèdàn",
+1
+],
+[
+"和",
+"hé",
+0
+],
+[
+"豆浆。",
+"dòujiāng",
+1
+]
+],
+"en": "We only have buns, tea eggs and soy milk."
+},
+"b_list": {
+"who": "Baker",
+"zh": [
+[
+"有",
+"yǒu",
+0
+],
+[
+"肉包子、",
+"ròubāozi",
+1
+],
+[
+"菜包子、",
+"càibāozi",
+1
+],
+[
+"茶叶蛋",
+"cháyèdàn",
+1
+],
+[
+"和",
+"hé",
+0
+],
+[
+"豆浆。",
+"dòujiāng",
+1
+]
+],
+"en": "We have meat buns, veggie buns, tea eggs and soy milk."
+},
+"C_fruit_name": {
+"who": "Fruit seller",
+"zh": [
+[
+"叫",
+"jiào",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"刘阿姨",
+"liú'āyí",
+0
+],
+[
+"吧。",
+"ba",
+0
+]
+],
+"en": "Call me Auntie Liu."
+},
+"C_fruit_like": {
+"who": "Fruit seller",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"最",
+"zuì",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"西瓜，",
+"xīguā",
+1
+],
+[
+"又",
+"yòu",
+0
+],
+[
+"大",
+"dà",
+0
+],
+[
+"又",
+"yòu",
+0
+],
+[
+"甜！",
+"tián",
+0
+]
+],
+"en": "Watermelon is my favourite, big and sweet!"
+},
+"f_only": {
+"who": "Fruit seller",
+"zh": [
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"只有",
+"zhǐyǒu",
+0
+],
+[
+"苹果、",
+"píngguǒ",
+1
+],
+[
+"香蕉、",
+"xiāngjiāo",
+1
+],
+[
+"橘子",
+"júzi",
+1
+],
+[
+"和",
+"hé",
+0
+],
+[
+"西瓜。",
+"xīguā",
+1
+]
+],
+"en": "We only have apples, bananas, oranges and watermelons."
+},
+"C_tang_name": {
+"who": "Tanghulu man",
+"zh": [
+[
+"我姓",
+"wǒxìng",
+0
+],
+[
+"马。",
+"mǎ",
+0
+]
+],
+"en": "My family name is Ma."
+},
+"C_tang_like": {
+"who": "Tanghulu man",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"看",
+"kàn",
+0
+],
+[
+"孩子们",
+"háizimen",
+0
+],
+[
+"笑。",
+"xiào",
+0
+]
+],
+"en": "I like seeing the children laugh."
+},
+"h_only": {
+"who": "Tanghulu man",
+"zh": [
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"只有",
+"zhǐyǒu",
+0
+],
+[
+"糖葫芦：",
+"tánghúlú",
+1
+],
+[
+"山楂、",
+"shānzhā",
+0
+],
+[
+"草莓",
+"cǎoméi",
+1
+],
+[
+"和",
+"hé",
+0
+],
+[
+"葡萄。",
+"pútáo",
+1
+]
+],
+"en": "We only have tanghulu: hawthorn, strawberry and grape."
+},
+"C_super_name": {
+"who": "Cashier",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"叫",
+"jiào",
+0
+],
+[
+"小丽。",
+"xiǎolì",
+0
+]
+],
+"en": "I'm Xiaoli."
+},
+"C_super_like": {
+"who": "Cashier",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"薯片！",
+"shǔpiàn",
+1
+]
+],
+"en": "I like chips!"
+},
+"s_only": {
+"who": "Cashier",
+"zh": [
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"只有",
+"zhǐyǒu",
+0
+],
+[
+"水、",
+"shuǐ",
+1
+],
+[
+"牛奶、",
+"niúnǎi",
+1
+],
+[
+"鸡蛋、",
+"jīdàn",
+1
+],
+[
+"方便面",
+"fāngbiànmiàn",
+1
+],
+[
+"和",
+"hé",
+0
+],
+[
+"薯片。",
+"shǔpiàn",
+1
+]
+],
+"en": "We only have water, milk, eggs, instant noodles and chips."
+},
+"C_cloth_name": {
+"who": "Shop assistant",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"叫",
+"jiào",
+0
+],
+[
+"小文。",
+"xiǎowén",
+0
+]
+],
+"en": "I'm Xiaowen."
+},
+"C_cloth_like": {
+"who": "Shop assistant",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"红色",
+"hóngsè",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"衣服。",
+"yīfu",
+1
+]
+],
+"en": "I like red clothes."
+},
+"y_only": {
+"who": "Shop assistant",
+"zh": [
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"只有",
+"zhǐyǒu",
+0
+],
+[
+"T恤",
+"T xù",
+1
+],
+[
+"和",
+"hé",
+0
+],
+[
+"裤子。",
+"kùzi",
+1
+]
+],
+"en": "We only have T-shirts and trousers."
+},
+"C_cafe_name": {
+"who": "Barista",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"叫",
+"jiào",
+0
+],
+[
+"阿杰。",
+"ājié",
+0
+]
+],
+"en": "I'm Ajie."
+},
+"C_cafe_like": {
+"who": "Barista",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"一天",
+"yìtiān",
+0
+],
+[
+"喝",
+"hē",
+0
+],
+[
+"五杯",
+"wǔbēi",
+0
+],
+[
+"咖啡！",
+"kāfēi",
+1
+]
+],
+"en": "I drink five cups of coffee a day!"
+},
+"a_only": {
+"who": "Barista",
+"zh": [
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"只有",
+"zhǐyǒu",
+0
+],
+[
+"咖啡、",
+"kāfēi",
+1
+],
+[
+"面包",
+"miànbāo",
+1
+],
+[
+"和",
+"hé",
+0
+],
+[
+"小蛋糕。",
+"xiǎodàngāo",
+1
+]
+],
+"en": "We only have coffee, bread and small cakes."
+},
+"C_bake_name": {
+"who": "Pastry chef",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"叫",
+"jiào",
+0
+],
+[
+"小苏。",
+"xiǎosū",
+0
+],
+[
+"这",
+"zhè",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"店！",
+"diàn",
+0
+]
+],
+"en": "I'm Xiaosu. This is my shop!"
+},
+"C_bake_like": {
+"who": "Pastry chef",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"最",
+"zuì",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"刚出炉",
+"gāngchūlú",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"蛋挞！",
+"dàntà",
+1
+]
+],
+"en": "I love egg tarts straight from the oven!"
+},
+"bk_only": {
+"who": "Pastry chef",
+"zh": [
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"只有",
+"zhǐyǒu",
+0
+],
+[
+"牛角包、",
+"niújiǎobāo",
+1
+],
+[
+"蛋挞、",
+"dàntà",
+1
+],
+[
+"菠萝包",
+"bōluóbāo",
+1
+],
+[
+"和",
+"hé",
+0
+],
+[
+"大蛋糕。",
+"dàdàngāo",
+1
+]
+],
+"en": "We only have croissants, egg tarts, pineapple buns and big cakes."
+},
+"C_flower_name": {
+"who": "Florist",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"叫",
+"jiào",
+0
+],
+[
+"小花。",
+"xiǎohuā",
+0
+],
+[
+"真的！",
+"zhēnde",
+0
+]
+],
+"en": "I'm Xiaohua, \"little flower\". Really!"
+},
+"C_flower_like": {
+"who": "Florist",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"向日葵。",
+"xiàngrìkuí",
+1
+],
+[
+"看到",
+"kàndào",
+0
+],
+[
+"它",
+"tā",
+0
+],
+[
+"就",
+"jiù",
+0
+],
+[
+"开心！",
+"kāixīn",
+0
+]
+],
+"en": "I like sunflowers. They make me happy!"
+},
+"fl_only": {
+"who": "Florist",
+"zh": [
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"只有",
+"zhǐyǒu",
+0
+],
+[
+"玫瑰、",
+"méiguī",
+1
+],
+[
+"向日葵",
+"xiàngrìkuí",
+1
+],
+[
+"和",
+"hé",
+0
+],
+[
+"郁金香。",
+"yùjīnxiāng",
+1
+]
+],
+"en": "We only have roses, sunflowers and tulips."
+},
+"C_paper_name": {
+"who": "Bookseller",
+"zh": [
+[
+"我姓",
+"wǒxìng",
+0
+],
+[
+"书。",
+"shū",
+1
+],
+[
+"哈哈，",
+"hāhā",
+0
+],
+[
+"不是，",
+"búshì",
+0
+],
+[
+"我姓",
+"wǒxìng",
+0
+],
+[
+"孙！",
+"sūn",
+0
+]
+],
+"en": "My name is Mr Book. Haha, no, it's Sun!"
+},
+"C_paper_like": {
+"who": "Bookseller",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"一天",
+"yìtiān",
+0
+],
+[
+"看",
+"kàn",
+0
+],
+[
+"一本书。",
+"yìběnshū",
+0
+]
+],
+"en": "I read a book a day."
+},
+"pa_only": {
+"who": "Bookseller",
+"zh": [
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"只有",
+"zhǐyǒu",
+0
+],
+[
+"书、",
+"shū",
+1
+],
+[
+"本子、",
+"běnzi",
+1
+],
+[
+"笔",
+"bǐ",
+1
+],
+[
+"和",
+"hé",
+0
+],
+[
+"地图。",
+"dìtú",
+1
+]
+],
+"en": "We only have books, notebooks, pens and maps."
+},
+"C_xlb_name": {
+"who": "Dumpling chef",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"叫",
+"jiào",
+0
+],
+[
+"大龙！",
+"dàlóng",
+0
+]
+],
+"en": "I'm Dalong, \"big dragon\"!"
+},
+"C_xlb_like": {
+"who": "Dumpling chef",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"做",
+"zuò",
+0
+],
+[
+"小笼包，",
+"xiǎolóngbāo",
+1
+],
+[
+"每天",
+"měitiān",
+0
+],
+[
+"做",
+"zuò",
+0
+],
+[
+"一千个！",
+"yìqiāngè",
+0
+]
+],
+"en": "I like making soup dumplings, a thousand a day!"
+},
+"xl_only": {
+"who": "Dumpling chef",
+"zh": [
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"只有",
+"zhǐyǒu",
+0
+],
+[
+"小笼包、",
+"xiǎolóngbāo",
+1
+],
+[
+"汤圆",
+"tāngyuán",
+1
+],
+[
+"和",
+"hé",
+0
+],
+[
+"热茶。",
+"rèchá",
+0
+]
+],
+"en": "We only have soup dumplings, sweet rice balls and hot tea."
+},
+"C_gift_name": {
+"who": "Gift seller",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"叫",
+"jiào",
+0
+],
+[
+"小云。",
+"xiǎoyún",
+0
+]
+],
+"en": "I'm Xiaoyun."
+},
+"C_gift_like": {
+"who": "Gift seller",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"明信片。",
+"míngxìnpiàn",
+1
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"有",
+"yǒu",
+0
+],
+[
+"五百",
+"wǔbǎi",
+0
+],
+[
+"张！",
+"zhāng",
+0
+]
+],
+"en": "I like postcards. I have five hundred!"
+},
+"gi_only": {
+"who": "Gift seller",
+"zh": [
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"只有",
+"zhǐyǒu",
+0
+],
+[
+"明信片、",
+"míngxìnpiàn",
+1
+],
+[
+"小塔",
+"xiǎotǎ",
+1
+],
+[
+"和",
+"hé",
+0
+],
+[
+"扇子。",
+"shànzi",
+1
+]
+],
+"en": "We only have postcards, little towers and fans."
+},
+"M1_a": {
+"who": "Uncle",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"新来",
+"xīnlái",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"吧？",
+"ba",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"叫",
+"jiào",
+0
+],
+[
+"什么",
+"shénme",
+0
+],
+[
+"名字？",
+"míngzi",
+0
+]
+],
+"en": "Hello! You're new here, right? What's your name?"
+},
+"M1_b": {
+"who": "Uncle",
+"zh": [
+[
+"欢迎",
+"huānyíng",
+0
+],
+[
+"你！",
+"nǐ",
+0
+],
+[
+"我姓",
+"wǒxìng",
+0
+],
+[
+"王。",
+"wáng",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"吃",
+"chī",
+0
+],
+[
+"早饭",
+"zǎofàn",
+0
+],
+[
+"了",
+"le",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Welcome! I'm Mr Wang. Have you had breakfast?"
+},
+"M1_c": {
+"who": "Uncle",
+"zh": [
+[
+"请",
+"qǐng",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"包子铺，",
+"bāozipù",
+0
+],
+[
+"买",
+"mǎi",
+0
+],
+[
+"两个",
+"liǎnggè",
+0
+],
+[
+"肉包子。",
+"ròubāozi",
+1
+],
+[
+"一个",
+"yígè",
+0
+],
+[
+"给",
+"gěi",
+0
+],
+[
+"我，",
+"wǒ",
+0
+],
+[
+"一个",
+"yígè",
+0
+],
+[
+"给",
+"gěi",
+0
+],
+[
+"你！",
+"nǐ",
+0
+]
+],
+"en": "Please go to the bun shop and buy two meat buns. One for me, one for you!"
+},
+"M1_r": {
+"who": "Uncle",
+"zh": [
+[
+"两个",
+"liǎnggè",
+0
+],
+[
+"肉包子，",
+"ròubāozi",
+1
+],
+[
+"谢谢！",
+"xièxie",
+0
+]
+],
+"en": "Two meat buns, thank you!"
+},
+"M1_d": {
+"who": "Uncle",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"回来",
+"huílái",
+0
+],
+[
+"了！",
+"le",
+0
+],
+[
+"包子",
+"bāozi",
+1
+],
+[
+"买好",
+"mǎihǎo",
+0
+],
+[
+"了",
+"le",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "You're back! Did you get the buns?"
+},
+"M1_e": {
+"who": "Uncle",
+"zh": [
+[
+"真",
+"zhēn",
+0
+],
+[
+"好吃！",
+"hǎochī",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"看，",
+"kàn",
+0
+],
+[
+"那边",
+"nàbiān",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"女孩",
+"nǚhái",
+0
+],
+[
+"叫",
+"jiào",
+0
+],
+[
+"小雨。",
+"xiǎoyǔ",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"跟",
+"gēn",
+0
+],
+[
+"她",
+"tā",
+0
+],
+[
+"说",
+"shuō",
+0
+],
+[
+"你好",
+"nǐhǎo",
+0
+],
+[
+"吧！",
+"ba",
+0
+]
+],
+"en": "Delicious! Look, the girl over there is Xiaoyu. Go and say hello to her!"
+},
+"M1_k": {
+"who": "Uncle",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"有",
+"yǒu",
+0
+],
+[
+"奶茶",
+"nǎichá",
+1
+],
+[
+"了！",
+"le",
+0
+],
+[
+"好喝",
+"hǎohē",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "You've got a drink! Is it good?"
+},
+"M1_l": {
+"who": "Uncle",
+"zh": [
+[
+"哈哈！",
+"hāhā",
+0
+],
+[
+"现在",
+"xiànzài",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"邻居",
+"línjū",
+0
+],
+[
+"了。",
+"le",
+0
+],
+[
+"这",
+"zhè",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"给",
+"gěi",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"的！",
+"de",
+0
+]
+],
+"en": "Haha! Now you're our neighbour. This is for you!"
+},
+"M1_f": {
+"who": "Xiaoyu",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"小雨。",
+"xiǎoyǔ",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"谁？",
+"shéi",
+0
+]
+],
+"en": "Hello! I'm Xiaoyu. Who are you?"
+},
+"M1_g": {
+"who": "Xiaoyu",
+"zh": [
+[
+"认识",
+"rènshi",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"很",
+"hěn",
+0
+],
+[
+"高兴！",
+"gāoxìng",
+0
+],
+[
+"豆豆",
+"dòudòu",
+0
+],
+[
+"一直",
+"yìzhí",
+0
+],
+[
+"看",
+"kàn",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"包子。",
+"bāozi",
+1
+],
+[
+"可以",
+"kěyǐ",
+0
+],
+[
+"给",
+"gěi",
+0
+],
+[
+"它",
+"tā",
+0
+],
+[
+"吃",
+"chī",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Nice to meet you! Doudou keeps looking at your bun. Can he have it?"
+},
+"M1_h": {
+"who": "Xiaoyu",
+"zh": [
+[
+"哈哈，",
+"hāhā",
+0
+],
+[
+"豆豆",
+"dòudòu",
+0
+],
+[
+"现在",
+"xiànzài",
+0
+],
+[
+"很",
+"hěn",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"你！",
+"nǐ",
+0
+]
+],
+"en": "Haha, now Doudou likes you a lot!"
+},
+"M1_i": {
+"who": "Xiaoyu",
+"zh": [
+[
+"没关系，",
+"méiguānxì",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"吃",
+"chī",
+0
+],
+[
+"吧！",
+"ba",
+0
+]
+],
+"en": "That's fine, you eat it!"
+},
+"M1_j": {
+"who": "Xiaoyu",
+"zh": [
+[
+"大家",
+"dàjiā",
+0
+],
+[
+"都",
+"dōu",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"小巷",
+"xiǎoxiàng",
+0
+],
+[
+"里",
+"lǐ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"奶茶店。",
+"nǎichádiàn",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"也",
+"yě",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"买",
+"mǎi",
+0
+],
+[
+"一杯",
+"yìbēi",
+0
+],
+[
+"吧！",
+"ba",
+0
+]
+],
+"en": "Everyone likes the tea shop in the alley. Go and get a drink too!"
+},
+"M2_a": {
+"who": "Uncle",
+"zh": [
+[
+"小林，",
+"xiǎolín",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"知道",
+"zhīdào",
+0
+],
+[
+"吗？",
+"ma",
+0
+],
+[
+"今天",
+"jīntiān",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"李奶奶",
+"lǐnǎinai",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"生日！",
+"shēngrì",
+0
+]
+],
+"en": "Xiao Lin, did you know? It's Granny Li's birthday today!"
+},
+"M2_b": {
+"who": "Uncle",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"腿",
+"tuǐ",
+0
+],
+[
+"很",
+"hěn",
+0
+],
+[
+"疼，",
+"téng",
+0
+],
+[
+"走不动。",
+"zǒubudòng",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"能",
+"néng",
+0
+],
+[
+"帮",
+"bāng",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"买",
+"mǎi",
+0
+],
+[
+"一个",
+"yígè",
+0
+],
+[
+"大蛋糕",
+"dàdàngāo",
+1
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "My leg hurts, I can't walk far. Can you buy a big cake for me?"
+},
+"M2_c": {
+"who": "Uncle",
+"zh": [
+[
+"面包房",
+"miànbāofáng",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"安福路",
+"ānfúlù",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"东边。",
+"dōngbiān",
+0
+],
+[
+"她",
+"tā",
+0
+],
+[
+"也",
+"yě",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"红色",
+"hóngsè",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"玫瑰。",
+"méiguī",
+1
+]
+],
+"en": "The bakery is on the east part of Anfu Road. She likes red roses, too."
+},
+"M2_d": {
+"who": "Uncle",
+"zh": [
+[
+"给",
+"gěi",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"六十块。",
+"liùshíkuài",
+0
+],
+[
+"请",
+"qǐng",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"送到",
+"sòngdào",
+0
+],
+[
+"她家",
+"tājiā",
+0
+],
+[
+"去！",
+"qù",
+0
+]
+],
+"en": "Here are 60 yuan. Please take them to her home!"
+},
+"C_li_name": {
+"who": "Granny Li",
+"zh": [
+[
+"叫",
+"jiào",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"李奶奶",
+"lǐnǎinai",
+0
+],
+[
+"吧。",
+"ba",
+0
+]
+],
+"en": "Call me Granny Li."
+},
+"C_li_do": {
+"who": "Granny Li",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"喝茶。",
+"hēchá",
+0
+]
+],
+"en": "I'm drinking tea."
+},
+"C_li_like": {
+"who": "Granny Li",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"喝茶，",
+"hēchá",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"朋友",
+"péngyou",
+0
+],
+[
+"来",
+"lái",
+0
+],
+[
+"玩。",
+"wán",
+0
+]
+],
+"en": "I like tea, and I like it when friends visit."
+},
+"M2_e": {
+"who": "Granny Li",
+"zh": [
+[
+"小林！",
+"xiǎolín",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"怎么",
+"zěnme",
+0
+],
+[
+"来",
+"lái",
+0
+],
+[
+"了？",
+"le",
+0
+]
+],
+"en": "Xiao Lin! What brings you here?"
+},
+"M2_f": {
+"who": "Granny Li",
+"zh": [
+[
+"哇，",
+"wa",
+0
+],
+[
+"蛋糕！",
+"dàngāo",
+0
+],
+[
+"还有",
+"háiyǒu",
+0
+],
+[
+"玫瑰！",
+"méiguī",
+1
+],
+[
+"谢谢",
+"xièxie",
+0
+],
+[
+"你，",
+"nǐ",
+0
+],
+[
+"小林！",
+"xiǎolín",
+0
+]
+],
+"en": "Wow, a cake! And roses! Thank you, Xiao Lin!"
+},
+"M2_g": {
+"who": "Granny Li",
+"zh": [
+[
+"等",
+"děng",
+0
+],
+[
+"一下，",
+"yíxià",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"先",
+"xiān",
+0
+],
+[
+"许",
+"xǔ",
+0
+],
+[
+"一个",
+"yígè",
+0
+],
+[
+"愿……",
+"yuàn",
+0
+]
+],
+"en": "Wait, I'll make a wish first..."
+},
+"M2_h": {
+"who": "Granny Li",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"了！",
+"le",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"猜，",
+"cāi",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"今年",
+"jīnnián",
+0
+],
+[
+"多大",
+"duōdà",
+0
+],
+[
+"了？",
+"le",
+0
+]
+],
+"en": "Done! Guess how old I am?"
+},
+"M2_i": {
+"who": "Granny Li",
+"zh": [
+[
+"哈哈，",
+"hāhā",
+0
+],
+[
+"对！",
+"duì",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"八十岁",
+"bāshísuì",
+0
+],
+[
+"了！",
+"le",
+0
+]
+],
+"en": "Haha, right! I'm eighty!"
+},
+"M2_j": {
+"who": "Granny Li",
+"zh": [
+[
+"哈哈，",
+"hāhā",
+0
+],
+[
+"不对！",
+"búduì",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"八十岁",
+"bāshísuì",
+0
+],
+[
+"了！",
+"le",
+0
+]
+],
+"en": "Haha, no! I'm eighty!"
+},
+"M2_k": {
+"who": "Granny Li",
+"zh": [
+[
+"这些",
+"zhèxiē",
+0
+],
+[
+"饺子",
+"jiǎozi",
+1
+],
+[
+"是",
+"shì",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"做",
+"zuò",
+0
+],
+[
+"的。",
+"de",
+0
+],
+[
+"请",
+"qǐng",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"带给",
+"dàigěi",
+0
+],
+[
+"王叔叔。",
+"wángshūshu",
+0
+]
+],
+"en": "I made these dumplings. Please take them to Uncle Wang."
+},
+"M2_l": {
+"who": "Uncle",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"香！",
+"xiāng",
+0
+],
+[
+"这",
+"zhè",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "That smells good! What is it?"
+},
+"M2_m": {
+"who": "Uncle",
+"zh": [
+[
+"李奶奶",
+"lǐnǎinai",
+0
+],
+[
+"做",
+"zuò",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"饺子！",
+"jiǎozi",
+1
+],
+[
+"明天",
+"míngtiān",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"看",
+"kàn",
+0
+],
+[
+"她。",
+"tā",
+0
+],
+[
+"谢谢",
+"xièxie",
+0
+],
+[
+"你！",
+"nǐ",
+0
+]
+],
+"en": "Granny Li's dumplings! I'll visit her tomorrow. Thank you!"
+},
+"M3_a": {
+"who": "Grandma",
+"zh": [
+[
+"小林，",
+"xiǎolín",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"孙子",
+"sūnzi",
+0
+],
+[
+"明天",
+"míngtiān",
+0
+],
+[
+"考试。",
+"kǎoshì",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"好",
+"hǎo",
+0
+],
+[
+"担心！",
+"dānxīn",
+0
+]
+],
+"en": "Xiao Lin, my grandson has an exam tomorrow. I'm so worried!"
+},
+"M3_b": {
+"who": "Grandma",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"能",
+"néng",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"寺庙",
+"sìmiào",
+0
+],
+[
+"帮",
+"bāng",
+0
+],
+[
+"他",
+"tā",
+0
+],
+[
+"许愿",
+"xǔyuàn",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Can you go to the temple and make a wish for him?"
+},
+"M3_c": {
+"who": "Grandma",
+"zh": [
+[
+"先",
+"xiān",
+0
+],
+[
+"买",
+"mǎi",
+0
+],
+[
+"三个",
+"sāngè",
+0
+],
+[
+"苹果，",
+"píngguǒ",
+1
+],
+[
+"要",
+"yào",
+0
+],
+[
+"放在",
+"fàngzài",
+0
+],
+[
+"佛",
+"fó",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"前面。",
+"qiánmiàn",
+0
+],
+[
+"给",
+"gěi",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"二十块。",
+"èrshíkuài",
+0
+]
+],
+"en": "First buy three apples to put in front of the Buddha. Here are 20 yuan."
+},
+"M3_l": {
+"who": "Grandma",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"回来",
+"huílái",
+0
+],
+[
+"了！",
+"le",
+0
+],
+[
+"这",
+"zhè",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "You're back! What's this?"
+},
+"M3_m": {
+"who": "Grandma",
+"zh": [
+[
+"平安符！",
+"píng'ānfú",
+0
+],
+[
+"太好了，",
+"tàihǎole",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"不",
+"bù",
+0
+],
+[
+"担心",
+"dānxīn",
+0
+],
+[
+"了！",
+"le",
+0
+]
+],
+"en": "A lucky charm! Wonderful, I'm not worried any more!"
+},
+"M3_n": {
+"who": "Grandma",
+"zh": [
+[
+"他",
+"tā",
+0
+],
+[
+"一定",
+"yídìng",
+0
+],
+[
+"会",
+"huì",
+0
+],
+[
+"考得",
+"kǎode",
+0
+],
+[
+"很",
+"hěn",
+0
+],
+[
+"好。",
+"hǎo",
+0
+],
+[
+"这",
+"zhè",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"给",
+"gěi",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"的！",
+"de",
+0
+]
+],
+"en": "He'll do very well. This is for you!"
+},
+"M3_d": {
+"who": "Old Master",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"想",
+"xiǎng",
+0
+],
+[
+"许愿",
+"xǔyuàn",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Hello! Would you like to make a wish?"
+},
+"M3_e": {
+"who": "Old Master",
+"zh": [
+[
+"请",
+"qǐng",
+0
+],
+[
+"把",
+"bǎ",
+0
+],
+[
+"苹果",
+"píngguǒ",
+1
+],
+[
+"放在",
+"fàngzài",
+0
+],
+[
+"桌子",
+"zhuōzi",
+1
+],
+[
+"上。",
+"shàng",
+0
+]
+],
+"en": "Please put the apples on the table."
+},
+"M3_f": {
+"who": "Old Master",
+"zh": [
+[
+"这",
+"zhè",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"三支",
+"sānzhī",
+0
+],
+[
+"香。",
+"xiāng",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"为",
+"wèi",
+0
+],
+[
+"谁",
+"shéi",
+0
+],
+[
+"许愿？",
+"xǔyuàn",
+0
+]
+],
+"en": "Here are three sticks of incense. Who is your wish for?"
+},
+"M3_g": {
+"who": "Old Master",
+"zh": [
+[
+"好。",
+"hǎo",
+0
+],
+[
+"请",
+"qǐng",
+0
+],
+[
+"跟",
+"gēn",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"一起",
+"yìqǐ",
+0
+],
+[
+"数：",
+"shǔ",
+0
+],
+[
+"一、",
+"yī",
+0
+],
+[
+"二、",
+"èr",
+0
+],
+[
+"三。",
+"sān",
+0
+]
+],
+"en": "Good. Please count with me: one, two, three."
+},
+"M3_h": {
+"who": "Old Master",
+"zh": [
+[
+"现在，",
+"xiànzài",
+0
+],
+[
+"说出",
+"shuōchū",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"愿望。",
+"yuànwàng",
+0
+]
+],
+"en": "Now say your wish."
+},
+"M3_h2": {
+"who": "Old Master",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"想要",
+"xiǎngyào",
+0
+],
+[
+"什么？",
+"shénme",
+0
+],
+[
+"健康？",
+"jiànkāng",
+0
+],
+[
+"快乐？",
+"kuàilè",
+0
+],
+[
+"还是",
+"háishì",
+0
+],
+[
+"考试顺利？",
+"kǎoshìshùnlì",
+0
+]
+],
+"en": "What do you wish for? Health? Joy? A good exam?"
+},
+"M3_i": {
+"who": "Old Master",
+"zh": [
+[
+"佛",
+"fó",
+0
+],
+[
+"听到",
+"tīngdào",
+0
+],
+[
+"了。",
+"le",
+0
+],
+[
+"请",
+"qǐng",
+0
+],
+[
+"拿",
+"ná",
+0
+],
+[
+"一支",
+"yìzhī",
+0
+],
+[
+"签。",
+"qiān",
+0
+]
+],
+"en": "The Buddha heard you. Please take a fortune stick."
+},
+"M3_j": {
+"who": "Old Master",
+"zh": [
+[
+"上上签！",
+"shàngshàngqiān",
+0
+],
+[
+"最好",
+"zuìhǎo",
+0
+],
+[
+"的！",
+"de",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"愿望",
+"yuànwàng",
+0
+],
+[
+"会",
+"huì",
+0
+],
+[
+"实现。",
+"shíxiàn",
+0
+]
+],
+"en": "The luckiest stick of all! Your wish will come true."
+},
+"M3_k": {
+"who": "Old Master",
+"zh": [
+[
+"这个",
+"zhège",
+0
+],
+[
+"平安符",
+"píng'ānfú",
+0
+],
+[
+"给",
+"gěi",
+0
+],
+[
+"你。",
+"nǐ",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"带好！",
+"dàihǎo",
+0
+]
+],
+"en": "This lucky charm is for you. Keep it safe!"
+},
+"M3_bye": {
+"who": "Old Master",
+"zh": [
+[
+"没关系。",
+"méiguānxì",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"可以",
+"kěyǐ",
+0
+],
+[
+"坐",
+"zuò",
+0
+],
+[
+"一会儿。",
+"yíhuìr",
+0
+]
+],
+"en": "That's fine. You can sit for a while."
+},
+"M4_a": {
+"who": "Kai",
+"zh": [
+[
+"小林！",
+"xiǎolín",
+0
+],
+[
+"今天",
+"jīntiān",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"豫园",
+"yùyuán",
+0
+],
+[
+"约会，",
+"yuēhuì",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"好",
+"hǎo",
+0
+],
+[
+"紧张！",
+"jǐnzhāng",
+0
+]
+],
+"en": "Xiao Lin! I have a date at Yu Garden today. I'm so nervous!"
+},
+"M4_b": {
+"who": "Kai",
+"zh": [
+[
+"她",
+"tā",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"黄色",
+"huángsè",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"花。",
+"huā",
+1
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"能",
+"néng",
+0
+],
+[
+"帮",
+"bāng",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"买",
+"mǎi",
+0
+],
+[
+"向日葵",
+"xiàngrìkuí",
+1
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "She likes yellow flowers. Can you buy sunflowers for me?"
+},
+"M4_c": {
+"who": "Kai",
+"zh": [
+[
+"给",
+"gěi",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"十五块。",
+"shíwǔkuài",
+0
+],
+[
+"买好",
+"mǎihǎo",
+0
+],
+[
+"了，",
+"le",
+0
+],
+[
+"请",
+"qǐng",
+0
+],
+[
+"拿到",
+"nádào",
+0
+],
+[
+"豫园",
+"yùyuán",
+0
+],
+[
+"来！",
+"lái",
+0
+]
+],
+"en": "Here are 15 yuan. When you have them, please bring them to Yu Garden!"
+},
+"M4_d": {
+"who": "Kai",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"来",
+"lái",
+0
+],
+[
+"了！",
+"le",
+0
+],
+[
+"花",
+"huā",
+1
+],
+[
+"买好",
+"mǎihǎo",
+0
+],
+[
+"了",
+"le",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "You're here! Did you get the flowers?"
+},
+"M4_e": {
+"who": "Kai",
+"zh": [
+[
+"真",
+"zhēn",
+0
+],
+[
+"好看！",
+"hǎokàn",
+0
+],
+[
+"可是",
+"kěshì",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"不敢",
+"bùgǎn",
+0
+],
+[
+"说话。",
+"shuōhuà",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"先",
+"xiān",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"问",
+"wèn",
+0
+],
+[
+"她",
+"tā",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"吃",
+"chī",
+0
+],
+[
+"什么，",
+"shénme",
+0
+],
+[
+"好",
+"hǎo",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Beautiful! But I'm too shy. Can you ask her first what she likes to eat?"
+},
+"M4_e2": {
+"who": "Kai",
+"zh": [
+[
+"她",
+"tā",
+0
+],
+[
+"叫",
+"jiào",
+0
+],
+[
+"美美，",
+"měiměi",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"水上",
+"shuǐshang",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"茶楼",
+"chálóu",
+0
+],
+[
+"里。",
+"lǐ",
+0
+]
+],
+"en": "She's called Meimei. She's in the teahouse on the water."
+},
+"M4_i": {
+"who": "Kai",
+"zh": [
+[
+"怎么样？",
+"zěnmeyàng",
+0
+],
+[
+"她",
+"tā",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"吃",
+"chī",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "So? What does she like to eat?"
+},
+"M4_i2": {
+"who": "Kai",
+"zh": [
+[
+"嗯？",
+"ǹg",
+0
+],
+[
+"她",
+"tā",
+0
+],
+[
+"到底",
+"dàodǐ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"吃",
+"chī",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "Hm? What does she like to eat?"
+},
+"M4_j": {
+"who": "Kai",
+"zh": [
+[
+"小笼包！",
+"xiǎolóngbāo",
+1
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"也",
+"yě",
+0
+],
+[
+"买好",
+"mǎihǎo",
+0
+],
+[
+"了？",
+"le",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"太",
+"tài",
+0
+],
+[
+"聪明",
+"cōngmíng",
+0
+],
+[
+"了！",
+"le",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"现在",
+"xiànzài",
+0
+],
+[
+"就",
+"jiù",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"找",
+"zhǎo",
+0
+],
+[
+"她！",
+"tā",
+0
+]
+],
+"en": "Soup dumplings! And you got some already? You're so clever! I'm going to her now!"
+},
+"M4_f": {
+"who": "Meimei",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"小凯",
+"xiǎokǎi",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"朋友",
+"péngyou",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Hello! Are you a friend of Kai's?"
+},
+"M4_f2": {
+"who": "Meimei",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"想",
+"xiǎng",
+0
+],
+[
+"问",
+"wèn",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "What do you want to ask me?"
+},
+"M4_g": {
+"who": "Meimei",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"最",
+"zuì",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"吃",
+"chī",
+0
+],
+[
+"小笼包！",
+"xiǎolóngbāo",
+1
+],
+[
+"门口",
+"ménkǒu",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"小笼包",
+"xiǎolóngbāo",
+1
+],
+[
+"很",
+"hěn",
+0
+],
+[
+"有名。",
+"yǒumíng",
+0
+]
+],
+"en": "I like soup dumplings best! The ones at the gate are famous."
+},
+"M4_l": {
+"who": "Meimei",
+"zh": [
+[
+"小凯",
+"xiǎokǎi",
+0
+],
+[
+"送",
+"sòng",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"花，",
+"huā",
+1
+],
+[
+"还有",
+"háiyǒu",
+0
+],
+[
+"小笼包！",
+"xiǎolóngbāo",
+1
+],
+[
+"是",
+"shì",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"帮",
+"bāng",
+0
+],
+[
+"他",
+"tā",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"吧？",
+"ba",
+0
+]
+],
+"en": "Kai gave me flowers and soup dumplings! You helped him, didn't you?"
+},
+"M4_m": {
+"who": "Meimei",
+"zh": [
+[
+"谢谢",
+"xièxie",
+0
+],
+[
+"你！",
+"nǐ",
+0
+],
+[
+"今天",
+"jīntiān",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"很",
+"hěn",
+0
+],
+[
+"开心！",
+"kāixīn",
+0
+]
+],
+"en": "Thank you! We're very happy today!"
+},
+"M5_a": {
+"who": "Grandpa Zhou",
+"zh": [
+[
+"小林，",
+"xiǎolín",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"看，",
+"kàn",
+0
+],
+[
+"河",
+"hé",
+0
+],
+[
+"对面",
+"duìmiàn",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"浦东。",
+"pǔdōng",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"老朋友",
+"lǎopéngyou",
+0
+],
+[
+"住",
+"zhù",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"那里。",
+"nàlǐ",
+0
+]
+],
+"en": "Look, Xiao Lin, across the river is Pudong. My old friend lives there."
+},
+"M5_b": {
+"who": "Grandpa Zhou",
+"zh": [
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"四十年",
+"sìshínián",
+0
+],
+[
+"没",
+"méi",
+0
+],
+[
+"见面",
+"jiànmiàn",
+0
+],
+[
+"了。",
+"le",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"能",
+"néng",
+0
+],
+[
+"帮",
+"bāng",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"送",
+"sòng",
+0
+],
+[
+"一封信",
+"yìfēngxìn",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "We haven't met for forty years. Can you take a letter to him?"
+},
+"M5_c": {
+"who": "Grandpa Zhou",
+"zh": [
+[
+"他",
+"tā",
+0
+],
+[
+"叫",
+"jiào",
+0
+],
+[
+"老陈，",
+"lǎochén",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"东方明珠",
+"dōngfāngmíngzhū",
+0
+],
+[
+"下面。",
+"xiàmiàn",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"坐船",
+"zuòchuán",
+0
+],
+[
+"过去。",
+"guòqù",
+0
+]
+],
+"en": "He's called Old Chen. He's below the Pearl Tower. You need to take the ferry."
+},
+"M5_k": {
+"who": "Grandpa Zhou",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"回来",
+"huílái",
+0
+],
+[
+"了！",
+"le",
+0
+],
+[
+"老陈",
+"lǎochén",
+0
+],
+[
+"说",
+"shuō",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "You're back! What did Old Chen say?"
+},
+"M5_k2": {
+"who": "Grandpa Zhou",
+"zh": [
+[
+"他",
+"tā",
+0
+],
+[
+"说",
+"shuō",
+0
+],
+[
+"什么？",
+"shénme",
+0
+],
+[
+"他",
+"tā",
+0
+],
+[
+"哪一天",
+"nǎyìtiān",
+0
+],
+[
+"来？",
+"lái",
+0
+]
+],
+"en": "What did he say? Which day is he coming?"
+},
+"M5_l": {
+"who": "Grandpa Zhou",
+"zh": [
+[
+"他",
+"tā",
+0
+],
+[
+"想",
+"xiǎng",
+0
+],
+[
+"我！",
+"wǒ",
+0
+],
+[
+"星期天",
+"xīngqītiān",
+0
+],
+[
+"他",
+"tā",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"来！",
+"lái",
+0
+]
+],
+"en": "He misses me! He's coming on Sunday!"
+},
+"M5_m": {
+"who": "Grandpa Zhou",
+"zh": [
+[
+"谢谢",
+"xièxie",
+0
+],
+[
+"你，",
+"nǐ",
+0
+],
+[
+"小林！",
+"xiǎolín",
+0
+],
+[
+"今天",
+"jīntiān",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"太高兴",
+"tàigāoxìng",
+0
+],
+[
+"了！",
+"le",
+0
+]
+],
+"en": "Thank you, Xiao Lin! I'm so happy today!"
+},
+"M5_d": {
+"who": "Mr Chen",
+"zh": [
+[
+"你好，",
+"nǐhǎo",
+0
+],
+[
+"年轻人。",
+"niánqīngrén",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"找",
+"zhǎo",
+0
+],
+[
+"谁？",
+"shéi",
+0
+]
+],
+"en": "Hello, young one. Who are you looking for?"
+},
+"M5_d2": {
+"who": "Mr Chen",
+"zh": [
+[
+"我姓",
+"wǒxìng",
+0
+],
+[
+"陈。",
+"chén",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"找",
+"zhǎo",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "My name is Chen. Are you looking for me?"
+},
+"M5_e": {
+"who": "Mr Chen",
+"zh": [
+[
+"一封信？",
+"yìfēngxìn",
+0
+],
+[
+"给",
+"gěi",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"的？",
+"de",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"谁",
+"shéi",
+0
+],
+[
+"写",
+"xiě",
+0
+],
+[
+"的？",
+"de",
+0
+]
+],
+"en": "A letter? For me? Who wrote it?"
+},
+"M5_f": {
+"who": "Mr Chen",
+"zh": [
+[
+"是",
+"shì",
+0
+],
+[
+"老周！",
+"lǎozhōu",
+0
+],
+[
+"他",
+"tā",
+0
+],
+[
+"还记得",
+"háijìde",
+0
+],
+[
+"我！",
+"wǒ",
+0
+]
+],
+"en": "It's Old Zhou! He still remembers me!"
+},
+"M5_g": {
+"who": "Mr Chen",
+"zh": [
+[
+"请",
+"qǐng",
+0
+],
+[
+"告诉",
+"gàosu",
+0
+],
+[
+"他：",
+"tā",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"很想",
+"hěnxiǎng",
+0
+],
+[
+"他。",
+"tā",
+0
+],
+[
+"星期天",
+"xīngqītiān",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"外滩",
+"wàitān",
+0
+],
+[
+"看",
+"kàn",
+0
+],
+[
+"他。",
+"tā",
+0
+]
+],
+"en": "Please tell him: I miss him. I'll come to the Bund on Sunday to see him."
+},
+"M5_h": {
+"who": "Mr Chen",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"记住",
+"jìzhù",
+0
+],
+[
+"了",
+"le",
+0
+],
+[
+"吗？",
+"ma",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"哪一天",
+"nǎyìtiān",
+0
+],
+[
+"去？",
+"qù",
+0
+]
+],
+"en": "Will you remember? Which day am I coming?"
+},
+"M5_i": {
+"who": "Mr Chen",
+"zh": [
+[
+"对！",
+"duì",
+0
+],
+[
+"谢谢",
+"xièxie",
+0
+],
+[
+"你！",
+"nǐ",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"也",
+"yě",
+0
+],
+[
+"上去",
+"shàngqù",
+0
+],
+[
+"看看",
+"kànkàn",
+0
+],
+[
+"吧，",
+"ba",
+0
+],
+[
+"上面",
+"shàngmiàn",
+0
+],
+[
+"很漂亮！",
+"hěnpiàoliang",
+0
+]
+],
+"en": "Right! Thank you! Go up the tower too, it's beautiful up there!"
+},
+"M5_j": {
+"who": "Mr Chen",
+"zh": [
+[
+"不对，",
+"búduì",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"星期天。",
+"xīngqītiān",
+0
+],
+[
+"哪一天？",
+"nǎyìtiān",
+0
+]
+],
+"en": "No, it's Sunday. Which day?"
+},
+"M6_a": {
+"who": "Xiaoyu",
+"zh": [
+[
+"小林！",
+"xiǎolín",
+0
+],
+[
+"豆豆",
+"dòudòu",
+0
+],
+[
+"不见了！",
+"bújiànle",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"看到",
+"kàndào",
+0
+],
+[
+"它",
+"tā",
+0
+],
+[
+"了",
+"le",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Xiao Lin! Doudou is gone! Have you seen him?"
+},
+"M6_b": {
+"who": "Xiaoyu",
+"zh": [
+[
+"它",
+"tā",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"黄色",
+"huángsè",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"小小的。",
+"xiǎoxiǎode",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"能",
+"néng",
+0
+],
+[
+"帮",
+"bāng",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"找",
+"zhǎo",
+0
+],
+[
+"它",
+"tā",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "He's yellow and small. Can you help me find him?"
+},
+"M6_c": {
+"who": "Xiaoyu",
+"zh": [
+[
+"水果店",
+"shuǐguǒdiàn",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"刘阿姨",
+"liú'āyí",
+0
+],
+[
+"什么",
+"shénme",
+0
+],
+[
+"都",
+"dōu",
+0
+],
+[
+"知道。",
+"zhīdào",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"问问",
+"wènwèn",
+0
+],
+[
+"她",
+"tā",
+0
+],
+[
+"吧！",
+"ba",
+0
+]
+],
+"en": "Auntie Liu at the fruit stall knows everything. Go and ask her!"
+},
+"M6_i": {
+"who": "Xiaoyu",
+"zh": [
+[
+"豆豆！",
+"dòudòu",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"回来",
+"huílái",
+0
+],
+[
+"了！",
+"le",
+0
+]
+],
+"en": "Doudou! You're back!"
+},
+"M6_j": {
+"who": "Xiaoyu",
+"zh": [
+[
+"谢谢",
+"xièxie",
+0
+],
+[
+"你，",
+"nǐ",
+0
+],
+[
+"小林！",
+"xiǎolín",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"最好",
+"zuìhǎo",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"朋友！",
+"péngyou",
+0
+]
+],
+"en": "Thank you, Xiao Lin! You're my best friend!"
+},
+"M6_k": {
+"who": "Xiaoyu",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"朋友",
+"péngyou",
+0
+],
+[
+"有",
+"yǒu",
+0
+],
+[
+"一只",
+"yìzhī",
+0
+],
+[
+"小狗，",
+"xiǎogǒu",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"家。",
+"jiā",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"想要",
+"xiǎngyào",
+0
+],
+[
+"它",
+"tā",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "My friend has a puppy without a home. Would you like him?"
+},
+"M6_d": {
+"who": "Fruit seller",
+"zh": [
+[
+"小林，",
+"xiǎolín",
+0
+],
+[
+"你好！",
+"nǐhǎo",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"买",
+"mǎi",
+0
+],
+[
+"水果",
+"shuǐguǒ",
+1
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Hello, Xiao Lin! Do you want to buy fruit?"
+},
+"M6_d2": {
+"who": "Fruit seller",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"找",
+"zhǎo",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "What are you looking for?"
+},
+"M6_e": {
+"who": "Fruit seller",
+"zh": [
+[
+"一只",
+"yìzhī",
+0
+],
+[
+"黄色",
+"huángsè",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"小狗？",
+"xiǎogǒu",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"看到",
+"kàndào",
+0
+],
+[
+"了！",
+"le",
+0
+],
+[
+"它",
+"tā",
+0
+],
+[
+"往",
+"wǎng",
+0
+],
+[
+"安福路",
+"ānfúlù",
+0
+],
+[
+"跑",
+"pǎo",
+0
+],
+[
+"了。",
+"le",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"问问",
+"wènwèn",
+0
+],
+[
+"花店",
+"huādiàn",
+0
+],
+[
+"吧！",
+"ba",
+0
+]
+],
+"en": "A little yellow dog? I saw him! He ran to Anfu Road. Go and ask at the flower shop!"
+},
+"M6_f": {
+"who": "Florist",
+"zh": [
+[
+"欢迎光临！",
+"huānyíngguānglín",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"想买",
+"xiǎngmǎi",
+0
+],
+[
+"花",
+"huā",
+1
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Welcome! Would you like to buy flowers?"
+},
+"M6_f2": {
+"who": "Florist",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"找",
+"zhǎo",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "What are you looking for?"
+},
+"M6_g": {
+"who": "Florist",
+"zh": [
+[
+"小狗？",
+"xiǎogǒu",
+0
+],
+[
+"它",
+"tā",
+0
+],
+[
+"吃",
+"chī",
+0
+],
+[
+"了",
+"le",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"花！",
+"huā",
+1
+],
+[
+"然后",
+"ránhòu",
+0
+],
+[
+"往",
+"wǎng",
+0
+],
+[
+"公园",
+"gōngyuán",
+0
+],
+[
+"跑",
+"pǎo",
+0
+],
+[
+"了。",
+"le",
+0
+]
+],
+"en": "The little dog? He ate my flowers! Then he ran to the park."
+},
+"M6_h": {
+"who": "Florist",
+"zh": [
+[
+"它",
+"tā",
+0
+],
+[
+"很",
+"hěn",
+0
+],
+[
+"害怕。",
+"hàipà",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"买",
+"mǎi",
+0
+],
+[
+"一个",
+"yígè",
+0
+],
+[
+"面包",
+"miànbāo",
+1
+],
+[
+"给",
+"gěi",
+0
+],
+[
+"它",
+"tā",
+0
+],
+[
+"吃",
+"chī",
+0
+],
+[
+"吧！",
+"ba",
+0
+]
+],
+"en": "He's scared. Buy some bread for him!"
+},
+"M7_a": {
+"who": "Granny Li",
+"zh": [
+[
+"小林！",
+"xiǎolín",
+0
+],
+[
+"今天",
+"jīntiān",
+0
+],
+[
+"晚上",
+"wǎnshang",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"想",
+"xiǎng",
+0
+],
+[
+"请",
+"qǐng",
+0
+],
+[
+"大家",
+"dàjiā",
+0
+],
+[
+"吃饭！",
+"chīfàn",
+0
+]
+],
+"en": "Xiao Lin! Tonight I want to invite everyone for dinner!"
+},
+"M7_b": {
+"who": "Granny Li",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"一盒",
+"yìhé",
+0
+],
+[
+"鸡蛋",
+"jīdàn",
+1
+],
+[
+"和",
+"hé",
+0
+],
+[
+"三个",
+"sāngè",
+0
+],
+[
+"苹果。",
+"píngguǒ",
+1
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"能",
+"néng",
+0
+],
+[
+"帮",
+"bāng",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"买",
+"mǎi",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "I need a box of eggs and three apples. Can you buy them for me?"
+},
+"M7_c": {
+"who": "Granny Li",
+"zh": [
+[
+"也",
+"yě",
+0
+],
+[
+"请",
+"qǐng",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"告诉",
+"gàosu",
+0
+],
+[
+"王叔叔",
+"wángshūshu",
+0
+],
+[
+"和",
+"hé",
+0
+],
+[
+"青青：",
+"qīngqīng",
+0
+],
+[
+"六点",
+"liùdiǎn",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"我家",
+"wǒjiā",
+0
+],
+[
+"吃饭！",
+"chīfàn",
+0
+]
+],
+"en": "Please also tell Uncle Wang and Qingqing: dinner is at six at my home!"
+},
+"M7_j": {
+"who": "Granny Li",
+"zh": [
+[
+"大家",
+"dàjiā",
+0
+],
+[
+"都",
+"dōu",
+0
+],
+[
+"来",
+"lái",
+0
+],
+[
+"了！",
+"le",
+0
+],
+[
+"请",
+"qǐng",
+0
+],
+[
+"坐，",
+"zuò",
+0
+],
+[
+"请吃！",
+"qǐngchī",
+0
+]
+],
+"en": "Everyone is here! Please sit down and eat!"
+},
+"M7_l": {
+"who": "Granny Li",
+"zh": [
+[
+"小林，",
+"xiǎolín",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"住",
+"zhù",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"这里",
+"zhèlǐ",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Xiao Lin, do you like living here?"
+},
+"M7_m": {
+"who": "Granny Li",
+"zh": [
+[
+"这里",
+"zhèlǐ",
+0
+],
+[
+"就是",
+"jiùshì",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"家。",
+"jiā",
+0
+],
+[
+"来，",
+"lái",
+0
+],
+[
+"干杯！",
+"gānbēi",
+0
+]
+],
+"en": "This is your home now. Come on, cheers!"
+},
+"M7_d": {
+"who": "Uncle",
+"zh": [
+[
+"小林！",
+"xiǎolín",
+0
+],
+[
+"有",
+"yǒu",
+0
+],
+[
+"什么",
+"shénme",
+0
+],
+[
+"事",
+"shì",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Xiao Lin! What is it?"
+},
+"M7_e": {
+"who": "Uncle",
+"zh": [
+[
+"吃饭？",
+"chīfàn",
+0
+],
+[
+"太好了！",
+"tàihǎole",
+0
+],
+[
+"几点？",
+"jǐdiǎn",
+0
+]
+],
+"en": "Dinner? Great! What time?"
+},
+"M7_e2": {
+"who": "Uncle",
+"zh": [
+[
+"几点？",
+"jǐdiǎn",
+0
+],
+[
+"五点？",
+"wǔdiǎn",
+0
+],
+[
+"六点？",
+"liùdiǎn",
+0
+]
+],
+"en": "What time? Five? Six?"
+},
+"M7_f": {
+"who": "Uncle",
+"zh": [
+[
+"好，",
+"hǎo",
+0
+],
+[
+"六点！",
+"liùdiǎn",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"一定",
+"yídìng",
+0
+],
+[
+"来！",
+"lái",
+0
+]
+],
+"en": "Okay, six o'clock! I'll be there!"
+},
+"M7_k": {
+"who": "Uncle",
+"zh": [
+[
+"李奶奶",
+"lǐnǎinai",
+0
+],
+[
+"做",
+"zuò",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"菜",
+"cài",
+1
+],
+[
+"最",
+"zuì",
+0
+],
+[
+"好吃！",
+"hǎochī",
+0
+]
+],
+"en": "Granny Li's food is the best!"
+},
+"M7_g": {
+"who": "Qingqing",
+"zh": [
+[
+"嗨，",
+"hāi",
+0
+],
+[
+"小林！",
+"xiǎolín",
+0
+],
+[
+"有事吗？",
+"yǒushìma",
+0
+]
+],
+"en": "Hi, Xiao Lin! What's up?"
+},
+"M7_h": {
+"who": "Qingqing",
+"zh": [
+[
+"李奶奶",
+"lǐnǎinai",
+0
+],
+[
+"请",
+"qǐng",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"吃饭？",
+"chīfàn",
+0
+],
+[
+"太好了！",
+"tàihǎole",
+0
+],
+[
+"几点？",
+"jǐdiǎn",
+0
+]
+],
+"en": "Granny Li is inviting me for dinner? Great! What time?"
+},
+"M7_h2": {
+"who": "Qingqing",
+"zh": [
+[
+"是",
+"shì",
+0
+],
+[
+"几点",
+"jǐdiǎn",
+0
+],
+[
+"呢？",
+"ne",
+0
+]
+],
+"en": "What time was it?"
+},
+"M7_i": {
+"who": "Qingqing",
+"zh": [
+[
+"六点",
+"liùdiǎn",
+0
+],
+[
+"见！",
+"jiàn",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"带",
+"dài",
+0
+],
+[
+"一瓶",
+"yìpíng",
+0
+],
+[
+"果汁！",
+"guǒzhī",
+1
+]
+],
+"en": "See you at six! I'll bring some juice!"
+},
+"w_n_coat": {
+"who": "Lin",
+"zh": [
+[
+"大衣",
+"dàyī",
+0
+]
+],
+"en": "coat"
+},
+"N_coat": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"大衣。",
+"dàyī",
+1
+]
+],
+"en": "Sorry, we have no coat."
+},
+"w_n_jacket": {
+"who": "Lin",
+"zh": [
+[
+"外套",
+"wàitào",
+0
+]
+],
+"en": "jacket"
+},
+"N_jacket": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"外套。",
+"wàitào",
+1
+]
+],
+"en": "Sorry, we have no jacket."
+},
+"w_n_sweater": {
+"who": "Lin",
+"zh": [
+[
+"毛衣",
+"máoyī",
+0
+]
+],
+"en": "sweater"
+},
+"N_sweater": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"毛衣。",
+"máoyī",
+1
+]
+],
+"en": "Sorry, we have no sweater."
+},
+"w_n_shirt": {
+"who": "Lin",
+"zh": [
+[
+"衬衫",
+"chènshān",
+0
+]
+],
+"en": "shirt"
+},
+"N_shirt": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"衬衫。",
+"chènshān",
+1
+]
+],
+"en": "Sorry, we have no shirt."
+},
+"w_n_dress": {
+"who": "Lin",
+"zh": [
+[
+"裙子",
+"qúnzi",
+0
+]
+],
+"en": "dress"
+},
+"N_dress": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"裙子。",
+"qúnzi",
+1
+]
+],
+"en": "Sorry, we have no dress."
+},
+"w_n_shoes": {
+"who": "Lin",
+"zh": [
+[
+"鞋子",
+"xiézi",
+0
+]
+],
+"en": "shoes"
+},
+"N_shoes": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"鞋子。",
+"xiézi",
+1
+]
+],
+"en": "Sorry, we have no shoes."
+},
+"w_n_socks": {
+"who": "Lin",
+"zh": [
+[
+"袜子",
+"wàzi",
+0
+]
+],
+"en": "socks"
+},
+"N_socks": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"袜子。",
+"wàzi",
+1
+]
+],
+"en": "Sorry, we have no socks."
+},
+"w_n_hat": {
+"who": "Lin",
+"zh": [
+[
+"帽子",
+"màozi",
+0
+]
+],
+"en": "hat"
+},
+"N_hat": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"帽子。",
+"màozi",
+1
+]
+],
+"en": "Sorry, we have no hat."
+},
+"w_n_scarf": {
+"who": "Lin",
+"zh": [
+[
+"围巾",
+"wéijīn",
+0
+]
+],
+"en": "scarf"
+},
+"N_scarf": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"围巾。",
+"wéijīn",
+1
+]
+],
+"en": "Sorry, we have no scarf."
+},
+"w_n_gloves": {
+"who": "Lin",
+"zh": [
+[
+"手套",
+"shǒutào",
+0
+]
+],
+"en": "gloves"
+},
+"N_gloves": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"手套。",
+"shǒutào",
+1
+]
+],
+"en": "Sorry, we have no gloves."
+},
+"w_n_tee": {
+"who": "Lin",
+"zh": [
+[
+"T恤",
+"T xù",
+0
+]
+],
+"en": "t shirt"
+},
+"N_tee": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"T恤。",
+"T xù",
+1
+]
+],
+"en": "Sorry, we have no t shirt."
+},
+"w_n_pants": {
+"who": "Lin",
+"zh": [
+[
+"裤子",
+"kùzi",
+0
+]
+],
+"en": "trousers"
+},
+"N_pants": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"裤子。",
+"kùzi",
+1
+]
+],
+"en": "Sorry, we have no trousers."
+},
+"w_n_clothes": {
+"who": "Lin",
+"zh": [
+[
+"衣服",
+"yīfu",
+0
+]
+],
+"en": "clothes"
+},
+"N_clothes": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"衣服。",
+"yīfu",
+1
+]
+],
+"en": "Sorry, we have no clothes."
+},
+"w_n_bag": {
+"who": "Lin",
+"zh": [
+[
+"包",
+"bāo",
+0
+]
+],
+"en": "bag"
+},
+"N_bag": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"包。",
+"bāo",
+1
+]
+],
+"en": "Sorry, we have no bag."
+},
+"w_n_umbrella": {
+"who": "Lin",
+"zh": [
+[
+"雨伞",
+"yǔsǎn",
+0
+]
+],
+"en": "umbrella"
+},
+"N_umbrella": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"雨伞。",
+"yǔsǎn",
+1
+]
+],
+"en": "Sorry, we have no umbrella."
+},
+"w_n_glasses": {
+"who": "Lin",
+"zh": [
+[
+"眼镜",
+"yǎnjìng",
+0
+]
+],
+"en": "glasses"
+},
+"N_glasses": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"眼镜。",
+"yǎnjìng",
+1
+]
+],
+"en": "Sorry, we have no glasses."
+},
+"w_n_watch": {
+"who": "Lin",
+"zh": [
+[
+"手表",
+"shǒubiǎo",
+0
+]
+],
+"en": "watch"
+},
+"N_watch": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"手表。",
+"shǒubiǎo",
+1
+]
+],
+"en": "Sorry, we have no watch."
+},
+"w_n_phone": {
+"who": "Lin",
+"zh": [
+[
+"手机",
+"shǒujī",
+0
+]
+],
+"en": "phone"
+},
+"N_phone": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"手机。",
+"shǒujī",
+1
+]
+],
+"en": "Sorry, we have no phone."
+},
+"w_n_charger": {
+"who": "Lin",
+"zh": [
+[
+"充电器",
+"chōngdiànqì",
+0
+]
+],
+"en": "charger"
+},
+"N_charger": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"充电器。",
+"chōngdiànqì",
+1
+]
+],
+"en": "Sorry, we have no charger."
+},
+"w_n_computer": {
+"who": "Lin",
+"zh": [
+[
+"电脑",
+"diànnǎo",
+0
+]
+],
+"en": "computer"
+},
+"N_computer": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"电脑。",
+"diànnǎo",
+1
+]
+],
+"en": "Sorry, we have no computer."
+},
+"w_n_notebook": {
+"who": "Lin",
+"zh": [
+[
+"本子",
+"běnzi",
+0
+]
+],
+"en": "notebook"
+},
+"N_notebook": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"本子。",
+"běnzi",
+1
+]
+],
+"en": "Sorry, we have no notebook."
+},
+"w_n_pen": {
+"who": "Lin",
+"zh": [
+[
+"笔",
+"bǐ",
+0
+]
+],
+"en": "pen"
+},
+"N_pen": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"笔。",
+"bǐ",
+1
+]
+],
+"en": "Sorry, we have no pen."
+},
+"w_n_book": {
+"who": "Lin",
+"zh": [
+[
+"书",
+"shū",
+0
+]
+],
+"en": "book"
+},
+"N_book": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"书。",
+"shū",
+1
+]
+],
+"en": "Sorry, we have no book."
+},
+"w_n_map": {
+"who": "Lin",
+"zh": [
+[
+"地图",
+"dìtú",
+0
+]
+],
+"en": "map"
+},
+"N_map": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"地图。",
+"dìtú",
+1
+]
+],
+"en": "Sorry, we have no map."
+},
+"w_n_paper": {
+"who": "Lin",
+"zh": [
+[
+"纸",
+"zhǐ",
+0
+]
+],
+"en": "paper"
+},
+"N_paper": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"纸。",
+"zhǐ",
+1
+]
+],
+"en": "Sorry, we have no paper."
+},
+"w_n_newspaper": {
+"who": "Lin",
+"zh": [
+[
+"报纸",
+"bàozhǐ",
+0
+]
+],
+"en": "newspaper"
+},
+"N_newspaper": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"报纸。",
+"bàozhǐ",
+1
+]
+],
+"en": "Sorry, we have no newspaper."
+},
+"w_n_postcard": {
+"who": "Lin",
+"zh": [
+[
+"明信片",
+"míngxìnpiàn",
+0
+]
+],
+"en": "postcard"
+},
+"N_postcard": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"明信片。",
+"míngxìnpiàn",
+1
+]
+],
+"en": "Sorry, we have no postcard."
+},
+"w_n_minitower": {
+"who": "Lin",
+"zh": [
+[
+"小塔",
+"xiǎotǎ",
+0
+]
+],
+"en": "little tower"
+},
+"N_minitower": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"小塔。",
+"xiǎotǎ",
+1
+]
+],
+"en": "Sorry, we have no little tower."
+},
+"w_n_fan": {
+"who": "Lin",
+"zh": [
+[
+"扇子",
+"shànzi",
+0
+]
+],
+"en": "fan"
+},
+"N_fan": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"扇子。",
+"shànzi",
+1
+]
+],
+"en": "Sorry, we have no fan."
+},
+"w_n_gift": {
+"who": "Lin",
+"zh": [
+[
+"礼物",
+"lǐwù",
+0
+]
+],
+"en": "gift"
+},
+"N_gift": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"礼物。",
+"lǐwù",
+1
+]
+],
+"en": "Sorry, we have no gift."
+},
+"w_n_toy": {
+"who": "Lin",
+"zh": [
+[
+"玩具",
+"wánjù",
+0
+]
+],
+"en": "toy"
+},
+"N_toy": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"玩具。",
+"wánjù",
+1
+]
+],
+"en": "Sorry, we have no toy."
+},
+"w_n_camera": {
+"who": "Lin",
+"zh": [
+[
+"照相机",
+"zhàoxiàngjī",
+0
+]
+],
+"en": "camera"
+},
+"N_camera": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"照相机。",
+"zhàoxiàngjī",
+1
+]
+],
+"en": "Sorry, we have no camera."
+},
+"w_n_milktea": {
+"who": "Lin",
+"zh": [
+[
+"奶茶",
+"nǎichá",
+0
+]
+],
+"en": "milk tea"
+},
+"N_milktea": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"奶茶。",
+"nǎichá",
+1
+]
+],
+"en": "Sorry, we have no milk tea."
+},
+"w_n_bubbletea": {
+"who": "Lin",
+"zh": [
+[
+"珍珠奶茶",
+"zhēnzhūnǎichá",
+0
+]
+],
+"en": "bubble tea"
+},
+"N_bubbletea": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"珍珠奶茶。",
+"zhēnzhūnǎichá",
+1
+]
+],
+"en": "Sorry, we have no bubble tea."
+},
+"w_n_fruittea": {
+"who": "Lin",
+"zh": [
+[
+"果茶",
+"guǒchá",
+0
+]
+],
+"en": "fruit tea"
+},
+"N_fruittea": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"果茶。",
+"guǒchá",
+1
+]
+],
+"en": "Sorry, we have no fruit tea."
+},
+"w_n_matcha": {
+"who": "Lin",
+"zh": [
+[
+"抹茶",
+"mǒchá",
+0
+]
+],
+"en": "matcha"
+},
+"N_matcha": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"抹茶。",
+"mǒchá",
+1
+]
+],
+"en": "Sorry, we have no matcha."
+},
+"w_n_coffee": {
+"who": "Lin",
+"zh": [
+[
+"咖啡",
+"kāfēi",
+0
+]
+],
+"en": "coffee"
+},
+"N_coffee": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"咖啡。",
+"kāfēi",
+1
+]
+],
+"en": "Sorry, we have no coffee."
+},
+"w_n_hottea": {
+"who": "Lin",
+"zh": [
+[
+"茶",
+"chá",
+0
+]
+],
+"en": "tea"
+},
+"N_hottea": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"茶。",
+"chá",
+1
+]
+],
+"en": "Sorry, we have no tea."
+},
+"w_n_water": {
+"who": "Lin",
+"zh": [
+[
+"水",
+"shuǐ",
+0
+]
+],
+"en": "water"
+},
+"N_water": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"水。",
+"shuǐ",
+1
+]
+],
+"en": "Sorry, we have no water."
+},
+"w_n_milk": {
+"who": "Lin",
+"zh": [
+[
+"牛奶",
+"niúnǎi",
+0
+]
+],
+"en": "milk"
+},
+"N_milk": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"牛奶。",
+"niúnǎi",
+1
+]
+],
+"en": "Sorry, we have no milk."
+},
+"w_n_cola": {
+"who": "Lin",
+"zh": [
+[
+"可乐",
+"kělè",
+0
+]
+],
+"en": "cola"
+},
+"N_cola": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"可乐。",
+"kělè",
+1
+]
+],
+"en": "Sorry, we have no cola."
+},
+"w_n_juice": {
+"who": "Lin",
+"zh": [
+[
+"果汁",
+"guǒzhī",
+0
+]
+],
+"en": "juice"
+},
+"N_juice": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"果汁。",
+"guǒzhī",
+1
+]
+],
+"en": "Sorry, we have no juice."
+},
+"w_n_beer": {
+"who": "Lin",
+"zh": [
+[
+"啤酒",
+"píjiǔ",
+0
+]
+],
+"en": "beer"
+},
+"N_beer": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"啤酒。",
+"píjiǔ",
+1
+]
+],
+"en": "Sorry, we have no beer."
+},
+"w_n_wine": {
+"who": "Lin",
+"zh": [
+[
+"红酒",
+"hóngjiǔ",
+0
+]
+],
+"en": "wine"
+},
+"N_wine": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"红酒。",
+"hóngjiǔ",
+1
+]
+],
+"en": "Sorry, we have no wine."
+},
+"w_n_soymilk": {
+"who": "Lin",
+"zh": [
+[
+"豆浆",
+"dòujiāng",
+0
+]
+],
+"en": "soy milk"
+},
+"N_soymilk": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"豆浆。",
+"dòujiāng",
+1
+]
+],
+"en": "Sorry, we have no soy milk."
+},
+"w_n_meatbun": {
+"who": "Lin",
+"zh": [
+[
+"肉包子",
+"ròubāozi",
+0
+]
+],
+"en": "meat bun"
+},
+"N_meatbun": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"肉包子。",
+"ròubāozi",
+1
+]
+],
+"en": "Sorry, we have no meat bun."
+},
+"w_n_veggiebun": {
+"who": "Lin",
+"zh": [
+[
+"菜包子",
+"càibāozi",
+0
+]
+],
+"en": "veggie bun"
+},
+"N_veggiebun": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"菜包子。",
+"càibāozi",
+1
+]
+],
+"en": "Sorry, we have no veggie bun."
+},
+"w_n_bun": {
+"who": "Lin",
+"zh": [
+[
+"包子",
+"bāozi",
+0
+]
+],
+"en": "bun"
+},
+"N_bun": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"包子。",
+"bāozi",
+1
+]
+],
+"en": "Sorry, we have no bun."
+},
+"w_n_teaegg": {
+"who": "Lin",
+"zh": [
+[
+"茶叶蛋",
+"cháyèdàn",
+0
+]
+],
+"en": "tea egg"
+},
+"N_teaegg": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"茶叶蛋。",
+"cháyèdàn",
+1
+]
+],
+"en": "Sorry, we have no tea egg."
+},
+"w_n_apple": {
+"who": "Lin",
+"zh": [
+[
+"苹果",
+"píngguǒ",
+0
+]
+],
+"en": "apple"
+},
+"N_apple": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"苹果。",
+"píngguǒ",
+1
+]
+],
+"en": "Sorry, we have no apple."
+},
+"w_n_banana": {
+"who": "Lin",
+"zh": [
+[
+"香蕉",
+"xiāngjiāo",
+0
+]
+],
+"en": "banana"
+},
+"N_banana": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"香蕉。",
+"xiāngjiāo",
+1
+]
+],
+"en": "Sorry, we have no banana."
+},
+"w_n_orange": {
+"who": "Lin",
+"zh": [
+[
+"橘子",
+"júzi",
+0
+]
+],
+"en": "orange"
+},
+"N_orange": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"橘子。",
+"júzi",
+1
+]
+],
+"en": "Sorry, we have no orange."
+},
+"w_n_melon": {
+"who": "Lin",
+"zh": [
+[
+"西瓜",
+"xīguā",
+0
+]
+],
+"en": "watermelon"
+},
+"N_melon": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"西瓜。",
+"xīguā",
+1
+]
+],
+"en": "Sorry, we have no watermelon."
+},
+"w_n_fruit": {
+"who": "Lin",
+"zh": [
+[
+"水果",
+"shuǐguǒ",
+0
+]
+],
+"en": "fruit"
+},
+"N_fruit": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"水果。",
+"shuǐguǒ",
+1
+]
+],
+"en": "Sorry, we have no fruit."
+},
+"w_n_strawberry": {
+"who": "Lin",
+"zh": [
+[
+"草莓",
+"cǎoméi",
+0
+]
+],
+"en": "strawberry"
+},
+"N_strawberry": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"草莓。",
+"cǎoméi",
+1
+]
+],
+"en": "Sorry, we have no strawberry."
+},
+"w_n_grape": {
+"who": "Lin",
+"zh": [
+[
+"葡萄",
+"pútáo",
+0
+]
+],
+"en": "grape"
+},
+"N_grape": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"葡萄。",
+"pútáo",
+1
+]
+],
+"en": "Sorry, we have no grape."
+},
+"w_n_pear": {
+"who": "Lin",
+"zh": [
+[
+"梨",
+"lí",
+0
+]
+],
+"en": "pear"
+},
+"N_pear": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"梨。",
+"lí",
+1
+]
+],
+"en": "Sorry, we have no pear."
+},
+"w_n_peach": {
+"who": "Lin",
+"zh": [
+[
+"桃子",
+"táozi",
+0
+]
+],
+"en": "peach"
+},
+"N_peach": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"桃子。",
+"táozi",
+1
+]
+],
+"en": "Sorry, we have no peach."
+},
+"w_n_mango": {
+"who": "Lin",
+"zh": [
+[
+"芒果",
+"mángguǒ",
+0
+]
+],
+"en": "mango"
+},
+"N_mango": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"芒果。",
+"mángguǒ",
+1
+]
+],
+"en": "Sorry, we have no mango."
+},
+"w_n_lemon": {
+"who": "Lin",
+"zh": [
+[
+"柠檬",
+"níngméng",
+0
+]
+],
+"en": "lemon"
+},
+"N_lemon": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"柠檬。",
+"níngméng",
+1
+]
+],
+"en": "Sorry, we have no lemon."
+},
+"w_n_tanghulu": {
+"who": "Lin",
+"zh": [
+[
+"糖葫芦",
+"tánghúlú",
+0
+]
+],
+"en": "tanghulu"
+},
+"N_tanghulu": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"糖葫芦。",
+"tánghúlú",
+1
+]
+],
+"en": "Sorry, we have no tanghulu."
+},
+"w_n_egg": {
+"who": "Lin",
+"zh": [
+[
+"鸡蛋",
+"jīdàn",
+0
+]
+],
+"en": "egg"
+},
+"N_egg": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"鸡蛋。",
+"jīdàn",
+1
+]
+],
+"en": "Sorry, we have no egg."
+},
+"w_n_instant": {
+"who": "Lin",
+"zh": [
+[
+"方便面",
+"fāngbiànmiàn",
+0
+]
+],
+"en": "instant noodles"
+},
+"N_instant": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"方便面。",
+"fāngbiànmiàn",
+1
+]
+],
+"en": "Sorry, we have no instant noodles."
+},
+"w_n_chips": {
+"who": "Lin",
+"zh": [
+[
+"薯片",
+"shǔpiàn",
+0
+]
+],
+"en": "chips"
+},
+"N_chips": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"薯片。",
+"shǔpiàn",
+1
+]
+],
+"en": "Sorry, we have no chips."
+},
+"w_n_bread": {
+"who": "Lin",
+"zh": [
+[
+"面包",
+"miànbāo",
+0
+]
+],
+"en": "bread"
+},
+"N_bread": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"面包。",
+"miànbāo",
+1
+]
+],
+"en": "Sorry, we have no bread."
+},
+"w_n_cake": {
+"who": "Lin",
+"zh": [
+[
+"小蛋糕",
+"xiǎodàngāo",
+0
+]
+],
+"en": "cake"
+},
+"N_cake": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"小蛋糕。",
+"xiǎodàngāo",
+1
+]
+],
+"en": "Sorry, we have no cake."
+},
+"w_n_bigcake": {
+"who": "Lin",
+"zh": [
+[
+"大蛋糕",
+"dàdàngāo",
+0
+]
+],
+"en": "big cake"
+},
+"N_bigcake": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"大蛋糕。",
+"dàdàngāo",
+1
+]
+],
+"en": "Sorry, we have no big cake."
+},
+"w_n_croissant": {
+"who": "Lin",
+"zh": [
+[
+"牛角包",
+"niújiǎobāo",
+0
+]
+],
+"en": "croissant"
+},
+"N_croissant": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"牛角包。",
+"niújiǎobāo",
+1
+]
+],
+"en": "Sorry, we have no croissant."
+},
+"w_n_tart": {
+"who": "Lin",
+"zh": [
+[
+"蛋挞",
+"dàntà",
+0
+]
+],
+"en": "egg tart"
+},
+"N_tart": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"蛋挞。",
+"dàntà",
+1
+]
+],
+"en": "Sorry, we have no egg tart."
+},
+"w_n_pine": {
+"who": "Lin",
+"zh": [
+[
+"菠萝包",
+"bōluóbāo",
+0
+]
+],
+"en": "pineapple bun"
+},
+"N_pine": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"菠萝包。",
+"bōluóbāo",
+1
+]
+],
+"en": "Sorry, we have no pineapple bun."
+},
+"w_n_donut": {
+"who": "Lin",
+"zh": [
+[
+"甜甜圈",
+"tiántiánquān",
+0
+]
+],
+"en": "donut"
+},
+"N_donut": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"甜甜圈。",
+"tiántiánquān",
+1
+]
+],
+"en": "Sorry, we have no donut."
+},
+"w_n_pastry": {
+"who": "Lin",
+"zh": [
+[
+"点心",
+"diǎnxīn",
+0
+]
+],
+"en": "pastry"
+},
+"N_pastry": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"点心。",
+"diǎnxīn",
+1
+]
+],
+"en": "Sorry, we have no pastry."
+},
+"w_n_rose": {
+"who": "Lin",
+"zh": [
+[
+"玫瑰",
+"méiguī",
+0
+]
+],
+"en": "rose"
+},
+"N_rose": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"玫瑰。",
+"méiguī",
+1
+]
+],
+"en": "Sorry, we have no rose."
+},
+"w_n_sunflower": {
+"who": "Lin",
+"zh": [
+[
+"向日葵",
+"xiàngrìkuí",
+0
+]
+],
+"en": "sunflower"
+},
+"N_sunflower": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"向日葵。",
+"xiàngrìkuí",
+1
+]
+],
+"en": "Sorry, we have no sunflower."
+},
+"w_n_tulip": {
+"who": "Lin",
+"zh": [
+[
+"郁金香",
+"yùjīnxiāng",
+0
+]
+],
+"en": "tulip"
+},
+"N_tulip": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"郁金香。",
+"yùjīnxiāng",
+1
+]
+],
+"en": "Sorry, we have no tulip."
+},
+"w_n_flower": {
+"who": "Lin",
+"zh": [
+[
+"花",
+"huā",
+0
+]
+],
+"en": "flower"
+},
+"N_flower": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"花。",
+"huā",
+1
+]
+],
+"en": "Sorry, we have no flower."
+},
+"w_n_xlb": {
+"who": "Lin",
+"zh": [
+[
+"小笼包",
+"xiǎolóngbāo",
+0
+]
+],
+"en": "soup dumpling"
+},
+"N_xlb": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"小笼包。",
+"xiǎolóngbāo",
+1
+]
+],
+"en": "Sorry, we have no soup dumpling."
+},
+"w_n_tangyuan": {
+"who": "Lin",
+"zh": [
+[
+"汤圆",
+"tāngyuán",
+0
+]
+],
+"en": "tangyuan"
+},
+"N_tangyuan": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"汤圆。",
+"tāngyuán",
+1
+]
+],
+"en": "Sorry, we have no tangyuan."
+},
+"w_n_dumplings": {
+"who": "Lin",
+"zh": [
+[
+"饺子",
+"jiǎozi",
+0
+]
+],
+"en": "dumpling"
+},
+"N_dumplings": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"饺子。",
+"jiǎozi",
+1
+]
+],
+"en": "Sorry, we have no dumpling."
+},
+"w_n_noodles": {
+"who": "Lin",
+"zh": [
+[
+"面条",
+"miàntiáo",
+0
+]
+],
+"en": "noodles"
+},
+"N_noodles": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"面条。",
+"miàntiáo",
+1
+]
+],
+"en": "Sorry, we have no noodles."
+},
+"w_n_rice": {
+"who": "Lin",
+"zh": [
+[
+"米饭",
+"mǐfàn",
+0
+]
+],
+"en": "rice"
+},
+"N_rice": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"米饭。",
+"mǐfàn",
+1
+]
+],
+"en": "Sorry, we have no rice."
+},
+"w_n_friedrice": {
+"who": "Lin",
+"zh": [
+[
+"炒饭",
+"chǎofàn",
+0
+]
+],
+"en": "fried rice"
+},
+"N_friedrice": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"炒饭。",
+"chǎofàn",
+1
+]
+],
+"en": "Sorry, we have no fried rice."
+},
+"w_n_soup": {
+"who": "Lin",
+"zh": [
+[
+"汤",
+"tāng",
+0
+]
+],
+"en": "soup"
+},
+"N_soup": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"汤。",
+"tāng",
+1
+]
+],
+"en": "Sorry, we have no soup."
+},
+"w_n_fish": {
+"who": "Lin",
+"zh": [
+[
+"鱼",
+"yú",
+0
+]
+],
+"en": "fish"
+},
+"N_fish": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"鱼。",
+"yú",
+1
+]
+],
+"en": "Sorry, we have no fish."
+},
+"w_n_meat": {
+"who": "Lin",
+"zh": [
+[
+"肉",
+"ròu",
+0
+]
+],
+"en": "meat"
+},
+"N_meat": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"肉。",
+"ròu",
+1
+]
+],
+"en": "Sorry, we have no meat."
+},
+"w_n_chicken": {
+"who": "Lin",
+"zh": [
+[
+"鸡肉",
+"jīròu",
+0
+]
+],
+"en": "chicken"
+},
+"N_chicken": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"鸡肉。",
+"jīròu",
+1
+]
+],
+"en": "Sorry, we have no chicken."
+},
+"w_n_vegetable": {
+"who": "Lin",
+"zh": [
+[
+"菜",
+"cài",
+0
+]
+],
+"en": "vegetable"
+},
+"N_vegetable": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"菜。",
+"cài",
+1
+]
+],
+"en": "Sorry, we have no vegetable."
+},
+"w_n_tofu": {
+"who": "Lin",
+"zh": [
+[
+"豆腐",
+"dòufu",
+0
+]
+],
+"en": "tofu"
+},
+"N_tofu": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"豆腐。",
+"dòufu",
+1
+]
+],
+"en": "Sorry, we have no tofu."
+},
+"w_n_hamburger": {
+"who": "Lin",
+"zh": [
+[
+"汉堡",
+"hànbǎo",
+0
+]
+],
+"en": "hamburger"
+},
+"N_hamburger": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"汉堡。",
+"hànbǎo",
+1
+]
+],
+"en": "Sorry, we have no hamburger."
+},
+"w_n_pizza": {
+"who": "Lin",
+"zh": [
+[
+"披萨",
+"pīsà",
+0
+]
+],
+"en": "pizza"
+},
+"N_pizza": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"披萨。",
+"pīsà",
+1
+]
+],
+"en": "Sorry, we have no pizza."
+},
+"w_n_fries": {
+"who": "Lin",
+"zh": [
+[
+"薯条",
+"shǔtiáo",
+0
+]
+],
+"en": "fries"
+},
+"N_fries": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"薯条。",
+"shǔtiáo",
+1
+]
+],
+"en": "Sorry, we have no fries."
+},
+"w_n_icecream": {
+"who": "Lin",
+"zh": [
+[
+"冰淇淋",
+"bīngqílín",
+0
+]
+],
+"en": "ice cream"
+},
+"N_icecream": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"冰淇淋。",
+"bīngqílín",
+1
+]
+],
+"en": "Sorry, we have no ice cream."
+},
+"w_n_chocolate": {
+"who": "Lin",
+"zh": [
+[
+"巧克力",
+"qiǎokèlì",
+0
+]
+],
+"en": "chocolate"
+},
+"N_chocolate": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"巧克力。",
+"qiǎokèlì",
+1
+]
+],
+"en": "Sorry, we have no chocolate."
+},
+"w_n_candy": {
+"who": "Lin",
+"zh": [
+[
+"糖",
+"táng",
+0
+]
+],
+"en": "candy"
+},
+"N_candy": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"糖。",
+"táng",
+1
+]
+],
+"en": "Sorry, we have no candy."
+},
+"w_n_yogurt": {
+"who": "Lin",
+"zh": [
+[
+"酸奶",
+"suānnǎi",
+0
+]
+],
+"en": "yogurt"
+},
+"N_yogurt": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"酸奶。",
+"suānnǎi",
+1
+]
+],
+"en": "Sorry, we have no yogurt."
+},
+"w_n_medicine": {
+"who": "Lin",
+"zh": [
+[
+"药",
+"yào",
+0
+]
+],
+"en": "medicine"
+},
+"N_medicine": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"药。",
+"yào",
+1
+]
+],
+"en": "Sorry, we have no medicine."
+},
+"w_n_ticket": {
+"who": "Lin",
+"zh": [
+[
+"票",
+"piào",
+0
+]
+],
+"en": "ticket"
+},
+"N_ticket": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"票。",
+"piào",
+1
+]
+],
+"en": "Sorry, we have no ticket."
+},
+"w_n_bike": {
+"who": "Lin",
+"zh": [
+[
+"自行车",
+"zìxíngchē",
+0
+]
+],
+"en": "bike"
+},
+"N_bike": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"自行车。",
+"zìxíngchē",
+1
+]
+],
+"en": "Sorry, we have no bike."
+},
+"w_n_car": {
+"who": "Lin",
+"zh": [
+[
+"车",
+"chē",
+0
+]
+],
+"en": "car"
+},
+"N_car": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"车。",
+"chē",
+1
+]
+],
+"en": "Sorry, we have no car."
+},
+"w_n_taxi": {
+"who": "Lin",
+"zh": [
+[
+"出租车",
+"chūzūchē",
+0
+]
+],
+"en": "taxi"
+},
+"N_taxi": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"出租车。",
+"chūzūchē",
+1
+]
+],
+"en": "Sorry, we have no taxi."
+},
+"w_n_dog": {
+"who": "Lin",
+"zh": [
+[
+"狗",
+"gǒu",
+0
+]
+],
+"en": "dog"
+},
+"N_dog": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"狗。",
+"gǒu",
+1
+]
+],
+"en": "Sorry, we have no dog."
+},
+"w_n_cat": {
+"who": "Lin",
+"zh": [
+[
+"猫",
+"māo",
+0
+]
+],
+"en": "cat"
+},
+"N_cat": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"猫。",
+"māo",
+1
+]
+],
+"en": "Sorry, we have no cat."
+},
+"w_n_toilet": {
+"who": "Lin",
+"zh": [
+[
+"洗手间",
+"xǐshǒujiān",
+0
+]
+],
+"en": "toilet"
+},
+"N_toilet": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"洗手间。",
+"xǐshǒujiān",
+1
+]
+],
+"en": "Sorry, we have no toilet."
+},
+"w_n_chair": {
+"who": "Lin",
+"zh": [
+[
+"椅子",
+"yǐzi",
+0
+]
+],
+"en": "chair"
+},
+"N_chair": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"椅子。",
+"yǐzi",
+1
+]
+],
+"en": "Sorry, we have no chair."
+},
+"w_n_table": {
+"who": "Lin",
+"zh": [
+[
+"桌子",
+"zhuōzi",
+0
+]
+],
+"en": "table"
+},
+"N_table": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"桌子。",
+"zhuōzi",
+1
+]
+],
+"en": "Sorry, we have no table."
+},
+"w_n_bed": {
+"who": "Lin",
+"zh": [
+[
+"床",
+"chuáng",
+0
+]
+],
+"en": "bed"
+},
+"N_bed": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"床。",
+"chuáng",
+1
+]
+],
+"en": "Sorry, we have no bed."
+},
+"w_n_key": {
+"who": "Lin",
+"zh": [
+[
+"钥匙",
+"yàoshi",
+0
+]
+],
+"en": "key"
+},
+"N_key": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"钥匙。",
+"yàoshi",
+1
+]
+],
+"en": "Sorry, we have no key."
+},
+"w_n_photo": {
+"who": "Lin",
+"zh": [
+[
+"照片",
+"zhàopiān",
+0
+]
+],
+"en": "photo"
+},
+"N_photo": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"照片。",
+"zhàopiān",
+1
+]
+],
+"en": "Sorry, we have no photo."
+},
+"w_q1个": {
+"who": "Lin",
+"zh": [
+[
+"一个",
+"yígè",
+0
+]
+],
+"en": "one (个)"
+},
+"w_q2个": {
+"who": "Lin",
+"zh": [
+[
+"两个",
+"liǎnggè",
+0
+]
+],
+"en": "two (个)"
+},
+"w_q3个": {
+"who": "Lin",
+"zh": [
+[
+"三个",
+"sāngè",
+0
+]
+],
+"en": "three (个)"
+},
+"w_q1串": {
+"who": "Lin",
+"zh": [
+[
+"一串",
+"yìchuàn",
+0
+]
+],
+"en": "one (串)"
+},
+"w_q2串": {
+"who": "Lin",
+"zh": [
+[
+"两串",
+"liǎngchuàn",
+0
+]
+],
+"en": "two (串)"
+},
+"w_q3串": {
+"who": "Lin",
+"zh": [
+[
+"三串",
+"sānchuàn",
+0
+]
+],
+"en": "three (串)"
+},
+"w_q1件": {
+"who": "Lin",
+"zh": [
+[
+"一件",
+"yíjiàn",
+0
+]
+],
+"en": "one (件)"
+},
+"w_q2件": {
+"who": "Lin",
+"zh": [
+[
+"两件",
+"liǎngjiàn",
+0
+]
+],
+"en": "two (件)"
+},
+"w_q3件": {
+"who": "Lin",
+"zh": [
+[
+"三件",
+"sānjiàn",
+0
+]
+],
+"en": "three (件)"
+},
+"w_q1份": {
+"who": "Lin",
+"zh": [
+[
+"一份",
+"yífèn",
+0
+]
+],
+"en": "one (份)"
+},
+"w_q2份": {
+"who": "Lin",
+"zh": [
+[
+"两份",
+"liǎngfèn",
+0
+]
+],
+"en": "two (份)"
+},
+"w_q3份": {
+"who": "Lin",
+"zh": [
+[
+"三份",
+"sānfèn",
+0
+]
+],
+"en": "three (份)"
+},
+"w_q1副": {
+"who": "Lin",
+"zh": [
+[
+"一副",
+"yífù",
+0
+]
+],
+"en": "one (副)"
+},
+"w_q2副": {
+"who": "Lin",
+"zh": [
+[
+"两副",
+"liǎngfù",
+0
+]
+],
+"en": "two (副)"
+},
+"w_q3副": {
+"who": "Lin",
+"zh": [
+[
+"三副",
+"sānfù",
+0
+]
+],
+"en": "three (副)"
+},
+"w_q1包": {
+"who": "Lin",
+"zh": [
+[
+"一包",
+"yìbāo",
+0
+]
+],
+"en": "one (包)"
+},
+"w_q2包": {
+"who": "Lin",
+"zh": [
+[
+"两包",
+"liǎngbāo",
+0
+]
+],
+"en": "two (包)"
+},
+"w_q3包": {
+"who": "Lin",
+"zh": [
+[
+"三包",
+"sānbāo",
+0
+]
+],
+"en": "three (包)"
+},
+"w_q1双": {
+"who": "Lin",
+"zh": [
+[
+"一双",
+"yìshuāng",
+0
+]
+],
+"en": "one (双)"
+},
+"w_q2双": {
+"who": "Lin",
+"zh": [
+[
+"两双",
+"liǎngshuāng",
+0
+]
+],
+"en": "two (双)"
+},
+"w_q3双": {
+"who": "Lin",
+"zh": [
+[
+"三双",
+"sānshuāng",
+0
+]
+],
+"en": "three (双)"
+},
+"w_q1只": {
+"who": "Lin",
+"zh": [
+[
+"一只",
+"yìzhī",
+0
+]
+],
+"en": "one (只)"
+},
+"w_q2只": {
+"who": "Lin",
+"zh": [
+[
+"两只",
+"liǎngzhī",
+0
+]
+],
+"en": "two (只)"
+},
+"w_q3只": {
+"who": "Lin",
+"zh": [
+[
+"三只",
+"sānzhī",
+0
+]
+],
+"en": "three (只)"
+},
+"w_q1台": {
+"who": "Lin",
+"zh": [
+[
+"一台",
+"yìtái",
+0
+]
+],
+"en": "one (台)"
+},
+"w_q2台": {
+"who": "Lin",
+"zh": [
+[
+"两台",
+"liǎngtái",
+0
+]
+],
+"en": "two (台)"
+},
+"w_q3台": {
+"who": "Lin",
+"zh": [
+[
+"三台",
+"sāntái",
+0
+]
+],
+"en": "three (台)"
+},
+"w_q1块": {
+"who": "Lin",
+"zh": [
+[
+"一块",
+"yíkuài",
+0
+]
+],
+"en": "one (块)"
+},
+"w_q2块": {
+"who": "Lin",
+"zh": [
+[
+"两块",
+"liǎngkuài",
+0
+]
+],
+"en": "two (块)"
+},
+"w_q3块": {
+"who": "Lin",
+"zh": [
+[
+"三块",
+"sānkuài",
+0
+]
+],
+"en": "three (块)"
+},
+"w_q1张": {
+"who": "Lin",
+"zh": [
+[
+"一张",
+"yìzhāng",
+0
+]
+],
+"en": "one (张)"
+},
+"w_q2张": {
+"who": "Lin",
+"zh": [
+[
+"两张",
+"liǎngzhāng",
+0
+]
+],
+"en": "two (张)"
+},
+"w_q3张": {
+"who": "Lin",
+"zh": [
+[
+"三张",
+"sānzhāng",
+0
+]
+],
+"en": "three (张)"
+},
+"w_q1把": {
+"who": "Lin",
+"zh": [
+[
+"一把",
+"yìbǎ",
+0
+]
+],
+"en": "one (把)"
+},
+"w_q2把": {
+"who": "Lin",
+"zh": [
+[
+"两把",
+"liǎngbǎ",
+0
+]
+],
+"en": "two (把)"
+},
+"w_q3把": {
+"who": "Lin",
+"zh": [
+[
+"三把",
+"sānbǎ",
+0
+]
+],
+"en": "three (把)"
+},
+"w_q1支": {
+"who": "Lin",
+"zh": [
+[
+"一支",
+"yìzhī",
+0
+]
+],
+"en": "one (支)"
+},
+"w_q2支": {
+"who": "Lin",
+"zh": [
+[
+"两支",
+"liǎngzhī",
+0
+]
+],
+"en": "two (支)"
+},
+"w_q3支": {
+"who": "Lin",
+"zh": [
+[
+"三支",
+"sānzhī",
+0
+]
+],
+"en": "three (支)"
+},
+"w_q1本": {
+"who": "Lin",
+"zh": [
+[
+"一本",
+"yìběn",
+0
+]
+],
+"en": "one (本)"
+},
+"w_q2本": {
+"who": "Lin",
+"zh": [
+[
+"两本",
+"liǎngběn",
+0
+]
+],
+"en": "two (本)"
+},
+"w_q3本": {
+"who": "Lin",
+"zh": [
+[
+"三本",
+"sānběn",
+0
+]
+],
+"en": "three (本)"
+},
+"w_q1束": {
+"who": "Lin",
+"zh": [
+[
+"一束",
+"yìshù",
+0
+]
+],
+"en": "one (束)"
+},
+"w_q2束": {
+"who": "Lin",
+"zh": [
+[
+"两束",
+"liǎngshù",
+0
+]
+],
+"en": "two (束)"
+},
+"w_q3束": {
+"who": "Lin",
+"zh": [
+[
+"三束",
+"sānshù",
+0
+]
+],
+"en": "three (束)"
+},
+"w_q1条": {
+"who": "Lin",
+"zh": [
+[
+"一条",
+"yìtiáo",
+0
+]
+],
+"en": "one (条)"
+},
+"w_q2条": {
+"who": "Lin",
+"zh": [
+[
+"两条",
+"liǎngtiáo",
+0
+]
+],
+"en": "two (条)"
+},
+"w_q3条": {
+"who": "Lin",
+"zh": [
+[
+"三条",
+"sāntiáo",
+0
+]
+],
+"en": "three (条)"
+},
+"w_q1杯": {
+"who": "Lin",
+"zh": [
+[
+"一杯",
+"yìbēi",
+0
+]
+],
+"en": "one (杯)"
+},
+"w_q2杯": {
+"who": "Lin",
+"zh": [
+[
+"两杯",
+"liǎngbēi",
+0
+]
+],
+"en": "two (杯)"
+},
+"w_q3杯": {
+"who": "Lin",
+"zh": [
+[
+"三杯",
+"sānbēi",
+0
+]
+],
+"en": "three (杯)"
+},
+"w_q1根": {
+"who": "Lin",
+"zh": [
+[
+"一根",
+"yìgēn",
+0
+]
+],
+"en": "one (根)"
+},
+"w_q2根": {
+"who": "Lin",
+"zh": [
+[
+"两根",
+"liǎnggēn",
+0
+]
+],
+"en": "two (根)"
+},
+"w_q3根": {
+"who": "Lin",
+"zh": [
+[
+"三根",
+"sāngēn",
+0
+]
+],
+"en": "three (根)"
+},
+"w_q1瓶": {
+"who": "Lin",
+"zh": [
+[
+"一瓶",
+"yìpíng",
+0
+]
+],
+"en": "one (瓶)"
+},
+"w_q2瓶": {
+"who": "Lin",
+"zh": [
+[
+"两瓶",
+"liǎngpíng",
+0
+]
+],
+"en": "two (瓶)"
+},
+"w_q3瓶": {
+"who": "Lin",
+"zh": [
+[
+"三瓶",
+"sānpíng",
+0
+]
+],
+"en": "three (瓶)"
+},
+"w_q1盒": {
+"who": "Lin",
+"zh": [
+[
+"一盒",
+"yìhé",
+0
+]
+],
+"en": "one (盒)"
+},
+"w_q2盒": {
+"who": "Lin",
+"zh": [
+[
+"两盒",
+"liǎnghé",
+0
+]
+],
+"en": "two (盒)"
+},
+"w_q3盒": {
+"who": "Lin",
+"zh": [
+[
+"三盒",
+"sānhé",
+0
+]
+],
+"en": "three (盒)"
+},
+"w_q1碗": {
+"who": "Lin",
+"zh": [
+[
+"一碗",
+"yìwǎn",
+0
+]
+],
+"en": "one (碗)"
+},
+"w_q2碗": {
+"who": "Lin",
+"zh": [
+[
+"两碗",
+"liǎngwǎn",
+0
+]
+],
+"en": "two (碗)"
+},
+"w_q3碗": {
+"who": "Lin",
+"zh": [
+[
+"三碗",
+"sānwǎn",
+0
+]
+],
+"en": "three (碗)"
+},
+"w_q1辆": {
+"who": "Lin",
+"zh": [
+[
+"一辆",
+"yíliàng",
+0
+]
+],
+"en": "one (辆)"
+},
+"w_q2辆": {
+"who": "Lin",
+"zh": [
+[
+"两辆",
+"liǎngliàng",
+0
+]
+],
+"en": "two (辆)"
+},
+"w_q3辆": {
+"who": "Lin",
+"zh": [
+[
+"三辆",
+"sānliàng",
+0
+]
+],
+"en": "three (辆)"
+},
+"w_q1顶": {
+"who": "Lin",
+"zh": [
+[
+"一顶",
+"yìdǐng",
+0
+]
+],
+"en": "one (顶)"
+},
+"w_q2顶": {
+"who": "Lin",
+"zh": [
+[
+"两顶",
+"liǎngdǐng",
+0
+]
+],
+"en": "two (顶)"
+},
+"w_q3顶": {
+"who": "Lin",
+"zh": [
+[
+"三顶",
+"sāndǐng",
+0
+]
+],
+"en": "three (顶)"
+},
+"bk_hello": {
+"who": "Pastry chef",
+"zh": [
+[
+"欢迎光临！",
+"huānyíngguānglín",
+0
+],
+[
+"刚出炉",
+"gāngchūlú",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"面包！",
+"miànbāo",
+1
+]
+],
+"en": "Welcome! Fresh from the oven!"
+},
+"bk_ask": {
+"who": "Pastry chef",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"想",
+"xiǎng",
+0
+],
+[
+"吃",
+"chī",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "What would you like to eat?"
+},
+"bk_which": {
+"who": "Pastry chef",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"想",
+"xiǎng",
+0
+],
+[
+"吃",
+"chī",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "What would you like to eat?"
+},
+"bk_hello~1": {
+"who": "Pastry chef",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+]
+],
+"en": "Hello!"
+},
+"bk_ask~1": {
+"who": "Pastry chef",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "What do you want?"
+},
+"bk_which~1": {
+"who": "Pastry chef",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "What do you want?"
+},
+"bk_list": {
+"who": "Pastry chef",
+"zh": [
+[
+"有",
+"yǒu",
+0
+],
+[
+"牛角包、",
+"niújiǎobāo",
+1
+],
+[
+"蛋挞、",
+"dàntà",
+1
+],
+[
+"菠萝包",
+"bōluóbāo",
+1
+],
+[
+"和",
+"hé",
+0
+],
+[
+"大蛋糕。",
+"dàdàngāo",
+1
+]
+],
+"en": "We have croissants, egg tarts, pineapple buns and big cakes."
+},
+"bk_how": {
+"who": "Pastry chef",
+"zh": [
+[
+"扫码",
+"sǎomǎ",
+0
+],
+[
+"还是",
+"háishì",
+0
+],
+[
+"现金？",
+"xiànjīn",
+0
+]
+],
+"en": "Scan or cash?"
+},
+"bk_how~1": {
+"who": "Pastry chef",
+"zh": [
+[
+"手机？",
+"shǒujī",
+1
+],
+[
+"现金？",
+"xiànjīn",
+0
+]
+],
+"en": "Phone? Cash?"
+},
+"bk_here": {
+"who": "Pastry chef",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"拿",
+"ná",
+0
+],
+[
+"好！",
+"hǎo",
+0
+]
+],
+"en": "Okay, here you go!"
+},
+"bk_here~1": {
+"who": "Pastry chef",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"给",
+"gěi",
+0
+],
+[
+"你！",
+"nǐ",
+0
+]
+],
+"en": "Okay, here you go!"
+},
+"bk_poor": {
+"who": "Pastry chef",
+"zh": [
+[
+"钱",
+"qián",
+0
+],
+[
+"不够。",
+"búgòu",
+0
+]
+],
+"en": "That's not enough money."
+},
+"bk_poor~1": {
+"who": "Pastry chef",
+"zh": [
+[
+"钱",
+"qián",
+0
+],
+[
+"太少",
+"tàishǎo",
+0
+],
+[
+"了。",
+"le",
+0
+]
+],
+"en": "Not enough money."
+},
+"bk_bye": {
+"who": "Pastry chef",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"慢走！",
+"mànzǒu",
+0
+]
+],
+"en": "Okay, take care!"
+},
+"bk_bye~1": {
+"who": "Pastry chef",
+"zh": [
+[
+"再见！",
+"zàijiàn",
+0
+]
+],
+"en": "Goodbye!"
+},
+"bk_huh": {
+"who": "Pastry chef",
+"zh": [
+[
+"什么？",
+"shénme",
+0
+],
+[
+"再说",
+"zàishuō",
+0
+],
+[
+"一遍。",
+"yíbiàn",
+0
+]
+],
+"en": "What was that?"
+},
+"bk_huh~1": {
+"who": "Pastry chef",
+"zh": [
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "What?"
+},
+"bk_none": {
+"who": "Pastry chef",
+"zh": [
+[
+"这个",
+"zhège",
+0
+],
+[
+"没有。",
+"méiyǒu",
+0
+]
+],
+"en": "We don't have that."
+},
+"bk_many": {
+"who": "Pastry chef",
+"zh": [
+[
+"太多",
+"tàiduō",
+0
+],
+[
+"了！",
+"le",
+0
+],
+[
+"最多",
+"zuìduō",
+0
+],
+[
+"三个。",
+"sāngè",
+0
+]
+],
+"en": "That's too many! Three at most."
+},
+"bk_many~1": {
+"who": "Pastry chef",
+"zh": [
+[
+"太多",
+"tàiduō",
+0
+],
+[
+"了！",
+"le",
+0
+],
+[
+"一、",
+"yī",
+0
+],
+[
+"二、",
+"èr",
+0
+],
+[
+"三？",
+"sān",
+0
+]
+],
+"en": "That's too many! One, two or three?"
+},
+"bk_hi": {
+"who": "Pastry chef",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+]
+],
+"en": "Hello!"
+},
+"bk_p_croi": {
+"who": "Pastry chef",
+"zh": [
+[
+"牛角包",
+"niújiǎobāo",
+1
+],
+[
+"九块",
+"jiǔkuài",
+0
+],
+[
+"一个。",
+"yígè",
+0
+]
+],
+"en": "Croissant: 9 yuan each."
+},
+"bk_croi_1": {
+"who": "Pastry chef",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"一个",
+"yígè",
+0
+],
+[
+"牛角包。",
+"niújiǎobāo",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"九块。",
+"jiǔkuài",
+0
+]
+],
+"en": "Okay, one croissant. That's 9 yuan."
+},
+"bk_croi_2": {
+"who": "Pastry chef",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"两个",
+"liǎnggè",
+0
+],
+[
+"牛角包。",
+"niújiǎobāo",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"十八块。",
+"shíbākuài",
+0
+]
+],
+"en": "Okay, two croissants. That's 18 yuan."
+},
+"bk_croi_3": {
+"who": "Pastry chef",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"三个",
+"sāngè",
+0
+],
+[
+"牛角包。",
+"niújiǎobāo",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"二十七块。",
+"èrshíqīkuài",
+0
+]
+],
+"en": "Okay, three croissants. That's 27 yuan."
+},
+"w_croi": {
+"who": "Lin",
+"zh": [
+[
+"牛角包",
+"niújiǎobāo",
+0
+]
+],
+"en": "croissant"
+},
+"bk_p_tart": {
+"who": "Pastry chef",
+"zh": [
+[
+"蛋挞",
+"dàntà",
+1
+],
+[
+"五块",
+"wǔkuài",
+0
+],
+[
+"一个。",
+"yígè",
+0
+]
+],
+"en": "Egg tart: 5 yuan each."
+},
+"bk_tart_1": {
+"who": "Pastry chef",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"一个",
+"yígè",
+0
+],
+[
+"蛋挞。",
+"dàntà",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"五块。",
+"wǔkuài",
+0
+]
+],
+"en": "Okay, one egg tart. That's 5 yuan."
+},
+"bk_tart_2": {
+"who": "Pastry chef",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"两个",
+"liǎnggè",
+0
+],
+[
+"蛋挞。",
+"dàntà",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"十块。",
+"shíkuài",
+0
+]
+],
+"en": "Okay, two egg tarts. That's 10 yuan."
+},
+"bk_tart_3": {
+"who": "Pastry chef",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"三个",
+"sāngè",
+0
+],
+[
+"蛋挞。",
+"dàntà",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"十五块。",
+"shíwǔkuài",
+0
+]
+],
+"en": "Okay, three egg tarts. That's 15 yuan."
+},
+"w_tart": {
+"who": "Lin",
+"zh": [
+[
+"蛋挞",
+"dàntà",
+0
+]
+],
+"en": "egg tart"
+},
+"bk_p_pine": {
+"who": "Pastry chef",
+"zh": [
+[
+"菠萝包",
+"bōluóbāo",
+1
+],
+[
+"七块",
+"qīkuài",
+0
+],
+[
+"一个。",
+"yígè",
+0
+]
+],
+"en": "Pineapple bun: 7 yuan each."
+},
+"bk_pine_1": {
+"who": "Pastry chef",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"一个",
+"yígè",
+0
+],
+[
+"菠萝包。",
+"bōluóbāo",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"七块。",
+"qīkuài",
+0
+]
+],
+"en": "Okay, one pineapple bun. That's 7 yuan."
+},
+"bk_pine_2": {
+"who": "Pastry chef",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"两个",
+"liǎnggè",
+0
+],
+[
+"菠萝包。",
+"bōluóbāo",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"十四块。",
+"shísìkuài",
+0
+]
+],
+"en": "Okay, two pineapple buns. That's 14 yuan."
+},
+"bk_pine_3": {
+"who": "Pastry chef",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"三个",
+"sāngè",
+0
+],
+[
+"菠萝包。",
+"bōluóbāo",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"二十一块。",
+"èrshíyīkuài",
+0
+]
+],
+"en": "Okay, three pineapple buns. That's 21 yuan."
+},
+"w_pine": {
+"who": "Lin",
+"zh": [
+[
+"菠萝包",
+"bōluóbāo",
+0
+]
+],
+"en": "pineapple bun"
+},
+"bk_p_bigcake": {
+"who": "Pastry chef",
+"zh": [
+[
+"大蛋糕",
+"dàdàngāo",
+1
+],
+[
+"三十八块",
+"sānshíbākuài",
+0
+],
+[
+"一个。",
+"yígè",
+0
+]
+],
+"en": "Big cake: 38 yuan each."
+},
+"bk_bigcake_1": {
+"who": "Pastry chef",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"一个",
+"yígè",
+0
+],
+[
+"大蛋糕。",
+"dàdàngāo",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"三十八块。",
+"sānshíbākuài",
+0
+]
+],
+"en": "Okay, one big cake. That's 38 yuan."
+},
+"bk_bigcake_2": {
+"who": "Pastry chef",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"两个",
+"liǎnggè",
+0
+],
+[
+"大蛋糕。",
+"dàdàngāo",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"七十六块。",
+"qīshíliùkuài",
+0
+]
+],
+"en": "Okay, two big cakes. That's 76 yuan."
+},
+"bk_bigcake_3": {
+"who": "Pastry chef",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"三个",
+"sāngè",
+0
+],
+[
+"大蛋糕。",
+"dàdàngāo",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"一百一十四块。",
+"yìbǎiyīshísìkuài",
+0
+]
+],
+"en": "Okay, three big cakes. That's 114 yuan."
+},
+"w_bigcake": {
+"who": "Lin",
+"zh": [
+[
+"大蛋糕",
+"dàdàngāo",
+0
+]
+],
+"en": "big cake"
+},
+"fl_hello": {
+"who": "Florist",
+"zh": [
+[
+"欢迎光临！",
+"huānyíngguānglín",
+0
+],
+[
+"今天",
+"jīntiān",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"花",
+"huā",
+1
+],
+[
+"很",
+"hěn",
+0
+],
+[
+"新鲜！",
+"xīnxiān",
+0
+]
+],
+"en": "Welcome! The flowers are fresh today!"
+},
+"fl_ask": {
+"who": "Florist",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"想买",
+"xiǎngmǎi",
+0
+],
+[
+"什么",
+"shénme",
+0
+],
+[
+"花？",
+"huā",
+1
+]
+],
+"en": "What flowers would you like?"
+},
+"fl_which": {
+"who": "Florist",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"想买",
+"xiǎngmǎi",
+0
+],
+[
+"什么",
+"shénme",
+0
+],
+[
+"花？",
+"huā",
+1
+]
+],
+"en": "What flowers would you like?"
+},
+"fl_hello~1": {
+"who": "Florist",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+]
+],
+"en": "Hello!"
+},
+"fl_ask~1": {
+"who": "Florist",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "What do you want?"
+},
+"fl_which~1": {
+"who": "Florist",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "What do you want?"
+},
+"fl_list": {
+"who": "Florist",
+"zh": [
+[
+"有",
+"yǒu",
+0
+],
+[
+"玫瑰、",
+"méiguī",
+1
+],
+[
+"向日葵",
+"xiàngrìkuí",
+1
+],
+[
+"和",
+"hé",
+0
+],
+[
+"郁金香。",
+"yùjīnxiāng",
+1
+]
+],
+"en": "We have bunches of roses, bunches of sunflowers and bunches of tulips."
+},
+"fl_how": {
+"who": "Florist",
+"zh": [
+[
+"扫码",
+"sǎomǎ",
+0
+],
+[
+"还是",
+"háishì",
+0
+],
+[
+"现金？",
+"xiànjīn",
+0
+]
+],
+"en": "Scan or cash?"
+},
+"fl_how~1": {
+"who": "Florist",
+"zh": [
+[
+"手机？",
+"shǒujī",
+1
+],
+[
+"现金？",
+"xiànjīn",
+0
+]
+],
+"en": "Phone? Cash?"
+},
+"fl_here": {
+"who": "Florist",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"拿",
+"ná",
+0
+],
+[
+"好！",
+"hǎo",
+0
+]
+],
+"en": "Okay, here you go!"
+},
+"fl_here~1": {
+"who": "Florist",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"给",
+"gěi",
+0
+],
+[
+"你！",
+"nǐ",
+0
+]
+],
+"en": "Okay, here you go!"
+},
+"fl_poor": {
+"who": "Florist",
+"zh": [
+[
+"钱",
+"qián",
+0
+],
+[
+"不够。",
+"búgòu",
+0
+]
+],
+"en": "That's not enough money."
+},
+"fl_poor~1": {
+"who": "Florist",
+"zh": [
+[
+"钱",
+"qián",
+0
+],
+[
+"太少",
+"tàishǎo",
+0
+],
+[
+"了。",
+"le",
+0
+]
+],
+"en": "Not enough money."
+},
+"fl_bye": {
+"who": "Florist",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"慢走！",
+"mànzǒu",
+0
+]
+],
+"en": "Okay, take care!"
+},
+"fl_bye~1": {
+"who": "Florist",
+"zh": [
+[
+"再见！",
+"zàijiàn",
+0
+]
+],
+"en": "Goodbye!"
+},
+"fl_huh": {
+"who": "Florist",
+"zh": [
+[
+"什么？",
+"shénme",
+0
+],
+[
+"再说",
+"zàishuō",
+0
+],
+[
+"一遍。",
+"yíbiàn",
+0
+]
+],
+"en": "What was that?"
+},
+"fl_huh~1": {
+"who": "Florist",
+"zh": [
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "What?"
+},
+"fl_none": {
+"who": "Florist",
+"zh": [
+[
+"这个",
+"zhège",
+0
+],
+[
+"没有。",
+"méiyǒu",
+0
+]
+],
+"en": "We don't have that."
+},
+"fl_many": {
+"who": "Florist",
+"zh": [
+[
+"太多",
+"tàiduō",
+0
+],
+[
+"了！",
+"le",
+0
+],
+[
+"最多",
+"zuìduō",
+0
+],
+[
+"三个。",
+"sāngè",
+0
+]
+],
+"en": "That's too many! Three at most."
+},
+"fl_many~1": {
+"who": "Florist",
+"zh": [
+[
+"太多",
+"tàiduō",
+0
+],
+[
+"了！",
+"le",
+0
+],
+[
+"一、",
+"yī",
+0
+],
+[
+"二、",
+"èr",
+0
+],
+[
+"三？",
+"sān",
+0
+]
+],
+"en": "That's too many! One, two or three?"
+},
+"fl_hi": {
+"who": "Florist",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+]
+],
+"en": "Hello!"
+},
+"fl_p_rose": {
+"who": "Florist",
+"zh": [
+[
+"玫瑰",
+"méiguī",
+1
+],
+[
+"十二块",
+"shí'èrkuài",
+0
+],
+[
+"一束。",
+"yīshù",
+0
+]
+],
+"en": "Bunch of roses: 12 yuan each."
+},
+"fl_rose_1": {
+"who": "Florist",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"一束",
+"yīshù",
+0
+],
+[
+"玫瑰。",
+"méiguī",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"十二块。",
+"shí'èrkuài",
+0
+]
+],
+"en": "Okay, one bunch of roses. That's 12 yuan."
+},
+"fl_rose_2": {
+"who": "Florist",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"两束",
+"liǎngshù",
+0
+],
+[
+"玫瑰。",
+"méiguī",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"二十四块。",
+"èrshísìkuài",
+0
+]
+],
+"en": "Okay, two bunches of roses. That's 24 yuan."
+},
+"fl_rose_3": {
+"who": "Florist",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"三束",
+"sānshù",
+0
+],
+[
+"玫瑰。",
+"méiguī",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"三十六块。",
+"sānshíliùkuài",
+0
+]
+],
+"en": "Okay, three bunches of roses. That's 36 yuan."
+},
+"w_rose": {
+"who": "Lin",
+"zh": [
+[
+"玫瑰",
+"méiguī",
+0
+]
+],
+"en": "roses"
+},
+"fl_p_sunf": {
+"who": "Florist",
+"zh": [
+[
+"向日葵",
+"xiàngrìkuí",
+1
+],
+[
+"十块",
+"shíkuài",
+0
+],
+[
+"一束。",
+"yīshù",
+0
+]
+],
+"en": "Bunch of sunflowers: 10 yuan each."
+},
+"fl_sunf_1": {
+"who": "Florist",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"一束",
+"yīshù",
+0
+],
+[
+"向日葵。",
+"xiàngrìkuí",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"十块。",
+"shíkuài",
+0
+]
+],
+"en": "Okay, one bunch of sunflowers. That's 10 yuan."
+},
+"fl_sunf_2": {
+"who": "Florist",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"两束",
+"liǎngshù",
+0
+],
+[
+"向日葵。",
+"xiàngrìkuí",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"二十块。",
+"èrshíkuài",
+0
+]
+],
+"en": "Okay, two bunches of sunflowers. That's 20 yuan."
+},
+"fl_sunf_3": {
+"who": "Florist",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"三束",
+"sānshù",
+0
+],
+[
+"向日葵。",
+"xiàngrìkuí",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"三十块。",
+"sānshíkuài",
+0
+]
+],
+"en": "Okay, three bunches of sunflowers. That's 30 yuan."
+},
+"w_sunf": {
+"who": "Lin",
+"zh": [
+[
+"向日葵",
+"xiàngrìkuí",
+0
+]
+],
+"en": "sunflowers"
+},
+"fl_p_tulip": {
+"who": "Florist",
+"zh": [
+[
+"郁金香",
+"yùjīnxiāng",
+1
+],
+[
+"十一块",
+"shíyīkuài",
+0
+],
+[
+"一束。",
+"yīshù",
+0
+]
+],
+"en": "Bunch of tulips: 11 yuan each."
+},
+"fl_tulip_1": {
+"who": "Florist",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"一束",
+"yīshù",
+0
+],
+[
+"郁金香。",
+"yùjīnxiāng",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"十一块。",
+"shíyīkuài",
+0
+]
+],
+"en": "Okay, one bunch of tulips. That's 11 yuan."
+},
+"fl_tulip_2": {
+"who": "Florist",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"两束",
+"liǎngshù",
+0
+],
+[
+"郁金香。",
+"yùjīnxiāng",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"二十二块。",
+"èrshí'èrkuài",
+0
+]
+],
+"en": "Okay, two bunches of tulips. That's 22 yuan."
+},
+"fl_tulip_3": {
+"who": "Florist",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"三束",
+"sānshù",
+0
+],
+[
+"郁金香。",
+"yùjīnxiāng",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"三十三块。",
+"sānshísānkuài",
+0
+]
+],
+"en": "Okay, three bunches of tulips. That's 33 yuan."
+},
+"w_tulip": {
+"who": "Lin",
+"zh": [
+[
+"郁金香",
+"yùjīnxiāng",
+0
+]
+],
+"en": "tulips"
+},
+"pa_hello": {
+"who": "Bookseller",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+],
+[
+"请",
+"qǐng",
+0
+],
+[
+"随便看看！",
+"suíbiànkànkàn",
+0
+]
+],
+"en": "Hello! Have a look around!"
+},
+"pa_ask": {
+"who": "Bookseller",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"想买",
+"xiǎngmǎi",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "What would you like to buy?"
+},
+"pa_which": {
+"who": "Bookseller",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"想买",
+"xiǎngmǎi",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "What would you like to buy?"
+},
+"pa_hello~1": {
+"who": "Bookseller",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+]
+],
+"en": "Hello!"
+},
+"pa_ask~1": {
+"who": "Bookseller",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "What do you want?"
+},
+"pa_which~1": {
+"who": "Bookseller",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "What do you want?"
+},
+"pa_list": {
+"who": "Bookseller",
+"zh": [
+[
+"有",
+"yǒu",
+0
+],
+[
+"本子、",
+"běnzi",
+1
+],
+[
+"笔、",
+"bǐ",
+1
+],
+[
+"书",
+"shū",
+1
+],
+[
+"和",
+"hé",
+0
+],
+[
+"地图。",
+"dìtú",
+1
+]
+],
+"en": "We have notebooks, pens, books and maps."
+},
+"pa_how": {
+"who": "Bookseller",
+"zh": [
+[
+"扫码",
+"sǎomǎ",
+0
+],
+[
+"还是",
+"háishì",
+0
+],
+[
+"现金？",
+"xiànjīn",
+0
+]
+],
+"en": "Scan or cash?"
+},
+"pa_how~1": {
+"who": "Bookseller",
+"zh": [
+[
+"手机？",
+"shǒujī",
+1
+],
+[
+"现金？",
+"xiànjīn",
+0
+]
+],
+"en": "Phone? Cash?"
+},
+"pa_here": {
+"who": "Bookseller",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"拿",
+"ná",
+0
+],
+[
+"好！",
+"hǎo",
+0
+]
+],
+"en": "Okay, here you go!"
+},
+"pa_here~1": {
+"who": "Bookseller",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"给",
+"gěi",
+0
+],
+[
+"你！",
+"nǐ",
+0
+]
+],
+"en": "Okay, here you go!"
+},
+"pa_poor": {
+"who": "Bookseller",
+"zh": [
+[
+"钱",
+"qián",
+0
+],
+[
+"不够。",
+"búgòu",
+0
+]
+],
+"en": "That's not enough money."
+},
+"pa_poor~1": {
+"who": "Bookseller",
+"zh": [
+[
+"钱",
+"qián",
+0
+],
+[
+"太少",
+"tàishǎo",
+0
+],
+[
+"了。",
+"le",
+0
+]
+],
+"en": "Not enough money."
+},
+"pa_bye": {
+"who": "Bookseller",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"慢走！",
+"mànzǒu",
+0
+]
+],
+"en": "Okay, take care!"
+},
+"pa_bye~1": {
+"who": "Bookseller",
+"zh": [
+[
+"再见！",
+"zàijiàn",
+0
+]
+],
+"en": "Goodbye!"
+},
+"pa_huh": {
+"who": "Bookseller",
+"zh": [
+[
+"什么？",
+"shénme",
+0
+],
+[
+"再说",
+"zàishuō",
+0
+],
+[
+"一遍。",
+"yíbiàn",
+0
+]
+],
+"en": "What was that?"
+},
+"pa_huh~1": {
+"who": "Bookseller",
+"zh": [
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "What?"
+},
+"pa_none": {
+"who": "Bookseller",
+"zh": [
+[
+"这个",
+"zhège",
+0
+],
+[
+"没有。",
+"méiyǒu",
+0
+]
+],
+"en": "We don't have that."
+},
+"pa_many": {
+"who": "Bookseller",
+"zh": [
+[
+"太多",
+"tàiduō",
+0
+],
+[
+"了！",
+"le",
+0
+],
+[
+"最多",
+"zuìduō",
+0
+],
+[
+"三个。",
+"sāngè",
+0
+]
+],
+"en": "That's too many! Three at most."
+},
+"pa_many~1": {
+"who": "Bookseller",
+"zh": [
+[
+"太多",
+"tàiduō",
+0
+],
+[
+"了！",
+"le",
+0
+],
+[
+"一、",
+"yī",
+0
+],
+[
+"二、",
+"èr",
+0
+],
+[
+"三？",
+"sān",
+0
+]
+],
+"en": "That's too many! One, two or three?"
+},
+"pa_hi": {
+"who": "Bookseller",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+]
+],
+"en": "Hello!"
+},
+"pa_p_note": {
+"who": "Bookseller",
+"zh": [
+[
+"本子",
+"běnzi",
+1
+],
+[
+"六块",
+"liùkuài",
+0
+],
+[
+"一个。",
+"yígè",
+0
+]
+],
+"en": "Notebook: 6 yuan each."
+},
+"pa_note_1": {
+"who": "Bookseller",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"一个",
+"yígè",
+0
+],
+[
+"本子。",
+"běnzi",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"六块。",
+"liùkuài",
+0
+]
+],
+"en": "Okay, one notebook. That's 6 yuan."
+},
+"pa_note_2": {
+"who": "Bookseller",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"两个",
+"liǎnggè",
+0
+],
+[
+"本子。",
+"běnzi",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"十二块。",
+"shí'èrkuài",
+0
+]
+],
+"en": "Okay, two notebooks. That's 12 yuan."
+},
+"pa_note_3": {
+"who": "Bookseller",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"三个",
+"sāngè",
+0
+],
+[
+"本子。",
+"běnzi",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"十八块。",
+"shíbākuài",
+0
+]
+],
+"en": "Okay, three notebooks. That's 18 yuan."
+},
+"w_note": {
+"who": "Lin",
+"zh": [
+[
+"本子",
+"běnzi",
+0
+]
+],
+"en": "notebook"
+},
+"pa_p_pen": {
+"who": "Bookseller",
+"zh": [
+[
+"笔",
+"bǐ",
+1
+],
+[
+"三块",
+"sānkuài",
+0
+],
+[
+"一支。",
+"yìzhī",
+0
+]
+],
+"en": "Pen: 3 yuan each."
+},
+"pa_pen_1": {
+"who": "Bookseller",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"一支",
+"yìzhī",
+0
+],
+[
+"笔。",
+"bǐ",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"三块。",
+"sānkuài",
+0
+]
+],
+"en": "Okay, one pen. That's 3 yuan."
+},
+"pa_pen_2": {
+"who": "Bookseller",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"两支",
+"liǎngzhī",
+0
+],
+[
+"笔。",
+"bǐ",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"六块。",
+"liùkuài",
+0
+]
+],
+"en": "Okay, two pens. That's 6 yuan."
+},
+"pa_pen_3": {
+"who": "Bookseller",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"三支",
+"sānzhī",
+0
+],
+[
+"笔。",
+"bǐ",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"九块。",
+"jiǔkuài",
+0
+]
+],
+"en": "Okay, three pens. That's 9 yuan."
+},
+"w_pen": {
+"who": "Lin",
+"zh": [
+[
+"笔",
+"bǐ",
+0
+]
+],
+"en": "pen"
+},
+"pa_p_book_": {
+"who": "Bookseller",
+"zh": [
+[
+"书",
+"shū",
+1
+],
+[
+"十五块",
+"shíwǔkuài",
+0
+],
+[
+"一本。",
+"yìběn",
+0
+]
+],
+"en": "Book: 15 yuan each."
+},
+"pa_book__1": {
+"who": "Bookseller",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"一本书。",
+"yìběnshū",
+0
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"十五块。",
+"shíwǔkuài",
+0
+]
+],
+"en": "Okay, one book. That's 15 yuan."
+},
+"pa_book__2": {
+"who": "Bookseller",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"两本",
+"liǎngběn",
+0
+],
+[
+"书。",
+"shū",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"三十块。",
+"sānshíkuài",
+0
+]
+],
+"en": "Okay, two books. That's 30 yuan."
+},
+"pa_book__3": {
+"who": "Bookseller",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"三本",
+"sānběn",
+0
+],
+[
+"书。",
+"shū",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"四十五块。",
+"sìshíwǔkuài",
+0
+]
+],
+"en": "Okay, three books. That's 45 yuan."
+},
+"w_book_": {
+"who": "Lin",
+"zh": [
+[
+"书",
+"shū",
+0
+]
+],
+"en": "book"
+},
+"pa_p_map_": {
+"who": "Bookseller",
+"zh": [
+[
+"地图",
+"dìtú",
+1
+],
+[
+"五块",
+"wǔkuài",
+0
+],
+[
+"一张。",
+"yìzhāng",
+0
+]
+],
+"en": "Map: 5 yuan each."
+},
+"pa_map__1": {
+"who": "Bookseller",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"一张",
+"yìzhāng",
+0
+],
+[
+"地图。",
+"dìtú",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"五块。",
+"wǔkuài",
+0
+]
+],
+"en": "Okay, one map. That's 5 yuan."
+},
+"pa_map__2": {
+"who": "Bookseller",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"两张",
+"liǎngzhāng",
+0
+],
+[
+"地图。",
+"dìtú",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"十块。",
+"shíkuài",
+0
+]
+],
+"en": "Okay, two maps. That's 10 yuan."
+},
+"pa_map__3": {
+"who": "Bookseller",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"三张",
+"sānzhāng",
+0
+],
+[
+"地图。",
+"dìtú",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"十五块。",
+"shíwǔkuài",
+0
+]
+],
+"en": "Okay, three maps. That's 15 yuan."
+},
+"w_map_": {
+"who": "Lin",
+"zh": [
+[
+"地图",
+"dìtú",
+0
+]
+],
+"en": "map"
+},
+"xl_hello": {
+"who": "Dumpling chef",
+"zh": [
+[
+"热",
+"rè",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"小笼包！",
+"xiǎolóngbāo",
+1
+],
+[
+"刚",
+"gāng",
+0
+],
+[
+"做好",
+"zuòhǎo",
+0
+],
+[
+"的！",
+"de",
+0
+]
+],
+"en": "Hot soup dumplings! Freshly made!"
+},
+"xl_ask": {
+"who": "Dumpling chef",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"想",
+"xiǎng",
+0
+],
+[
+"吃",
+"chī",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "What would you like to eat?"
+},
+"xl_which": {
+"who": "Dumpling chef",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"想",
+"xiǎng",
+0
+],
+[
+"吃",
+"chī",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "What would you like to eat?"
+},
+"xl_hello~1": {
+"who": "Dumpling chef",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+]
+],
+"en": "Hello!"
+},
+"xl_ask~1": {
+"who": "Dumpling chef",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "What do you want?"
+},
+"xl_which~1": {
+"who": "Dumpling chef",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "What do you want?"
+},
+"xl_list": {
+"who": "Dumpling chef",
+"zh": [
+[
+"有",
+"yǒu",
+0
+],
+[
+"小笼包、",
+"xiǎolóngbāo",
+1
+],
+[
+"汤圆",
+"tāngyuán",
+1
+],
+[
+"和",
+"hé",
+0
+],
+[
+"热茶。",
+"rèchá",
+0
+]
+],
+"en": "We have baskets of soup dumplings, bowls of sweet rice balls and cups of hot tea."
+},
+"xl_how": {
+"who": "Dumpling chef",
+"zh": [
+[
+"扫码",
+"sǎomǎ",
+0
+],
+[
+"还是",
+"háishì",
+0
+],
+[
+"现金？",
+"xiànjīn",
+0
+]
+],
+"en": "Scan or cash?"
+},
+"xl_how~1": {
+"who": "Dumpling chef",
+"zh": [
+[
+"手机？",
+"shǒujī",
+1
+],
+[
+"现金？",
+"xiànjīn",
+0
+]
+],
+"en": "Phone? Cash?"
+},
+"xl_here": {
+"who": "Dumpling chef",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"拿",
+"ná",
+0
+],
+[
+"好！",
+"hǎo",
+0
+]
+],
+"en": "Okay, here you go!"
+},
+"xl_here~1": {
+"who": "Dumpling chef",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"给",
+"gěi",
+0
+],
+[
+"你！",
+"nǐ",
+0
+]
+],
+"en": "Okay, here you go!"
+},
+"xl_poor": {
+"who": "Dumpling chef",
+"zh": [
+[
+"钱",
+"qián",
+0
+],
+[
+"不够。",
+"búgòu",
+0
+]
+],
+"en": "That's not enough money."
+},
+"xl_poor~1": {
+"who": "Dumpling chef",
+"zh": [
+[
+"钱",
+"qián",
+0
+],
+[
+"太少",
+"tàishǎo",
+0
+],
+[
+"了。",
+"le",
+0
+]
+],
+"en": "Not enough money."
+},
+"xl_bye": {
+"who": "Dumpling chef",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"慢走！",
+"mànzǒu",
+0
+]
+],
+"en": "Okay, take care!"
+},
+"xl_bye~1": {
+"who": "Dumpling chef",
+"zh": [
+[
+"再见！",
+"zàijiàn",
+0
+]
+],
+"en": "Goodbye!"
+},
+"xl_huh": {
+"who": "Dumpling chef",
+"zh": [
+[
+"什么？",
+"shénme",
+0
+],
+[
+"再说",
+"zàishuō",
+0
+],
+[
+"一遍。",
+"yíbiàn",
+0
+]
+],
+"en": "What was that?"
+},
+"xl_huh~1": {
+"who": "Dumpling chef",
+"zh": [
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "What?"
+},
+"xl_none": {
+"who": "Dumpling chef",
+"zh": [
+[
+"这个",
+"zhège",
+0
+],
+[
+"没有。",
+"méiyǒu",
+0
+]
+],
+"en": "We don't have that."
+},
+"xl_many": {
+"who": "Dumpling chef",
+"zh": [
+[
+"太多",
+"tàiduō",
+0
+],
+[
+"了！",
+"le",
+0
+],
+[
+"最多",
+"zuìduō",
+0
+],
+[
+"三个。",
+"sāngè",
+0
+]
+],
+"en": "That's too many! Three at most."
+},
+"xl_many~1": {
+"who": "Dumpling chef",
+"zh": [
+[
+"太多",
+"tàiduō",
+0
+],
+[
+"了！",
+"le",
+0
+],
+[
+"一、",
+"yī",
+0
+],
+[
+"二、",
+"èr",
+0
+],
+[
+"三？",
+"sān",
+0
+]
+],
+"en": "That's too many! One, two or three?"
+},
+"xl_hi": {
+"who": "Dumpling chef",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+]
+],
+"en": "Hello!"
+},
+"xl_p_xlb": {
+"who": "Dumpling chef",
+"zh": [
+[
+"小笼包",
+"xiǎolóngbāo",
+1
+],
+[
+"十二块",
+"shí'èrkuài",
+0
+],
+[
+"一份。",
+"yīfèn",
+0
+]
+],
+"en": "Basket of soup dumplings: 12 yuan each."
+},
+"xl_xlb_1": {
+"who": "Dumpling chef",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"一份",
+"yīfèn",
+0
+],
+[
+"小笼包。",
+"xiǎolóngbāo",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"十二块。",
+"shí'èrkuài",
+0
+]
+],
+"en": "Okay, one basket of soup dumplings. That's 12 yuan."
+},
+"xl_xlb_2": {
+"who": "Dumpling chef",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"两份",
+"liǎngfèn",
+0
+],
+[
+"小笼包。",
+"xiǎolóngbāo",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"二十四块。",
+"èrshísìkuài",
+0
+]
+],
+"en": "Okay, two baskets of soup dumplings. That's 24 yuan."
+},
+"xl_xlb_3": {
+"who": "Dumpling chef",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"三份",
+"sānfèn",
+0
+],
+[
+"小笼包。",
+"xiǎolóngbāo",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"三十六块。",
+"sānshíliùkuài",
+0
+]
+],
+"en": "Okay, three baskets of soup dumplings. That's 36 yuan."
+},
+"w_xlb": {
+"who": "Lin",
+"zh": [
+[
+"小笼包",
+"xiǎolóngbāo",
+0
+]
+],
+"en": "soup dumplings"
+},
+"xl_p_tang2": {
+"who": "Dumpling chef",
+"zh": [
+[
+"汤圆",
+"tāngyuán",
+1
+],
+[
+"八块",
+"bākuài",
+0
+],
+[
+"一碗。",
+"yīwǎn",
+0
+]
+],
+"en": "Bowl of sweet rice balls: 8 yuan each."
+},
+"xl_tang2_1": {
+"who": "Dumpling chef",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"一碗",
+"yīwǎn",
+0
+],
+[
+"汤圆。",
+"tāngyuán",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"八块。",
+"bākuài",
+0
+]
+],
+"en": "Okay, one bowl of sweet rice balls. That's 8 yuan."
+},
+"xl_tang2_2": {
+"who": "Dumpling chef",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"两碗",
+"liǎngwǎn",
+0
+],
+[
+"汤圆。",
+"tāngyuán",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"十六块。",
+"shíliùkuài",
+0
+]
+],
+"en": "Okay, two bowls of sweet rice balls. That's 16 yuan."
+},
+"xl_tang2_3": {
+"who": "Dumpling chef",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"三碗",
+"sānwǎn",
+0
+],
+[
+"汤圆。",
+"tāngyuán",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"二十四块。",
+"èrshísìkuài",
+0
+]
+],
+"en": "Okay, three bowls of sweet rice balls. That's 24 yuan."
+},
+"w_tang2": {
+"who": "Lin",
+"zh": [
+[
+"汤圆",
+"tāngyuán",
+0
+]
+],
+"en": "sweet rice balls"
+},
+"xl_p_teac": {
+"who": "Dumpling chef",
+"zh": [
+[
+"热茶",
+"rèchá",
+0
+],
+[
+"三块",
+"sānkuài",
+0
+],
+[
+"一杯。",
+"yìbēi",
+0
+]
+],
+"en": "Cup of hot tea: 3 yuan each."
+},
+"xl_teac_1": {
+"who": "Dumpling chef",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"一杯",
+"yìbēi",
+0
+],
+[
+"热茶。",
+"rèchá",
+0
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"三块。",
+"sānkuài",
+0
+]
+],
+"en": "Okay, one cup of hot tea. That's 3 yuan."
+},
+"xl_teac_2": {
+"who": "Dumpling chef",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"两杯",
+"liǎngbēi",
+0
+],
+[
+"热茶。",
+"rèchá",
+0
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"六块。",
+"liùkuài",
+0
+]
+],
+"en": "Okay, two cups of hot tea. That's 6 yuan."
+},
+"xl_teac_3": {
+"who": "Dumpling chef",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"三杯",
+"sānbēi",
+0
+],
+[
+"热茶。",
+"rèchá",
+0
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"九块。",
+"jiǔkuài",
+0
+]
+],
+"en": "Okay, three cups of hot tea. That's 9 yuan."
+},
+"w_teac": {
+"who": "Lin",
+"zh": [
+[
+"热茶",
+"rèchá",
+0
+]
+],
+"en": "hot tea"
+},
+"gi_hello": {
+"who": "Gift seller",
+"zh": [
+[
+"欢迎",
+"huānyíng",
+0
+],
+[
+"来到",
+"láidào",
+0
+],
+[
+"浦东！",
+"pǔdōng",
+0
+]
+],
+"en": "Welcome to Pudong!"
+},
+"gi_ask": {
+"who": "Gift seller",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"想买",
+"xiǎngmǎi",
+0
+],
+[
+"什么",
+"shénme",
+0
+],
+[
+"礼物？",
+"lǐwù",
+1
+]
+],
+"en": "What gift would you like?"
+},
+"gi_which": {
+"who": "Gift seller",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"想买",
+"xiǎngmǎi",
+0
+],
+[
+"什么",
+"shénme",
+0
+],
+[
+"礼物？",
+"lǐwù",
+1
+]
+],
+"en": "What gift would you like?"
+},
+"gi_hello~1": {
+"who": "Gift seller",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+]
+],
+"en": "Hello!"
+},
+"gi_ask~1": {
+"who": "Gift seller",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "What do you want?"
+},
+"gi_which~1": {
+"who": "Gift seller",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "What do you want?"
+},
+"gi_list": {
+"who": "Gift seller",
+"zh": [
+[
+"有",
+"yǒu",
+0
+],
+[
+"明信片、",
+"míngxìnpiàn",
+1
+],
+[
+"小塔",
+"xiǎotǎ",
+1
+],
+[
+"和",
+"hé",
+0
+],
+[
+"扇子。",
+"shànzi",
+1
+]
+],
+"en": "We have postcards, little towers and fans."
+},
+"gi_how": {
+"who": "Gift seller",
+"zh": [
+[
+"扫码",
+"sǎomǎ",
+0
+],
+[
+"还是",
+"háishì",
+0
+],
+[
+"现金？",
+"xiànjīn",
+0
+]
+],
+"en": "Scan or cash?"
+},
+"gi_how~1": {
+"who": "Gift seller",
+"zh": [
+[
+"手机？",
+"shǒujī",
+1
+],
+[
+"现金？",
+"xiànjīn",
+0
+]
+],
+"en": "Phone? Cash?"
+},
+"gi_here": {
+"who": "Gift seller",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"拿",
+"ná",
+0
+],
+[
+"好！",
+"hǎo",
+0
+]
+],
+"en": "Okay, here you go!"
+},
+"gi_here~1": {
+"who": "Gift seller",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"给",
+"gěi",
+0
+],
+[
+"你！",
+"nǐ",
+0
+]
+],
+"en": "Okay, here you go!"
+},
+"gi_poor": {
+"who": "Gift seller",
+"zh": [
+[
+"钱",
+"qián",
+0
+],
+[
+"不够。",
+"búgòu",
+0
+]
+],
+"en": "That's not enough money."
+},
+"gi_poor~1": {
+"who": "Gift seller",
+"zh": [
+[
+"钱",
+"qián",
+0
+],
+[
+"太少",
+"tàishǎo",
+0
+],
+[
+"了。",
+"le",
+0
+]
+],
+"en": "Not enough money."
+},
+"gi_bye": {
+"who": "Gift seller",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"慢走！",
+"mànzǒu",
+0
+]
+],
+"en": "Okay, take care!"
+},
+"gi_bye~1": {
+"who": "Gift seller",
+"zh": [
+[
+"再见！",
+"zàijiàn",
+0
+]
+],
+"en": "Goodbye!"
+},
+"gi_huh": {
+"who": "Gift seller",
+"zh": [
+[
+"什么？",
+"shénme",
+0
+],
+[
+"再说",
+"zàishuō",
+0
+],
+[
+"一遍。",
+"yíbiàn",
+0
+]
+],
+"en": "What was that?"
+},
+"gi_huh~1": {
+"who": "Gift seller",
+"zh": [
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "What?"
+},
+"gi_none": {
+"who": "Gift seller",
+"zh": [
+[
+"这个",
+"zhège",
+0
+],
+[
+"没有。",
+"méiyǒu",
+0
+]
+],
+"en": "We don't have that."
+},
+"gi_many": {
+"who": "Gift seller",
+"zh": [
+[
+"太多",
+"tàiduō",
+0
+],
+[
+"了！",
+"le",
+0
+],
+[
+"最多",
+"zuìduō",
+0
+],
+[
+"三个。",
+"sāngè",
+0
+]
+],
+"en": "That's too many! Three at most."
+},
+"gi_many~1": {
+"who": "Gift seller",
+"zh": [
+[
+"太多",
+"tàiduō",
+0
+],
+[
+"了！",
+"le",
+0
+],
+[
+"一、",
+"yī",
+0
+],
+[
+"二、",
+"èr",
+0
+],
+[
+"三？",
+"sān",
+0
+]
+],
+"en": "That's too many! One, two or three?"
+},
+"gi_hi": {
+"who": "Gift seller",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+]
+],
+"en": "Hello!"
+},
+"gi_p_card": {
+"who": "Gift seller",
+"zh": [
+[
+"明信片",
+"míngxìnpiàn",
+1
+],
+[
+"四块",
+"sìkuài",
+0
+],
+[
+"一张。",
+"yìzhāng",
+0
+]
+],
+"en": "Postcard: 4 yuan each."
+},
+"gi_card_1": {
+"who": "Gift seller",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"一张",
+"yìzhāng",
+0
+],
+[
+"明信片。",
+"míngxìnpiàn",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"四块。",
+"sìkuài",
+0
+]
+],
+"en": "Okay, one postcard. That's 4 yuan."
+},
+"gi_card_2": {
+"who": "Gift seller",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"两张",
+"liǎngzhāng",
+0
+],
+[
+"明信片。",
+"míngxìnpiàn",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"八块。",
+"bākuài",
+0
+]
+],
+"en": "Okay, two postcards. That's 8 yuan."
+},
+"gi_card_3": {
+"who": "Gift seller",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"三张",
+"sānzhāng",
+0
+],
+[
+"明信片。",
+"míngxìnpiàn",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"十二块。",
+"shí'èrkuài",
+0
+]
+],
+"en": "Okay, three postcards. That's 12 yuan."
+},
+"w_card": {
+"who": "Lin",
+"zh": [
+[
+"明信片",
+"míngxìnpiàn",
+0
+]
+],
+"en": "postcard"
+},
+"gi_p_tower": {
+"who": "Gift seller",
+"zh": [
+[
+"小塔",
+"xiǎotǎ",
+1
+],
+[
+"十八块",
+"shíbākuài",
+0
+],
+[
+"一个。",
+"yígè",
+0
+]
+],
+"en": "Little tower: 18 yuan each."
+},
+"gi_tower_1": {
+"who": "Gift seller",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"一个",
+"yígè",
+0
+],
+[
+"小塔。",
+"xiǎotǎ",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"十八块。",
+"shíbākuài",
+0
+]
+],
+"en": "Okay, one little tower. That's 18 yuan."
+},
+"gi_tower_2": {
+"who": "Gift seller",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"两个",
+"liǎnggè",
+0
+],
+[
+"小塔。",
+"xiǎotǎ",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"三十六块。",
+"sānshíliùkuài",
+0
+]
+],
+"en": "Okay, two little towers. That's 36 yuan."
+},
+"gi_tower_3": {
+"who": "Gift seller",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"三个",
+"sāngè",
+0
+],
+[
+"小塔。",
+"xiǎotǎ",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"五十四块。",
+"wǔshísìkuài",
+0
+]
+],
+"en": "Okay, three little towers. That's 54 yuan."
+},
+"w_tower": {
+"who": "Lin",
+"zh": [
+[
+"小塔",
+"xiǎotǎ",
+0
+]
+],
+"en": "little tower"
+},
+"gi_p_fan": {
+"who": "Gift seller",
+"zh": [
+[
+"扇子",
+"shànzi",
+1
+],
+[
+"九块",
+"jiǔkuài",
+0
+],
+[
+"一把。",
+"yībǎ",
+0
+]
+],
+"en": "Fan: 9 yuan each."
+},
+"gi_fan_1": {
+"who": "Gift seller",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"一把",
+"yībǎ",
+0
+],
+[
+"扇子。",
+"shànzi",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"九块。",
+"jiǔkuài",
+0
+]
+],
+"en": "Okay, one fan. That's 9 yuan."
+},
+"gi_fan_2": {
+"who": "Gift seller",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"两把",
+"liǎngbǎ",
+0
+],
+[
+"扇子。",
+"shànzi",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"十八块。",
+"shíbākuài",
+0
+]
+],
+"en": "Okay, two fans. That's 18 yuan."
+},
+"gi_fan_3": {
+"who": "Gift seller",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"三把",
+"sānbǎ",
+0
+],
+[
+"扇子。",
+"shànzi",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"二十七块。",
+"èrshíqīkuài",
+0
+]
+],
+"en": "Okay, three fans. That's 27 yuan."
+},
+"w_fan": {
+"who": "Lin",
+"zh": [
+[
+"扇子",
+"shànzi",
+0
+]
+],
+"en": "fan"
+},
+"w_dump": {
+"who": "Lin",
+"zh": [
+[
+"饺子",
+"jiǎozi",
+0
+]
+],
+"en": "dumplings"
+},
+"w_letter": {
+"who": "Lin",
+"zh": [
+[
+"信",
+"xìn",
+0
+]
+],
+"en": "a letter"
+},
+"w_charm": {
+"who": "Lin",
+"zh": [
+[
+"平安符",
+"píng'ānfú",
+0
+]
+],
+"en": "a lucky charm"
+},
+"w_gift": {
+"who": "Lin",
+"zh": [
+[
+"礼物",
+"lǐwù",
+0
+]
+],
+"en": "a present"
+},
+"w_mynameis": {
+"who": "Lin",
+"zh": [
+[
+"我叫林。",
+"wǒ jiào lín",
+0
+]
+],
+"en": "My name is Lin."
+},
+"w_yesw": {
+"who": "Lin",
+"zh": [
+[
+"是的。",
+"shì de",
+0
+]
+],
+"en": "Yes."
+},
+"w_now": {
+"who": "Lin",
+"zh": [
+[
+"不是。",
+"búshì",
+0
+]
+],
+"en": "No."
+},
+"w_nothanks": {
+"who": "Lin",
+"zh": [
+[
+"不用，谢谢。",
+"búyòng xièxie",
+0
+]
+],
+"en": "No, thank you."
+},
+"w_canw": {
+"who": "Lin",
+"zh": [
+[
+"可以！",
+"kěyǐ",
+0
+]
+],
+"en": "Sure!"
+},
+"w_giveitw": {
+"who": "Lin",
+"zh": [
+[
+"给它吃！",
+"gěi tā chī",
+0
+]
+],
+"en": "Let him eat it!"
+},
+"w_forgr": {
+"who": "Lin",
+"zh": [
+[
+"给他的孙子",
+"gěi tā de sūnzi",
+0
+]
+],
+"en": "for her grandson"
+},
+"w_birthday": {
+"who": "Lin",
+"zh": [
+[
+"生日快乐！",
+"shēngrìkuàilè",
+0
+]
+],
+"en": "Happy birthday!"
+},
+"w_eighty": {
+"who": "Lin",
+"zh": [
+[
+"八十岁",
+"bāshísuì",
+0
+]
+],
+"en": "80 years old"
+},
+"w_seventy": {
+"who": "Lin",
+"zh": [
+[
+"七十岁",
+"qīshísuì",
+0
+]
+],
+"en": "70 years old"
+},
+"w_fromli": {
+"who": "Lin",
+"zh": [
+[
+"李奶奶做的饺子",
+"lǐnǎinai zuò de jiǎozi",
+0
+]
+],
+"en": "Granny Li's dumplings"
+},
+"w_wishfor": {
+"who": "Lin",
+"zh": [
+[
+"我想许愿。",
+"wǒ xiǎng xǔyuàn",
+0
+]
+],
+"en": "I want to make a wish."
+},
+"w_grandson": {
+"who": "Lin",
+"zh": [
+[
+"她的孙子",
+"tā de sūnzi",
+0
+]
+],
+"en": "her grandson"
+},
+"w_myself": {
+"who": "Lin",
+"zh": [
+[
+"我自己",
+"wǒ zìjǐ",
+0
+]
+],
+"en": "myself"
+},
+"w_myfam": {
+"who": "Lin",
+"zh": [
+[
+"我的家人",
+"wǒ de jiārén",
+0
+]
+],
+"en": "my family"
+},
+"w_one23": {
+"who": "Lin",
+"zh": [
+[
+"一、二、三",
+"yī èr sān",
+0
+]
+],
+"en": "one, two, three"
+},
+"w_examw": {
+"who": "Lin",
+"zh": [
+[
+"考试顺利",
+"kǎoshìshùnlì",
+0
+]
+],
+"en": "a good exam"
+},
+"w_likeeat": {
+"who": "Lin",
+"zh": [
+[
+"你喜欢吃什么？",
+"nǐ xǐhuan chī shénme",
+0
+]
+],
+"en": "What do you like to eat?"
+},
+"w_lookchen": {
+"who": "Lin",
+"zh": [
+[
+"我找老陈。",
+"wǒ zhǎo lǎochén",
+0
+]
+],
+"en": "I'm looking for Old Chen."
+},
+"w_aletter": {
+"who": "Lin",
+"zh": [
+[
+"这是你的信。",
+"zhè shì nǐ de xìn",
+0
+]
+],
+"en": "This is your letter."
+},
+"w_oldzhou": {
+"who": "Lin",
+"zh": [
+[
+"老周写的",
+"lǎozhōu xiě de",
+0
+]
+],
+"en": "Old Zhou wrote it"
+},
+"w_sunday": {
+"who": "Lin",
+"zh": [
+[
+"星期天",
+"xīngqītiān",
+0
+]
+],
+"en": "Sunday"
+},
+"w_missu": {
+"who": "Lin",
+"zh": [
+[
+"他很想你。",
+"tā hěnxiǎng nǐ",
+0
+]
+],
+"en": "He misses you."
+},
+"w_finddog": {
+"who": "Lin",
+"zh": [
+[
+"你看到一只小狗了吗？",
+"nǐ kàndào yìzhī xiǎogǒu le ma",
+0
+]
+],
+"en": "Have you seen a little dog?"
+},
+"w_doudou": {
+"who": "Lin",
+"zh": [
+[
+"豆豆！",
+"dòudòu",
+0
+]
+],
+"en": "Doudou!"
+},
+"w_comehere": {
+"who": "Lin",
+"zh": [
+[
+"过来！",
+"guòlái",
+0
+]
+],
+"en": "Come here!"
+},
+"w_dinner": {
+"who": "Lin",
+"zh": [
+[
+"来吃饭！",
+"lái chīfàn",
+0
+]
+],
+"en": "Come for dinner!"
+},
+"w_sixo": {
+"who": "Lin",
+"zh": [
+[
+"六点",
+"liùdiǎn",
+0
+]
+],
+"en": "six o'clock"
+},
+"w_atli": {
+"who": "Lin",
+"zh": [
+[
+"在李奶奶家",
+"zài lǐnǎinai jiā",
+0
+]
+],
+"en": "at Granny Li's home"
+},
+"w_cheers": {
+"who": "Lin",
+"zh": [
+[
+"干杯！",
+"gānbēi",
+0
+]
+],
+"en": "Cheers!"
+},
+"w_yname": {
+"who": "Lin",
+"zh": [
+[
+"你叫什么名字？",
+"nǐ jiào shénme míngzi",
+0
+]
+],
+"en": "What's your name?"
+},
+"w_ydoing": {
+"who": "Lin",
+"zh": [
+[
+"你在做什么？",
+"nǐ zài zuò shénme",
+0
+]
+],
+"en": "What are you doing?"
+},
+"w_ylike": {
+"who": "Lin",
+"zh": [
+[
+"你喜欢什么？",
+"nǐ xǐhuan shénme",
+0
+]
+],
+"en": "What do you like?"
+},
+"w_howru": {
+"who": "Lin",
+"zh": [
+[
+"你好吗？",
+"nǐhǎo ma",
+0
+]
+],
+"en": "How are you?"
+},
+"w_fine": {
+"who": "Lin",
+"zh": [
+[
+"我很好！",
+"wǒ hěn hǎo",
+0
+]
+],
+"en": "I'm fine!"
+},
+"w_tellme": {
+"who": "Lin",
+"zh": [
+[
+"说说这里吧。",
+"shuō shuō zhèlǐ ba",
+0
+]
+],
+"en": "Tell me about this place."
+},
+"w_nicemeet": {
+"who": "Lin",
+"zh": [
+[
+"认识你很高兴！",
+"rènshi nǐ hěn gāoxìng",
+0
+]
+],
+"en": "Nice to meet you!"
+},
+"w_wherefrom": {
+"who": "Lin",
+"zh": [
+[
+"我是游客。",
+"wǒ shì yóukè",
+0
+]
+],
+"en": "I'm a tourist."
+},
+"w_ferryw": {
+"who": "Lin",
+"zh": [
+[
+"我要去浦东。",
+"wǒ yào qù pǔdōng",
+0
+]
+],
+"en": "I'm going to Pudong."
+},
+"w_ticketw": {
+"who": "Lin",
+"zh": [
+[
+"买一张票",
+"mǎi yìzhāng piào",
+0
+]
+],
+"en": "buy a ticket"
+},
+"w_goup": {
+"who": "Lin",
+"zh": [
+[
+"我想上去看看。",
+"wǒ xiǎng shàngqù kànkàn",
+0
+]
+],
+"en": "I'd like to go up and look."
+},
+"w_unlock": {
+"who": "Lin",
+"zh": [
+[
+"解锁",
+"jiěsuǒ",
+0
+]
+],
+"en": "unlock"
+},
+"w_parkw": {
+"who": "Lin",
+"zh": [
+[
+"公园",
+"gōngyuán",
+0
+]
+],
+"en": "park"
+},
+"V_0": {
+"who": "Lin",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+]
+],
+"en": "hello"
+},
+"V_1": {
+"who": "Lin",
+"zh": [
+[
+"早上好！",
+"zǎoshanghǎo",
+0
+]
+],
+"en": "good morning"
+},
+"V_2": {
+"who": "Lin",
+"zh": [
+[
+"再见！",
+"zàijiàn",
+0
+]
+],
+"en": "goodbye"
+},
+"V_3": {
+"who": "Lin",
+"zh": [
+[
+"谢谢",
+"xièxie",
+0
+],
+[
+"你！",
+"nǐ",
+0
+]
+],
+"en": "thank you"
+},
+"V_4": {
+"who": "Lin",
+"zh": [
+[
+"不",
+"bú",
+0
+],
+[
+"客气！",
+"kèqi",
+0
+]
+],
+"en": "you are welcome"
+},
+"V_5": {
+"who": "Lin",
+"zh": [
+[
+"对不起！",
+"duìbùqǐ",
+0
+]
+],
+"en": "sorry"
+},
+"V_6": {
+"who": "Lin",
+"zh": [
+[
+"没关系。",
+"méiguānxì",
+0
+]
+],
+"en": "it is okay"
+},
+"V_7": {
+"who": "Lin",
+"zh": [
+[
+"没",
+"méi",
+0
+],
+[
+"问题！",
+"wèntí",
+0
+]
+],
+"en": "no problem"
+},
+"V_8": {
+"who": "Lin",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"的！",
+"de",
+0
+]
+],
+"en": "okay"
+},
+"V_9": {
+"who": "Lin",
+"zh": [
+[
+"是",
+"shì",
+0
+],
+[
+"的。",
+"de",
+0
+]
+],
+"en": "yes"
+},
+"V_10": {
+"who": "Lin",
+"zh": [
+[
+"不是。",
+"búshì",
+0
+]
+],
+"en": "no"
+},
+"V_11": {
+"who": "Lin",
+"zh": [
+[
+"不，",
+"bù",
+0
+],
+[
+"谢谢。",
+"xièxie",
+0
+]
+],
+"en": "no thank you"
+},
+"V_12": {
+"who": "Lin",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"时间。",
+"shíjiān",
+0
+]
+],
+"en": "i do not have time"
+},
+"V_13": {
+"who": "Lin",
+"zh": [
+[
+"你好",
+"nǐhǎo",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "how are you"
+},
+"V_14": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"很",
+"hěn",
+0
+],
+[
+"好，",
+"hǎo",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"呢？",
+"ne",
+0
+]
+],
+"en": "i am fine"
+},
+"V_15": {
+"who": "Lin",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"叫",
+"jiào",
+0
+],
+[
+"什么",
+"shénme",
+0
+],
+[
+"名字？",
+"míngzi",
+0
+]
+],
+"en": "what is your name"
+},
+"V_16": {
+"who": "Lin",
+"zh": [
+[
+"认识",
+"rènshi",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"很",
+"hěn",
+0
+],
+[
+"高兴！",
+"gāoxìng",
+0
+]
+],
+"en": "nice to meet you"
+},
+"V_17": {
+"who": "Lin",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"做",
+"zuò",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "what are you doing"
+},
+"V_18": {
+"who": "Lin",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "what do you like"
+},
+"V_19": {
+"who": "Lin",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"吃",
+"chī",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "what do you like to eat"
+},
+"V_20": {
+"who": "Lin",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"喝",
+"hē",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "what do you like to drink"
+},
+"V_21": {
+"who": "Lin",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"住",
+"zhù",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"哪里？",
+"nǎlǐ",
+0
+]
+],
+"en": "where do you live"
+},
+"V_22": {
+"who": "Lin",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"多大",
+"duōdà",
+0
+],
+[
+"了？",
+"le",
+0
+]
+],
+"en": "how old are you"
+},
+"V_23": {
+"who": "Lin",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"哪里",
+"nǎlǐ",
+0
+],
+[
+"人？",
+"rén",
+0
+]
+],
+"en": "where are you from"
+},
+"V_24": {
+"who": "Lin",
+"zh": [
+[
+"现在",
+"xiànzài",
+0
+],
+[
+"几点？",
+"jǐdiǎn",
+0
+]
+],
+"en": "what time is it"
+},
+"V_25": {
+"who": "Lin",
+"zh": [
+[
+"今天天气",
+"jīntiāntiānqì",
+0
+],
+[
+"很",
+"hěn",
+0
+],
+[
+"好！",
+"hǎo",
+0
+]
+],
+"en": "the weather is nice"
+},
+"V_26": {
+"who": "Lin",
+"zh": [
+[
+"今天",
+"jīntiān",
+0
+],
+[
+"很",
+"hěn",
+0
+],
+[
+"冷！",
+"lěng",
+0
+]
+],
+"en": "it is cold"
+},
+"V_27": {
+"who": "Lin",
+"zh": [
+[
+"今天",
+"jīntiān",
+0
+],
+[
+"很",
+"hěn",
+0
+],
+[
+"热！",
+"rè",
+0
+]
+],
+"en": "it is hot"
+},
+"V_28": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"累",
+"lèi",
+0
+],
+[
+"了。",
+"le",
+0
+]
+],
+"en": "i am tired"
+},
+"V_29": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"饿",
+"è",
+0
+],
+[
+"了。",
+"le",
+0
+]
+],
+"en": "i am hungry"
+},
+"V_30": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"渴",
+"kě",
+0
+],
+[
+"了。",
+"le",
+0
+]
+],
+"en": "i am thirsty"
+},
+"V_31": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"迷路",
+"mílù",
+0
+],
+[
+"了。",
+"le",
+0
+]
+],
+"en": "i am lost"
+},
+"V_32": {
+"who": "Lin",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"能",
+"néng",
+0
+],
+[
+"帮",
+"bāng",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "can you help me"
+},
+"V_33": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"听不懂。",
+"tīngbùdǒng",
+0
+]
+],
+"en": "i do not understand"
+},
+"V_34": {
+"who": "Lin",
+"zh": [
+[
+"请",
+"qǐng",
+0
+],
+[
+"再说",
+"zàishuō",
+0
+],
+[
+"一遍。",
+"yíbiàn",
+0
+]
+],
+"en": "can you repeat that"
+},
+"V_35": {
+"who": "Lin",
+"zh": [
+[
+"请",
+"qǐng",
+0
+],
+[
+"说",
+"shuō",
+0
+],
+[
+"慢",
+"màn",
+0
+],
+[
+"一点。",
+"yìdiǎn",
+0
+]
+],
+"en": "please speak slower"
+},
+"V_36": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"不",
+"bù",
+0
+],
+[
+"知道。",
+"zhīdào",
+0
+]
+],
+"en": "i do not know"
+},
+"V_37": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"中文",
+"zhōngwén",
+0
+],
+[
+"不好。",
+"bùhǎo",
+0
+]
+],
+"en": "my chinese is bad"
+},
+"V_38": {
+"who": "Lin",
+"zh": [
+[
+"我会",
+"wǒhuì",
+0
+],
+[
+"说",
+"shuō",
+0
+],
+[
+"一点",
+"yìdiǎn",
+0
+],
+[
+"中文。",
+"zhōngwén",
+0
+]
+],
+"en": "i speak a little chinese"
+},
+"V_39": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"学中文。",
+"xuézhōngwén",
+0
+]
+],
+"en": "i am learning chinese"
+},
+"V_40": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"学生。",
+"xuéshēng",
+0
+]
+],
+"en": "i am a student"
+},
+"V_41": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"游客。",
+"yóukè",
+0
+]
+],
+"en": "i am a tourist"
+},
+"V_42": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"住",
+"zhù",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"这里。",
+"zhèlǐ",
+0
+]
+],
+"en": "i live here"
+},
+"V_43": {
+"who": "Lin",
+"zh": [
+[
+"这",
+"zhè",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"第一次",
+"dìyīcì",
+0
+],
+[
+"来。",
+"lái",
+0
+]
+],
+"en": "this is my first time"
+},
+"V_44": {
+"who": "Lin",
+"zh": [
+[
+"多少钱？",
+"duōshǎoqián",
+0
+]
+],
+"en": "how much is it"
+},
+"V_45": {
+"who": "Lin",
+"zh": [
+[
+"太贵",
+"tàiguì",
+0
+],
+[
+"了！",
+"le",
+0
+]
+],
+"en": "too expensive"
+},
+"V_46": {
+"who": "Lin",
+"zh": [
+[
+"便宜一点",
+"piányiyìdiǎn",
+0
+],
+[
+"吧！",
+"ba",
+0
+]
+],
+"en": "can you make it cheaper"
+},
+"V_47": {
+"who": "Lin",
+"zh": [
+[
+"有",
+"yǒu",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "what do you have"
+},
+"V_48": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"扫码。",
+"sǎomǎ",
+0
+]
+],
+"en": "i pay by phone"
+},
+"V_49": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"付现金。",
+"fùxiànjīn",
+0
+]
+],
+"en": "cash"
+},
+"V_50": {
+"who": "Lin",
+"zh": [
+[
+"就",
+"jiù",
+0
+],
+[
+"这些，",
+"zhèxiē",
+0
+],
+[
+"谢谢。",
+"xièxie",
+0
+]
+],
+"en": "that is all"
+},
+"V_51": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"随便看看。",
+"suíbiànkànkàn",
+0
+]
+],
+"en": "i am just looking"
+},
+"V_52": {
+"who": "Lin",
+"zh": [
+[
+"可以",
+"kěyǐ",
+0
+],
+[
+"试一下",
+"shìyíxià",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "can i try it on"
+},
+"V_53": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"这个。",
+"zhège",
+0
+]
+],
+"en": "i want this"
+},
+"V_54": {
+"who": "Lin",
+"zh": [
+[
+"这",
+"zhè",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "what is this"
+},
+"V_55": {
+"who": "Lin",
+"zh": [
+[
+"很",
+"hěn",
+0
+],
+[
+"好吃！",
+"hǎochī",
+0
+]
+],
+"en": "delicious"
+},
+"V_56": {
+"who": "Lin",
+"zh": [
+[
+"很",
+"hěn",
+0
+],
+[
+"好喝！",
+"hǎohē",
+0
+]
+],
+"en": "it is good to drink"
+},
+"V_57": {
+"who": "Lin",
+"zh": [
+[
+"很漂亮！",
+"hěnpiàoliang",
+0
+]
+],
+"en": "beautiful"
+},
+"V_58": {
+"who": "Lin",
+"zh": [
+[
+"很",
+"hěn",
+0
+],
+[
+"可爱！",
+"kě'ài",
+0
+]
+],
+"en": "cute"
+},
+"V_59": {
+"who": "Lin",
+"zh": [
+[
+"它",
+"tā",
+0
+],
+[
+"叫",
+"jiào",
+0
+],
+[
+"什么",
+"shénme",
+0
+],
+[
+"名字？",
+"míngzi",
+0
+]
+],
+"en": "what is its name"
+},
+"V_60": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"这里。",
+"zhèlǐ",
+0
+]
+],
+"en": "i like it here"
+},
+"V_61": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"不",
+"bù",
+0
+],
+[
+"喜欢。",
+"xǐhuan",
+0
+]
+],
+"en": "i do not like it"
+},
+"V_62": {
+"who": "Lin",
+"zh": [
+[
+"生日快乐！",
+"shēngrìkuàilè",
+0
+]
+],
+"en": "happy birthday"
+},
+"V_63": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"想",
+"xiǎng",
+0
+],
+[
+"许愿。",
+"xǔyuàn",
+0
+]
+],
+"en": "i want to make a wish"
+},
+"V_64": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"想要",
+"xiǎngyào",
+0
+],
+[
+"健康。",
+"jiànkāng",
+0
+]
+],
+"en": "i want to be healthy"
+},
+"V_65": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"想要",
+"xiǎngyào",
+0
+],
+[
+"快乐。",
+"kuàilè",
+0
+]
+],
+"en": "i want to be happy"
+},
+"V_66": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"想要",
+"xiǎngyào",
+0
+],
+[
+"爱情。",
+"àiqíng",
+0
+]
+],
+"en": "i want to find love"
+},
+"V_67": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"想",
+"xiǎng",
+0
+],
+[
+"发财。",
+"fācái",
+0
+]
+],
+"en": "i want to be rich"
+},
+"V_68": {
+"who": "Lin",
+"zh": [
+[
+"祝",
+"zhù",
+0
+],
+[
+"他",
+"tā",
+0
+],
+[
+"考试顺利！",
+"kǎoshìshùnlì",
+0
+]
+],
+"en": "i wish him good luck in the exam"
+},
+"V_69": {
+"who": "Lin",
+"zh": [
+[
+"为",
+"wèi",
+0
+],
+[
+"奶奶",
+"nǎinai",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"孙子。",
+"sūnzi",
+0
+]
+],
+"en": "for her grandson"
+},
+"V_70": {
+"who": "Lin",
+"zh": [
+[
+"为",
+"wèi",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"朋友。",
+"péngyou",
+0
+]
+],
+"en": "for my friend"
+},
+"V_71": {
+"who": "Lin",
+"zh": [
+[
+"为",
+"wèi",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"家人。",
+"jiārén",
+0
+]
+],
+"en": "for my family"
+},
+"V_72": {
+"who": "Lin",
+"zh": [
+[
+"为",
+"wèi",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"自己。",
+"zìjǐ",
+0
+]
+],
+"en": "for me"
+},
+"V_73": {
+"who": "Lin",
+"zh": [
+[
+"左边。",
+"zuǒbiān",
+0
+]
+],
+"en": "left"
+},
+"V_74": {
+"who": "Lin",
+"zh": [
+[
+"右边。",
+"yòubiān",
+0
+]
+],
+"en": "right"
+},
+"V_75": {
+"who": "Lin",
+"zh": [
+[
+"在",
+"zài",
+0
+],
+[
+"前面。",
+"qiánmiàn",
+0
+]
+],
+"en": "straight ahead"
+},
+"V_76": {
+"who": "Lin",
+"zh": [
+[
+"在",
+"zài",
+0
+],
+[
+"后面。",
+"hòumiàn",
+0
+]
+],
+"en": "behind"
+},
+"V_77": {
+"who": "Lin",
+"zh": [
+[
+"在",
+"zài",
+0
+],
+[
+"那边。",
+"nàbiān",
+0
+]
+],
+"en": "over there"
+},
+"V_78": {
+"who": "Lin",
+"zh": [
+[
+"这",
+"zhè",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"给",
+"gěi",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"的。",
+"de",
+0
+]
+],
+"en": "this is for you"
+},
+"V_79": {
+"who": "Lin",
+"zh": [
+[
+"李奶奶",
+"lǐnǎinai",
+0
+],
+[
+"做",
+"zuò",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"饺子。",
+"jiǎozi",
+1
+]
+],
+"en": "granny li made these"
+},
+"V_80": {
+"who": "Lin",
+"zh": [
+[
+"这",
+"zhè",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"平安符。",
+"píng'ānfú",
+0
+]
+],
+"en": "this is a lucky charm"
+},
+"V_81": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"找",
+"zhǎo",
+0
+],
+[
+"老陈。",
+"lǎochén",
+0
+]
+],
+"en": "i am looking for old chen"
+},
+"V_82": {
+"who": "Lin",
+"zh": [
+[
+"是",
+"shì",
+0
+],
+[
+"老周",
+"lǎozhōu",
+0
+],
+[
+"写",
+"xiě",
+0
+],
+[
+"的。",
+"de",
+0
+]
+],
+"en": "old zhou wrote it"
+},
+"V_83": {
+"who": "Lin",
+"zh": [
+[
+"他",
+"tā",
+0
+],
+[
+"很想",
+"hěnxiǎng",
+0
+],
+[
+"你。",
+"nǐ",
+0
+]
+],
+"en": "he misses you"
+},
+"V_84": {
+"who": "Lin",
+"zh": [
+[
+"他",
+"tā",
+0
+],
+[
+"星期天",
+"xīngqītiān",
+0
+],
+[
+"来。",
+"lái",
+0
+]
+],
+"en": "he comes on sunday"
+},
+"V_85": {
+"who": "Lin",
+"zh": [
+[
+"豆豆",
+"dòudòu",
+0
+],
+[
+"不见了。",
+"bújiànle",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"看到",
+"kàndào",
+0
+],
+[
+"它",
+"tā",
+0
+],
+[
+"了",
+"le",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "have you seen doudou"
+},
+"V_86": {
+"who": "Lin",
+"zh": [
+[
+"豆豆，",
+"dòudòu",
+0
+],
+[
+"过来！",
+"guòlái",
+0
+]
+],
+"en": "come here"
+},
+"V_87": {
+"who": "Lin",
+"zh": [
+[
+"可以，",
+"kěyǐ",
+0
+],
+[
+"给",
+"gěi",
+0
+],
+[
+"它",
+"tā",
+0
+],
+[
+"吃",
+"chī",
+0
+],
+[
+"吧！",
+"ba",
+0
+]
+],
+"en": "yes he can have it"
+},
+"V_88": {
+"who": "Lin",
+"zh": [
+[
+"李奶奶",
+"lǐnǎinai",
+0
+],
+[
+"请",
+"qǐng",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"吃饭。",
+"chīfàn",
+0
+]
+],
+"en": "granny li invites you for dinner"
+},
+"V_89": {
+"who": "Lin",
+"zh": [
+[
+"六点。",
+"liùdiǎn",
+0
+]
+],
+"en": "six"
+},
+"V_90": {
+"who": "Lin",
+"zh": [
+[
+"八十岁。",
+"bāshísuì",
+0
+]
+],
+"en": "eighty"
+},
+"V_91": {
+"who": "Lin",
+"zh": [
+[
+"七十岁。",
+"qīshísuì",
+0
+]
+],
+"en": "seventy"
+},
+"V_92": {
+"who": "Lin",
+"zh": [
+[
+"六十岁。",
+"liùshísuì",
+0
+]
+],
+"en": "sixty"
+},
+"V_93": {
+"who": "Lin",
+"zh": [
+[
+"小笼包。",
+"xiǎolóngbāo",
+1
+]
+],
+"en": "soup dumplings"
+},
+"V_94": {
+"who": "Lin",
+"zh": [
+[
+"干杯！",
+"gānbēi",
+0
+]
+],
+"en": "cheers"
+},
+"V_95": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"吃",
+"chī",
+0
+],
+[
+"了。",
+"le",
+0
+]
+],
+"en": "i have eaten"
+},
+"V_96": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"还",
+"hái",
+0
+],
+[
+"没",
+"méi",
+0
+],
+[
+"吃。",
+"chī",
+0
+]
+],
+"en": "i have not eaten"
+},
+"V_97": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"一个",
+"yígè",
+0
+],
+[
+"人",
+"rén",
+0
+],
+[
+"住。",
+"zhù",
+0
+]
+],
+"en": "i live alone"
+},
+"V_98": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"和",
+"hé",
+0
+],
+[
+"家人",
+"jiārén",
+0
+],
+[
+"住。",
+"zhù",
+0
+]
+],
+"en": "i live with my family"
+},
+"V_99": {
+"who": "Lin",
+"zh": [
+[
+"一、",
+"yī",
+0
+],
+[
+"二、",
+"èr",
+0
+],
+[
+"三！",
+"sān",
+0
+]
+],
+"en": "one two three"
+},
+"V_100": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"浦东。",
+"pǔdōng",
+0
+]
+],
+"en": "i want to go to pudong"
+},
+"V_101": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"想买",
+"xiǎngmǎi",
+0
+],
+[
+"一张",
+"yìzhāng",
+0
+],
+[
+"票。",
+"piào",
+1
+]
+],
+"en": "i want to buy a ticket"
+},
+"V_102": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"想",
+"xiǎng",
+0
+],
+[
+"上去",
+"shàngqù",
+0
+],
+[
+"看看。",
+"kànkàn",
+0
+]
+],
+"en": "i want to go up"
+},
+"V_103": {
+"who": "Lin",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"能",
+"néng",
+0
+],
+[
+"告诉",
+"gàosu",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "can you tell me"
+},
+"V_104": {
+"who": "Lin",
+"zh": [
+[
+"说",
+"shuō",
+0
+],
+[
+"说",
+"shuō",
+0
+],
+[
+"这里",
+"zhèlǐ",
+0
+],
+[
+"吧。",
+"ba",
+0
+]
+],
+"en": "tell me about this place"
+},
+"V_105": {
+"who": "Lin",
+"zh": [
+[
+"真的",
+"zhēnde",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "really"
+},
+"V_106": {
+"who": "Lin",
+"zh": [
+[
+"为什么？",
+"wèishénme",
+0
+]
+],
+"en": "why"
+},
+"V_107": {
+"who": "Lin",
+"zh": [
+[
+"很",
+"hěn",
+0
+],
+[
+"有意思！",
+"yǒuyìsi",
+0
+]
+],
+"en": "interesting"
+},
+"V_108": {
+"who": "Lin",
+"zh": [
+[
+"太好了！",
+"tàihǎole",
+0
+]
+],
+"en": "great"
+},
+"V_109": {
+"who": "Lin",
+"zh": [
+[
+"祝你好运！",
+"zhùnǐhǎoyùn",
+0
+]
+],
+"en": "good luck"
+},
+"V_110": {
+"who": "Lin",
+"zh": [
+[
+"等",
+"děng",
+0
+],
+[
+"一下。",
+"yíxià",
+0
+]
+],
+"en": "wait"
+},
+"V_111": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"可以",
+"kěyǐ",
+0
+],
+[
+"拍照",
+"pāizhào",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "can i take a photo"
+},
+"V_112": {
+"who": "Lin",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"会",
+"huì",
+0
+],
+[
+"说",
+"shuō",
+0
+],
+[
+"英文",
+"yīngwén",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "do you speak english"
+},
+"V_113": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"找",
+"zhǎo",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"朋友。",
+"péngyou",
+0
+]
+],
+"en": "i am looking for my friend"
+},
+"V_114": {
+"who": "Lin",
+"zh": [
+[
+"小凯",
+"xiǎokǎi",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"朋友。",
+"péngyou",
+0
+]
+],
+"en": "yes kai is my friend"
+},
+"V_115": {
+"who": "Lin",
+"zh": [
+[
+"绿茶，",
+"lǜchá",
+0
+],
+[
+"谢谢。",
+"xièxie",
+0
+]
+],
+"en": "green tea"
+},
+"V_116": {
+"who": "Lin",
+"zh": [
+[
+"红茶，",
+"hóngchá",
+0
+],
+[
+"谢谢。",
+"xièxie",
+0
+]
+],
+"en": "black tea"
+},
+"V_117": {
+"who": "Lin",
+"zh": [
+[
+"有点",
+"yǒudiǎn",
+0
+],
+[
+"苦。",
+"kǔ",
+0
+]
+],
+"en": "it is bitter"
+},
+"V_118": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"钱。",
+"qián",
+0
+]
+],
+"en": "i have no money"
+},
+"V_119": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"不吃肉。",
+"bùchīròu",
+0
+]
+],
+"en": "i do not eat meat"
+},
+"w_p_want": {
+"who": "Lin",
+"zh": [
+[
+"我想买",
+"wǒ xiǎngmǎi",
+0
+]
+],
+"en": "I want to buy"
+},
+"w_p_wantd": {
+"who": "Lin",
+"zh": [
+[
+"我要",
+"wǒ yào",
+0
+]
+],
+"en": "I want"
+},
+"w_p_have": {
+"who": "Lin",
+"zh": [
+[
+"你们有",
+"nǐmen yǒu",
+0
+]
+],
+"en": "Do you have"
+},
+"w_p_ma": {
+"who": "Lin",
+"zh": [
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "(question)"
+},
+"w_p_where": {
+"who": "Lin",
+"zh": [
+[
+"在哪里？",
+"zài nǎlǐ",
+0
+]
+],
+"en": "where is it?"
+},
+"w_p_whereget": {
+"who": "Lin",
+"zh": [
+[
+"哪里有",
+"nǎlǐ yǒu",
+0
+]
+],
+"en": "where can I find"
+},
+"w_p_howmuch": {
+"who": "Lin",
+"zh": [
+[
+"多少钱？",
+"duōshǎoqián",
+0
+]
+],
+"en": "how much?"
+},
+"w_p_like": {
+"who": "Lin",
+"zh": [
+[
+"我喜欢",
+"wǒ xǐhuan",
+0
+]
+],
+"en": "I like"
+},
+"w_p_nolike": {
+"who": "Lin",
+"zh": [
+[
+"我不喜欢",
+"wǒ bù xǐhuan",
+0
+]
+],
+"en": "I don't like"
+},
+"w_p_youlike": {
+"who": "Lin",
+"zh": [
+[
+"你喜欢",
+"nǐ xǐhuan",
+0
+]
+],
+"en": "do you like"
+},
+"w_p_goto": {
+"who": "Lin",
+"zh": [
+[
+"我想去",
+"wǒ xiǎng qù",
+0
+]
+],
+"en": "I want to go to"
+},
+"w_p_howgo": {
+"who": "Lin",
+"zh": [
+[
+"怎么走？",
+"zěnme zǒu",
+0
+]
+],
+"en": "how do I get there?"
+},
+"w_p_ihave": {
+"who": "Lin",
+"zh": [
+[
+"我有",
+"wǒ yǒu",
+0
+]
+],
+"en": "I have"
+},
+"w_p_thisis": {
+"who": "Lin",
+"zh": [
+[
+"这是",
+"zhè shì",
+0
+]
+],
+"en": "this is"
+},
+"w_p_mename": {
+"who": "Lin",
+"zh": [
+[
+"我叫",
+"wǒ jiào",
+0
+]
+],
+"en": "my name is"
+},
+"w_p_iam": {
+"who": "Lin",
+"zh": [
+[
+"我是",
+"wǒ shì",
+0
+]
+],
+"en": "I am"
+},
+"w_p_red": {
+"who": "Lin",
+"zh": [
+[
+"红色的",
+"hóngsè de",
+0
+]
+],
+"en": "red"
+},
+"w_p_yellow": {
+"who": "Lin",
+"zh": [
+[
+"黄色的",
+"huángsè de",
+0
+]
+],
+"en": "yellow"
+},
+"w_p_blue": {
+"who": "Lin",
+"zh": [
+[
+"蓝色的",
+"lánsè de",
+0
+]
+],
+"en": "blue"
+},
+"w_p_green": {
+"who": "Lin",
+"zh": [
+[
+"绿色的",
+"lǜsè de",
+0
+]
+],
+"en": "green"
+},
+"w_p_black": {
+"who": "Lin",
+"zh": [
+[
+"黑色的",
+"hēisè de",
+0
+]
+],
+"en": "black"
+},
+"w_p_white": {
+"who": "Lin",
+"zh": [
+[
+"白色的",
+"báisè de",
+0
+]
+],
+"en": "white"
+},
+"w_p_bigs": {
+"who": "Lin",
+"zh": [
+[
+"大号的",
+"dàhào de",
+0
+]
+],
+"en": "large"
+},
+"w_p_mids": {
+"who": "Lin",
+"zh": [
+[
+"中号的",
+"zhōnghào de",
+0
+]
+],
+"en": "medium"
+},
+"w_p_smalls": {
+"who": "Lin",
+"zh": [
+[
+"小号的",
+"xiǎohào de",
+0
+]
+],
+"en": "small"
+},
+"w_p_bigc": {
+"who": "Lin",
+"zh": [
+[
+"大杯",
+"dàbēi",
+0
+]
+],
+"en": "large (cup)"
+},
+"w_p_midc": {
+"who": "Lin",
+"zh": [
+[
+"中杯",
+"zhōng bēi",
+0
+]
+],
+"en": "medium (cup)"
+},
+"w_p_hot": {
+"who": "Lin",
+"zh": [
+[
+"热的",
+"rè de",
+0
+]
+],
+"en": "hot"
+},
+"w_p_nosugar": {
+"who": "Lin",
+"zh": [
+[
+"不要糖",
+"búyào táng",
+0
+]
+],
+"en": "no sugar"
+},
+"w_p_half": {
+"who": "Lin",
+"zh": [
+[
+"半糖",
+"bàn táng",
+0
+]
+],
+"en": "half sugar"
+},
+"w_p_less": {
+"who": "Lin",
+"zh": [
+[
+"少糖",
+"shǎo táng",
+0
+]
+],
+"en": "less sugar"
+},
+"w_p_full": {
+"who": "Lin",
+"zh": [
+[
+"全糖",
+"quán táng",
+0
+]
+],
+"en": "full sugar"
+},
+"w_p_noice": {
+"who": "Lin",
+"zh": [
+[
+"去冰",
+"qù bīng",
+0
+]
+],
+"en": "no ice"
+},
+"w_p_lessice": {
+"who": "Lin",
+"zh": [
+[
+"少冰",
+"shǎo bīng",
+0
+]
+],
+"en": "less ice"
+},
+"w_p_pearls": {
+"who": "Lin",
+"zh": [
+[
+"加珍珠",
+"jiā zhēnzhū",
+0
+]
+],
+"en": "with pearls"
+},
+"w_p_strawb": {
+"who": "Lin",
+"zh": [
+[
+"草莓",
+"cǎoméi",
+0
+]
+],
+"en": "strawberry"
+},
+"w_p_grapet": {
+"who": "Lin",
+"zh": [
+[
+"葡萄",
+"pútáo",
+0
+]
+],
+"en": "grape"
+},
+"w_p_hawt": {
+"who": "Lin",
+"zh": [
+[
+"山楂",
+"shānzhā",
+0
+]
+],
+"en": "hawthorn"
+},
+"w_p_p_tea": {
+"who": "Lin",
+"zh": [
+[
+"奶茶店",
+"nǎichádiàn",
+0
+]
+],
+"en": "the tea shop"
+},
+"w_p_p_bun": {
+"who": "Lin",
+"zh": [
+[
+"包子铺",
+"bāozipù",
+0
+]
+],
+"en": "the bun shop"
+},
+"w_p_p_fruit": {
+"who": "Lin",
+"zh": [
+[
+"水果店",
+"shuǐguǒdiàn",
+0
+]
+],
+"en": "the fruit stall"
+},
+"w_p_p_cloth": {
+"who": "Lin",
+"zh": [
+[
+"衣服店",
+"yīfudiàn",
+0
+]
+],
+"en": "the clothes shop"
+},
+"w_p_p_super": {
+"who": "Lin",
+"zh": [
+[
+"超市",
+"chāoshì",
+0
+]
+],
+"en": "the supermarket"
+},
+"w_p_p_cafe": {
+"who": "Lin",
+"zh": [
+[
+"咖啡店",
+"kāfēidiàn",
+0
+]
+],
+"en": "the cafe"
+},
+"w_p_p_bake": {
+"who": "Lin",
+"zh": [
+[
+"面包房",
+"miànbāofáng",
+0
+]
+],
+"en": "the bakery"
+},
+"w_p_p_flower": {
+"who": "Lin",
+"zh": [
+[
+"花店",
+"huādiàn",
+0
+]
+],
+"en": "the flower shop"
+},
+"w_p_p_paper": {
+"who": "Lin",
+"zh": [
+[
+"书店",
+"shūdiàn",
+0
+]
+],
+"en": "the bookshop"
+},
+"w_p_p_yu": {
+"who": "Lin",
+"zh": [
+[
+"豫园",
+"yùyuán",
+0
+]
+],
+"en": "Yu Garden"
+},
+"w_p_p_bund": {
+"who": "Lin",
+"zh": [
+[
+"外滩",
+"wàitān",
+0
+]
+],
+"en": "the Bund"
+},
+"w_p_p_pier": {
+"who": "Lin",
+"zh": [
+[
+"码头",
+"mǎtóu",
+0
+]
+],
+"en": "the pier"
+},
+"w_p_p_pearl": {
+"who": "Lin",
+"zh": [
+[
+"东方明珠",
+"dōngfāngmíngzhū",
+0
+]
+],
+"en": "the Pearl Tower"
+},
+"w_p_p_temple": {
+"who": "Lin",
+"zh": [
+[
+"寺庙",
+"sìmiào",
+0
+]
+],
+"en": "the temple"
+},
+"w_p_p_palace": {
+"who": "Lin",
+"zh": [
+[
+"故宫",
+"gùgōng",
+0
+]
+],
+"en": "the palace"
+},
+"w_p_p_wc": {
+"who": "Lin",
+"zh": [
+[
+"洗手间",
+"xǐshǒujiān",
+0
+]
+],
+"en": "the toilet"
+},
+"w_p_p_anfu": {
+"who": "Lin",
+"zh": [
+[
+"安福路",
+"ānfúlù",
+0
+]
+],
+"en": "Anfu Road"
+},
+"w_p_p_park": {
+"who": "Lin",
+"zh": [
+[
+"公园",
+"gōngyuán",
+0
+]
+],
+"en": "the park"
+},
+"w_p_c_de": {
+"who": "Lin",
+"zh": [
+[
+"德国人",
+"déguórén",
+0
+]
+],
+"en": "German"
+},
+"w_p_c_tr": {
+"who": "Lin",
+"zh": [
+[
+"土耳其人",
+"tǔ'ěrqírén",
+0
+]
+],
+"en": "Turkish"
+},
+"w_p_c_us": {
+"who": "Lin",
+"zh": [
+[
+"美国人",
+"měiguó rén",
+0
+]
+],
+"en": "American"
+},
+"w_p_c_uk": {
+"who": "Lin",
+"zh": [
+[
+"英国人",
+"yīngguórén",
+0
+]
+],
+"en": "British"
+},
+"w_p_c_cn": {
+"who": "Lin",
+"zh": [
+[
+"中国人",
+"zhōngguó rén",
+0
+]
+],
+"en": "Chinese"
+},
+"w_p_c_fr": {
+"who": "Lin",
+"zh": [
+[
+"法国人",
+"fǎguórén",
+0
+]
+],
+"en": "French"
+},
+"w_p_c_es": {
+"who": "Lin",
+"zh": [
+[
+"西班牙人",
+"xībānyárén",
+0
+]
+],
+"en": "Spanish"
+},
+"w_p_c_it": {
+"who": "Lin",
+"zh": [
+[
+"意大利人",
+"yìdàlìrén",
+0
+]
+],
+"en": "Italian"
+},
+"w_p_c_nl": {
+"who": "Lin",
+"zh": [
+[
+"荷兰人",
+"hélánrén",
+0
+]
+],
+"en": "Dutch"
+},
+"w_p_c_ca": {
+"who": "Lin",
+"zh": [
+[
+"加拿大人",
+"jiānádàrén",
+0
+]
+],
+"en": "Canadian"
+},
+"w_p_c_au": {
+"who": "Lin",
+"zh": [
+[
+"澳大利亚人",
+"àodàlìyàrén",
+0
+]
+],
+"en": "Australian"
+},
+"w_p_c_in": {
+"who": "Lin",
+"zh": [
+[
+"印度人",
+"yìndùrén",
+0
+]
+],
+"en": "Indian"
+},
+"w_p_c_ch": {
+"who": "Lin",
+"zh": [
+[
+"瑞士人",
+"ruìshìrén",
+0
+]
+],
+"en": "Swiss"
+},
+"w_p_c_at": {
+"who": "Lin",
+"zh": [
+[
+"奥地利人",
+"àodìlìrén",
+0
+]
+],
+"en": "Austrian"
+}
+}

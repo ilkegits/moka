@@ -1,0 +1,71 @@
+# pieces of sentences that the "In English" helper puts together (id | Chinese | English)
+want|我想买|I want to buy
+wantd|我要|I want
+have|你们有|Do you have
+ma|吗？|(question)
+where|在哪里？|where is it?
+whereget|哪里有|where can I find
+howmuch|多少钱？|how much?
+like|我喜欢|I like
+nolike|我不喜欢|I don't like
+youlike|你喜欢|do you like
+goto|我想去|I want to go to
+howgo|怎么走？|how do I get there?
+ihave|我有|I have
+thisis|这是|this is
+mename|我叫|my name is
+iam|我是|I am
+red|红色的|red
+yellow|黄色的|yellow
+blue|蓝色的|blue
+green|绿色的|green
+black|黑色的|black
+white|白色的|white
+bigs|大号的|large
+mids|中号的|medium
+smalls|小号的|small
+bigc|大杯|large (cup)
+midc|中杯|medium (cup)
+hot|热的|hot
+nosugar|不要糖|no sugar
+half|半糖|half sugar
+less|少糖|less sugar
+full|全糖|full sugar
+noice|去冰|no ice
+lessice|少冰|less ice
+pearls|加珍珠|with pearls
+strawb|草莓|strawberry
+grapet|葡萄|grape
+hawt|山楂|hawthorn
+p_tea|奶茶店|the tea shop
+p_bun|包子铺|the bun shop
+p_fruit|水果店|the fruit stall
+p_cloth|衣服店|the clothes shop
+p_super|超市|the supermarket
+p_cafe|咖啡店|the cafe
+p_bake|面包房|the bakery
+p_flower|花店|the flower shop
+p_paper|书店|the bookshop
+p_yu|豫园|Yu Garden
+p_bund|外滩|the Bund
+p_pier|码头|the pier
+p_pearl|东方明珠|the Pearl Tower
+p_temple|寺庙|the temple
+p_palace|故宫|the palace
+p_wc|洗手间|the toilet
+p_anfu|安福路|Anfu Road
+p_park|公园|the park
+c_de|德国人|German
+c_tr|土耳其人|Turkish
+c_us|美国人|American
+c_uk|英国人|British
+c_cn|中国人|Chinese
+c_fr|法国人|French
+c_es|西班牙人|Spanish
+c_it|意大利人|Italian
+c_nl|荷兰人|Dutch
+c_ca|加拿大人|Canadian
+c_au|澳大利亚人|Australian
+c_in|印度人|Indian
+c_ch|瑞士人|Swiss
+c_at|奥地利人|Austrian

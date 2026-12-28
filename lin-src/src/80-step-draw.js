@@ -1,0 +1,442 @@
+var angle = (i) => Math.atan2(Math.sin(i), Math.cos(i)),
+  // The camera belongs behind the back. While he walks it swings there at an even pace, however he turned;
+  // while he stands it stays where it is, so his face can be looked at. Two fingers win for a moment.
+  follow = (i, head) => {
+    S.look_ = Math.max(0, (S.look_ || 0) - i);
+    let off = head === null ? 0 : angle(head - PI - S.yaw),
+      want = head === null || S.look_ ? 0 : clamp(off * 3.1, -2.9, 2.9) * Math.min(1, 0.35 + S.v / 3);
+    S.turn = (S.turn || 0) + (want - (S.turn || 0)) * (1 - Math.exp(-i * (want ? 7 : 12)));
+    let by = S.turn * i;
+    if (Math.abs(by) > Math.abs(off) && head !== null && by * off > 0) by = off;
+    if (S.mode !== "third") return (S.turn = 0);
+    S.yaw += by;
+    if (stick.id === null || stick.fx === void 0) return;
+    // a finger that keeps still means straight on: the hidden stick turns along with the camera
+    let x = stick.fx - stick.ox,
+      y = stick.fy - stick.oy,
+      far = Math.hypot(x, y),
+      way = Math.atan2(x, -y) + by,
+      ease = far > 54 && !S.look_ ? far + (54 - far) * (1 - Math.exp(-i * 2.5)) : far;
+    ((stick.ox = stick.fx - Math.sin(way) * ease), (stick.oy = stick.fy + Math.cos(way) * ease));
+  };
+function step(i) {
+  let first = S.mode === "first",
+    a = S.mode === "third" || first,
+    n = 0,
+    head = null; // where the player wants to go, as a direction in the world
+  if (a && stick.id !== null && stick.fx !== void 0) {
+    let x = stick.fx - stick.ox,
+      y = stick.fy - stick.oy,
+      far = Math.hypot(x, y);
+    ((n = Math.min(1, far / 46)), n > 0.16 && (head = PI + S.yaw - Math.atan2(x, -y)));
+  }
+  if (a && !first && (keys.l || keys.r || keys.u || keys.d)) {
+    // keys: left and right steer like a bicycle, down turns around once and then keeps going
+    let side = (keys.r ? 1 : 0) - (keys.l ? 1 : 0);
+    keys.d && !S.back ? (S.steer = S.r + PI) : !S.keyed && (S.steer = keys.u ? S.yaw + PI : S.r);
+    ((S.back = keys.d ? 1 : 0), (S.keyed = 1), (S.steer -= side * i * (S.keySide === side ? 2.6 : 5)), (S.keySide = side), (head = S.steer), (n = 1));
+  } else ((S.keyed = 0), (S.back = 0), (S.keySide = 0));
+  if (first) {
+    let e = head === null ? (keys.r ? 1 : 0) - (keys.l ? 1 : 0) : Math.sin(PI + S.yaw - head) * n,
+      t = head === null ? (keys.u ? 1 : 0) - (keys.d ? 1 : 0) : Math.cos(PI + S.yaw - head) * n;
+    n = Math.min(1, Math.hypot(e, t));
+    n > 0.16 && ((head = PI + S.yaw - Math.atan2(e * 0.3, t)), t > -0.5 && (S.yaw -= e * 1.7 * i));
+  }
+  let s = Math.max(stick.push, keys.run ? 1 : 0),
+    going = a && head !== null && n > 0.16;
+  S.go = 0;
+  let r = going ? (S.bike ? BIKE_SPEED * (0.45 + 0.35 * n + 0.2 * s) : 0.8 + (bo - 0.8) * n + (Xm * (perk() > 4 ? 1.18 : 1) - bo) * s * Math.min(1, n * 1.4)) : 0;
+  (stepPup(S.T || 0, i),
+    (S.v = S.bike ? Math.max(0, S.v + (r - S.v) * Math.min(1, i * (r ? 2.6 : 5))) : r ? Math.max(0.8, S.v + (r - S.v) * Math.min(1, i * 9)) : 0),
+    (S.run += ((S.v > bo ? (S.v - bo) / (Xm - bo) : 0) - S.run) * Math.min(1, i * 7)));
+  // a bike rolls where it points, and points where you steer
+  if (S.bike && going) S.r += clamp(angle(head - S.r), -3.4 * i, 3.4 * i);
+  if (going || (S.bike && S.v > 0.4)) {
+    let to = S.bike ? S.r : head,
+      f = Math.sin(to),
+      g = Math.cos(to),
+      _ = S.v * i,
+      m = Math.ceil(_ / 0.08),
+      d = _ / m,
+      p = S.x,
+      x = S.z;
+    for (let I = 0; I < m; I++)
+      clear(S.x + f * d, S.z + g * d) ? ((S.x += f * d), (S.z += g * d)) : clear(S.x + f * d, S.z) ? (S.x += f * d) : clear(S.x, S.z + g * d) && (S.z += g * d);
+    let C = Math.hypot(S.x - p, S.z - x);
+    ((S.mx = (S.x - p) / i), (S.mz = (S.z - x) / i));
+    if (C > _ * 0.15) {
+      let I = Math.floor(S.ph * 2);
+      ((S.dist += C), (S.ph += C / (S.bike ? 4.2 : ig + 0.75 * S.run)), (S.go = 1), !S.bike && Math.floor(S.ph * 2) !== I && footstep());
+    } else S.bike && (S.v *= 0.6);
+    S.bike || (S.r += angle(head - S.r) * (1 - Math.exp(-i * 13)));
+  }
+  S.sail && S.sail(i);
+  stepBike();
+  follow(i, going && !first ? head : null);
+  let o = FOLK.lin;
+  (o.position.set(S.x, S.bike ? 0.3 : S.lie || 0, S.z), o.rotation.set(S.go && !S.bike ? 0.15 * S.run : S.bike ? 0.1 : 0, S.r, 0, "YXZ"));
+  {
+    let h = null,
+      c = 9;
+    if (a)
+      for (let u of SPOTS) {
+        if (!shown(u)) continue;
+        let [f, g] = u.at(),
+          _ = Math.hypot(S.x - f, S.z - g) + (u.id === "passer" ? 0.5 : 0); // whoever has a name comes first
+        _ < u.r && _ < c && ((h = u), (c = _));
+      }
+    h !== S.near && ((S.near = h), (el("#act").hidden = !h), h && (el("#act span").textContent = h.say));
+  }
+  !S.told && S.dist > 1.6 && ((S.told = 1), guide());
+  let l = target();
+  if (((arrow.visible = a && !!l && !l.rest && !!l.inn === !!S.home), l)) {
+    let [h, c] = l.at();
+    S.at = [h, l.id === "doudou" ? 1.1 : 2, c];
+    let u = Math.round(Math.hypot(S.x - h, S.z - c)),
+      f = arrow.visible && !S.home && S.told && u > 3 ? `${u} m away` : "";
+    f !== S.far && ((S.far = f), (el("#far").textContent = f));
+  }
+  S.told && (ib.t += i);
+  for (let h of walkers)
+    (h.step(i, a ? (S.near && walkers.find((c) => c.id === S.near.id)) || null : S.busy, [...others(), S], walkable),
+      h.g.position.set(h.x, h.wheels ? 0.3 : 0, h.z),
+      h !== S.busy && (h.g.rotation.y = h.r));
+  stepTown(i);
+  for (let h of BOATS) ((h.position.x += h.v * i), Math.abs(h.position.x) > 95 && (h.position.x *= -0.99));
+  (WATER && (WATER.position.x = ((Math.floor((S.T || 0) * 5) / 5) * 0.22) % 4), (CLOUDS.rotation.y += i * 0.0045), CLOUDS.position.set(S.x, 0, S.z));
+}
+// hands on the handlebar: turns an arm around its shoulder
+function reach(m, on) {
+  m.geometry.boundingBox || m.geometry.computeBoundingBox();
+  let y = m.geometry.boundingBox.max.y - 0.05,
+    a = on ? -0.95 : 0;
+  (m.rotation.x = a), (m.position.z = -y * Math.sin(a)), (m.position.y = on ? y - y * Math.cos(a) : 0);
+}
+function pose(i) {
+  let e = Math.floor(i * 6) / 6;
+  for (let s in FOLK) {
+    let { P: a } = FOLK[s],
+      r = FOLK[s].walk,
+      o = e + FOLK[s].ph,
+      l = o % 1.3 < 0.65 ? 0 : -PX,
+      h = o % 3.4 > 3.2,
+      c = l,
+      u = 0;
+    if (s === "lin") {
+      let f = S.go ? Math.floor(S.ph * 8) % 8 : -1;
+      (FRAMES.forEach((g, _) => {
+        ((g.legs.visible = _ === f), (g.armL.visible = _ === f), (g.armR.visible = _ === f && !S.cup));
+      }),
+        (a.legs.visible = a.armL.visible = f < 0),
+        (a.armR.visible = f < 0 && !S.cup),
+        (cupArm.visible = !!S.cup),
+        f >= 0 && (c = FRAMES[f].y));
+      for (let g of FRAMES) g.armL.position.y = g.armR.position.y = g.legs.position.y = g.y;
+      ((cupArm.position.y = a.body.position.y = c), f < 0 && (a.body.position.y = 0));
+    }
+    if (
+      (MOUTHS[s] && ((u = S.speak === s && Math.floor(i * 7) % 2), (MOUTHS[s].visible = !!u), (MOUTHS[s].position.y = c)),
+      s === "clerk" && ((clerkArm.position.y = c), (a.armR.visible = !!S.give), (clerkArm.visible = !S.give)),
+      r)
+    ) {
+      let f = r.go ? Math.floor((r.dist / ig) * 8) % 8 : -1;
+      (r.fr.forEach((g, _) => {
+        g.legs.visible = g.armL.visible = g.armR.visible = _ === f;
+      }),
+        (a.legs.visible = a.armL.visible = a.armR.visible = f < 0),
+        f >= 0 && (c = FRAMES[f].y),
+        (a.body.position.y = f < 0 ? 0 : c),
+        MOUTHS[s] && (MOUTHS[s].position.y = c));
+    }
+    ((a.head.position.y = a.shut.position.y = c), (a.armL.position.y = a.armR.position.y = c), (a.head.visible = !h && !u), (a.shut.visible = h && !u));
+    let rides = s === "lin" ? !!S.bike : !!r?.wheels;
+    if (rides || a.ride) {
+      a.ride = rides;
+      reach(a.armL, rides);
+      reach(a.armR, rides);
+      if (rides) {
+        for (let g of s === "lin" ? FRAMES : r.fr) (g.armL.visible = g.armR.visible = !1), (g.legs.position.y = 0);
+        (a.armL.visible = a.armR.visible = !0), (a.body.position.y = a.head.position.y = a.shut.position.y = 0);
+      }
+    }
+  }
+  LAMPS.forEach((s, a) => {
+    s.rotation.z = (0.07 * Math.round(Math.sin(e * 1.4 + a * 1.7) * 2)) / 2;
+  });
+  {
+    let s = DOUDOU.d,
+      lost = dogState();
+    (s.G.visible = s.blob.visible = lost !== 2), (DOUDOU.rope.visible = !lost);
+    s.pose(DOUDOU.w.go && !lost ? Math.floor((DOUDOU.w.dist / 0.62) * 4) % 4 : -1, i);
+    let a = DOUDOU.w,
+      r = a.g.rotation.y,
+      o = -0.42,
+      l = 0.5,
+      h = a.x + Math.cos(r) * o + Math.sin(r) * l,
+      c = a.z - Math.sin(r) * o + Math.cos(r) * l;
+    (lost && ((h = DOG[0]), (c = DOG[1]), (r = Math.sin(i * 0.7) * 0.6)), s.G.position.set(h, 0, c), (s.G.rotation.y = r));
+    let u = a.x - Math.cos(r) * 0.2 + Math.sin(r) * 0.08,
+      f = a.z + Math.sin(r) * 0.2 + Math.cos(r) * 0.08,
+      g = h + Math.sin(r) * 0.1,
+      _ = c + Math.cos(r) * 0.1;
+    (DOUDOU.rope.position.set((u + g) / 2, 0.51, (f + _) / 2), DOUDOU.rope.lookAt(g, 0.28, _), (DOUDOU.rope.scale.z = Math.hypot(u - g, f - _, 0.46)));
+    for (let m of walkers) m.blob.position.set(m.x, 0.008, m.z);
+    (s.blob.position.set(h, 0.008, c), (s.blob.rotation.z = r));
+  }
+  {
+    let [s, a, r] = S.at;
+    arrow.position.set(s, a + (Math.floor(i * 2.5) % 2) * PX * 3, r);
+  }
+  arrow.rotation.y = (Math.floor(i * 5) * PI) / 8;
+  let t = S.mode === "third" || S.mode === "first",
+    n = [0, 1, 2, 1][Math.floor(i * 4) % 4];
+  (rings.forEach((s) => {
+    let a = t && marked(s.p) && !!s.p.inn === !!S.home;
+    if (
+      (s.m.forEach((r, o) => {
+        r.visible = a && o === n;
+      }),
+      a)
+    ) {
+      let [r, o] = s.p.at(),
+        l = s.p.floor || 0.024;
+      s.m.forEach((h) => h.position.set(r, l, o));
+    }
+  }),
+    vd.forEach((s, a) => {
+      let r = ((Math.floor(i * 6) / 6) * 0.32 + a / vd.length) % 1;
+      (s.position.set(-12.6 + Math.sin(r * 9 + a) * 0.16 * r, 1.05 + r * 1.9, -6 + Math.cos(r * 7 + a * 2) * 0.1), s.scale.setScalar(0.35 + r * 1.1), (s.visible = r < 0.9));
+    }));
+  {
+    let s = Math.max(0, 1 - (i - S.rang) / 3);
+    BELL.rotation.x = s * 0.16 * Math.sin((i - S.rang) * 7);
+  }
+  S.T = i;
+}
+// the small lives: carp, Doudou when he is lost, Kai on his way to Yu Garden
+function stepTown(i) {
+  let t = S.T || 0;
+  if (S.x < -55 && !S.home) for (let k of KOI) {
+      let a = t * k.v * 0.5 + k.p;
+      (k.g.position.set(k.x + Math.cos(a) * k.r * 1.5, 0.055, k.z + Math.sin(a) * k.r), (k.g.rotation.y = -a));
+    }
+  // what is too far away to be seen well does not have to be drawn
+  let all = S.mode === "view" || S.mode === "map",
+    close = (x, z, r) => all || (!S.home && (x - S.x) ** 2 + (z - S.z) ** 2 < r * r);
+  for (let b of BIKES) b.g && (b.g.visible = close(b.x, b.z, 38));
+  for (let w of walkers) w.kind && (w.g.visible = close(w.x, w.z, 46));
+  for (let n in FOLK) { let p = FOLK[n].position; n === "lin" || p.x > 90 || (FOLK[n].visible = close(p.x, p.z, 46)); }
+  if (S.guests && S.mode !== "talk") {
+    let q = FOLK.qing;
+    (q.position.set(S.guests[0], 0, S.guests[1]), (q.rotation.y = S.guests[2]), (S.guests = null), FOLK.bro.position.set(HOME.li.x + 1.15, -0.3, -0.95), (FOLK.bro.rotation.y = -0.75), pets());
+  }
+  let k = FOLK.kai,
+    want = Q.lv === 4 && Q.st > 1 ? (Q.st > 5 ? 2 : 1) : 0;
+  if (S.kai !== want && S.mode !== "talk") {
+    S.kai = want;
+    let [x, z, r] = [[25.2, -7.1, -1.9], [-68.6, 38.9, 1.9], [-79.5, 37.3, 2.6]][want];
+    (k.position.set(x, 0, z), (k.rotation.y = r), (S.sh = ""));
+  }
+}
+var rings = [],
+  vd = [],
+  ib = { t: 0 },
+  arrow,
+  DOUDOU,
+  walkers = [],
+  fovFor = (i) => (fr / Ma < 0.5625 ? (2 * Math.atan(Math.tan((i * PI) / 360) * Math.min(1.25, 0.5625 / (fr / Ma))) * 180) / PI : i);
+// looking up at the Buddha, then down to the floor, and up again
+function bowView(i) {
+  let k = clamp((i - S.bow) / 1.4, 0, 1),
+    d = Math.sin(k * PI) ** 1.5;
+  (cam.position.set(S.cam[0], S.cam[1] - d * 0.62, S.cam[2] - d * 0.25), cam.lookAt(S.look[0], S.look[1] - d * 3.4, S.look[2] + d * 3.2));
+}
+function draw(i) {
+  let e = FOLK.lin;
+  ((e.visible = !0), (HANDS.visible = !1), pose(i));
+  let t,
+    n,
+    s = 0,
+    a = 0;
+  if (
+    (hr !== !!S.home &&
+      ((hr = !!S.home),
+      (ng.value = hr ? 1 : 0),
+      (CLOUDS.visible = !hr),
+      OUTSIDE.forEach((h) => {
+        h.visible = !hr;
+      }),
+      gl.setClearColor(new THREE.Color().setRGB(0.165, 0.102, 0.118, THREE.LinearSRGBColorSpace), 1),
+      INSIDE.forEach((h) => {
+        h.visible = hr;
+      }),
+      LAMPS.forEach((h) => {
+        h.visible = !0;
+      })),
+    S.mode === "first")
+  ) {
+    let h = S.el - 0.1;
+    ((t = fovFor(62)), (e.visible = !1));
+    let c = S.go ? Math.floor(S.ph * 8) % 8 : -1,
+      u = 1.42 + (c < 0 ? 0 : FRAMES[c].y * 0.4);
+    ((HANDS.visible = !0), HANDS.position.set(S.x, u, S.z), (HANDS.rotation.y = S.yaw + PI));
+    for (let [f, g] of [
+      [HANDS.l, 0.5],
+      [HANDS.r, 0],
+      [HANDS.c, 0],
+    ]) {
+      let _ = c < 0 ? 0 : Math.cos(2 * PI * (c / 8 + g));
+      ((f.visible = f === HANDS.c ? !!S.cup : c >= 0 && _ > -0.3 && !(f === HANDS.r && S.cup)),
+        f.scale.setScalar(0.6),
+        f.position.set(f === HANDS.l ? -0.062 : 0.062, f === HANDS.c ? -0.19 + Math.round(_) * PX : -0.25 + Math.round(_ * 7) * PX, f === HANDS.c ? 0.2 : 0.17 + _ * 0.06));
+    }
+    (cam.position.set(S.x, u, S.z), cam.lookAt(S.x - Math.sin(S.yaw) * Math.cos(h), u - Math.sin(h), S.z - Math.cos(S.yaw) * Math.cos(h)), (n = Md));
+  } else if (S.mode === "look") {
+    // the panel covers the lower half, so the face goes into the upper half
+    let a = S.r + 0.3;
+    ((t = fovFor(46)), (e.visible = !0), (HANDS.visible = !1), pose(i), (S.go = 0));
+    (cam.position.set(S.x + Math.sin(a) * 2.5, 1.25, S.z + Math.cos(a) * 2.5), cam.lookAt(S.x, 0.62, S.z), (n = Md));
+  } else if (S.mode === "talk" || (S.face && (S.mode === "end" || S.mode === "test")))
+    ((t = fovFor(53)), (e.visible = !1), cam.position.set(...S.cam), cam.lookAt(...S.look), (n = Md * 0.92), S.bow != null && bowView(i));
+  else if (S.mode === "view") {
+    (t = fovFor(58)), (e.visible = !1), cam.up.set(0, 1, 0);
+    let h = clamp(S.el, -0.5, 0.9);
+    (cam.position.set(-13, 34, 109), cam.lookAt(-13 - Math.sin(S.yaw) * Math.cos(h), 34 - Math.sin(h), 109 - Math.cos(S.yaw) * Math.cos(h)), (n = Md * 1.9));
+  }
+  else {
+    let dt = clamp(i - (S.drawn ?? i), 0, 0.1),
+      ease = (k) => 1 - Math.exp(-dt * k),
+      end = S.mode === "end",
+      f = (v, y = S.yaw) => v3(Math.sin(y) * Math.cos(v), Math.sin(v), Math.cos(y) * Math.cos(v)),
+      // by the river the camera comes down a little when it looks over the water
+      low = !S.home && !end ? clamp((S.z - 51.5) / 4, 0, 1) * clamp((0.8 - S.el) / 0.3, 0, 1) * clamp((S.el + 0.1) / 0.3, 0, 1) * clamp(-Math.cos(S.yaw), 0, 1) * 0.3 : 0,
+      full = (end ? S.stand.d : 3.4 + 0.4 * S.run) * S.zoom,
+      d = v3(S.x, (S.lie || 0) + (end ? 0.86 : 1.16), S.z);
+    S.drawn = i;
+    S.tip = (S.tip || 0) + (low - (S.tip || 0)) * ease(1.6);
+    let u = end ? 0.02 : S.el - S.tip,
+      g = f(u),
+      _ = full,
+      p = end || S.home || S.boat,
+      C = !p && !(S.x > 22.9 && S.z < 9.5); // the open shops are looked into through a cut wall
+    t = end ? 42 : 52;
+    g.y < 0 && (_ = Math.min(_, (d.y - 0.2) / -g.y));
+    if (!C) S.d += (_ - S.d) * ease(9);
+    else {
+      let v = (k, T, max = _, ax = 0, az = 0) => {
+          let z = f(k, T);
+          for (let U = 0.3; U < max; U += 0.1) if (!clearAir(d.x + ax + z.x * U, d.y + z.y * U, d.z + az + z.z * U, U < 0.7 ? 0 : 0.16)) return Math.max(0.3, U - 0.12);
+          return max;
+        },
+        up = 0;
+      // no room behind him: look over it from higher up
+      if (u > -0.05 && v(u) < 1.6) for (up = 0.1; up < 1.35 - u && v(u + up) < Math.min(_, 2.6); up += 0.08);
+      up > (S.up || 0) ? ((S.up = up), (S.upT = 0.7)) : (S.upT -= dt) < 0 && (S.up = up);
+      S.lift = (S.lift || 0) + ((S.up || 0) - (S.lift || 0)) * ease(4);
+      Math.abs(S.lift) > 0.004 && ((u += S.lift), (g = f(u)));
+      let hard = v(u, S.yaw),
+        soft = hard;
+      // feel a little to both sides, so that a corner is seen before it is in the way
+      for (let k of [0.14, 0.3]) for (let T of [-k, k]) soft = Math.min(soft, v(u, S.yaw + T) + k * 5);
+      for (let k of [0.16, 0.34]) Math.abs(S.turn) > 0.6 && (soft = Math.min(soft, v(u, S.yaw + S.turn * k) + k * 1.5));
+      // and a little ahead in time: a gate he walks through is about to close behind him
+      if (S.go) for (let k of [0.25, 0.5, 0.75]) soft = Math.min(soft, v(u, S.yaw, _, (S.mx || 0) * k, (S.mz || 0) * k) + k * 2.2);
+      soft < S.d - 0.02 ? ((S.d += (soft - S.d) * ease(9)), (S.room = 0.35)) : (S.room = (S.room || 0) - dt) < 0 && (S.d += (soft - S.d) * ease(2.4));
+      S.d > hard && (S.d = Math.max(hard, S.d + (hard - S.d) * ease(26)));
+      S.d > hard + 0.3 && (S.d = hard + 0.3);
+    }
+    let E = 99,
+      I = d.clone().addScaledVector(g, S.d);
+    for (let v = 3; v < 46 && !S.home; v++) {
+      let y = v / 44;
+      if (inTree(S.x + (I.x - S.x) * y, 1.2 + (I.y - 1.2) * y, S.z + (I.z - S.z) * y)) {
+        a = 1;
+        break;
+      }
+    }
+    if (!C && !p)
+      for (let [v, y] of [
+        [0, 1.5],
+        [0, 0.6],
+        [0.26, 1.1],
+        [-0.26, 1.1],
+      ]) {
+        let w = S.x + Math.cos(S.yaw) * v,
+          L = S.z - Math.sin(S.yaw) * v;
+        for (let b = 3; b < 46; b++) {
+          let R = b / 44,
+            k = R * S.d;
+          if (k >= E) break;
+          if (!air(w + (I.x - w) * R, y + (I.y - y) * R, L + (I.z - L) * R)) {
+            E = k;
+            break;
+          }
+        }
+      }
+    if (
+      ((s = E < S.d + 0.25 ? Math.max(0, S.d - E + 0.16) : 0),
+      (t = fovFor(t)),
+      S.zoom > 1 && (t = Math.min(t, 62)),
+      S.d < 0.62 && (e.visible = !1),
+      Math.abs(u) > 1.5 ? cam.up.set(-Math.sin(S.yaw), 0, -Math.cos(S.yaw)) : cam.up.set(0, 1, 0),
+      cam.position.copy(d).addScaledVector(g, S.d),
+      cam.lookAt(d),
+      !S.home)
+    )
+      for (let v of LAMPS) {
+        let y = v.position,
+          w = v.parent === scene ? 0 : 1;
+        v.visible = w || Math.hypot(y.x - cam.position.x, y.y + 0.15 - cam.position.y, y.z - cam.position.z) > 1.5;
+      }
+    n = 2 * Math.tan((t * PI) / 360) * Math.max(3.4 * S.zoom, 2.2);
+  }
+  for (let h of walkers)
+    h.g.visible =
+      h === S.busy ||
+      (!(/end|test|log|map|look/.test(S.mode) && !S.face && Math.hypot(h.x - S.x, h.z - S.z) < 3.2) &&
+        Math.hypot(h.x - cam.position.x, h.z - cam.position.z) > 0.95 &&
+        !(S.mode === "talk" && Math.hypot(h.x - S.look[0], h.z - S.look[2]) < 3.2 && h !== S.busy && Math.hypot(h.x - cam.position.x, h.z - cam.position.z) < 2.2));
+  ((cam.fov = t), pixelSize(n), (cam.aspect = ys / xa), cam.updateProjectionMatrix(), cam.updateMatrixWorld(!0));
+  let r = (h, c) => {
+    let u = Math.sin(S.yaw),
+      f = Math.cos(S.yaw),
+      g = new THREE.Plane(v3(-u, 0, -f), S.x * u + S.z * f + h).applyMatrix4(cam.matrixWorldInverse);
+    c.value.set(g.normal.x, g.normal.y, g.normal.z, g.constant);
+  };
+  if ((a ? r(0.55, CUTTREE) : CUTTREE.value.set(0, 0, 0, 1), S.home && S.mode !== "talk" && S.mode !== "first" && !S.face)) {
+    let h = HOME[S.home],
+      c = Math.sin(S.yaw),
+      u = Math.cos(S.yaw),
+      f = Math.min(c ? ((c > 0 ? h.w / 2 : -h.w / 2) - (S.x - h.x)) / c : 99, u ? ((u > 0 ? h.d / 2 : -h.d / 2) - S.z) / u : 99);
+    r(Math.max(0.35, f - 0.7), CUT);
+  } else s ? (Math.abs(S.el) > 1 || S.mode === "end" ? CUT.value.set(0, 0, -1, -s) : r((S.d - s) * Math.cos(S.el), CUT)) : CUT.value.set(0, 0, 0, 1);
+  {
+    let h = arrow.position.clone().project(cam),
+      c = -Math.sin(S.yaw) * (arrow.position.x - cam.position.x) - Math.cos(S.yaw) * (arrow.position.z - cam.position.z) > 0,
+      u =
+        arrow.visible && !(c && Math.abs(h.x) < 0.92)
+          ? Math.cos(S.yaw) * (arrow.position.x - cam.position.x) - Math.sin(S.yaw) * (arrow.position.z - cam.position.z) > 0
+            ? "right"
+            : "left"
+          : "";
+    u !== S.way && ((S.way = u), (el("#way").dataset.side = u));
+  }
+  zd.position.copy(cam.position);
+  let o = Math.round(S.z / 4) * 4,
+    l = Math.round(S.x / 4) * 4;
+  (SUN.target.position.set(l, 0, o), SUN.position.set(l + 4.6, 10, o + 5.4), (SUN.position.y = 10));
+  {
+    let h = S.go ? "w" + (++S.n >> 1) : "i" + Math.floor(i * 6) + S.mode + l + o + S.x + S.r;
+    h !== S.sh && ((S.sh = h), (gl.shadowMap.needsUpdate = !0));
+  }
+  (gl.setRenderTarget(SCREEN),
+    gl.clear(),
+    gl.render(scene, cam),
+    (Ql.material = eb),
+    gl.setRenderTarget(SCREEN2),
+    gl.render(wd, jm),
+    (Ql.material = tb),
+    gl.setRenderTarget(null),
+    gl.clear(),
+    gl.render(wd, jm));
+}
