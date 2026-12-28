@@ -103,7 +103,8 @@ function moreTown(i, tools, sh) {
   for (let s of [-1, 1]) {
     let [a, c] = s > 0 ? [23, 62.3] : [-62.3, -23];
     (ground("pave", a, c, 32, 33.9, 0.02), ground("pave", a, c, 38.1, 40, 0.02), ground("asphalt", a, c, 33.9, 38.1, 0.014));
-    for (let z of [33.95, 38.05]) cube("#C8C2B6", c - a, 0.07, 0.14, (a + c) / 2, 0.035, z);
+    // (no kerb where cars turn into the little west road)
+    for (let [z, q] of [[33.95, a], [38.05, s > 0 ? a : -56.4]]) cube("#C8C2B6", c - q, 0.07, 0.14, (q + c) / 2, 0.035, z);
     for (let x = a + 1.2; x < c; x += 2.4) cube("#E8E4D8", 1.1, 0.004, 0.09, x, 0.018, 36, 0, { nc: 1 });
     // the walls of the houses at the crossing
     (face(0, 31.7, s > 0 ? 23.4 : -29.2, s > 0 ? 29.2 : -23.4, "wv"), face(PI, 40.8, s > 0 ? 23.4 : -29.2, s > 0 ? 29.2 : -23.4, "vw"));
@@ -351,10 +352,10 @@ function moreTown(i, tools, sh) {
   (cube("#3E2A52", 5, 0.7, 3.4, 3.2, 3.35, 118.2), solid(0.7, 5.7, 116.6, 120, 0, 3.8));
 
   let my = { cube, B, bigTree, smallTree, bench, pole, flowers, stall, goods, board, rack, scooter };
-  (farSide(i, tools, sh, my), ringStreets(i, tools, sh, my), riverside(i, tools, sh, my), landmarks(i, tools, sh, my));
+  (farSide(i, tools, sh, my), ringStreets(i, tools, sh, my), riverside(i, tools, sh, my), landmarks(i, tools, sh, my), trafficTown(i, tools, my));
 
   // ---- the shared bikes
-  for (let [x, z, r, c] of [[3.4, 21.1, 0, "byb"], [26.2, 32.6, 0, "bbyy"], [-25.8, 39.3, 0, "ybyb"], [21, 61.7, 0, "byyb"], [-32, 61.7, 0, "yby"], [36.2, 61.7, 0, "bbyb"], [-60.2, 39.4, 0, "bby"], [34, 110, 0, "ybb"], [-17.8, 115.9, 0, "bbyy"], [21.6, -17.4, PI / 2, "byb"], [60.4, 39.2, 0, "ybb"], [-52, 61.7, 0, "byb"], [-52, 110.2, 0, "yby"], [-80, 61.7, 0, "byyb"], [-29.6, 135, 0, "bbyb"], [36, 141, 0, "yby"], [8, 141, 0, "byb"], [28, 20.9, 0, "byb"], [73.5, 63.9, 0, "byyb"], [-28, 20.9, 0, "yby"], [-61, 20.9, 0, "bby"], [-68.8, 114, PI / 2, "yby"], [-36, 161.1, 0, "byb"], [58, 161.1, 0, "ybb"]]) {
+  for (let [x, z, r, c] of [[3.4, 21.1, 0, "byb"], [26.2, 32.6, 0, "bbyy"], [-25.8, 39.3, 0, "ybyb"], [21, 61.7, 0, "byyb"], [-32, 61.7, 0, "yby"], [36.2, 61.7, 0, "bbyb"], [-53, 39.4, 0, "bby"], [34, 110, 0, "ybb"], [-17.8, 115.9, 0, "bbyy"], [21.6, -17.4, PI / 2, "byb"], [60.4, 39.2, 0, "ybb"], [-52, 61.7, 0, "byb"], [-52, 110.2, 0, "yby"], [-80, 61.7, 0, "byyb"], [-29.6, 135, 0, "bbyb"], [36, 141, 0, "yby"], [8, 141, 0, "byb"], [28, 20.9, 0, "byb"], [73.5, 63.9, 0, "byyb"], [-28, 20.9, 0, "yby"], [-61, 20.9, 0, "bby"], [-68.8, 114, PI / 2, "yby"], [-36, 161.1, 0, "byb"], [58, 161.1, 0, "ybb"]]) {
     rack(x, z, r, c);
     let n = c.length * 0.36 + 0.1;
     r ? (cube("#F4F0EC", 1.7, 0.004, 0.05, x, 0.026, z - n, 0, { nc: 1 }), cube("#F4F0EC", 1.7, 0.004, 0.05, x, 0.026, z + n, 0, { nc: 1 })) : (cube("#F4F0EC", 0.05, 0.004, 1.7, x - n, 0.026, z, 0, { nc: 1 }), cube("#F4F0EC", 0.05, 0.004, 1.7, x + n, 0.026, z, 0, { nc: 1 }));

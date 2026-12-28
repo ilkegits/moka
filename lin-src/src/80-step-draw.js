@@ -174,10 +174,11 @@ function step(i) {
   }
   S.told && (ib.t += i);
   for (let h of walkers)
-    (h.step(i, a ? (S.near && walkers.find((c) => c.id === S.near.id)) || null : S.busy, [...others(), S], walkable),
+    (h.step(i, a ? (S.near && walkers.find((c) => c.id === S.near.id)) || null : S.busy, [...others(), S], (x, z) => walkable(x, z) && carFree(x, z, h.x, h.z, 1)),
       h.g.position.set(h.x, (h.wheels ? 0.3 : 0) + deck(h.x, h.z), h.z),
       h !== S.busy && (h.g.rotation.y = h.r));
   stepTown(i);
+  stepTraffic(i);
   sailBoats(i);
   (WATER && (WATER.position.x = ((Math.floor((S.T || 0) * 5) / 5) * 0.22) % 4), (CLOUDS.rotation.y += i * 0.0045), CLOUDS.position.set(S.x, 0, S.z));
 }

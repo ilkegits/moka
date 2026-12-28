@@ -1,7 +1,7 @@
 // The streets that close the city into one net, so that no street just stops:
 // North street and the square go on to the east and the west, an avenue on each side joins them with Anfu Road and the Bund,
 // a lane leads to the station, and Pudong gets an avenue on each side and a south street. A tunnel joins the two west ends.
-var TUNNEL = { a: [-129.2, 57.2], b: [-68.4, 164] };
+var TUNNEL = { a: [-129.2, 55], b: [-68.4, 164] };
 function ringStreets(i, tools, sh, my) {
   let { on, ground, house, face, roof, solid, block, post, open } = tools,
     { add, plane, mat, flat, M, lamp, into } = i,
@@ -97,10 +97,7 @@ function ringStreets(i, tools, sh, my) {
       (add(mn(0.06, 0.09, 2.9, 8), flat("#2E4A40"), x, 1.45, z), add(new THREE.SphereGeometry(0.2, 8, 6), flat("#FFF4D8", G), x, 3, z, 0, { nc: 1 }), post(x, z, 0.3));
     },
     car = (x, z, c, turned) => {
-      into(x, 0, z, turned ? W : 0, () => {
-        (cube(c, 3.4, 0.5, 1.5, 0, 0.5, 0), cube(c, 1.9, 0.5, 1.36, -0.1, 0.98, 0), cube("#4A6478", 1.94, 0.34, 1.2, -0.1, 1, 0), cube("#4A6478", 1.5, 0.34, 1.4, -0.1, 1, 0));
-        for (let a of [-1.05, 1.05]) for (let q of [-0.7, 0.7]) add(mn(0.29, 0.29, 0.16, 12), flat("#2A2A30"), a, 0.29, q, 0, { rx: W });
-      });
+      add(carOf("car", c), M(), x, 0, z, turned ? 0 : -W);
       turned ? block(x - 1.1, x + 1.1, z - 2, z + 2) : block(x - 2, x + 2, z - 1.1, z + 1.1);
     },
     lanterns = (x0, x1, z) => {
@@ -139,7 +136,7 @@ function ringStreets(i, tools, sh, my) {
   for (let [x, z] of [[27, -25.9], [38, -25.9], [55, -25.9], [66, -25.9], [33, 15.2], [43, 21], [56, 15.2], [65, 21], [71, 27], [75.9, 30], [71, 47]]) smallTree(x, z, x);
   for (let [x, z] of [[75.9, 18], [71, 43], [75.9, 42], [34, -20], [60, -20], [38, 14.9], [60, 21]]) light(x, z);
   (bench(48.5, -26, 0), bench(31, 21, PI), bench(61, 15.1, 0), scooter(53.5, 15.3, "#C8504A"), scooter(41, -20.2, "#4A8A9A"), scooter(46.9, 2, "#E8DCC4"));
-  (lanterns(46, 51, -8), lanterns(46, 51, 4), car(74.4, 25.6, "#C8504A", 1), car(72.6, 46, "#3A5A8A", 1));
+  (lanterns(46, 51, -8), lanterns(46, 51, 4), car(74.4, 25.6, "#C8504A", 1), car(72.5, 21.6, "#3A5A8A", 1), car(31, 54.4, "#8E9AA8"), car(-34, 54.4, "#C8504A"), car(-76, 54.4, "#E8DCC4"));
   (zebra(1, 15.4, 70, 77), zebra(1, -20.4, 70, 77), zebra(1, 30.6, 70, 77), zebra(1, 50.4, 70, 77), zebra(0, 68.4, 53.4 - 1.6, 61 + 1.6));
   (pole(69.4, 31.2, W, "sign_east", 1.15), pole(69.3, 15, 0, "sign_square", 1.7), pole(69.3, -20, 0, "sign_north", 1.15), pole(76.2, 51.4, 0, "sign_bund", 1.15));
 
@@ -189,7 +186,7 @@ function ringStreets(i, tools, sh, my) {
   (row(W, -70.1, 108.2, N - 0.2, 6.4, 0.6), row(-W, 70.1, 108.2, E, 6.4, 0.6), row(-W, 70.1, E + 0.2, 174, 6.4));
   for (let [x, z] of [[-63.3, 121], [-63.3, 130], [-69.1, 126], [-63.3, 146], [-69.1, 151], [63.3, 121], [69.1, 128], [69.1, 145], [63.3, 151], [-52, 161], [-38, 167], [-22, 161], [-6, 161], [18, 161], [30, 167], [44, 161], [56, 167]]) smallTree(x, z, x + z);
   for (let [x, z] of [[-69.1, 119], [-63.3, 156], [-69.1, 140], [69.1, 120], [63.3, 143.6], [69.1, 155], [-60, 167.2], [-45, 160.9], [-28, 167.2], [-14, 160.9], [2.6, 167.2], [25, 160.9], [38, 167.2], [51, 160.9], [63, 167.2]]) light(x, z);
-  (car(-54, 165.4, "#C8D0D8"), car(-32, 162.6, "#3A5A8A"), car(35, 165.4, "#C8504A"), car(-64.9, 125, "#E8DCC4", 1), car(67.5, 134, "#C8D0D8", 1));
+  (car(-64.9, 125, "#E8DCC4", 1), car(-67.3, 121.5, "#3A5A8A", 1), car(67.4, 124.6, "#C8D0D8", 1)); // the streets with traffic (38) stay free
   (bench(-42, 160.9, 0), bench(24, 167.1, PI), bench(48, 167.1, PI), scooter(-26, 161, "#C8504A"), scooter(14, 161.1, "#5E9A6E"), scooter(-18.6, 167, "#4A8A9A"));
   (zebra(0, 0.6, N, E), zebra(1, 132.4, -70, -62.4), zebra(1, 143.6, -70, -62.4), zebra(1, 132.4, 62.4, 70), zebra(1, 143.6, 62.4, 70), zebra(1, 158.4, 62.4, 70), zebra(1, 158.4, -70, -62.4));
   (pole(3.6, 160.8, 0, "sign_south", 1.15), pole(61.6, 160.8, 0, "sign_south", 1.15), pole(-63, 116.4, 0, "sign_pudong", 1.15), pole(63, 116.4, 0, "sign_pudong", 1.15));

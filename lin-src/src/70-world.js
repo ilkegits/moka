@@ -64,7 +64,8 @@ vD=dot(cut.xyz,mvPosition.xyz)+cut.w;vW=(modelMatrix*vec4(transformed,1.)).xyz;`
             .replace(
               "#include <common>",
               `#include <common>
-varying float vD;varying vec3 vW;uniform vec4 ga[6];uniform vec4 gb[6];uniform float gf[6];uniform vec4 sl;uniform float sy;`,
+varying float vD;varying vec3 vW;uniform vec4 ga[6];uniform vec4 gb[6];uniform float gf[6];uniform vec4 sl;uniform float sy;
+`,
             )
             .replace(
               "#include <clipping_planes_fragment>",
@@ -604,6 +605,7 @@ var eb = new THREE.ShaderMaterial({
 var others = () => STILL.concat(walkers),
   clear = (i, e) =>
     walkable(i, e) &&
+    carFree(i, e, S.x, S.z) &&
     others().every((t) => {
       let n = Math.hypot(i - t.x, e - t.z);
       return n > (S.mode === "first" ? 0.8 : 0.42) || n > Math.hypot(S.x - t.x, S.z - t.z);

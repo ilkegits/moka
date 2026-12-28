@@ -235,9 +235,8 @@ function farSide(i, tools, sh, my) {
   (house(-138.6, -131.4, 42, 52, 3.2), face(PI / 2, -131.3, 42.4, 51.6, "wdvw"));
   (pole(-98.4, 53.4, 0, "sign_station", 1.7), smallTree(-129, 51.2, 1), smallTree(-101, 51.2, 3), rack(-104.6, 51.6, 0, "bybyb"), rack(-124.6, 51.6, 0, "yyb"));
   for (let [x, c] of [[-107, "#F6C21E"], [-111.6, "#2E8A62"]]) { // taxis
-    (cube(c, 3.6, 0.5, 1.5, x, 0.5, 56.2), cube(c, 1.9, 0.5, 1.36, x - 0.1, 0.98, 56.2), cube("#4A6478", 1.94, 0.34, 1.2, x - 0.1, 1, 56.2), cube("#4A6478", 1.5, 0.34, 1.4, x - 0.1, 1, 56.2), cube("#F4F0EC", 0.5, 0.16, 0.24, x - 0.1, 1.31, 56.2));
-    for (let a of [-1.1, 1.1]) for (let q of [-0.7, 0.7]) add(mn(0.29, 0.29, 0.16, 12), flat("#2A2A30"), x + a, 0.29, 56.2 + q, 0, { rx: PI / 2 });
-    block(x - 2.1, x + 2.1, 55.1, 57.3);
+    add(carOf("taxi", c), v, x, 0, 54.4, -PI / 2);
+    block(x - 2.1, x + 2.1, 53.4, 55.4);
   }
   // the train itself; it leaves and comes back on its own
   for (let two of [0, 1]) into(-114, 0, two ? 26.6 : 30.9, 0, () => {

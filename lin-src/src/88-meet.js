@@ -740,6 +740,7 @@ var room = (i, e, t, n) => {
       Math.hypot(t - S.x, n - S.z) > 6 &&
         i.every((a) => Math.hypot(a[0] - t, a[1] - n) > s) &&
         Ub(t, n) &&
+        !onLane(t, n) &&
         [
           [0.35, 0],
           [-0.35, 0],
