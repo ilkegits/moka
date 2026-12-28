@@ -35,12 +35,14 @@ var v3 = (i, e, t) => new THREE.Vector3(i, e, t),
   CUT = { value: new THREE.Vector4(0, 0, 0, 1) },
   CUTTREE = { value: new THREE.Vector4(0, 0, 0, 1) },
   // houses between the camera and the player: [x0, x1, z0, z1] near the ground, and the same with room for awnings higher up
-  GHOST = { value: Array.from({ length: 6 }, () => new THREE.Vector4()) },
-  GHOSTUP = { value: Array.from({ length: 6 }, () => new THREE.Vector4()) },
   // the line from the camera to the player: posts and trunks on it open up as well (x, z of both; w: how high, 0 is off)
   SIGHT = { value: new THREE.Vector4() },
   SIGHTY = { value: 0 },
-  GHOSTED = { value: [999, 999, 999, 999, 999, 999] },
+  // the round opening through whatever hides the player: who is behind it, and how wide it is (0: closed)
+  PEEK = { value: new THREE.Vector4() },
+  // the houses it goes through: around the ground floor, and higher up where the eaves are
+  GHOST = { value: Array.from({ length: 6 }, () => new THREE.Vector4()) },
+  GHOSTUP = { value: Array.from({ length: 6 }, () => new THREE.Vector4()) },
   va = scene,
   shader = (i = {}) => {
     let e = new THREE.MeshLambertMaterial({ map: i.t ? TEXS[i.t] : null, vertexColors: !i.t, side: i.two ? THREE.DoubleSide : THREE.FrontSide, alphaTest: i.cut ? 0.5 : 0 });
@@ -50,7 +52,7 @@ var v3 = (i, e, t) => new THREE.Vector3(i, e, t),
       (e.onBeforeCompile = (t) => {
         ((t.uniforms.cut = i.tree ? CUTTREE : CUT),
           Object.assign(t.uniforms, { nt: NIGHT.nt, lm: NIGHT.lm, lr: NIGHT.lr }, EM[i.t] && { em: { value: EM[i.t] }, gd: { value: new THREE.Vector3(...(PANES[i.t] || [1, 1]), /^tw_/.test(i.t) ? 0.34 : 0.6) } }),
-          Object.assign(t.uniforms, { ga: GHOST, gb: GHOSTUP, gf: GHOSTED, sl: SIGHT, sy: SIGHTY }),
+          Object.assign(t.uniforms, { sl: SIGHT, sy: SIGHTY, pw: PEEK, ga: GHOST, gb: GHOSTUP }),
           (t.vertexShader = t.vertexShader
             .replace(
               "#include <common>",
@@ -66,7 +68,7 @@ vD=dot(cut.xyz,mvPosition.xyz)+cut.w;vW=(modelMatrix*vec4(transformed,1.)).xyz;`
             .replace(
               "#include <common>",
               `#include <common>
-varying float vD;varying vec3 vW;uniform vec4 ga[6];uniform vec4 gb[6];uniform float gf[6];uniform vec4 sl;uniform float sy;
+varying float vD;varying vec3 vW;uniform vec4 sl;uniform float sy;uniform vec4 pw;uniform vec4 ga[6];uniform vec4 gb[6];
 ${NIGHTHEAD}`,
             )
             .replace(
@@ -75,8 +77,14 @@ ${NIGHTHEAD}`,
 if(vD<0.)discard;
 #endif
 #ifdef GHOSTS
-if(sy>0.&&vW.y>.07&&vW.y<sy){vec2 a=sl.zw-sl.xy;float h=dot(vW.xz-sl.xy,a)/dot(a,a);if(h<1.&&h>-.1&&length(vW.xz-sl.xy-a*h)<.14+.36*max(h,0.))discard;}
-for(int i=0;i<6;i++)if(vW.y>gf[i]){vec4 g=vW.y>2.05?gb[i]:ga[i];if(vW.x>g.x&&vW.x<g.y&&vW.z>g.z&&vW.z<g.w)discard;}
+// only the floor itself stays, not the feet of what stood on it
+bool cutable=vW.y>.07||abs(normalize(cross(dFdx(vW),dFdy(vW))).y)<.5;
+// low things (a bench) stay whole: they are under the line from the lens to the shoes
+if(sy>0.&&cutable&&vW.y<sy){vec2 a=sl.zw-sl.xy;float h=dot(vW.xz-sl.xy,a)/dot(a,a);if(h<1.&&h>-.1&&vW.y>(sy-.3)*(1.-h)+.5*h&&length(vW.xz-sl.xy-a*h)<.14+.36*max(h,0.))discard;}
+if(pw.w>0.&&cutable){vec3 a=cameraPosition-pw.xyz,b=vW-pw.xyz;float h=dot(b,a)/dot(a,a);float l=length(a),e=length(b-a*h)/max(1.-h,.1);
+// clear at the player, then one dot in four stays
+ivec2 q=ivec2(gl_FragCoord.xy);
+if(h>.02&&e<.62*l*pw.w&&(e<(1.05+.09*l)*pw.w||(q.x&1)+(q.y&1)>0))for(int i=0;i<6;i++){vec4 g=vW.y>1.7?gb[i]:ga[i];if(vW.x>g.x&&vW.x<g.y&&vW.z>g.z&&vW.z<g.w)discard;}}
 #endif`,
             )),
           i.t ||
@@ -545,6 +553,7 @@ zd.free = 1; // stays apart from the merged town: it follows the camera
 scene.add(zd);
 var FOLK = {},
   voxMat = shader({ who: 1 }),
+  CARMAT = shader({ who: 1, keep: 1 }), // never cut open in front of the lens
   dE = shader({ glow: 0 }),
   person = (i, e, t, n, s = 0, a) => {
     let r = makeParts(i),

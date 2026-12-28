@@ -1,19 +1,20 @@
-// Houses that stand between the camera and the player fade out as a whole, so the camera never has to move.
+// A house between the camera and the player turns into a see-through pattern of dots, with a clear round spot at the player.
+// So it never vanishes into a flat floor, and the camera never has to move.
 var ghostList = [],
   touching = (a, b) => a !== b && !(a[2] > b[3] || b[2] > a[3]),
-  // how far around a house its things reach; nothing on the sides where a neighbour stands
+  // how far around a house its things reach; nothing on the sides where another house stands
   ghostBox = (s) =>
     (s.box ||= (() => {
       let near = { x0: 0, x1: 0, z0: 0, z1: 0 };
       for (let o of SOLIDS) {
-        if (!touching(s, o) || TREES.has(o) || o[3] < 2 || (o[0] >= s[0] && o[1] <= s[1] && o[4] >= s[4] && o[5] <= s[5])) continue;
+        if (!touching(s, o) || TREES.has(o) || o[3] < 2.4 || o[2] > 0.5 || Math.min(o[1] - o[0], o[5] - o[4]) < 1.6 || (o[0] >= s[0] && o[1] <= s[1] && o[4] >= s[4] && o[5] <= s[5])) continue;
         let x = Math.min(s[1], o[1]) - Math.max(s[0], o[0]) > 0.3,
           z = Math.min(s[5], o[5]) - Math.max(s[4], o[4]) > 0.3;
         (z && Math.abs(o[1] - s[0]) < 0.7 && (near.x0 = 1), z && Math.abs(o[0] - s[1]) < 0.7 && (near.x1 = 1));
         (x && Math.abs(o[5] - s[4]) < 0.7 && (near.z0 = 1), x && Math.abs(o[4] - s[5]) < 0.7 && (near.z1 = 1));
       }
       let p = (r) => [s[0] - (near.x0 ? 0.02 : r), s[1] + (near.x1 ? 0.02 : r), s[4] - (near.z0 ? 0.02 : r), s[5] + (near.z1 ? 0.02 : r)];
-      return [p(0.45), p(1.35)];
+      return [p(0.45), p(2.3)];
     })()),
   // does the line from a to b go through the box? gives the place where it enters
   through = (s, a, b, r) => {
@@ -47,8 +48,6 @@ var ghostList = [],
           let q = through(s, { x: S.x + c * k, y: y + h, z: S.z - n * k }, to, 0.12);
           if (q < 0) continue;
           hit.add(s);
-          // a long thin wall opens only where it is in the way (not called "at": every list has a function with that name)
-          if (Math.min(s[1] - s[0], s[5] - s[4]) < 0.9 && Math.max(s[1] - s[0], s[5] - s[4]) > 9) s.hole = [S.x + (to.x - S.x) * q, S.z + (to.z - S.z) * q];
           break;
         }
       }
@@ -59,19 +58,17 @@ var ghostList = [],
       g.f = clamp(g.f + (g.w > 0 ? dt * 7 : -dt * 5), 0, 1);
     }
     ghostList = ghostList.filter((g) => g.f > 0 || g.w > 0);
-    // the ones in the way right now come first
+    let open = ghostList.reduce((m, g) => Math.max(m, g.f), 0);
+    PEEK.value.set(S.x, y + 1, S.z, open * (2 - open));
+    // only the houses in the way are opened (these first), never a bench or a bike that stands near them
     ghostList.sort((a, b) => hit.has(b.s) - hit.has(a.s) || b.f - a.f);
     for (let k = 0; k < 6; k++) {
-      let g = ghostList[k];
-      // everything above this height is gone: the house sinks away from the roof down, with a clean edge
-      GHOSTED.value[k] = g ? (g.f < 1 ? 0.07 + (g.s[3] + 2.5) * (1 - g.f) ** 2 : 0.07) : 999;
-      if (!g) continue;
-      let [low, up] = ghostBox(g.s).map((r) => [...r]);
-      if (g.s.hole) for (let r of [low, up]) g.s[1] - g.s[0] > g.s[5] - g.s[4] ? ((r[0] = Math.max(r[0], g.s.hole[0] - 4.5)), (r[1] = Math.min(r[1], g.s.hole[0] + 4.5))) : ((r[2] = Math.max(r[2], g.s.hole[1] - 4.5)), (r[3] = Math.min(r[3], g.s.hole[1] + 4.5)));
+      let g = ghostList[k],
+        [low, up] = g ? ghostBox(g.s) : [[1, 0, 1, 0], [1, 0, 1, 0]];
       (GHOST.value[k].set(...low), GHOSTUP.value[k].set(...up));
     }
     // whoever stands inside goes with the house
-    S.gone = ghostList.slice(0, 6).filter((g) => g.f > 0.5).map((g) => g.s);
+    S.gone = ghostList.filter((g) => g.f > 0.5).map((g) => g.s);
   },
   inGhost = (x, z) => S.gone?.some((s) => x > s[0] && x < s[1] && z > s[4] && z < s[5]);
 var angle = (i) => Math.atan2(Math.sin(i), Math.cos(i)),
@@ -146,11 +143,13 @@ function step(i) {
     } else S.bike && (S.v *= 0.6);
     S.bike || (S.r += angle(head - S.r) * (1 - Math.exp(-i * 13)));
   }
+  { let d = overEdge(); d && fallIn(d); }
   S.sail && S.sail(i);
+  stepSplash(i);
   stepBike();
   follow(i, going && !first ? head : null);
   let o = FOLK.lin;
-  (o.position.set(S.x, (S.bike ? 0.3 : S.lie || 0) + deck(S.x, S.z), S.z), o.rotation.set(S.go && !S.bike ? 0.15 * S.run : S.bike ? 0.1 : 0, S.r, 0, "YXZ"));
+  (o.position.set(S.x, (S.bike ? 0.3 : S.lie || 0) + (S.dip || 0) + deck(S.x, S.z), S.z), o.rotation.set(S.tip ? S.tip : S.go && !S.bike ? 0.15 * S.run : S.bike ? 0.1 : 0, S.r, 0, "YXZ"));
   {
     let h = null,
       c = 9;

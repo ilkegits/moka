@@ -429,3 +429,5 @@ M9_t|太好了！谢谢你帮我！|Great! Thank you for helping me!
 @Voice
 train_go|火车要开了，请坐好。下一站，北京！|The train is leaving. Please take a seat. Next stop, Beijing!
 train_end|北京到了！|We have arrived in Beijing!
+@Lin
+w_brr|好冷！|So cold!

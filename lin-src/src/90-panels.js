@@ -111,6 +111,7 @@ function test(i) {
 }
 var openLog = () => {
     stopVoice();
+    el("#cash").textContent = `You have ${Q.money} yuan`;
     let i = (a) => {
         let r = roundOf(a),
           o = isActive(a)
@@ -250,13 +251,51 @@ var openLog = () => {
         typeof n[3] == "string" ? goTo(SPOTS.find((s) => s.id === n[3])) : land(n[3], n[4], n[5]);
       }),
       (el("#map").hidden = !1),
-      mode("map"));
+      mode("map"),
+      zoomMap(1, null));
     // the map is bigger than the screen: start where you are
     let [a, b] = S.home ? HOME[S.home].door : [S.x, S.z],
       s = el("#scroll"),
       w = el("#sheet");
     s.scrollLeft = ((a - MAP.x0) / (MAP.x1 - MAP.x0)) * w.offsetWidth - s.clientWidth / 2;
     s.scrollTop = ((b - MAP.z0) / (MAP.z1 - MAP.z0)) * w.offsetHeight - s.clientHeight / 2;
+  },
+  // how wide the town is drawn on the map panel, from all of it at once to every name readable
+  mapWide = 860,
+  zoomMap = (f, at) => {
+    let s = el("#scroll"),
+      w = el("#sheet"),
+      r = s.getBoundingClientRect(),
+      old = w.offsetWidth,
+      [x, y] = at ? [at[0] - r.left, at[1] - r.top] : [s.clientWidth / 2, s.clientHeight / 2],
+      u = (s.scrollLeft + x) / old,
+      v = (s.scrollTop + y) / w.offsetHeight;
+    mapWide = clamp(mapWide * f, Math.min(s.clientWidth, 1000), 1700);
+    w.style.width = mapWide + "px";
+    ((s.scrollLeft = u * mapWide - x), (s.scrollTop = v * w.offsetHeight - y));
+    // names that would lie on top of each other: the first in the list stays
+    let kept = [];
+    for (let b of document.querySelectorAll("#pins button")) {
+      let [cx, cy, hw] = [(parseFloat(b.style.left) / 100) * mapWide, (parseFloat(b.style.top) / 100) * w.offsetHeight, b.offsetWidth / 2],
+        no = kept.some((k) => Math.abs(k[0] - cx) < k[2] + hw + 2 && Math.abs(k[1] - cy) < 30);
+      b.style.visibility = no ? "hidden" : "";
+      no || kept.push([cx, cy, hw]);
+    }
+  },
+  mapHands = () => {
+    let s = el("#scroll"),
+      [out, near] = el("#mz").children,
+      far = 0,
+      two = (e) => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+    ((out.onclick = () => zoomMap(1 / 1.35)), (near.onclick = () => zoomMap(1.35)));
+    s.addEventListener("touchstart", (e) => { far = e.touches.length === 2 ? two(e) : 0; }, { passive: !0 });
+    s.addEventListener("touchmove", (e) => {
+      if (e.touches.length !== 2 || !far) return;
+      e.preventDefault();
+      let d = two(e);
+      (zoomMap(d / far, [(e.touches[0].clientX + e.touches[1].clientX) / 2, (e.touches[0].clientY + e.touches[1].clientY) / 2]), (far = d));
+    }, { passive: !1 });
+    s.addEventListener("wheel", (e) => { e.ctrlKey && (e.preventDefault(), zoomMap(Math.exp(-e.deltaY * 0.004), [e.clientX, e.clientY])); }, { passive: !1 });
   },
   drawMap = () => {
     let e = MAP.x1 - MAP.x0,

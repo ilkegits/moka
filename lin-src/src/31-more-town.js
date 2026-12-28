@@ -2,7 +2,7 @@
 // the Bund runs behind both of them, and a ferry crosses to Pudong.
 var KOI = [],
   FERRY = null,
-  PIER = { x: 40, a: 71.6, b: 102.2 }, // the ferry goes back and forth along x = 40
+  PIER = { x: 40, a: 73.9, b: 99.9 }, // the ferry goes back and forth along x = 40
   BIKES = [], // shared bikes: { x, z, r, color, g }
   BIKE_COLORS = {
     blue: { "#C8323A": "#2F8FE8", "#4A3024": "#2A2A30", "#C8A070": "#F4F6FA", "#8A6238": "#C4D8EC" },
@@ -298,6 +298,8 @@ function moreTown(i, tools, sh) {
   for (let s of [-1, 1]) (add(mn(0.09, 0.09, 3.2, 7), flat("#1E5AA0"), PIER.x + s * 1.5, 1.6, 66), post(PIER.x + s * 1.5, 66, 0.25));
   for (let r of [0, PI]) add(plane("sign_pier", 3, 0.575, { fit: 1 }), mat("sign_pier", G), PIER.x, 3, 66 + (r ? -0.07 : 0.07), r, { nc: 1 });
   cube("#153E70", 3.1, 0.62, 0.1, PIER.x, 3, 66);
+  // the gangways: the boat lies a little off the pier, so there is open water in front of it
+  for (let z of [71.1, 102.7]) (cube("#8E9298", 1.1, 0.08, 2.6, PIER.x, 0.03, z, 0, { nc: 1 }), [-0.36, 0, 0.36].forEach((x) => cube("#A87848", 0.3, 0.03, 2.5, PIER.x + x, 0.08, z, 0, { nc: 1 })));
   // ticket hut
   on(43.4, 63.3, PI, () => {
     (cube("#E8E2D4", 2.2, 0.95, 1.4, 0, 0.47, 0), cube("#1E5AA0", 2.24, 0.16, 1.44, 0, 0.9, 0), cube("#1E5AA0", 2.5, 0.16, 1.8, 0, 2.5, 0), cube("#E8E2D4", 2.2, 1.6, 0.1, 0, 1.7, -0.66));

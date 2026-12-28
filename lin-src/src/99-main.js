@@ -507,7 +507,7 @@
           let [pe, Ee] = b(),
             ue = Math.hypot(pe[0] - Ee[0], pe[1] - Ee[1]),
             Ae = Math.atan2(pe[1] - Ee[1], pe[0] - Ee[0]);
-          (C && ue > 40 && (S.yaw += Math.atan2(Math.sin(Ae - E), Math.cos(Ae - E))), (E = Ae), C && S.mode === "third" && (S.zoom = clamp((S.zoom * C) / ue, 0.5, 3.4)), (C = ue));
+          (C && ue > 40 && (S.yaw += Math.atan2(Math.sin(Ae - E), Math.cos(Ae - E))), (E = Ae), C && S.mode === "third" && (S.zoom = clamp((S.zoom * C) / ue, 0.5, 5)), (C = ue));
         }
         R();
       }));
@@ -518,7 +518,7 @@
     canvas.addEventListener(
       "wheel",
       (P) => {
-        (P.preventDefault(), (S.zoom = clamp(S.zoom * Math.exp(P.deltaY * 0.001), 0.5, 3.4)), R());
+        (P.preventDefault(), (S.zoom = clamp(S.zoom * Math.exp(P.deltaY * 0.001), 0.5, 5)), R());
       },
       { passive: !1 },
     );
@@ -568,7 +568,9 @@
       (el("#ok").onclick = () => {
         (wakeAudio(), ((Q.intro = 1), (Q.news = 0), save()), onward());
       }),
-      (el("#maps").onclick = openMap));
+      (el("#maps").onclick = openMap),
+      mapHands(),
+      (el("#goal").onclick = () => /third|first/.test(S.mode) && openLog()));
     {
       let P = () => document.querySelectorAll("#hsk button").forEach((D) => D.setAttribute("aria-pressed", +D.dataset.h === Q.hsk));
       ((el("#hsk").onclick = (D) => {
@@ -697,7 +699,7 @@
         land: land,
         PLACES: PLACES,
         CUT: CUT,
-        view: { GHOST, GHOSTUP, GHOSTED, SIGHT, SIGHTY, list: () => ghostList, tex: Vs, SCREEN, trains: () => [TRAIN, TRAIN2] },
+        view: { PEEK, SIGHT, SIGHTY, list: () => ghostList, tex: Vs, SCREEN, trains: () => [TRAIN, TRAIN2] },
         dress: dress,
         pause: (P) => {
           U = P;

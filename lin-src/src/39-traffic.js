@@ -207,7 +207,7 @@ function startTraffic() {
   for (let [kind, c, route, at] of FLEET) {
     let moto = kind === "moto",
       g = new THREE.Group(),
-      body = add(moto ? motoOf(...c) : carOf(kind, c), voxMat, 0, 0, 0, 0, { to: g, nc: 1 }),
+      body = add(moto ? motoOf(...c) : carOf(kind, c), CARMAT, 0, 0, 0, 0, { to: g, nc: 1 }),
       half = moto ? 0.34 : 0.76,
       long = moto ? 1.02 : 1.76;
     add(new THREE.PlaneGeometry(half * 2 + 0.16, long * 2 + 0.1), flat("#4A4A54"), 0, 0.027, 0, 0, { to: g, rx: -PI / 2, nc: 1, nr: 1 });
@@ -215,7 +215,7 @@ function startTraffic() {
     for (let s of moto ? [0] : [-0.54, 0.54]) stop.push(add(new THREE.BoxGeometry(moto ? 0.18 : 0.28, moto ? 0.1 : 0.17, 0.06), flat("#FF4A3A", { glow: 1 }), s, moto ? 0.72 : 0.66, moto ? -0.845 : -1.71, 0, { to: body, nc: 1, nr: 1 }));
     headlights(g, moto);
     scene.add(g);
-    CARS.push({ g, body, stop, moto, half, long, way: ROUTES[route], s: at * ROUTES[route].length * LANE_STEP, v: 0, top: moto ? 8.4 : kind === "van" ? 6.4 : 7.2 + (CARS.length % 3) * 0.4, x: 0, z: 0, r: 0, lean: 0, up: 1, held: 0, beep: 0 });
+    CARS.push({ g, body, stop, moto, half, long, way: ROUTES[route], s: at * ROUTES[route].length * LANE_STEP, v: 0, top: moto ? 8.4 : kind === "van" ? 6.4 : 7.2 + (CARS.length % 3) * 0.4, x: 0, z: 0, r: 0, lean: 0, held: 0, beep: 0 });
   }
   CARS.forEach(placeCar);
 }
@@ -323,21 +323,15 @@ function stepTraffic(dt) {
     let slow = want < old - 0.02 || c.v < 0.1;
     c.slow = slow ? 0.25 : Math.max(0, (c.slow || 0) - dt);
     for (let m of c.stop) m.visible = c.slow > 0;
-    // a car between the camera and the player sinks away from the roof down, like the houses do
-    let d2 = (c.x - S.x) ** 2 + (c.z - S.z) ** 2, down = 0;
-    if (d2 < 260 && live && S.mode === "third") {
-      let w = c.half + 0.25, h = c.moto ? 1.75 : 1.5, q = cam.position;
-      for (let k = 0; k < 14 && !down; k++) {
-        let f = k / 15, x = q.x + (S.x - q.x) * f - c.x, y = q.y + (1.1 - q.y) * f, z = q.z + (S.z - q.z) * f - c.z;
-        y < h && Math.abs(x * fz - z * fw) < w && Math.abs(x * fw + z * fz) < c.long + 0.25 && (down = 1);
-      }
-    }
-    c.up = clamp(c.up + (down ? -dt * 6 : dt * 4), 0.06, 1);
-    c.g.visible = !c.hide && (all || (!S.home && d2 < 4900));
+    // a car is always whole. Only the one that the camera itself is in (or right behind) is not drawn
+    let d2 = (c.x - S.x) ** 2 + (c.z - S.z) ** 2,
+      qx = cam.position.x - c.x, qz = cam.position.z - c.z,
+      inside = live && S.mode === "third" && cam.position.y < (c.moto ? 2 : 1.9) && Math.abs(qx * fz - qz * fw) < c.half + 0.7 && Math.abs(qx * fw + qz * fz) < c.long + 0.7;
+    c.g.visible = !c.hide && !inside && (all || (!S.home && d2 < 4900));
     if (!c.g.visible) continue;
     let turn = dt > 0 ? angle(c.r - was) / dt : 0;
     c.lean += ((c.moto ? clamp(-turn * c.v * 0.1, -0.35, 0.35) : 0) - c.lean) * Math.min(1, dt * 8);
     // on foot when it stands: a little to the side
-    (c.g.position.set(c.x, 0, c.z), (c.g.rotation.y = c.r), (c.body.scale.y = c.up), (c.body.rotation.z = c.lean + (c.moto && !c.v ? 0.07 : 0)));
+    (c.g.position.set(c.x, 0, c.z), (c.g.rotation.y = c.r), (c.body.rotation.z = c.lean + (c.moto && !c.v ? 0.07 : 0)));
   }
 }
