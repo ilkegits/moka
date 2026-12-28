@@ -47,8 +47,8 @@ var ghostList = [],
           let q = through(s, { x: S.x + c * k, y: y + h, z: S.z - n * k }, to, 0.12);
           if (q < 0) continue;
           hit.add(s);
-          // a long thin wall opens only where it is in the way
-          if (Math.min(s[1] - s[0], s[5] - s[4]) < 0.9 && Math.max(s[1] - s[0], s[5] - s[4]) > 9) s.at = [S.x + (to.x - S.x) * q, S.z + (to.z - S.z) * q];
+          // a long thin wall opens only where it is in the way (not called "at": every list has a function with that name)
+          if (Math.min(s[1] - s[0], s[5] - s[4]) < 0.9 && Math.max(s[1] - s[0], s[5] - s[4]) > 9) s.hole = [S.x + (to.x - S.x) * q, S.z + (to.z - S.z) * q];
           break;
         }
       }
@@ -63,10 +63,11 @@ var ghostList = [],
     ghostList.sort((a, b) => hit.has(b.s) - hit.has(a.s) || b.f - a.f);
     for (let k = 0; k < 6; k++) {
       let g = ghostList[k];
-      GHOSTED.value[k] = g ? g.f : 0;
+      // everything above this height is gone: the house sinks away from the roof down, with a clean edge
+      GHOSTED.value[k] = g ? (g.f < 1 ? 0.07 + (g.s[3] + 2.5) * (1 - g.f) ** 2 : 0.07) : 999;
       if (!g) continue;
       let [low, up] = ghostBox(g.s).map((r) => [...r]);
-      if (g.s.at) for (let r of [low, up]) g.s[1] - g.s[0] > g.s[5] - g.s[4] ? ((r[0] = Math.max(r[0], g.s.at[0] - 4.5)), (r[1] = Math.min(r[1], g.s.at[0] + 4.5))) : ((r[2] = Math.max(r[2], g.s.at[1] - 4.5)), (r[3] = Math.min(r[3], g.s.at[1] + 4.5)));
+      if (g.s.hole) for (let r of [low, up]) g.s[1] - g.s[0] > g.s[5] - g.s[4] ? ((r[0] = Math.max(r[0], g.s.hole[0] - 4.5)), (r[1] = Math.min(r[1], g.s.hole[0] + 4.5))) : ((r[2] = Math.max(r[2], g.s.hole[1] - 4.5)), (r[3] = Math.min(r[3], g.s.hole[1] + 4.5)));
       (GHOST.value[k].set(...low), GHOSTUP.value[k].set(...up));
     }
     // whoever stands inside goes with the house
@@ -305,12 +306,22 @@ function stepTown(i) {
     let q = FOLK.qing;
     (q.position.set(S.guests[0], 0, S.guests[1]), (q.rotation.y = S.guests[2]), (S.guests = null), FOLK.bro.position.set(HOME.li.x + 1.15, -0.3, -0.95), (FOLK.bro.rotation.y = -0.75), pets());
   }
-  // the train waits, leaves for the tunnel, and comes back a little later
-  if (TRAIN && !S.rails) {
-    let u = (t * 1) % 58,
-      x = u < 34 ? 0 : u < 43 ? -(((u - 34) / 9) ** 2) * 62 : u < 49 ? -62 : -(((58 - u) / 9) ** 2) * 62;
-    ((TRAIN.position.x = -114 + x), (S.railed = u > 33.5));
-    x && x > -40 && Math.abs(S.x + 114) < 40 && Math.floor(t * 6) !== S.clack && ((S.clack = Math.floor(t * 6)), noise(0, 180, 0.05, 0.09));
+  // two trains take turns, once a minute. Track 1: Beijing, stands 30 s. Track 2: Suzhou, then Hangzhou, stands while track 1 is empty.
+  // The boards count the minutes to the moment a train stops, so they are always true: 1 or 2 (0 means it stands there now)
+  if (TRAIN) {
+    let u = t % 60,
+      slide = (stop, go) => (u < stop - 8 || u > go + 8 ? -62 : u < stop ? -(((stop - u) / 8) ** 2) * 62 : u < go ? 0 : -(((u - go) / 8) ** 2) * 62),
+      one = u < 45 ? slide(0, 30) : slide(60, 90),
+      two = slide(40, 46),
+      n = Math.floor((t - 40) / 60) + 1, // the next train on track 2: even ones go to Suzhou
+      here = u >= 40 && u < 46,
+      su = n % 2 ? 2 : 1,
+      now = `${here}${n % 2}${u < 30}${u > 54 || u < 8}`,
+      x = one > -62 && one ? one : two;
+    if (!S.rails) ((TRAIN.position.x = -114 + one), (S.railed = u > 29.5 && u < 59.9));
+    TRAIN2.position.x = -114 + two;
+    now !== S.board && ((S.board = now), setBoards([here && su === 2 ? 0 : su, here && su === 1 ? 0 : 3 - su, u < 30 ? 0 : 1], (u >= 40 && u < 56 ? su === 2 : su === 1) ? "to_su" : "to_hang"));
+    !S.rails && x && x > -40 && Math.abs(S.x + 114) < 40 && Math.floor(t * 6) !== S.clack && ((S.clack = Math.floor(t * 6)), noise(0, 180, 0.05, 0.09));
   }
   if (S.home === "hot") for (let q of STEAM) { let u = (Math.floor(t * 8) / 8 * 0.4 + q.k * 0.25) % 1; q.m.position.set(q.x + Math.sin(u * 7 + q.k) * 0.1, 1 + u * 0.9, q.z + Math.cos(u * 5 + q.k * 2) * 0.06); q.m.scale.setScalar(0.5 + u); }
   // once over the bridge, from one side to the other
@@ -413,7 +424,7 @@ function draw(i) {
       g = f(u),
       _ = full,
       p = end || S.home || S.boat,
-      C = !p && !(S.x > 22.9 && S.z < 9.5); // the open shops are looked into through a cut wall
+      C = !p && !(S.x > 22.9 && S.x < 29 && S.z < 9.5 && S.z > -13); // the open shops are looked into through a cut wall
     t = end ? 42 : 52;
     g.y < 0 && (_ = Math.min(_, (d.y - 0.2) / -g.y));
     S.d = Math.abs(_ - S.d) < 0.01 ? _ : S.d + (_ - S.d) * ease(18);
@@ -482,7 +493,7 @@ function draw(i) {
       u = Math.cos(S.yaw),
       f = Math.min(c ? ((c > 0 ? h.w / 2 : -h.w / 2) - (S.x - h.x)) / c : 99, u ? ((u > 0 ? h.d / 2 : -h.d / 2) - S.z) / u : 99);
     r(Math.max(0.35, f - 0.7), CUT);
-  } else s ? (Math.abs(S.el) > 1 || S.mode === "end" ? CUT.value.set(0, 0, -1, -s) : r((S.d - s) * Math.cos(S.el), CUT)) : CUT.value.set(0, 0, 0, 1);
+  } else s ? (Math.abs(S.el) > 1 || S.mode === "end" ? CUT.value.set(0, 0, -1, -s) : r((S.d - s) * Math.cos(S.el), CUT)) : S.mode === "third" && !S.home ? CUT.value.set(0, 0, -1, -Math.min(1.3, S.d * 0.3)) : CUT.value.set(0, 0, 0, 1); // nothing right in front of the lens
   {
     let h = arrow.position.clone().project(cam),
       c = -Math.sin(S.yaw) * (arrow.position.x - cam.position.x) - Math.cos(S.yaw) * (arrow.position.z - cam.position.z) > 0,

@@ -12198,6 +12198,57 @@
 ],
 "en": "You have a ticket! Please get on!"
 },
+"R_g": {
+"who": "Station lady",
+"zh": [
+[
+"那里",
+"nàlǐ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"票",
+"piào",
+0
+],
+[
+"还没",
+"háiméi",
+0
+],
+[
+"开始",
+"kāishǐ",
+0
+],
+[
+"卖。",
+"mài",
+0
+],
+[
+"下次",
+"xiàcì",
+0
+],
+[
+"再",
+"zài",
+0
+],
+[
+"来！",
+"lái",
+0
+]
+],
+"en": "Tickets for there are not on sale yet. Come again another time!"
+},
 "M9_d": {
 "who": "Station lady",
 "zh": [

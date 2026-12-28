@@ -320,7 +320,7 @@ function shanghai(i, { on: e, ground: t, house: n, face: s, roof: a, solid: r, b
     t("asphalt", -131, 84, 53.4, 61, 0.014),
     t("prom", -131, 84, 61, 66.1, 0.022),
     u(Ue(215, 0.12, 0.2), m("#C8C2B6"), -23.5, 0.06, 61),
-    u(Ue(215, 0.12, 0.2), m("#C8C2B6"), -23.5, 0.05, 53.4));
+    u(Ue(202.6, 0.12, 0.2), m("#C8C2B6"), -29.7, 0.05, 53.4), u(Ue(1.6, 0.12, 0.2), m("#C8C2B6"), 76.2, 0.05, 53.4));
   for (let H = -129.8; H < 84; H += 2.6) for (let Y of [55.9, 58.5]) u(Ue(1.2, 0.004, 0.09), m("#E8E4D8"), H, 0.018, Y, 0, { nc: 1 });
   for (let H of [-9, 9]) for (let Y = 0; Y < 9; Y++) u(Ue(2.2, 0.004, 0.42), m("#E8E4D8"), H, 0.02, 53.9 + Y * 0.82, 0, { nc: 1 });
   {
@@ -399,9 +399,10 @@ function shanghai(i, { on: e, ground: t, house: n, face: s, roof: a, solid: r, b
       [30, 6.5, 3, "bd_stone"],
       [36.7, 8, 2, "bd_deco"],
       [45, 11.2, 4, "bd_red"],
-      [62.8, 9, 3, "bd_stone"],
+      [62.8, H > 0 ? 7 : 9, 3, "bd_stone"],
       [72, 10, 2, "bd_deco"],
     ]) {
+      if (H > 0 && Y > 70) continue; // East avenue comes out here
       let ge = H > 0 ? Y : -Y - ne;
       b(ge, ge + ne, me, 0, H < 0 && Y > 60 ? 1.45 : $, { ...ee, side: xe, gh: 4, g: [["bd_arch", ne]], up: Array.from({ length: ie }, () => [xe, 3.4]), sides: Y > 55 && Y < 70 ? [-H, H] : Y === 45 ? [-H, H] : [-H] });
     }
@@ -431,10 +432,6 @@ function shanghai(i, { on: e, ground: t, house: n, face: s, roof: a, solid: r, b
     for (let Y of [-0.65, 0.65]) u(Ue(0.1, 0.44, 0.4), m("#5A5E66"), H + Y, 0.22, 65.1);
     o(H - 1.1, H + 1.1, 64.75, 65.5);
   }
-  for (let H of [1]) {
-    for (let Y = 53.8; Y < 65.8; Y += 0.9) u(new THREE.IcosahedronGeometry(0.26, 1), m("#B8B2A6"), H * 66.4, 0.26, Y);
-    r(H > 0 ? 66.2 : -66.6, H > 0 ? 66.6 : -66.2, 53, 66, 0, 0.5);
-  }
   r(-131, BRIDGE.x - 2.8, 65.75, 66, -1, 1.12), r(BRIDGE.x + 2.8, 38.6, 65.75, 66, -1, 1.12), r(41.4, 90, 65.75, 66, -1, 1.12);
   {
     let H = new THREE.PlaneGeometry(280, 44, 1, 1),
@@ -442,7 +439,7 @@ function shanghai(i, { on: e, ground: t, house: n, face: s, roof: a, solid: r, b
     for (let ne = 0; ne < 4; ne++) Y.setXY(ne, Y.getX(ne) * 70, Y.getY(ne) * 11);
     ((WATER = u(H, _("water", { keep: 1, ...v }), -30, -0.9, 88.2, 0, { rx: -_t / 2, nc: 1 })), (WATER.free = 1));
   }
-  u(Ue(300, 1.6, 92), m("#8EA07E", v), -30, -0.805, 154.2, 0, { nc: 1 });
+  u(Ue(300, 1.6, 122), m("#8EA07E", v), -30, -0.805, 169.2, 0, { nc: 1 });
   let pe = 123,
     Ee = (H, Y, ne, ie, xe = ne, ge = pe) => {
       let je = Ue(ne, ie, xe),
@@ -456,7 +453,7 @@ function shanghai(i, { on: e, ground: t, house: n, face: s, roof: a, solid: r, b
     Ae = { nc: 1 };
   for (let H = 0; H < 34; H++) {
     let Y = -92 + H * 5.6 + L(H, 2, 1) * 2;
-    Ee(["tw_a", "tw_b", "tw_c"][H % 3], Y * 1.25, (3.4 + L(H, 1, 1) * 2.4) * 1.4, (7 + L(H, 3, 7) * 13) * 1.55, 5, 163 + L(H, 5, 5) * 14);
+    Ee(["tw_a", "tw_b", "tw_c"][H % 3], Y * 1.25, (3.4 + L(H, 1, 1) * 2.4) * 1.4, (7 + L(H, 3, 7) * 13) * 1.55, 5, 189 + L(H, 5, 5) * 14);
   }
   {
     let U0 = (geo, mt, X, Yy, Zz, ro = 0, op = {}) => {

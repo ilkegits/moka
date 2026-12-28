@@ -187,6 +187,10 @@ async function railLady(i) {
       z = heard.join("|"),
       paid = /扫|码|现金|微信|支付|手机|给你|卡/.test(z);
     if (t.has("bye") || (t.has("no") && !/北京|票/.test(z))) return (el("#talk").hidden = !0), await speak(["R_d"]), i() && leave();
+    if (/苏州|杭州|su ?zhou|hang ?zhou/i.test(z)) {
+      ((pay = 0), (say = ["R_g"]));
+      continue;
+    }
     if (!pay && !paid && (/票|北京|坐火车/.test(z) || (t.has("yes", "want") && !t.noun))) {
       ((pay = 1), (say = ["R_b"]));
       continue;

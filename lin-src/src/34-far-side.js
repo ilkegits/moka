@@ -2,6 +2,9 @@
 // and two rooms to go into: the office in the skyscraper and the hot pot restaurant.
 var BRIDGE = { x: -46, w: 2.6, a: 65.9, b: 108.3, h: 2.3 },
   TRAIN = null,
+  TRAIN2 = null, // goes to Suzhou and Hangzhou in turn, on the second track
+  MINS = [], // the minutes on the departure boards: [mesh, row]
+  setBoards = () => {},
   STEAM = [],
   // how high the ground is; only the bridge goes up and down
   deck = (x, z) => (Math.abs(x - BRIDGE.x) < 3.4 && z > BRIDGE.a && z < BRIDGE.b ? BRIDGE.h * Math.sin((Math.PI * (z - BRIDGE.a)) / (BRIDGE.b - BRIDGE.a)) : 0),
@@ -148,14 +151,12 @@ function farSide(i, tools, sh, my) {
   for (let x = C0; x < C1 + 0.1; x += 2.35) cube("#4A6A5A", 0.08, 2, 0.08, x, 1, 154.6);
   for (let s of [C0, C1]) for (let z = 142.6; z < 154; z += 2.4) cube("#4A6A5A", 0.08, 2, 0.08, s, 1, z);
   (bench(-11, 142.9), bench(-1, 142.9));
-  x = 3.8;
-  for (let [w, h, l] of [[6.6, 3, "wdv"], [6.4, 3.2, "vew"], [6.8, 2.9, "wvdw"]]) (house(x, x + w, S1, S1 + 6, h), face(PI, S1, x + 0.3, x + w - 0.3, l), (x += w + 0.3));
+  x = 10.7; // a lane to South street comes first
+  for (let [w, h, l] of [[6.4, 3.2, "vew"], [6.8, 2.9, "wvdw"]]) (house(x, x + w, S1, S1 + 6, h), face(PI, S1, x + 0.3, x + w - 0.3, l), (x += w + 0.3));
   (b(24.6, 32.6, S1, PI, 6, { ...cream, gh: 3, g: [["", 0.5], ["sh_ice", 4], ["sh_door", 2]], up: up("up_cream", 2), sides: [-1, 1], roof: 1.2 }),
     b(32.8, 42.4, S1, PI, 6, { ...grey, gh: 3, g: [["", 0.4], ["sh_vinyl", 4], ["sh_theatre", 4]], up: up("up_grey", 3), sides: [-1, 1] }),
     b(42.6, 52, S1, PI, 6, { ...brick, gh: 3, g: [["sh_door", 2], ["sh_dress", 4], ["", 2]], up: up("up_brick", 2), sides: [-1, 1], roof: 1.3 }),
     b(52.2, 61.8, S1, PI, 6, { ...cream, gh: 3, g: [["", 1], ["sh_books", 4], ["sh_door", 2]], up: up("up_cream", 3), sides: [-1, 1] }));
-  // the ends of the street
-  for (let s of [-1, 1]) (house(s > 0 ? 62.6 : -69, s > 0 ? 69 : -62.6, 134.6, 141.4, 3.1), face((-s * PI) / 2, s * 62.5, 135, 141, "wdew"));
   for (let [x, z] of [[-56, 135.4], [-38.4, 135.4], [46.8, 135.4], [57, 135.4], [-48, 140.6], [-33, 140.6], [10, 140.6], [24, 140.6], [38, 140.6], [56, 140.6]]) smallTree(x, z, x);
   for (let [x, z, c] of [[-50.6, 134.9, "#C8504A"], [-49.6, 134.9, "#4A8A9A"], [-21, 141.1, "#E8DCC4"], [14.4, 141.1, "#5E9A6E"], [49, 134.9, "#E8B84A"]]) scooter(x, z, c);
   (bench(-58.4, 141.1, PI), bench(31, 134.9), bench(18.6, 141.1, PI), table(-36.4, 135, "#E8A0AC"), table(50.4, 141, "#3E6A58"));
@@ -194,7 +195,7 @@ function farSide(i, tools, sh, my) {
     red = "#A8442E";
   for (let k = 0; k <= 7; k++) {
     let x = X - 14 + k * 4;
-    (cube(wall, 0.9, 3.4, 0.9, x, 1.7, F), cube(trim, 1.05, 0.24, 1.05, x, 0.12, F), cube(trim, 1.05, 0.2, 1.05, x, 3.35, F), cube(wall, 0.7, 3.4, 0.7, x, 1.7, 42), post(x, F, 0.7), post(x, 42, 0.6));
+    (cube(wall, 0.9, 3.4, 0.9, x, 1.7, F), cube(trim, 1.05, 0.24, 1.05, x, 0.12, F), cube(trim, 1.05, 0.2, 1.05, x, 3.35, F), cube(wall, 0.7, 3.4, 0.7, x, 1.7, 42), post(x, F, 0.7), post(x, 42, 0.6), solid(x - 0.45, x + 0.45, F - 0.45, F + 0.45, 0, 3.4), solid(x - 0.35, x + 0.35, 41.65, 42.35, 0, 3.4));
   }
   (cube(wall, 29.4, 2.6, 0.9, X, 4.7, F), cube(trim, 29.8, 0.3, 1.2, X, 3.5, F), cube(trim, 29.8, 0.34, 1.3, X, 6.1, F), cube(red, 29.4, 0.3, 7.2, X, 3.72, 45), solid(X - 14.9, X + 14.9, 41.4, 48.7, 3.4, 6.4));
   for (let k = 0; k < 7; k++) if (k !== 3) (add(plane("win", 2, 1.3, { fit: 1 }), mat("win", G), X - 12 + k * 4, 4.75, F + 0.47, 0, { nc: 1 }), cube("#4A2A22", 2.2, 1.5, 0.04, X - 12 + k * 4, 4.75, F + 0.44));
@@ -206,7 +207,21 @@ function farSide(i, tools, sh, my) {
   (open(X - 14, X + 14, 41, 53), open(X - 14, X + 14, 33.7, 42));
   // the ticket desk and the big timetable
   (cube("#8A5A38", 5, 1, 0.8, X + 9.4, 0.5, 43.3), cube("#E8D0A8", 5.2, 0.07, 0.95, X + 9.4, 1.02, 43.3), cube("#1E5AA0", 5.2, 0.14, 0.86, X + 9.4, 0.8, 43.3), block(X + 6.6, X + 12.2, 41.4, 43.9));
-  (add(plane("board_train", 4.6, 1.5, { fit: 1 }), mat("board_train", G), X + 9.4, 2.6, 42.2, 0, { nc: 1 }), cube("#1A2430", 4.8, 1.7, 0.08, X + 9.4, 2.6, 42.14), cube(wall, 5.4, 3.4, 0.12, X + 9.4, 1.7, 42.04));
+  let departures = (x, y, z, r, w) =>
+    into(x, y, z, r, () => {
+      let k = w / 276;
+      (add(plane("board_train", w, 90 * k, { fit: 1 }), mat("board_train", G), 0, 0, 0.05, 0, { nc: 1 }), cube("#1A2430", w + 0.2, 90 * k + 0.2, 0.08, 0, 0, 0));
+      for (let n = 0; n < 3; n++) {
+        let m = add(plane("min_1", 52 * k, 20 * k, { fit: 1 }), mat("min_1", G), (244 - 138) * k, (45 - 33 - n * 23) * k, 0.06, 0, { nc: 1 });
+        ((m.free = 1), MINS.push([m, n]));
+      }
+    });
+  setBoards = (mins, to) => {
+    S.mins = [...mins, to];
+    for (let [m, n] of MINS) m.material = mat("min_" + mins[n], G);
+    for (let m of TRAIN2.plates) m.material = mat(to, G);
+  };
+  (departures(X + 9.4, 2.6, 42.18, 0, 4.6), departures(X + 3, 2.62, 36.64, 0, 3), departures(X + 3, 2.62, 36.56, PI, 3), departures(X - 8, 1.75, F + 1.5, 0, 3.2), block(X - 9.7, X - 6.3, F + 1.3, F + 1.7), [-1.3, 1.3].forEach((k) => cube("#3A4450", 0.14, 1.2, 0.14, X - 8 + k, 0.6, F + 1.46)), cube(wall, 5.4, 3.4, 0.12, X + 9.4, 1.7, 42.04));
   for (let s of [-1.6, 1.6]) (cube("#3A72B4", 0.5, 0.36, 0.05, X + 9.4 + s, 1.24, 43.4), cube("#2A2A30", 0.1, 0.12, 0.1, X + 9.4 + s, 1.08, 43.3));
   for (let k = 0; k < 3; k++) for (let q of [0, 1]) (cube("#3A72B4", 3, 0.08, 0.5, X - 11 + q * 4, 0.45, 43.4 + k * 1.5), cube("#3A72B4", 3, 0.5, 0.06, X - 11 + q * 4, 0.74, 43.16 + k * 1.5), cube("#5A5E66", 2.7, 0.42, 0.1, X - 11 + q * 4, 0.21, 43.4 + k * 1.5), block(X - 12.7 + q * 4, X - 9.3 + q * 4, 43 + k * 1.5, 43.8 + k * 1.5));
   // platform with a roof on posts, then two tracks
@@ -216,20 +231,18 @@ function farSide(i, tools, sh, my) {
   (cube("#E8E4DA", 29, 0.14, 4.6, X, 3.36, 36.6), cube("#2E5E8E", 29.2, 0.26, 0.14, X, 3.34, 34.26), solid(X - 14.6, X + 14.6, 34.2, 39, 3.2, 3.6));
   for (let k of [-7, 7]) (cube("#1E5AA0", 1.1, 0.5, 0.08, X + k, 2.7, 36.6), sign(k < 0 ? "sign_p1" : "sign_p2", 1, X + k, 2.7, 36.65), sign(k < 0 ? "sign_p1" : "sign_p2", 1, X + k, 2.7, 36.55, PI));
   (bench(X - 9, 37.4), bench(X - 3, 37.4), bench(X + 3, 37.4));
-  cube("#8A857A", 80, 0.05, 9.4, -136, 0.02, 28.6, 0, { nc: 1 });
+  cube("#8A857A", 80, 0.05, 9.4, -138.1, 0.02, 28.6, 0, { nc: 1 });
   for (let k = 0; k < 62; k++) for (let z of [30.9, 26.6]) cube("#5E4A3A", 0.3, 0.07, 2.4, -98.6 - k * 1, 0.05, z, 0, { nc: 1 });
   for (let z of [30.9, 26.6]) { for (let s of [-0.75, 0.75]) cube("#A8B0BC", 62, 0.09, 0.09, -129.4, 0.11, z + s, 0, { nc: 1 }); (cube("#C8323A", 0.4, 0.9, 2.2, -98, 0.45, z), cube("#F4F0EC", 0.42, 0.2, 2.2, -98, 0.5, z)); }
   // fence and trees on the other side of the tracks, and the hill with the tunnel
   for (let k = 0; k < 22; k++) cube("#5A8A72", 0.1, 1.5, 0.1, -98 - k * 1.7, 0.75, 23.8);
   for (let y of [0.4, 0.9, 1.4]) cube("#5A8A72", 36, 0.06, 0.06, -115.6, y, 23.8);
-  for (let k = 0; k < 8; k++) bigTree(-98.5 - k * 4.4, 21.4 + (k & 1) * 1.6);
+  for (let k = 2; k < 8; k++) bigTree(-98.5 - k * 4.4, 21.4 + (k & 1) * 1.6);
   (cube("#6E8E4E", 52, 9, 26, -160, 4.5, 28), cube("#7EA05A", 46, 3, 20, -160, 10, 28), cube("#8E8A84", 0.8, 6.4, 12.4, -133.7, 3.2, 28.6));
   for (let z of [30.9, 26.6]) (cube("#1A1418", 0.5, 4, 3.6, -133.4, 2, z), cube("#A8A294", 0.7, 0.5, 4.2, -133.4, 4.2, z));
   for (let k = 0; k < 12; k++) add(new THREE.IcosahedronGeometry(1.2 + rnd(k, 1, 3), 0), flat(["#5E8A44", "#4E7A3C", "#7EA05A"][k % 3]), -135 - rnd(k, 2, 3) * 18, 9 + rnd(k, 5, 1), 18 + rnd(k, 3, 3) * 20, k);
   // buildings that close the square
-  (house(-138.6, -131.4, 42, 52, 3.2), face(PI / 2, -131.3, 42.4, 51.6, "wdvw"), house(-138.6, -131.4, 52.4, 60, 3), face(PI / 2, -131.3, 52.8, 59.6, "vew"), solid(-133.6, -131, 60, 66, 0, 0.6));
-  for (let z = 60.6; z < 66; z += 0.9) add(new THREE.IcosahedronGeometry(0.26, 1), flat("#B8B2A6"), -131, 0.26, z);
-  for (let z = 34; z < 50; z += 2.6) smallTree(-96.6, z, z);
+  (house(-138.6, -131.4, 42, 52, 3.2), face(PI / 2, -131.3, 42.4, 51.6, "wdvw"));
   (pole(-98.4, 53.4, 0, "sign_station", 1.7), smallTree(-129, 51.2, 1), smallTree(-101, 51.2, 3), rack(-104.6, 51.6, 0, "bybyb"), rack(-124.6, 51.6, 0, "yyb"));
   for (let [x, c] of [[-107, "#F6C21E"], [-111.6, "#2E8A62"]]) { // taxis
     (cube(c, 3.6, 0.5, 1.5, x, 0.5, 56.2), cube(c, 1.9, 0.5, 1.36, x - 0.1, 0.98, 56.2), cube("#4A6478", 1.94, 0.34, 1.2, x - 0.1, 1, 56.2), cube("#4A6478", 1.5, 0.34, 1.4, x - 0.1, 1, 56.2), cube("#F4F0EC", 0.5, 0.16, 0.24, x - 0.1, 1.31, 56.2));
@@ -237,9 +250,11 @@ function farSide(i, tools, sh, my) {
     block(x - 2.1, x + 2.1, 55.1, 57.3);
   }
   // the train itself; it leaves and comes back on its own
-  into(-114, 0, 30.9, 0, () => {
+  for (let two of [0, 1]) into(-114, 0, two ? 26.6 : 30.9, 0, () => {
     let T = (c, w, h, d, x, y, z, g = 1) => { let m = cube(c, w, h, d, x, y, z, 0, { glow: g, nc: 1 }); return ((m.free = 1), m); };
-    TRAIN = T("#3A3E46", 25, 0.5, 2, 0, 0.42, 0).parent;
+    let body = T("#3A3E46", 25, 0.5, 2, 0, 0.42, 0).parent,
+      plate = (id, x) => { let m = add(plane(id, 1.3, 0.45, { fit: 1 }), mat(id, G), x, 2.38, 1.29, 0, { nc: 1 }); return ((m.free = 1), m); };
+    two ? ((TRAIN2 = body), (TRAIN2.plates = [-8.4, -2.8, 2.8, 8.4].map((x) => plate("to_su", x)))) : ((TRAIN = body), [-8.4, -2.8, 2.8, 8.4].forEach((x) => plate("to_bei", x)));
     for (let k of [-1, 1]) {
       (T("#F4F4F0", 11.6, 1.9, 2.5, k * 5.95, 1.65, 0), T("#F4F4F0", 11.6, 0.3, 2, k * 5.95, 2.72, 0), T("#1E5AA0", 11.62, 0.2, 2.54, k * 5.95, 1, 0), T("#C8323A", 11.62, 0.07, 2.54, k * 5.95, 0.82, 0));
       for (let n = 0; n < 7; n++) T("#22384E", 0.95, 0.62, 2.54, k * 5.95 - 4.3 + n * 1.4, 1.82, 0);

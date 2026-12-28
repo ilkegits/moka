@@ -44,12 +44,22 @@ front('sh_qipao', 'sh_dress', '旗袍', .93); front('sh_music', 'sh_vinyl', '音
 sign('sign_hot', '火锅', '#A81E1A', 348); sign('sign_cv', '便利店', '#2E9A6A', 348, col='#FFFFFF'); sign('sign_office', '上海中心', '#34506A', 240, gap=14, col='#FFFFFF')
 sign('sign_station', '上海站', '#8E1E1A', 240, gap=22); sign('sign_p1', '1', '#1E5AA0', 100, col='#FFFFFF'); sign('sign_p2', '2', '#1E5AA0', 100, col='#FFFFFF')
 board('board_cv', [('咖啡', 10), ('饭团', 6), ('橙汁', 7)]); board('board_hot', [('牛肉', 18), ('羊肉', 18), ('蔬菜', 8), ('豆腐', 6)])
-def timetable():
-    w, h = 230, 75; im = Image.new('RGB', (w, h), rgb('#101820')); d = ImageDraw.Draw(im); d.rectangle((0, 0, w - 1, h - 1), outline=rgb('#4A5A6A')); d.rectangle((3, 3, w - 4, 17), fill=rgb('#1E5AA0'))
-    for y, row, col in [(4, ('车次', '开往', '时间', '站台'), '#FFFFFF'), (20, ('G12', '北京', '10:00', '2'), '#F6D266'), (38, ('G7', '杭州', '10:35', '1'), '#8EE08A'), (56, ('G29', '西安', '11:20', '2'), '#8EE08A')]:
-        for x, s in zip((10, 66, 126, 188), row): g = text(s, 12, 600); im.paste(rgb(col), (x, y + (13 - g.height) // 2), g)
+def timetable():  # the departure board; the minutes are separate little pictures that the game swaps
+    w, h = 276, 90; im = Image.new('RGB', (w, h), rgb('#101820')); d = ImageDraw.Draw(im); d.rectangle((0, 0, w - 1, h - 1), outline=rgb('#4A5A6A')); d.rectangle((3, 3, w - 4, 20), fill=rgb('#1E5AA0'))
+    def put(s, x, y, size, col, wt=700): g = text(s, size, wt); im.paste(rgb(col), (x, y - g.height // 2), g)
+    for x, z, e in ((10, '开往', 'To'), (142, '站台', 'Track'), (218, '分钟', 'Min')): put(z, x, 12, 15, '#FFFFFF'); put(e, x + 34, 12, 11, '#D8E8FA')
+    for k, (z, p, e, n) in enumerate((('苏州', 'Sūzhōu', 0, 2), ('杭州', 'Hángzhōu', 0, 2), ('北京', 'Běijīng', 0, 1))):
+        y = 33 + k * 23; put(z, 10, y, 18, '#F6D266', 800); put(p, 56, y, 16, '#F4EFE2'); put(str(n), 160, y, 16, '#F6D266', 800)
+        if k: d.line((8, y - 12, w - 9, y - 12), fill=rgb('#2A3844'))
     im.save(T('board_train'))
+    for name, z, col in (('min_1', '1', '#8EE08A'), ('min_2', '2', '#F6D266'), ('min_0', '到了', '#8EE08A')):
+        im = Image.new('RGB', (52, 20), rgb('#101820')); g = text(z, 18 if len(z) == 1 else 15, 800); im.paste(rgb(col), (12, 10 - g.height // 2), g); im.save(T(name))
+    for name, z in (('to_su', '苏州'), ('to_hang', '杭州'), ('to_bei', '北京')):
+        im = Image.new('RGB', (64, 22), rgb('#101820')); g = text(z, 17, 800); im.paste(rgb('#F6A23A'), ((64 - g.width) // 2, (22 - g.height) // 2), g); im.save(T(name))
 timetable()
+STREET = dict(col='#FFFFFF')  # the street signs
+sign('sign_north', '北街', '#1E5AA0', 140, gap=18, **STREET); sign('sign_south', '南街', '#1E5AA0', 140, gap=18, **STREET); sign('sign_east', '东路', '#1E5AA0', 140, gap=18, **STREET); sign('sign_west', '西路', '#1E5AA0', 140, gap=18, **STREET)
+sign('sign_square', '市中心', '#1E5AA0', 208, gap=18, **STREET); sign('sign_tunnel', '过江隧道', '#1E5AA0', 240, gap=14, **STREET)
 def view():  # Shanghai from high up, behind the office windows
     import random; R = random.Random(7); w, h = 416, 100; im = Image.new('RGB', (w, h)); p = im.load(); d = ImageDraw.Draw(im)
     sky = [rgb(c) for c in ('#7EBAEC', '#A2CEF2', '#C6E0F6', '#E2EEF8')]

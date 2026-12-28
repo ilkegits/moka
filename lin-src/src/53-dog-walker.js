@@ -123,7 +123,7 @@ function walker(i) {
         x = d * u + p * f,
         C = rr(d, p);
       if (x < 0.15 || C < 0.2) {
-        a.path ? ((a.from = a.path.shift()), (a.from = null)) : ((a.at = (o + 1) % r.length), a.rest && (a.wait = a.rest));
+        a.path ? (a.path.shift(), (a.from = null), a.around && !a.path.length && ((a.path = null), (a.around = 0))) : ((a.at = (o + 1) % r.length), a.rest && (a.wait = a.rest));
         return;
       }
       let E = d / C,
@@ -154,10 +154,13 @@ function walker(i) {
         z = R;
       if (!k(T, z))
         if (k(T, 0)) z = 0;
-        else if (k(0, z)) T = 0;
+        else if ((R || !T) && k(0, z)) T = 0;
         else if (k(T, -R || 0.5 * e)) z = -R || 0.5 * e;
         else {
-          ((a.held += e), a.held > 5 && ((a.held = 0), a.path || (a.at = (a.at + 1) % r.length)));
+          ((a.held += e), a.held > 1 && ((a.held = 0),
+              a.around
+                ? ((a.path = null), (a.around = 0), (a.at = (a.at + 1) % a.route.length))
+                : a.path || ((a.path = wayAround(a.x, a.z, l, s)) ? ((a.around = 1), (a.from = null)) : (a.at = (a.at + 1) % r.length))));
           return;
         }
       let U = E * T + w * z,
@@ -168,4 +171,40 @@ function walker(i) {
       a.r += Math.atan2(Mm(P - a.r), Sm(P - a.r)) * Hl(1, e * 6);
     },
   };
+}
+
+// something stands in the way (a tree, a bench, a parked car): a short way around it, over a small grid, to where the street is free again
+function wayAround(x, z, goal, free) {
+  let C = 0.4,
+    N = 24, // cells to each side
+    W = 2 * N + 1,
+    from = new Int32Array(W * W).fill(-1),
+    left = Math.hypot(goal[0] - x, goal[1] - z) || 1,
+    start = N * W + N,
+    list = [start],
+    best = -1,
+    far = Math.min(left, 7),
+    gx = x + ((goal[0] - x) / left) * far,
+    gz = z + ((goal[1] - z) / left) * far,
+    low = far - 1.5;
+  from[start] = start;
+  for (let k = 0; k < list.length; k++) {
+    let c = list[k],
+      i = c % W,
+      j = (c / W) | 0,
+      d = Math.hypot(x + (i - N) * C - gx, z + (j - N) * C - gz);
+    if (d < low) ((low = d), (best = c));
+    if (d < C) break;
+    for (let [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      let q = c + a + b * W;
+      if (i + a < 0 || i + a >= W || j + b < 0 || j + b >= W || from[q] >= 0) continue;
+      let u = x + (i + a - N) * C,
+        v = z + (j + b - N) * C;
+      free(u, v) && free(u - a * 0.2, v - b * 0.2) && ((from[q] = c), list.push(q));
+    }
+  }
+  if (best < 0) return null;
+  let way = [];
+  for (let c = best; c !== start; c = from[c]) way.unshift([x + ((c % W) - N) * C, z + (((c / W) | 0) - N) * C]);
+  return way.length ? way : null;
 }

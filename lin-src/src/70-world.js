@@ -40,7 +40,7 @@ var v3 = (i, e, t) => new THREE.Vector3(i, e, t),
   // the line from the camera to the player: posts and trunks on it open up as well (x, z of both; w: how high, 0 is off)
   SIGHT = { value: new THREE.Vector4() },
   SIGHTY = { value: 0 },
-  GHOSTED = { value: [0, 0, 0, 0, 0, 0] },
+  GHOSTED = { value: [999, 999, 999, 999, 999, 999] },
   va = scene,
   shader = (i = {}) => {
     let e = new THREE.MeshLambertMaterial({ map: i.t ? TEXS[i.t] : null, vertexColors: !i.t, side: i.two ? THREE.DoubleSide : THREE.FrontSide, alphaTest: i.cut ? 0.5 : 0 });
@@ -64,8 +64,7 @@ vD=dot(cut.xyz,mvPosition.xyz)+cut.w;vW=(modelMatrix*vec4(transformed,1.)).xyz;`
             .replace(
               "#include <common>",
               `#include <common>
-varying float vD;varying vec3 vW;uniform vec4 ga[6];uniform vec4 gb[6];uniform float gf[6];uniform vec4 sl;uniform float sy;
-float gd(vec2 p){vec2 q=mod(floor(p),4.);vec2 a=mod(q,2.),b=floor(q/2.);float m=a.x<.5?(a.y<.5?0.:3.):(a.y<.5?2.:1.),n=b.x<.5?(b.y<.5?0.:3.):(b.y<.5?2.:1.);return (m*4.+n+.5)/16.;}`,
+varying float vD;varying vec3 vW;uniform vec4 ga[6];uniform vec4 gb[6];uniform float gf[6];uniform vec4 sl;uniform float sy;`,
             )
             .replace(
               "#include <clipping_planes_fragment>",
@@ -73,8 +72,8 @@ float gd(vec2 p){vec2 q=mod(floor(p),4.);vec2 a=mod(q,2.),b=floor(q/2.);float m=
 if(vD<0.)discard;
 #endif
 #ifdef GHOSTS
-if(sy>0.&&vW.y>.07&&vW.y<sy){vec2 a=sl.zw-sl.xy;float h=dot(vW.xz-sl.xy,a)/dot(a,a);if(h<1.&&h>-.1&&length(vW.xz-sl.xy-a*h)<.5+.2*gd(gl_FragCoord.xy))discard;}
-for(int i=0;i<6;i++)if(gf[i]>0.&&vW.y>.07){vec4 g=vW.y>2.05?gb[i]:ga[i];if(vW.x>g.x&&vW.x<g.y&&vW.z>g.z&&vW.z<g.w&&gf[i]>gd(gl_FragCoord.xy))discard;}
+if(sy>0.&&vW.y>.07&&vW.y<sy){vec2 a=sl.zw-sl.xy;float h=dot(vW.xz-sl.xy,a)/dot(a,a);if(h<1.&&h>-.1&&length(vW.xz-sl.xy-a*h)<.14+.36*max(h,0.))discard;}
+for(int i=0;i<6;i++)if(vW.y>gf[i]){vec4 g=vW.y>2.05?gb[i]:ga[i];if(vW.x>g.x&&vW.x<g.y&&vW.z>g.z&&vW.z<g.w)discard;}
 #endif`,
             )),
           i.t ||
@@ -521,6 +520,7 @@ var CLOUDS = new THREE.Group(),
 void main(){float y=normalize(d).y,v=clamp(1.-(y+.02)/.75,0.,.999)*4.,i=floor(v);if(v-i>b4(gl_FragCoord.xy))i+=1.;vec3 c=i<.5?vec3(90,166,230):i<1.5?vec3(126,186,236):i<2.5?vec3(162,206,242):i<3.5?vec3(198,224,246):vec3(226,238,248);if(inn>.5)c=vec3(42,26,30);gl_FragColor=vec4(c/255.,1.);}`,
     }),
   );
+zd.free = 1; // stays apart from the merged town: it follows the camera
 scene.add(zd);
 var FOLK = {},
   voxMat = shader({ who: 1 }),

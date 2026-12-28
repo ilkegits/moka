@@ -183,6 +183,7 @@ var openLog = () => {
       }
     land(e, t, n);
   },
+  W2 = Math.PI / 2,
   PLACES = [
     ["Palace", 0, -29, 0, -21.5, 0],
     ["Tanghulu", -12, -23, "tang"],
@@ -212,8 +213,14 @@ var openLog = () => {
     ["Pudong streets", -20, 141, -24, 138, -PI / 2],
     ["Hot pot", -88, 49, "hotd"],
     ["Railway station", -115, 45, -115, 55, 0],
+    ["North street", 48, -23, 48.5, -23, W2],
+    ["East avenue", 74, 6, 73.5, 18, PI],
+    ["West road", -54, 2, -53.8, 8, 0],
+    ["Tunnel", -122, 64, -126, 57.2, W2],
+    ["South street", -30, 164, -20, 164, W2],
+    ["Little park", 7, 175, 7.2, 169, 0],
   ],
-  MAP = { x0: -140, x1: 71, z0: -33, z1: 157 },
+  MAP = { x0: -140, x1: 86, z0: -33, z1: 184 },
   pin = (i, e) => `left:${((i - MAP.x0) / (MAP.x1 - MAP.x0)) * 100}%;top:${((e - MAP.z0) / (MAP.z1 - MAP.z0)) * 100}%`,
   openMap = () => {
     (stopVoice(), (S.face = 0));

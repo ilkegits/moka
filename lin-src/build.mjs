@@ -1,8 +1,8 @@
 // node build.mjs : puts src/*.js, the data, the pictures and the fonts together into ../lin/
 // The files in src/ share one scope and are joined in the order of their numbers.
 import { build } from 'esbuild';
-import fs from 'fs'; import path from 'path'; import crypto from 'crypto';
-const here = path.dirname(new URL(import.meta.url).pathname), at = (...p) => path.join(here, ...p), out = at('..', 'lin');
+import { fileURLToPath } from 'url'; import fs from 'fs'; import path from 'path'; import crypto from 'crypto';
+const here = path.dirname(fileURLToPath(import.meta.url)), at = (...p) => path.join(here, ...p), out = at('..', 'lin');
 const read = (...p) => fs.readFileSync(at(...p), 'utf8'), json = (...p) => JSON.parse(read(...p));
 const b64 = f => fs.readFileSync(f).toString('base64');
 
