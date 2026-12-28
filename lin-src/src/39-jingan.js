@@ -273,6 +273,11 @@ function jingan(i, tools, sh, my) {
     }
     for (let k = 0; k < 6; k++) { let m = cube("#F4F2EC", 0.16, 0.16, 0.16, cx, 3.4, z, 0, { nc: 1, glow: 1 }); ((m.free = 1), SMOKE.push({ m, x: cx + (k % 2 ? 0.75 : -0.75), y: 3.3 + (k % 3) * 0.5, z: z + 0.3, k: k / 6 })); }
   }
+  // at night (41): light along the front, in the yard, in front of the hall and on the golden top of the pagoda
+  for (let k = 0; k < 5; k++) LAMPLIGHT.push([X0 + 2 + k * 4.2, 3, 14.6, 5, 1, 0.7, 0.4, 0.6]);
+  for (let s of [-1, 1]) for (let z of [6.8, 1.4, -2.6]) LAMPLIGHT.push([cx + s * 3.6, 2.4, z, 5.5, 1, 0.66, 0.36, 0.55]);
+  for (let k = -2; k < 3; k++) LAMPLIGHT.push([cx + k * 3, 4, -6.6, 5, 1, 0.72, 0.4, 0.62]);
+  LAMPLIGHT.push([-34.2, 14, -16.8, 4.6, 1, 0.8, 0.45, 1]);
   // the tall pillar on the square
   (pillar(-31.4, 14.9, 5.6, 0.36, 1.15), post(-31.4, 14.9, 0.75), solid(-32, -30.8, 14.3, 15.5, 0, 7.3));
   for (let r of [0, W, PI, -W]) pic("ja_pillar", 0.5, 2.4, -31.4 + sin(r) * 0.4, 3.2, 14.9 + cos(r) * 0.4, r);

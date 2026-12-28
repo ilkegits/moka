@@ -5,17 +5,17 @@
 var NIGHT = { nt: { value: 0 }, lm: { value: null }, lr: { value: new THREE.Vector4() } },
   EM = {},
   ROADS = [], // every piece of asphalt, for the street lamps
-  EMIT = new Set(["#E8302A", "#F6C24A", "#F6A83A", "#FFE9C0", "#FFE6A0", "#F6D08A", "#F2D08A", "#FF4A3A", "#FFC83A", "#3AE88A", "#D8282A", "#8CD0E8", "#FFE0A0", "#FFF4D8"]),
+  EMIT = new Set(["#E8302A", "#F6C24A", "#F6A83A", "#FFE9C0", "#FFE6A0", "#F6D08A", "#F2D08A", "#FF4A3A", "#FFC83A", "#3AE88A", "#D8282A", "#8CD0E8", "#FFE0A0", "#FFF4D8", "#F08A3A", "#FFD070"]),
   BEAMS = [],
   // how many windows one picture holds, across and up: each one is lit or dark by itself
-  PANES = { bd_arch: [1, 1], bd_col: [1, 2], bd_deco: [2, 1], bd_red: [1, 1], bd_stone: [1, 1], nj_brick2: [2, 1], nj_brown: [3, 1], nj_cream: [1, 1], nj_glass: [4, 5], nj_hotel: [2, 2], nj_white: [2, 1], up_brick: [1, 1], up_cream: [1, 1], up_grey: [1, 1], win2: [1, 1], wk_brick: [1, 1], wk_stone: [1, 1], wk_arch: [1, 1], yu_win: [4, 1], sh_door: [1, 1], tw_a: [4, 6], tw_b: [4, 6], tw_c: [4, 6] },
+  PANES = { ja_teal: [4, 3], ja_flat: [2, 1], bd_arch: [1, 1], bd_col: [1, 2], bd_deco: [2, 1], bd_red: [1, 1], bd_stone: [1, 1], nj_brick2: [2, 1], nj_brown: [3, 1], nj_cream: [1, 1], nj_glass: [4, 5], nj_hotel: [2, 2], nj_white: [2, 1], up_brick: [1, 1], up_cream: [1, 1], up_grey: [1, 1], win2: [1, 1], wk_brick: [1, 1], wk_stone: [1, 1], wk_arch: [1, 1], yu_win: [4, 1], sh_door: [1, 1], tw_a: [4, 6], tw_b: [4, 6], tw_c: [4, 6] },
   nightPictures = () => {
     let c = document.createElement("canvas"),
       g = c.getContext("2d", { willReadFrequently: !0 });
     for (let id in TEXS) {
-      let sign = /^(sign.*|board.*|to_.*|min_.*|nj_v\d|bz_v\d|bz_silk|bz_tea|bz_gold|bz_post|nj_clockad|nj_ad\d|bd_clock|ring\d|nj_bund|nj_stop)$/.test(id),
+      let sign = /^(sign.*|board.*|to_.*|min_.*|nj_v\d|bz_v\d|bz_silk|bz_tea|bz_gold|bz_post|nj_clockad|nj_ad\d|bd_clock|ring\d|nj_bund|nj_stop|ja_(sign|hall|buddha|tier|lotus))$/.test(id),
         shop = /^(sh_(?!door)|front_|bz_shop|nj_stone)/.test(id),
-        warm = /^(win|bz_win|nj_brown|wk_arch|nj_white|nj_glass|fridge|shelf)$/.test(id),
+        warm = /^(win|bz_win|nj_brown|wk_arch|nj_white|nj_glass|fridge|shelf|ja_(win|door|arch|round))$/.test(id),
         tower = /^(tw_|nj_glass)/.test(id),
         pane = PANES[id];
       if (!(sign || shop || warm || pane || id === "pearl" || id === "view_city")) continue;
