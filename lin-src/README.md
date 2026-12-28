@@ -17,3 +17,10 @@ Rules from ilkem: no answer lists; talks start with a button; the microphone sta
 - Cars are always whole (`CARMAT`). Only the one the camera is inside of is not drawn.
 - 43-splash.js: riding a bike over the open end of a ferry pier is a fall into the river, then back at the last dry place (`S.dry`).
 - While walking only the goal line stands at the top. Level and money are in the Missions panel; the money shows for 4.5 s when it changes.
+
+## The red box, and eating
+- `91-redbox.js` is one story in four parts, told over three street phones. ilkem wants missions that pull you in, the way GTA 2 did (feeling only, nothing copied): somebody unknown calls, every part has one thing to DO (follow, race, find, chase), every part turns out differently from what you were told, and the last choice is the player's and has a result that stays (`Q.bx.end`: both, home, sold). New missions should do the same, not only "go there and say this".
+- `Q.bx.s` is the step (`RB`), `Q.bx.on` whether the arrow follows the story. Small jobs and the Go buttons of the levels switch it off, the Go button of the red box switches it on. What moves (`S.tail`, `S.race`, `S.flee`) starts again from the last step after a reload.
+- During a race the arrow stays away until the last 9 seconds: the place is in what the voice says. After a lost race there are 10 more seconds. While looking for the man there is no arrow at all.
+- The five people of the story (`BX_LOOKS`) stand far outside the town when they are not needed. The unknown caller has the baker's voice, only deeper: that is the clue.
+- `92-eat.js`: the Eat, Drink or Open button at the bottom, and "Eat it now" on the card after buying. What a mission still needs is never offered (`promised`: `has` and `need` of a step, or `keep` when the step only looks at it). Eating makes you 14% faster for a minute (`S.full`).

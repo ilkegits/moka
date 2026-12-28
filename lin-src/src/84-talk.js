@@ -80,6 +80,7 @@ var save = () => {
     for (let e in keys) keys[e] = 0;
   },
   guide = () => {
+    if (Q.bx.on && bxLive()) return bxGuide();
     let i = !Q.fm && current(),
       e = i && roundOf(i),
       s = nowStep(),
@@ -477,13 +478,15 @@ var save = () => {
   marked = (i) => {
     if (!shown(i) || i.id === "passer") return !1;
     if (i.shop || i.extra) return !0;
+    if (Q.bx.on && bxTalk(i.id)) return !0;
     return nowStep()?.at === i.id || isActive(i.id) || (GIVERS.includes(i.id) && isOpen(i.id) && !Q.done[i.id] && !inStory(i.id));
   },
   folkOf = (i) =>
-    FOLK[{ lost: "traveller", uncle: "uncle", girl: "girl", monk: "monk", kai: "kai", nana: "nana", qing: "qing", zhou: "zhou", photo: "tourist", wish: "novice", chen: "chen", mei: "mei", tower: "guide", abbot: "abbot", boss: "boss", lan: "lan", rail: "rail", dali: "dali", huo: "huo" }[i]],
+    FOLK[{ lost: "traveller", uncle: "uncle", girl: "girl", monk: "monk", kai: "kai", nana: "nana", qing: "qing", zhou: "zhou", photo: "tourist", wish: "novice", chen: "chen", mei: "mei", tower: "guide", abbot: "abbot", boss: "boss", lan: "lan", rail: "rail", dali: "dali", huo: "huo" }[i] || i],
   // where the yellow arrow points
   bridgeEnd = (side) => ({ id: "bridge", at: () => [BRIDGE.x, side < 0 ? 67.4 : 106.8] }),
   target = (i) => {
+    if (!i && Q.bx.on && bxLive()) return bxTarget();
     let job = i || S.pick || (!Q.fm && current());
     if (job && !(S.pick === job && Q.done[job])) {
       let t = roundOf(job);

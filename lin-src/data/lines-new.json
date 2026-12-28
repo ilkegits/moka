@@ -12214,7 +12214,7 @@
 [
 "票",
 "piào",
-0
+1
 ],
 [
 "还没",
@@ -13803,6 +13803,2312 @@
 ]
 ],
 "en": "We have arrived in Beijing!"
+},
+"w_brr": {
+"who": "Lin",
+"zh": [
+[
+"好冷！",
+"hǎolěng",
+0
+]
+],
+"en": "So cold!"
+},
+"B1_a": {
+"who": "Unknown caller",
+"zh": [
+[
+"喂？",
+"wéi",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"小林",
+"xiǎolín",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Hello? Are you Xiao Lin?"
+},
+"B1_a2": {
+"who": "Unknown caller",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"知道",
+"zhīdào",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"小林。",
+"xiǎolín",
+0
+]
+],
+"en": "I know that you are Xiao Lin."
+},
+"B1_b": {
+"who": "Unknown caller",
+"zh": [
+[
+"别",
+"bié",
+0
+],
+[
+"问",
+"wèn",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"谁。",
+"shéi",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"想要",
+"xiǎngyào",
+0
+],
+[
+"五十块",
+"wǔshíkuài",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Don't ask who I am. Do you want 50 yuan?"
+},
+"B1_no": {
+"who": "Unknown caller",
+"zh": [
+[
+"不",
+"bù",
+0
+],
+[
+"想要？",
+"xiǎngyào",
+0
+],
+[
+"那",
+"nà",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"为什么",
+"wèishénme",
+0
+],
+[
+"接电话？",
+"jiēdiànhuà",
+0
+]
+],
+"en": "You don't? Then why did you answer the phone?"
+},
+"B1_c": {
+"who": "Unknown caller",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"看，",
+"kàn",
+0
+],
+[
+"那个",
+"nàge",
+0
+],
+[
+"人",
+"rén",
+0
+],
+[
+"穿",
+"chuān",
+0
+],
+[
+"黄色",
+"huángsè",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"衣服。",
+"yīfu",
+1
+],
+[
+"跟着",
+"gēnzhe",
+0
+],
+[
+"他！",
+"tā",
+0
+]
+],
+"en": "Look, that person is wearing yellow clothes. Follow him!"
+},
+"B1_d": {
+"who": "Unknown caller",
+"zh": [
+[
+"他",
+"tā",
+0
+],
+[
+"看",
+"kàn",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"时候，",
+"shíhòu",
+0
+],
+[
+"别动！",
+"biédòng",
+0
+]
+],
+"en": "When he looks at you, don't move!"
+},
+"B1_e": {
+"who": "Unknown caller",
+"zh": [
+[
+"他",
+"tā",
+0
+],
+[
+"有",
+"yǒu",
+0
+],
+[
+"一个",
+"yígè",
+0
+],
+[
+"红盒子。",
+"hónghézi",
+0
+],
+[
+"拿走",
+"názǒu",
+0
+],
+[
+"盒子，",
+"hézi",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"外滩",
+"wàitān",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"电话。",
+"diànhuà",
+0
+]
+],
+"en": "He has a red box. Take the box and go to the phone on the Bund."
+},
+"B1_f": {
+"who": "Unknown caller",
+"zh": [
+[
+"别",
+"bié",
+0
+],
+[
+"打开",
+"dǎkāi",
+0
+],
+[
+"盒子！",
+"hézi",
+0
+]
+],
+"en": "Don't open the box!"
+},
+"B1_g": {
+"who": "Unknown caller",
+"zh": [
+[
+"很",
+"hěn",
+0
+],
+[
+"好！",
+"hǎo",
+0
+],
+[
+"盒子",
+"hézi",
+0
+],
+[
+"给",
+"gěi",
+0
+],
+[
+"我。",
+"wǒ",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"打开",
+"dǎkāi",
+0
+],
+[
+"了",
+"le",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Very good! Give me the box. Did you open it?"
+},
+"B1_lie": {
+"who": "Unknown caller",
+"zh": [
+[
+"不对！",
+"búduì",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"看见了！",
+"kànjiànle",
+0
+]
+],
+"en": "Not true! I saw you!"
+},
+"B1_true": {
+"who": "Unknown caller",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"说",
+"shuō",
+0
+],
+[
+"真话，",
+"zhēnhuà",
+0
+],
+[
+"很",
+"hěn",
+0
+],
+[
+"好。",
+"hǎo",
+0
+],
+[
+"别",
+"bié",
+0
+],
+[
+"告诉",
+"gàosu",
+0
+],
+[
+"别人！",
+"biérén",
+0
+]
+],
+"en": "You tell the truth. Good. Don't tell anyone!"
+},
+"B1_good": {
+"who": "Unknown caller",
+"zh": [
+[
+"很",
+"hěn",
+0
+],
+[
+"好。",
+"hǎo",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"好",
+"hǎo",
+0
+],
+[
+"朋友。",
+"péngyou",
+0
+]
+],
+"en": "Very good. You are a good friend of mine."
+},
+"B1_fun": {
+"who": "Unknown caller",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"没",
+"méi",
+0
+],
+[
+"打开。",
+"dǎkāi",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"真",
+"zhēn",
+0
+],
+[
+"有意思！",
+"yǒuyìsi",
+0
+]
+],
+"en": "You didn't open it. You're funny!"
+},
+"B1_money": {
+"who": "Unknown caller",
+"zh": [
+[
+"钱",
+"qián",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"电话",
+"diànhuà",
+0
+],
+[
+"下面。",
+"xiàmiàn",
+0
+],
+[
+"再见！",
+"zàijiàn",
+0
+]
+],
+"en": "The money is under the phone. Goodbye!"
+},
+"B2_h": {
+"who": "Unknown caller",
+"zh": [
+[
+"你好，",
+"nǐhǎo",
+0
+],
+[
+"朋友。",
+"péngyou",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"想要",
+"xiǎngyào",
+0
+],
+[
+"红盒子",
+"hónghézi",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Hello, friend. Do you want the red box?"
+},
+"B2_i": {
+"who": "Unknown caller",
+"zh": [
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"玩",
+"wán",
+0
+],
+[
+"一个",
+"yígè",
+0
+],
+[
+"游戏。",
+"yóuxì",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"有",
+"yǒu",
+0
+],
+[
+"三十秒！",
+"sānshímiǎo",
+0
+]
+],
+"en": "Let's play a game. You have thirty seconds!"
+},
+"B2_j": {
+"who": "Unknown caller",
+"zh": [
+[
+"去",
+"qù",
+0
+],
+[
+"花店",
+"huādiàn",
+0
+],
+[
+"旁边",
+"pángbiān",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"电话。",
+"diànhuà",
+0
+],
+[
+"快",
+"kuài",
+0
+],
+[
+"跑！",
+"pǎo",
+0
+]
+],
+"en": "Go to the phone next to the flower shop. Run!"
+},
+"B2_k": {
+"who": "Unknown caller",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"跑得",
+"pǎode",
+0
+],
+[
+"很快！",
+"hěnkuài",
+0
+],
+[
+"还有",
+"háiyǒu",
+0
+],
+[
+"一个",
+"yígè",
+0
+],
+[
+"电话。",
+"diànhuà",
+0
+]
+],
+"en": "You run fast! There is one more phone."
+},
+"B2_l": {
+"who": "Unknown caller",
+"zh": [
+[
+"去",
+"qù",
+0
+],
+[
+"外滩",
+"wàitān",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"电话。",
+"diànhuà",
+0
+],
+[
+"快！",
+"kuài",
+0
+]
+],
+"en": "Go to the phone on the Bund. Quick!"
+},
+"B2_m": {
+"who": "Unknown caller",
+"zh": [
+[
+"太慢",
+"tàimàn",
+0
+],
+[
+"了！",
+"le",
+0
+],
+[
+"再",
+"zài",
+0
+],
+[
+"来",
+"lái",
+0
+],
+[
+"一次。",
+"yīcì",
+0
+]
+],
+"en": "Too slow! Once more."
+},
+"B2_n": {
+"who": "Unknown caller",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"真快！",
+"zhēnkuài",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"人",
+"rén",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"外滩。",
+"wàitān",
+0
+],
+[
+"他",
+"tā",
+0
+],
+[
+"有",
+"yǒu",
+0
+],
+[
+"盒子。",
+"hézi",
+0
+]
+],
+"en": "You really are fast! My man is on the Bund. He has the box."
+},
+"B2_o": {
+"who": "Unknown caller",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"找不到",
+"zhǎobudào",
+0
+],
+[
+"他！",
+"tā",
+0
+],
+[
+"哈哈……",
+"hāhā",
+0
+],
+[
+"热",
+"rè",
+0
+],
+[
+"包子！",
+"bāozi",
+1
+],
+[
+"刚",
+"gāng",
+0
+],
+[
+"做好",
+"zuòhǎo",
+0
+],
+[
+"的！",
+"de",
+0
+]
+],
+"en": "You won't find him! Haha... Hot buns! Freshly made!"
+},
+"B2_p": {
+"who": "Unknown caller",
+"zh": [
+[
+"没事。",
+"méishì",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"没听见。",
+"méitīngjiàn",
+0
+],
+[
+"再见！",
+"zàijiàn",
+0
+]
+],
+"en": "...Never mind. You didn't hear that. Goodbye!"
+},
+"B2_a": {
+"who": "Uncle",
+"zh": [
+[
+"小林！",
+"xiǎolín",
+0
+],
+[
+"不好了！",
+"bùhǎole",
+0
+]
+],
+"en": "Xiao Lin! Something bad has happened!"
+},
+"B2_b": {
+"who": "Uncle",
+"zh": [
+[
+"有人",
+"yǒurén",
+0
+],
+[
+"拿走",
+"názǒu",
+0
+],
+[
+"了",
+"le",
+0
+],
+[
+"李奶奶",
+"lǐnǎinai",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"红盒子！",
+"hónghézi",
+0
+]
+],
+"en": "Somebody took Granny Li's red box!"
+},
+"B2_c": {
+"who": "Uncle",
+"zh": [
+[
+"里面",
+"lǐmiàn",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"她",
+"tā",
+0
+],
+[
+"做菜",
+"zuòcài",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"书。",
+"shū",
+1
+],
+[
+"她",
+"tā",
+0
+],
+[
+"写",
+"xiě",
+0
+],
+[
+"了",
+"le",
+0
+],
+[
+"六十年！",
+"liùshínián",
+0
+]
+],
+"en": "Her cookbook is inside. She wrote it for sixty years!"
+},
+"B2_d": {
+"who": "Uncle",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"看见",
+"kànjiàn",
+0
+],
+[
+"红盒子",
+"hónghézi",
+0
+],
+[
+"了",
+"le",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Have you seen the red box?"
+},
+"B2_e": {
+"who": "Uncle",
+"zh": [
+[
+"什么？！",
+"shénme",
+0
+],
+[
+"那",
+"nà",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"快",
+"kuài",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"找！",
+"zhǎo",
+0
+]
+],
+"en": "What?! Then go and find it, quick!"
+},
+"B2_f": {
+"who": "Uncle",
+"zh": [
+[
+"没看见？",
+"méikànjiàn",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"脸",
+"liǎn",
+0
+],
+[
+"为什么",
+"wèishénme",
+0
+],
+[
+"红",
+"hóng",
+0
+],
+[
+"了？",
+"le",
+0
+]
+],
+"en": "You haven't? Then why is your face red?"
+},
+"B2_g": {
+"who": "Uncle",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"听，",
+"tīng",
+0
+],
+[
+"电话！",
+"diànhuà",
+0
+]
+],
+"en": "Listen, the phone!"
+},
+"B3_a": {
+"who": "Grandpa Zhou",
+"zh": [
+[
+"小林，",
+"xiǎolín",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"找",
+"zhǎo",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "Xiao Lin, what are you looking for?"
+},
+"B3_b": {
+"who": "Grandpa Zhou",
+"zh": [
+[
+"拿",
+"ná",
+0
+],
+[
+"红盒子",
+"hónghézi",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"人？",
+"rén",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"看见",
+"kànjiàn",
+0
+],
+[
+"他",
+"tā",
+0
+],
+[
+"了！",
+"le",
+0
+]
+],
+"en": "The man with the red box? I saw him!"
+},
+"B3_blue": {
+"who": "Grandpa Zhou",
+"zh": [
+[
+"他",
+"tā",
+0
+],
+[
+"穿",
+"chuān",
+0
+],
+[
+"蓝色",
+"lánsè",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"衣服。",
+"yīfu",
+1
+]
+],
+"en": "He is wearing blue clothes."
+},
+"B3_green": {
+"who": "Grandpa Zhou",
+"zh": [
+[
+"他",
+"tā",
+0
+],
+[
+"穿",
+"chuān",
+0
+],
+[
+"绿色",
+"lǜsè",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"衣服。",
+"yīfu",
+1
+]
+],
+"en": "He is wearing green clothes."
+},
+"B3_white": {
+"who": "Grandpa Zhou",
+"zh": [
+[
+"他",
+"tā",
+0
+],
+[
+"穿",
+"chuān",
+0
+],
+[
+"白色",
+"báisè",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"衣服。",
+"yīfu",
+1
+]
+],
+"en": "He is wearing white clothes."
+},
+"B3_black": {
+"who": "Grandpa Zhou",
+"zh": [
+[
+"他",
+"tā",
+0
+],
+[
+"穿",
+"chuān",
+0
+],
+[
+"黑色",
+"hēisè",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"衣服。",
+"yīfu",
+1
+]
+],
+"en": "He is wearing black clothes."
+},
+"B1_see": {
+"who": "Man",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"为什么",
+"wèishénme",
+0
+],
+[
+"跟着",
+"gēnzhe",
+0
+],
+[
+"我？",
+"wǒ",
+0
+]
+],
+"en": "Why are you following me?"
+},
+"B3_n1": {
+"who": "Man",
+"zh": [
+[
+"不是",
+"búshì",
+0
+],
+[
+"我！",
+"wǒ",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"等",
+"děng",
+0
+],
+[
+"朋友。",
+"péngyou",
+0
+]
+],
+"en": "It's not me! I'm waiting for a friend."
+},
+"B3_n2": {
+"who": "Man",
+"zh": [
+[
+"什么",
+"shénme",
+0
+],
+[
+"盒子？",
+"hézi",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"看",
+"kàn",
+0
+],
+[
+"船。",
+"chuán",
+0
+]
+],
+"en": "What box? I'm watching the boats."
+},
+"B3_n3": {
+"who": "Man",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"盒子。",
+"hézi",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"找",
+"zhǎo",
+0
+],
+[
+"别人",
+"biérén",
+0
+],
+[
+"吧！",
+"ba",
+0
+]
+],
+"en": "I have no box. Look for somebody else!"
+},
+"B3_run": {
+"who": "Man",
+"zh": [
+[
+"红盒子？",
+"hónghézi",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"没有！",
+"méiyǒu",
+0
+],
+[
+"再见！",
+"zàijiàn",
+0
+]
+],
+"en": "A red box? I don't have it! Goodbye!"
+},
+"B3_c": {
+"who": "Man",
+"zh": [
+[
+"好",
+"hǎo",
+0
+],
+[
+"了，",
+"le",
+0
+],
+[
+"好",
+"hǎo",
+0
+],
+[
+"了！",
+"le",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"跑不动",
+"pǎobudòng",
+0
+],
+[
+"了！",
+"le",
+0
+]
+],
+"en": "All right, all right! I can't run any more!"
+},
+"B3_d": {
+"who": "Man",
+"zh": [
+[
+"他",
+"tā",
+0
+],
+[
+"给",
+"gěi",
+0
+],
+[
+"了",
+"le",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"五十块，",
+"wǔshíkuài",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"就",
+"jiù",
+0
+],
+[
+"拿",
+"ná",
+0
+],
+[
+"了。",
+"le",
+0
+]
+],
+"en": "He gave me fifty yuan, so I took it."
+},
+"B3_e": {
+"who": "Man",
+"zh": [
+[
+"卖",
+"mài",
+0
+],
+[
+"包子",
+"bāozi",
+1
+],
+[
+"的",
+"de",
+0
+],
+[
+"人！",
+"rén",
+0
+],
+[
+"包子",
+"bāozi",
+1
+],
+[
+"店",
+"diàn",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"老板！",
+"lǎobǎn",
+0
+]
+],
+"en": "The man who sells buns! The owner of the bun shop!"
+},
+"B3_f": {
+"who": "Man",
+"zh": [
+[
+"盒子",
+"hézi",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"他",
+"tā",
+0
+],
+[
+"那里！",
+"nàlǐ",
+0
+]
+],
+"en": "He has the box!"
+},
+"B4_a": {
+"who": "Baker",
+"zh": [
+[
+"热",
+"rè",
+0
+],
+[
+"包子！……",
+"bāozi",
+1
+],
+[
+"啊，",
+"a",
+0
+],
+[
+"小林。",
+"xiǎolín",
+0
+]
+],
+"en": "Hot buns! ...Oh, Xiao Lin."
+},
+"B4_b": {
+"who": "Baker",
+"zh": [
+[
+"对不起，",
+"duìbùqǐ",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"我。",
+"wǒ",
+0
+]
+],
+"en": "I'm sorry. It was me."
+},
+"B4_c": {
+"who": "Baker",
+"zh": [
+[
+"没有人",
+"méiyǒurén",
+0
+],
+[
+"买",
+"mǎi",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"包子。",
+"bāozi",
+1
+],
+[
+"大家",
+"dàjiā",
+0
+],
+[
+"都",
+"dōu",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"李奶奶",
+"lǐnǎinai",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"饺子。",
+"jiǎozi",
+1
+]
+],
+"en": "Nobody buys my buns. Everybody likes Granny Li's dumplings."
+},
+"B4_d": {
+"who": "Baker",
+"zh": [
+[
+"这本",
+"zhèběn",
+0
+],
+[
+"书",
+"shū",
+1
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"想",
+"xiǎng",
+0
+],
+[
+"看",
+"kàn",
+0
+],
+[
+"一个",
+"yígè",
+0
+],
+[
+"晚上。",
+"wǎnshang",
+0
+],
+[
+"给",
+"gěi",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"一百块，",
+"yìbǎikuài",
+0
+],
+[
+"好",
+"hǎo",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "I want to read this book for one night. I'll give you 100 yuan. All right?"
+},
+"B4_both": {
+"who": "Baker",
+"zh": [
+[
+"一起",
+"yìqǐ",
+0
+],
+[
+"做？",
+"zuò",
+0
+],
+[
+"太好了！",
+"tàihǎole",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"问问",
+"wènwèn",
+0
+],
+[
+"李奶奶！",
+"lǐnǎinai",
+0
+]
+],
+"en": "Make them together? Great! Go and ask Granny Li!"
+},
+"B4_home": {
+"who": "Baker",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"说得对，",
+"shuōdeduì",
+0
+],
+[
+"这",
+"zhè",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"她",
+"tā",
+0
+],
+[
+"的。",
+"de",
+0
+],
+[
+"给",
+"gěi",
+0
+],
+[
+"你！",
+"nǐ",
+0
+]
+],
+"en": "You're right, it's hers. Here you are!"
+},
+"B4_sold": {
+"who": "Baker",
+"zh": [
+[
+"谢谢",
+"xièxie",
+0
+],
+[
+"你！",
+"nǐ",
+0
+],
+[
+"别",
+"bié",
+0
+],
+[
+"告诉",
+"gàosu",
+0
+],
+[
+"李奶奶！",
+"lǐnǎinai",
+0
+]
+],
+"en": "Thank you! Don't tell Granny Li!"
+},
+"B4_gift": {
+"who": "Baker",
+"zh": [
+[
+"小林！",
+"xiǎolín",
+0
+],
+[
+"这个",
+"zhège",
+0
+],
+[
+"包子",
+"bāozi",
+1
+],
+[
+"给",
+"gěi",
+0
+],
+[
+"你，",
+"nǐ",
+0
+],
+[
+"不要",
+"búyào",
+0
+],
+[
+"钱！",
+"qián",
+0
+]
+],
+"en": "Xiao Lin! This bun is for you, for free!"
+},
+"B5_a": {
+"who": "Granny Li",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"红盒子！",
+"hónghézi",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"哪里",
+"nǎlǐ",
+0
+],
+[
+"找到",
+"zhǎodào",
+0
+],
+[
+"的？",
+"de",
+0
+]
+],
+"en": "My red box! Where did you find it?"
+},
+"B5_b": {
+"who": "Granny Li",
+"zh": [
+[
+"包子",
+"bāozi",
+1
+],
+[
+"店",
+"diàn",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"老板？",
+"lǎobǎn",
+0
+],
+[
+"他",
+"tā",
+0
+],
+[
+"小时候",
+"xiǎoshíhòu",
+0
+],
+[
+"天天",
+"tiāntiān",
+0
+],
+[
+"来",
+"lái",
+0
+],
+[
+"我家",
+"wǒjiā",
+0
+],
+[
+"吃饭！",
+"chīfàn",
+0
+]
+],
+"en": "The bun man? When he was little he ate at my home every day!"
+},
+"B5_both": {
+"who": "Granny Li",
+"zh": [
+[
+"他",
+"tā",
+0
+],
+[
+"想学？",
+"xiǎngxué",
+0
+],
+[
+"太好了！",
+"tàihǎole",
+0
+],
+[
+"叫",
+"jiào",
+0
+],
+[
+"他",
+"tā",
+0
+],
+[
+"明天",
+"míngtiān",
+0
+],
+[
+"来！",
+"lái",
+0
+]
+],
+"en": "He wants to learn? Great! Tell him to come tomorrow!"
+},
+"B5_c": {
+"who": "Granny Li",
+"zh": [
+[
+"谢谢",
+"xièxie",
+0
+],
+[
+"你，",
+"nǐ",
+0
+],
+[
+"小林！",
+"xiǎolín",
+0
+],
+[
+"这些",
+"zhèxiē",
+0
+],
+[
+"饺子",
+"jiǎozi",
+1
+],
+[
+"给",
+"gěi",
+0
+],
+[
+"你。",
+"nǐ",
+0
+]
+],
+"en": "Thank you, Xiao Lin! These dumplings are for you."
+},
+"B5_sad": {
+"who": "Granny Li",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"还没",
+"háiméi",
+0
+],
+[
+"找到",
+"zhǎodào",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"红盒子……",
+"hónghézi",
+0
+]
+],
+"en": "I still haven't found my red box..."
+},
+"B6_a": {
+"who": "Unknown woman",
+"zh": [
+[
+"小林，",
+"xiǎolín",
+0
+],
+[
+"你好。",
+"nǐhǎo",
+0
+],
+[
+"包子",
+"bāozi",
+1
+],
+[
+"店",
+"diàn",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"老板",
+"lǎobǎn",
+0
+],
+[
+"只是",
+"zhǐshì",
+0
+],
+[
+"第一个",
+"dìyígè",
+0
+],
+[
+"人。",
+"rén",
+0
+]
+],
+"en": "Hello, Xiao Lin. The bun man was only the first one."
+},
+"B6_b": {
+"who": "Unknown woman",
+"zh": [
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"很快",
+"hěnkuài",
+0
+],
+[
+"会",
+"huì",
+0
+],
+[
+"见面。",
+"jiànmiàn",
+0
+]
+],
+"en": "We will meet soon."
 },
 "w_n_coat": {
 "who": "Lin",
@@ -24991,6 +27297,226 @@
 ],
 "en": "I like Yu Garden best."
 },
+"w_hello2": {
+"who": "Lin",
+"zh": [
+[
+"喂？",
+"wéi",
+0
+]
+],
+"en": "Hello? (on the phone)"
+},
+"w_whoareu": {
+"who": "Lin",
+"zh": [
+[
+"你是谁？",
+"nǐ shì shéi",
+0
+]
+],
+"en": "Who are you?"
+},
+"w_redbox": {
+"who": "Lin",
+"zh": [
+[
+"红盒子",
+"hónghézi",
+0
+]
+],
+"en": "the red box"
+},
+"w_seenbox": {
+"who": "Lin",
+"zh": [
+[
+"你看见红盒子了吗？",
+"nǐ kànjiàn hónghézi le ma",
+0
+]
+],
+"en": "Have you seen the red box?"
+},
+"w_opened": {
+"who": "Lin",
+"zh": [
+[
+"我打开了。",
+"wǒ dǎkāi le",
+0
+]
+],
+"en": "I opened it."
+},
+"w_notopened": {
+"who": "Lin",
+"zh": [
+[
+"我没打开。",
+"wǒ méi dǎkāi",
+0
+]
+],
+"en": "I didn't open it."
+},
+"w_sawit": {
+"who": "Lin",
+"zh": [
+[
+"我看见了。",
+"wǒ kànjiànle",
+0
+]
+],
+"en": "I saw it."
+},
+"w_notsaw": {
+"who": "Lin",
+"zh": [
+[
+"我没看见。",
+"wǒ méikànjiàn",
+0
+]
+],
+"en": "I didn't see it."
+},
+"w_itsyou": {
+"who": "Lin",
+"zh": [
+[
+"是你！",
+"shì nǐ",
+0
+]
+],
+"en": "It was you!"
+},
+"w_whow": {
+"who": "Lin",
+"zh": [
+[
+"谁？",
+"shéi",
+0
+]
+],
+"en": "Who?"
+},
+"w_whyw": {
+"who": "Lin",
+"zh": [
+[
+"为什么？",
+"wèishénme",
+0
+]
+],
+"en": "Why?"
+},
+"w_giveback": {
+"who": "Lin",
+"zh": [
+[
+"不行，还给李奶奶！",
+"bùxíng huángěi lǐnǎinai",
+0
+]
+],
+"en": "No, give it back to Granny Li!"
+},
+"w_together": {
+"who": "Lin",
+"zh": [
+[
+"你们一起做吧！",
+"nǐmen yìqǐ zuò ba",
+0
+]
+],
+"en": "Make them together!"
+},
+"w_hesorry": {
+"who": "Lin",
+"zh": [
+[
+"包子店的老板拿了。",
+"bāozi diàn de lǎobǎn ná le",
+0
+]
+],
+"en": "The bun man took it."
+},
+"w_teachhim": {
+"who": "Lin",
+"zh": [
+[
+"你能教他吗？",
+"nǐ néng jiāotā ma",
+0
+]
+],
+"en": "Can you teach him?"
+},
+"w_recipes": {
+"who": "Lin",
+"zh": [
+[
+"李奶奶做菜的书",
+"lǐnǎinai zuòcài de shū",
+0
+]
+],
+"en": "Granny Li's cookbook"
+},
+"w_yumeat": {
+"who": "Lin",
+"zh": [
+[
+"好吃！",
+"hǎochī",
+0
+]
+],
+"en": "Delicious!"
+},
+"w_yumdrink": {
+"who": "Lin",
+"zh": [
+[
+"好喝！",
+"hǎohē",
+0
+]
+],
+"en": "That tastes good!"
+},
+"w_dontmove": {
+"who": "Lin",
+"zh": [
+[
+"别动！",
+"biédòng",
+0
+]
+],
+"en": "Don't move!"
+},
+"w_standstill": {
+"who": "Lin",
+"zh": [
+[
+"站住！",
+"zhànzhù",
+0
+]
+],
+"en": "Stop right there!"
+},
 "V_0": {
 "who": "Lin",
 "zh": [
@@ -26901,13 +29427,8 @@
 0
 ],
 [
-"还",
-"hái",
-0
-],
-[
-"没",
-"méi",
+"还没",
+"háiméi",
 0
 ],
 [
@@ -28522,16 +31043,5 @@
 ]
 ],
 "en": "the convenience store"
-},
-"w_brr": {
-"who": "Lin",
-"zh": [
-[
-"好冷！",
-"hǎo lěng",
-0
-]
-],
-"en": "So cold!"
 }
 }
