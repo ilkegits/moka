@@ -82,7 +82,7 @@ function landmarks(i, tools, sh, my) {
       (cube("#F6C24A", s * 0.8, 0.05, s * 0.8, x, y + s * 0.86, z, 0, { nc: 1, glow: 1 }), cube("#F6C24A", s * 0.7, 0.05, s * 0.7, x, y - s * 0.86, z, 0, { nc: 1, glow: 1 }), cube("#F6A83A", 0.05, 0.2, 0.05, x, y - s * 0.86 - 0.12, z, 0, { nc: 1, glow: 1 }));
     },
     // ---- a roof that sweeps up at its corners, dark tiles above and red wood below. w, d: with the overhang; ridge: how long the top is
-    swept = (x, z, w, d, y, h, lift, ridge = w - d, turn = 0) =>
+    swept = (x, z, w, d, y, h, lift, ridge = w - d, turn = 0, { edge = "#2C2F35", tip = "#C8CCD2" } = {}) =>
       on(x, z, turn, () => {
         let N = 12,
           M = 5,
@@ -120,17 +120,19 @@ function landmarks(i, tools, sh, my) {
             let a = at(side, (k / N) * 2 - 1, 0),
               b = at(side, ((k + 1) / N) * 2 - 1, 0),
               l = hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]),
-              m = cube("#2C2F35", l + 0.03, 0.13, 0.12, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - 0.03, (a[2] + b[2]) / 2);
+              m = cube(edge, l + 0.03, 0.13, 0.12, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - 0.03, (a[2] + b[2]) / 2);
             m.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize());
           }
         for (let a of [-1, 1])
           for (let b of [-1, 1]) {
             let hx = w / 2 + 0.4,
               hz = d / 2 + 0.4;
-            for (let k = 0; k < 5; k++) { let q = k * 0.11, s = 0.2 - k * 0.026; cube(k === 4 ? "#C8CCD2" : "#2C2F35", s, 0.3, s, a * (hx + q * (1 - k * 0.1)), y + lift + 0.08 + k * 0.23, b * (hz + q * (1 - k * 0.1)), W / 2); }
+            for (let k = 0; k < 5; k++) { let q = k * 0.11, s = 0.2 - k * 0.026; cube(k === 4 ? tip : edge, s, 0.3, s, a * (hx + q * (1 - k * 0.1)), y + lift + 0.08 + k * 0.23, b * (hz + q * (1 - k * 0.1)), W / 2); }
           }
-        ridge > 0.4 && (cube("#2C2F35", ridge + 0.3, 0.26, 0.24, 0, y + h + 0.06, 0), cube("#4A4E54", 0.26, 0.5, 0.26, -ridge / 2 - 0.1, y + h + 0.2, 0), cube("#4A4E54", 0.26, 0.5, 0.26, ridge / 2 + 0.1, y + h + 0.2, 0));
+        ridge > 0.4 && (cube(edge, ridge + 0.3, 0.26, 0.24, 0, y + h + 0.06, 0), cube("#4A4E54", 0.26, 0.5, 0.26, -ridge / 2 - 0.1, y + h + 0.2, 0), cube("#4A4E54", 0.26, 0.5, 0.26, ridge / 2 + 0.1, y + h + 0.2, 0));
       });
+
+  Object.assign(sh, { swept, lantern });
 
   // ================ the bazaar
   {

@@ -215,7 +215,7 @@ function moreTown(i, tools, sh) {
     };
   (ground("court", X0, X1, Z0, Z1, 0.012), ground("pave", X1, -62.3, 32, 40, 0.02));
   (white(X1, X1 + 0.4, Z0, 34), white(X1, X1 + 0.4, 38, Z1), white(X0 - 0.4, X0, Z0, 36.7), white(X0 - 0.4, X0, 39.7, Z1), white(X0, X1, Z0 - 0.4, Z0), white(X0, X1, Z1, Z1 + 0.4));
-  (white(-63, -62.6, 39.8, 52), white(-63, -62.6, 28, 31.9), smallTree(-61.4, 47.6, 4));
+  (white(-63, -62.6, 39.8, 52), white(-63, -62.6, 28, 31.9), 0);
   // the gate
   for (let z of [34.1, 37.9]) for (let x of [-64.9, -62.9]) (col(x, z, 3.2), cube("#E0AE3A", 0.3, 0.16, 0.3, x, 3.1, z));
   for (let x of [-64.9, -62.9]) (cube("#8E2A22", 0.2, 0.5, 4, x, 3.05, 36), cube("#2E5E4E", 0.22, 0.2, 4.1, x, 3.35, 36));
@@ -239,16 +239,8 @@ function moreTown(i, tools, sh) {
   let pond = { x0: -88, x1: -71.6, z0: 29.6, z1: 44.4 };
   { let g = new THREE.PlaneGeometry(pond.x1 - pond.x0, pond.z1 - pond.z0), q = g.attributes.uv;
     for (let k = 0; k < 4; k++) q.setXY(k, q.getX(k) * 4, q.getY(k) * 4);
-    add(g, mat("water", { keep: 1, ...G }), (pond.x0 + pond.x1) / 2, 0.03, (pond.z0 + pond.z1) / 2, 0, { rx: -PI / 2, nc: 1 }); }
-  let decks = [[-72, -75, 37], [-75, -77.6, 34], [-83, -85.6, 36.4], [-85.6, -88.4, 39.6]],
-    onDeck = (x, z) => (x > -84 && x < -76.4 && z > 31.4 && z < 39.6) || [[-75.9, -71, 36, 38], [-75.9, -74, 33, 38], [-78, -74, 33, 35], [-86.6, -82.6, 35.4, 37.4], [-86.6, -84.6, 35.4, 40.6], [-89, -84.6, 38.6, 40.6]].some((r) => x > r[0] && x < r[1] && z > r[2] && z < r[3]);
-  for (let s = 0; s < 124; s++) {
-    let t = (s / 124) * 2 * (pond.x1 - pond.x0 + pond.z1 - pond.z0), w = pond.x1 - pond.x0, d = pond.z1 - pond.z0,
-      [x, z] = t < w ? [pond.x0 + t, pond.z0] : t < w + d ? [pond.x1, pond.z0 + t - w] : t < 2 * w + d ? [pond.x1 - (t - w - d), pond.z1] : [pond.x0, pond.z1 - (t - 2 * w - d)];
-    if (onDeck(x, z)) continue;
-    let k = 0.26 + rnd(s, 2, 9) * 0.3;
-    add(new THREE.IcosahedronGeometry(k, 0), flat(["#B8B2A6", "#A09A8E", "#C8C2B4"][s % 3]), x + (rnd(s, 1, 1) - 0.5) * 0.3, 0.08, z + (rnd(s, 3, 1) - 0.5) * 0.3, s);
-  }
+    add(g, mat("yu_pond", { keep: 1, ...G }), (pond.x0 + pond.x1) / 2, 0.03, (pond.z0 + pond.z1) / 2, 0, { rx: -PI / 2, nc: 1 }); }
+  let decks = [[-72, -75, 37], [-75, -77.6, 34], [-83, -85.6, 36.4], [-85.6, -88.4, 39.6]];
   let plank = (x0, x1, z0, z1) => { (cube("#8A5A38", x1 - x0, 0.1, z1 - z0, (x0 + x1) / 2, 0.03, (z0 + z1) / 2, 0, { nc: 1 }), open(x0 + 0.12, x1 - 0.12, z0 + 0.25, z1 - 0.25)); },
     rail = (x0, z0, x1, z1) => { let w = abs(x1 - x0), d = abs(z1 - z0);
       for (let y of [0.3, 0.62]) cube("#A83228", w || 0.07, 0.07, d || 0.07, (x0 + x1) / 2, y, (z0 + z1) / 2);
@@ -262,10 +254,7 @@ function moreTown(i, tools, sh) {
   for (let x of [-82.6, -80.3, -78]) for (let z of [33, 38.2]) (x === -80.3 ? 0 : 1) && col(x, z, 2.9);
   for (let z of [33, 38.2]) cube("#A83228", 4.6, 0.3, 0.14, -80.3, 2.7, z);
   for (let x of [-82.6, -78]) cube("#A83228", 0.14, 0.3, 5.2, x, 2.7, 35.6);
-  (cube("#5A1A18", 5, 0.1, 5.6, -80.3, 2.9, 35.6), roof(-80.3, 35.6, 6.4, 7, 2.95, 1.2, 1.6), curl(-80.3, 35.6, 3.2, 3.5, 2.95));
-  (cube("#8E2A22", 3.2, 1.5, 3.6, -80.3, 4.3, 35.6), roof(-80.3, 35.6, 4.6, 5, 5, 1.3, 1.5), curl(-80.3, 35.6, 2.3, 2.5, 5), add(new THREE.SphereGeometry(0.26, 8, 6), flat("#E0AE3A"), -80.3, 6.5, 35.6));
-  for (let [x, z, r] of [[-80.3, 37.42, 0], [-80.3, 33.78, PI], [-78.68, 35.6, PI / 2], [-81.92, 35.6, -PI / 2]]) add(plane("win", 2.4, 0.9, { fit: 1 }), mat("win", G), x, 4.35, z, r, { nc: 1 });
-  solid(-83.6, -77, 32, 39.2, 2.7, 6.6);
+  cube("#5A1A18", 5, 0.1, 5.6, -80.3, 2.9, 35.6); // the roofs and the floor above: 38
   for (let [x, z] of [[-82, 33.6], [-82, 37.6], [-78.6, 33.6], [-78.6, 37.6]]) lamp(x, 2.5, z);
   (add(mn(0.45, 0.45, 0.05), flat("#6E3A2A"), -80.6, 0.74, 34.2), add(mn(0.08, 0.14, 0.7, 7), flat("#5A2A20"), -80.6, 0.37, 34.2), post(-80.6, 34.2, 0.55), goods("teac", -80.7, 0.82, 34.15, 1.2), goods("teac", -80.42, 0.82, 34.3, 1.2));
   for (let [x, z] of [[-81.4, 34], [-79.8, 34]]) (add(mn(0.2, 0.17, 0.44, 8), flat("#8A5A38"), x, 0.22, z), post(x, z, 0.28));
@@ -273,20 +262,20 @@ function moreTown(i, tools, sh) {
   let rock = vox((x, y, z) => { let n = sin(x * 0.42 + y * 0.3) * cos(z * 0.5 - y * 0.22) + sin(y * 0.55 + z * 0.3) * 0.6, r = 9 + (y > 0 ? 3 : 0) + sin(y * 0.4) * 2.4 - Math.max(0, -y - 8) * 0.7;
       return hypot(x, z * 1.3) < r + n * 2.6 && !(hypot(x - 3, y + 4) < 2.6) && !(hypot(x + 4, y - 4) < 2.2) ? (n > 0.5 ? "#C4BEB0" : n > -0.4 ? "#A8A296" : "#8A857A") : 0; },
     [-16, 16], [-22, 13], [-13, 13], 6, { base: 12, s: 5.4 });
-  for (let [x, z, r, k] of [[-90.4, 28.6, 0.4, 1], [-88.2, 27.9, 2, 0.8], [-91.4, 47.6, 1, 1.1], [-66.4, 28.6, 3, 1.05], [-67.9, 47.9, 5, 0.8], [-85.6, 31.4, 1.2, 0.55], [-73.6, 42.6, 2.6, 0.5]]) {
+  for (let [x, z, r, k] of [[-90.4, 28.6, 0.4, 1], [-88.2, 27.9, 2, 0.8], [-91.4, 47.6, 1, 1.1], [-66.4, 28.6, 3, 1.05], [-67.9, 47.9, 5, 0.8], [-85.6, 31.4, 1.2, 0.7]]) {
     let g = add(rock, v, x, -0.05, z, r); g.scale.setScalar(k); (post(x, z, 0.95 * k), solid(x - 0.7 * k, x + 0.7 * k, z - 0.6 * k, z + 0.6 * k, 0, 2.2 * k));
   }
-  let grove = (x0, x1, z0, z1, n, h0 = 2.6) => {
+  let grove = (x0, x1, z0, z1, n, h0 = 3.7) => {
     for (let k = 0; k < n; k++) {
-      let a = x0 + rnd(k, x0, 1) * (x1 - x0), c = z0 + rnd(k, z0, 2) * (z1 - z0), h = h0 + rnd(k, x1, 3) * 2.2, lean = (rnd(k, z1, 5) - 0.5) * 0.12;
-      (add(mn(0.04, 0.055, h, 5), flat(["#6E9A4A", "#7EAA52", "#5E8A42"][k % 3]), a, h / 2, c, k, { rz: lean }), post(a, c, 0.22));
+      let a = x0 + rnd(k, x0, 1) * (x1 - x0), c = z0 + rnd(k, z0, 2) * (z1 - z0), h = h0 + rnd(k, x1, 3) * 2.6, lean = (rnd(k, z1, 5) - 0.5) * 0.2;
+      (add(mn(0.045, 0.07, h, 6), flat(["#6E9A4A", "#7EAA52", "#5E8A42"][k % 3]), a, h / 2, c, k, { rz: lean }), post(a, c, 0.22));
       for (let y = 0.5; y < h - 0.3; y += 0.55) cube("#A8C878", 0.12, 0.03, 0.12, a - lean * (y - h / 2), y, c, k, { nc: 1 });
       for (let q = 0; q < 7; q++) cube(["#5E8A3E", "#8AB85A", "#6EA04A"][q % 3], 0.46, 0.03, 0.11, a + sin(q * 2.1 + k) * 0.22, h * (0.48 + q * 0.085), c + cos(q * 2.1 + k) * 0.22, q * 1.7 + k, { rz: -0.35 });
     }
   };
   // along the west wall there is a path right through the bamboo
-  for (let [x0, x1, z0, z1, n] of [[-92.8, -91.7, 30, 36, 23], [-92.8, -91.7, 40.4, 46, 21], [-89.9, -89.2, 30.4, 35.4, 15], [-89.9, -89.2, 41.4, 45, 12], [-79.6, -73, 26.7, 27.6, 26], [-88, -83, 26.7, 27.5, 18], [-66.2, -64.4, 27.2, 32.6, 22], [-66, -64.5, 40, 46.4, 24], [-84.6, -78, 48.4, 49.6, 28], [-75.6, -69.6, 48.4, 49.6, 26], [-90, -87.2, 48.2, 49.6, 14]]) grove(x0, x1, z0, z1, n);
-  for (let [x, z, r] of [[-69.4, 41.4, 2], [-89.9, 36.4, 0], [-78.8, 46.9, 3], [-86.6, 47.4, 1], [-70, 28.4, 4], [-80.4, 28, 5]]) smallTree(x, z, r);
+  for (let [x0, x1, z0, z1, n] of [[-92.8, -91.7, 30, 36, 23], [-92.8, -91.7, 40.4, 46, 21], [-89.9, -89.2, 30.4, 35.4, 15], [-89.9, -89.2, 41.4, 45, 12], [-79, -70.4, 26.7, 27.6, 30], [-90, -84, 26.7, 27.3, 14], [-66.2, -64.4, 27.2, 32.6, 22], [-66, -64.5, 40, 46.4, 24], [-85.6, -82.4, 48.4, 49.6, 18]]) grove(x0, x1, z0, z1, n);
+  for (let [x, z, r] of [[-89.9, 36.4, 0]]) smallTree(x, z, r);
   (bench(-74.6, 46, 0), bench(-68.2, 33.2, -PI / 2), bench(-83.6, 45.8, 0));
   for (let k = 0; k < 15; k++) add(mn(0.3 + rnd(k, 1, 4) * 0.2, 0.34, 0.02, 9), flat("#5E9A4A"), [-73.4, -86.6, -79][k % 3] + rnd(k, 2, 4) * 1.6, 0.045, [41, 31.2, 42.4][k % 3] + rnd(k, 3, 4) * 1.6, 0, { nc: 1 });
   for (let k = 0; k < 4; k++) { let x = [-73, -86.2, -78.4, -72.6][k] + 0.5, z = [41.6, 32, 43.1, 40.6][k]; for (let q = 0; q < 6; q++) cube(q & 1 ? "#F6B8C8" : "#F08AA4", 0.16, 0.16, 0.08, x + sin(q) * 0.1, 0.14, z + cos(q) * 0.1, q); }
@@ -351,7 +340,7 @@ function moreTown(i, tools, sh) {
   (cube("#3E2A52", 5, 0.7, 3.4, 3.2, 3.35, 118.2), solid(0.7, 5.7, 116.6, 120, 0, 3.8));
 
   let my = { cube, B, bigTree, smallTree, bench, pole, flowers, stall, goods, board, rack, scooter };
-  (farSide(i, tools, sh, my), ringStreets(i, tools, sh, my), riverside(i, tools, sh, my), landmarks(i, tools, sh, my));
+  (farSide(i, tools, sh, my), ringStreets(i, tools, sh, my), riverside(i, tools, sh, my), landmarks(i, tools, sh, my), garden(i, tools, sh, my));
 
   // ---- the shared bikes
   for (let [x, z, r, c] of [[3.4, 21.1, 0, "byb"], [26.2, 32.6, 0, "bbyy"], [-25.8, 39.3, 0, "ybyb"], [21, 61.7, 0, "byyb"], [-32, 61.7, 0, "yby"], [36.2, 61.7, 0, "bbyb"], [-60.2, 39.4, 0, "bby"], [34, 110, 0, "ybb"], [-17.8, 115.9, 0, "bbyy"], [21.6, -17.4, PI / 2, "byb"], [60.4, 39.2, 0, "ybb"], [-52, 61.7, 0, "byb"], [-52, 110.2, 0, "yby"], [-80, 61.7, 0, "byyb"], [-29.6, 135, 0, "bbyb"], [36, 141, 0, "yby"], [8, 141, 0, "byb"], [28, 20.9, 0, "byb"], [73.5, 63.9, 0, "byyb"], [-28, 20.9, 0, "yby"], [-61, 20.9, 0, "bby"], [-68.8, 114, PI / 2, "yby"], [-36, 161.1, 0, "byb"], [58, 161.1, 0, "ybb"]]) {
