@@ -158,7 +158,12 @@ function jingan(i, tools, sh, my) {
       let m = cube("#F4F2EC", 0.18, 0.62, len, cx + s * 2.28, Y / 2 + 0.36, (s0 + s1) / 2);
       m.rotation.x = slope;
       (cube("#F4F2EC", 0.26, 0.95, 0.26, cx + s * 2.28, 0.47, s0 + 0.05), add(new THREE.SphereGeometry(0.17, 8, 6), flat("#F4F2EC"), cx + s * 2.28, 1.05, s0 + 0.05), block(cx + s * 2.28 - 0.4, cx + s * 2.28 + 0.4, s1 + 0.02, s0 + 0.3));
-      rail(5.7, cx + s * 5.15, Y, s1 - 0.02, 0, { ...CUT, keep: 1 });
+      rail(5.7, cx + s * 5.15, Y, s1 - 0.02);
+      // the railings fade when they hide the player, and only they: a tight box of their own
+      for (let [a, c, z0, z1] of [[2.4, 8, s1 - 0.12, s1 + 0.1], [2.14, 2.42, s1 + 0.1, s0 + 0.2]]) {
+        let r = solid(min(cx + s * a, cx + s * c), max(cx + s * a, cx + s * c), z0, z1, z0 < s1 ? Y : 0, Y + 0.75);
+        r.box = [[r[0], r[1], r[4], r[5]], [r[0], r[1], r[4], r[5]]];
+      }
       rail(2, cx + s * 7.95, Y, s1 - 1, W, { ...CUT, keep: 1 });
     }
     // walls, columns, doors; the middle one is open
