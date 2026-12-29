@@ -38,11 +38,10 @@ var angle = (i) => Math.atan2(Math.sin(i), Math.cos(i)),
   follow = (i, head) => {
     S.look_ = Math.max(0, (S.look_ || 0) - i);
     let off = head === null ? 0 : angle(head - PI - S.yaw),
-      want = head === null || S.look_ ? 0 : clamp(off * 3.1, -2.9, 2.9) * Math.min(1, 0.35 + S.v / 3);
-    S.turn = (S.turn || 0) + (want - (S.turn || 0)) * (1 - Math.exp(-i * (want ? 7 : 12)));
-    let by = S.turn * i;
-    if (Math.abs(by) > Math.abs(off) && head !== null && by * off > 0) by = off;
+      by = 0;
     if (S.mode !== "third") return (S.turn = 0);
+    if (head === null || S.look_) by = (S.turn = (S.turn || 0) * Math.exp(-i * 12)) * i;
+    else by = swing(off, i);
     S.yaw += by;
     if (stick.id === null || stick.fx === void 0) return;
     // a finger that keeps still means straight on: the hidden stick turns along with the camera
@@ -420,10 +419,8 @@ function draw(i) {
       p = end || S.home || (S.boat && !S.cab);
     t = end ? 42 : 52;
     g.y < 0 && (_ = Math.min(_, (d.y - 0.2) / -g.y));
-    if (!p) (offWall(d, dt), ([u, _] = cameraArm(d, S.yaw, u, _, dt)), (g = f(u)));
-    // quickly in front of a wall, gently back again
-    if (!p) _ < S.d - 0.02 ? (ARM.hold = 0.3) : (ARM.hold -= dt) > 0 && (_ = Math.min(_, S.d)); // past a post or a corner it does not go in and out
-    S.d = Math.abs(_ - S.d) < 0.01 ? _ : S.d + (_ - S.d) * ease(p ? 18 : _ < S.d ? 15 : 4);
+    if (!p) ((u = steady(d, S.yaw, u, _, dt)), (g = f(u)));
+    else S.d = Math.abs(_ - S.d) < 0.01 ? _ : S.d + (_ - S.d) * ease(18);
     treesAway(S.home ? null : d.clone().addScaledVector(g, S.d), deck(S.x, S.z), dt);
     if (
       ((t = fovFor(t)),
