@@ -83,7 +83,7 @@ var fr = 0,
   // fetch the clips somebody may say soon, so nobody waits for the first word
   warmVoices = (i) => AC && i.forEach((e) => VOICES.has(e) && loadVoice(e).catch(() => {})),
   // a voice through an old telephone: only the middle of it is left
-  onPhone = (i) => S.mode === "talk" && /^phone/.test(S.who?.id) && LINES[i].who !== "Lin",
+  onPhone = (i) => S.mode === "talk" && LINES[i].who !== "Lin" && (/^phone/.test(S.who?.id) || LINES[i].who === S.thin || (!!S.call && !S.call.here.includes(LINES[i].who))),
   thin = (s) => {
     let a = AC.createBiquadFilter(),
       b = AC.createBiquadFilter(),
@@ -177,11 +177,16 @@ var fr = 0,
     "Shop boy": "cvs",
     Guard: "guard",
     get "Taxi driver"() { return TAXI.who; },
+    "A boy": "xm",
+    Xiaoming: "xm",
+    "Unknown woman": "hong",
+    Xiaohong: "hong",
   },
   SAVE_KEY = "lin-game-2",
   Q = {
     v: 2,
     bx: { s: 0 }, // the red box, see 91
+    ph: { m: [], un: {}, c: {}, q: [], on: "", wn: 0, ph: 0, kai: 0 }, // the phone, see 93 and 94
     lv: 1, // the level, and how far its long mission is
     st: 0,
     did: {}, // the small things of this level
@@ -219,5 +224,6 @@ try {
   if (old.v === 2 && !(old.up >= 3)) (old.news = 1), old.lv > 7 && ((old.old = Math.max(old.old || 1, old.lv)), (old.lv = 8), (old.st = 0), (old.did = {}));
   Object.keys(old).length && old.tod === undefined && (old.tod = 235); // whoever comes back sees the new evening soon
   if (old.v === 2 && !(old.up >= 4)) old.news = 1; // the red box, and eating
-  Object.assign(Q, old, { v: 2, up: 4 });
+  if (old.v === 2 && !(old.up >= 5)) old.news = 1; // the phone
+  Object.assign(Q, old, { v: 2, up: 5 });
 } catch {}

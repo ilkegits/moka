@@ -531,7 +531,7 @@ var hasPup = () => Q.pup || (Q.old || 0) >= 7,
     let old = Q.intro;
     el("#found h1").textContent = old ? "New in town" : "Welcome to Shanghai";
     el("#found ul").innerHTML = (old
-      ? ["Phones ring on the street, and somebody knows your name", "A new story: follow, race, find and catch people", "Eat and drink what you buy. It makes you faster"]
+      ? ["Lin has a phone now, above the eye button", "Call people you know, and read their messages", "Three new stories start with a call or a message"]
       : ["Walk up to people and tap Talk", "Say it in Chinese. In English shows you how", "Follow the yellow arrow, level by level"]
     ).map((t) => `<li>${t}</li>`).join("");
     el("#hint").innerHTML = `<b>Level ${Q.lv}: ${nowLevel().title}</b>`;

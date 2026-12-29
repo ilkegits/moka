@@ -320,3 +320,58 @@
 教他|teach him
 第一个|the first
 这本|this (book)
+有事|to need something
+打错|to call the wrong number
+水里|in the water
+快没电|almost out of battery
+不想|don't want to
+回家|to go home
+三十分|30 points
+二十分|20 points
+六十分|60 points
+买票|to buy a ticket
+别说|don't say
+每天晚上|every evening
+没去|didn't go
+走得|to walk (how fast)
+回头|to look back
+没回家|didn't go home
+第二个|the second
+快来|come quickly
+没说|didn't say
+太长|too long
+太晚|too late
+家里|at home
+坐下|sit down
+敲门|to knock on the door
+门外|outside the door
+花呢|and the flowers?
+谢谢你们|thank you both
+没告诉|didn't tell
+每年|every year
+快一点|a bit faster, hurry
+这张|this (photo)
+旁边|next to
+很高兴|very happy
+只考了|only got (in an exam)
+考了|got (in an exam)
+二十年前|twenty years ago
+里|in
+叫|to be called
+找|to look for
+跟|with
+分|point
+电|power, battery
+一起|together
+吗|(makes it a question)
+吧|(a suggestion)
+了|(it happened, or it is new)
+很|very
+走|to go, to walk
+那|that, then
+快要|about to
+开|to leave (a train), to open
+学习|to study
+觉得|to think, to feel
+等|to wait
+地方|place

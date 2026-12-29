@@ -184,7 +184,7 @@ async function chat(i, e) {
     turns = 0;
   note(who === "passer" ? "A talk on the street" : "Talk to " + NPC[who].n, "Ask anything you like");
   menu(TILES.chat, "Words");
-  let say = [met[who] ? "G_hi2" : "G_hi", notice(who)].filter(Boolean);
+  let say = S.call ? ["P_wei2"] : [met[who] ? "G_hi2" : "G_hi", notice(who)].filter(Boolean);
   met[who] = 1;
   if (e.id === "passer") met[who] = 0;
   for (;;) {

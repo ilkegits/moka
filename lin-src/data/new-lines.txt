@@ -544,3 +544,108 @@ B5_sad|我还没找到我的红盒子……|I still haven't found my red box...
 @Unknown woman
 B6_a|小林，你好。包子店的老板只是第一个人。|Hello, Xiao Lin. The bun man was only the first one.
 B6_b|我们很快会见面。|We will meet soon.
+# Lin's phone (93, 94): P = everybody, W1 the wrong number, W2 the photos, W3 the watch
+@*
+P_wei2|喂？小林？|Hello? Xiao Lin?
+@Voice
+P_off|现在没有人接电话。|Nobody is answering the phone now.
+@Uncle
+P0_a|小林，你好！我是王叔叔。这是我的电话。有事就给我打电话！|Hello, Xiao Lin! It's Uncle Wang. This is my number. Call me if you need something!
+@A boy
+W1_a|喂？妈妈？|Hello? Mum?
+W1_b|你不是妈妈……对不起，我打错了。|You're not Mum... Sorry, I called the wrong number.
+W1_c|等一下！我找不到路了。你能来找我吗？|Wait! I can't find my way. Can you come and find me?
+W1_no|好吧……再见。|All right... Goodbye.
+W1_d|我在水旁边。水里有很多红色的鱼。|I'm next to some water. There are many red fish in the water.
+W1_e|快一点！我的手机快没电了！|Hurry! My phone has almost no battery!
+W1_again|喂？我的手机又有电了！|Hello? My phone has power again!
+W1_f|对不起，我走了。那里有一只大狗！|Sorry, I left. There was a big dog there!
+W1_g|现在我在一个很大的房子里。我听见火车了！|Now I'm in a very big building. I can hear trains!
+W1_h|我叫什么名字？……别告诉我奶奶！|What my name is? ...Don't tell my grandma!
+@Xiaoming
+W1_i|你是电话里的人吗？你真的来了！|Are you the person on the phone? You really came!
+W1_j|我叫小明。我认识路，我不想回家。|My name is Xiaoming. I know the way. I don't want to go home.
+W1_k|我考试只考了三十分。奶奶会很难过。|I only got 30 points in my exam. Grandma will be very sad.
+W1_l|我妈妈在北京工作。我想坐火车去找她。|My mum works in Beijing. I want to take the train and find her.
+W1_m|我可以去吗？|Can I go?
+W1_n|可是我没有钱买票……我怎么办？|But I have no money for a ticket... What should I do?
+W1_p|好吧……你跟我一起回家，好吗？|All right... Will you come home with me?
+W1_r|别说我在这里！|Don't say I'm here!
+W1_y|奶奶！别打电话！|Grandma! Don't call!
+W1_s1|小林！今天我考了六十分！奶奶很高兴！|Xiao Lin! Today I got 60 points! Grandma is very happy!
+W1_s2|老师给奶奶打电话了。今天我要学习五个小时……|The teacher called Grandma. Today I have to study for five hours...
+C_xm_name|我叫小明。我八岁。|My name is Xiaoming. I'm eight.
+C_xm_do|我在学习。真的！|I'm studying. Really!
+C_xm_like|我喜欢火车，也喜欢奶奶做的鱼！|I like trains, and I like Grandma's fish!
+C_xm_tell|妈妈每天晚上给我打电话。|Mum calls me every evening.
+C_xm_ask|你会坐火车去北京吗？|Will you take the train to Beijing?
+@Grandma
+W1_q|小林！小明没去学校！你看见他了吗？|Xiao Lin! Xiaoming didn't go to school! Have you seen him?
+W1_yes|谢谢你！我在超市前面等你们。|Thank you! I'll wait for you two in front of the supermarket.
+W1_nos|没看见？我很担心！我去找他！|You haven't? I'm very worried! I'll go and look for him!
+W1_s|小明！你去哪里了？|Xiaoming! Where have you been?
+W1_t|小林，你说你没看见他！|Xiao Lin, you said you hadn't seen him!
+W1_u|小林，你告诉我。他考试考了多少分？|Xiao Lin, you tell me. How many points did he get in his exam?
+W1_v|三十分？哈哈！他爸爸小时候只考了二十分！|Thirty points? Haha! When his dad was little, he only got twenty!
+W1_x|真的吗？太好了！我现在给老师打电话！|Really? Great! I'll call his teacher now!
+W1_z|小明，你想妈妈了。我们一起给她打电话吧！|Xiaoming, you miss your mum. Let's call her together!
+@Unknown woman
+W2_a|小林，你走得很快。别回头。|You walk fast, Xiao Lin. Don't look back.
+W2_b|看这张照片。你能找到这里吗？|Look at this photo. Can you find this place?
+W2_no|现在别给我打电话。先去找那个地方。|Don't call me now. First go and find that place.
+W2_c|你找到了！照片里有两个人。她们是谁？|You found it! There are two people in the photo. Who are they?
+W2_d|那是李奶奶。旁边的女孩是我。|That is Granny Li. The girl next to her is me.
+W2_e|她是我妈妈。我二十年没回家了。|She is my mother. I haven't been home for twenty years.
+W2_f|包子店的老板说了对不起。第二个人是我。|The bun man said sorry. The second person is me.
+W2_g|可是我很害怕。我的火车快要开了。|But I'm very afraid. My train is about to leave.
+W2_h|我在大桥上。你快来！|I'm on the big bridge. Come quickly!
+W2_late|你在哪里？我再等你一次！|Where are you? I'll wait for you one more time!
+@Xiaohong
+W2_i|你真的来了。我叫小红。|You really came. My name is Xiaohong.
+W2_j|二十年前，我走了，没说再见。|Twenty years ago I left, and I didn't say goodbye.
+W2_k|你觉得她想我吗？|Do you think she misses me?
+W2_l|我怎么办？回家，还是坐火车走？|What should I do? Go home, or take the train and leave?
+W2_m|好……你跟我一起去，好吗？|Okay... Will you go with me?
+W2_n|等一下。我很害怕。二十年太长了……|Wait. I'm very afraid. Twenty years is too long...
+W2_o|谢谢你。我们走吧。|Thank you. Let's go.
+W2_q|妈妈，是我。对不起。|Mum, it's me. I'm sorry.
+W2_s|还没有。|Not yet.
+W2_u|你给她打电话？好……|You will call her? Okay...
+W2_x|妈妈！我明天回家！|Mum! I'm coming home tomorrow!
+W2_y|你说得对。现在太晚了。别告诉她我来了。|You're right. It's too late now. Don't tell her I was here.
+W2_s1|妈妈做了一百个饺子。你快来吃！|Mum made a hundred dumplings. Come and eat!
+C_hong_name|我叫小红。李奶奶是我妈妈。|My name is Xiaohong. Granny Li is my mother.
+C_hong_do|我在家里，和妈妈一起做饭。|I'm at home, cooking with my mum.
+C_hong_like|我喜欢妈妈做的饺子。|I like my mum's dumplings.
+C_hong_tell|我在北京住了二十年。北京很大，可是没有妈妈。|I lived in Beijing for twenty years. Beijing is big, but my mum isn't there.
+C_hong_ask|你给你妈妈打电话了吗？|Have you called your mum?
+@Granny Li
+W2_p|小林，你来了！……她是谁？|Xiao Lin, you're here! ...Who is she?
+W2_r|……你吃饭了吗？|...Have you eaten?
+W2_t|坐下！我给你做饺子！|Sit down! I'll make you dumplings!
+W2_v|喂？小林？|Hello? Xiao Lin?
+W2_w|我女儿？……小红，你吃饭了吗？|My daughter? ...Xiaohong, have you eaten?
+W2_s2|小林！我女儿要回家了！我太高兴了！|Xiao Lin! My daughter is coming home! I'm so happy!
+W2_s3|小林，今天有人敲门。门外没有人，只有花。|Xiao Lin, somebody knocked today. There was nobody at the door, only flowers.
+@Kai
+W3_a|小林！快帮我！今天是美美的生日！我忘了！|Xiao Lin! Help me, quick! Today is Meimei's birthday! I forgot!
+W3_b|我们在豫园。她在看手表！你能帮我买花吗？|We're at Yu Garden. She's looking at her watch! Can you buy flowers for me?
+W3_no|不行？那我怎么办……|You can't? Then what do I do...
+W3_c|太好了！要黄色的花！快跑！|Great! Yellow flowers! Run!
+W3_d|她问我为什么一直看手机。|She asks why I keep looking at my phone.
+W3_e|你在哪里？我说我在洗手间！|Where are you? I told her I'm in the toilet!
+W3_f|她要走了！！！|She is leaving!!!
+W3_late|她生气了！可是她还在。你快一点！|She is angry! But she is still here. Hurry up!
+W3_g|你来了！花呢？|You're here! Where are the flowers?
+W3_h|谢谢！美美，生日快乐！|Thank you! Meimei, happy birthday!
+W3_o|今天是我的生日？……谢谢你们！|Today is my birthday? ...Thank you both!
+W3_s1|你没告诉她！你是我最好的朋友！|You didn't tell her! You are my best friend!
+W3_s2|你为什么说是你买的？……好吧，谢谢你。|Why did you say you bought them? ...All right, thank you.
+@Meimei
+W3_i|今天不是我的生日！|Today is not my birthday!
+W3_j|小凯，今天是你的生日！你又忘了！|Kai, today is your birthday! You forgot again!
+W3_k|小林，花是谁买的？|Xiao Lin, who bought the flowers?
+W3_l|小凯，你真好！|Kai, you're so sweet!
+W3_m|哈哈，我知道！他每年都忘！|Haha, I know! He forgets every year!
+W3_n|我们一起说吧！|Let's say it together!
+W3_s3|小凯说花是他买的。可是他手机里有你的电话！哈哈！|Kai says he bought the flowers. But your call is on his phone! Haha!

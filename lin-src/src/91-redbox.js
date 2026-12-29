@@ -80,10 +80,10 @@ var RB = { RING: 0, FOLLOW: 1, TAKE: 2, DELIVER: 3, UNCLE: 4, CALL: 5, RACE1: 6,
     (closeMic(), hush(), menuOpen(!1), helper.open(0), talkId++, (S.face = 0), (el("#box").hidden = el("#talk").hidden = el("#offer").hidden = !0), onward());
   },
   // the card between two parts: what you did, and what is wrong now
-  bxCard = (part, did_, hook) => {
+  bxCard = (part, did_, hook, title) => {
     // the camera stays in the talk behind the card
     (closeMic(), hush(), menuOpen(!1), helper.open(0), talkId++, (S.face = 1), (el("#box").hidden = el("#talk").hidden = el("#offer").hidden = !0));
-    el("#found h1").textContent = part < 4 ? PARTS[part] : "The red box";
+    el("#found h1").textContent = title || (part < 4 ? PARTS[part] : "The red box");
     el("#found ul").innerHTML = did_.map((t) => `<li class="ok">${t}</li>`).join("");
     el("#hint").innerHTML = hook;
     ((el("#ok").textContent = "Go on"), (el("#found").hidden = !1), mode("log"));
@@ -297,7 +297,7 @@ var startRace = () => {
     if (!Q.bx) return;
     // the first phone rings as soon as it may, and the arrow goes there once
     let free = /^(third|first)$/.test(S.mode);
-    if (free && bxLive() && !Q.bx.rang && !current() && !S.pick) {
+    if (free && bxLive() && !Q.bx.rang && !current() && !S.pick && !phOn() && !S.ring) {
       (((Q.bx.rang = 1), (Q.bx.on = 1)), save(), pop("A phone is ringing", "<small>Who can that be?</small>"), guide());
     }
     if (S.bxs !== Q.bx.s && REDBOX && S.mode !== "talk") (bxSetup(), Q.bx.on && free && guide());

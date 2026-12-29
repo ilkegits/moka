@@ -7,7 +7,9 @@ function aside(who, heard, known) {
 function meet(i) {
   if (S.bike && !i.bike) getOff(1);
   if (((S.who = i), (el("#act").hidden = !0), (S.near = null), (S.busy = null), i.act)) return i.act();
-  let [e, t] = i.at();
+  meetFirst(i.id === "knock" ? "" : i.id);
+  let [e, t] = i.at(),
+    up = deck(e, t);
   if (i.cam) ((S.cam = i.cam), (S.look = i.look));
   else {
     let p = i.id === "passer" && passer(),
@@ -15,11 +17,11 @@ function meet(i) {
       r = Math.atan2(S.x - e, S.z - t),
       o = r;
     for (let h of [0, 0.35, -0.35, 0.7, -0.7, 1.1, -1.1, 1.6, -1.6])
-      if (air(e + Math.sin(r + h) * 2.1, 1.44, t + Math.cos(r + h) * 2.1)) {
+      if (air(e + Math.sin(r + h) * 2.1, 1.44 + up, t + Math.cos(r + h) * 2.1)) {
         o = r + h;
         break;
       }
-    ((S.cam = [e + Math.sin(o - 0.05) * 2.05, 1.42, t + Math.cos(o - 0.05) * 2.05]), (S.look = [e, 0.86, t]), (a.rotation.y = o + 0.04));
+    ((S.cam = [e + Math.sin(o - 0.05) * 2.05, 1.42 + up, t + Math.cos(o - 0.05) * 2.05]), (S.look = [e, 0.86 + up, t]), (a.rotation.y = o + 0.04));
     let l = walkers.find((h) => h.g === a);
     (l && (l.r = o + 0.04), (S.busy = l), i.id === "girl" && !dogState() && barkSound(), p && (NPC.passer.k = p.kind));
   }
@@ -33,7 +35,9 @@ function meet(i) {
     (el("#talk").hidden = el("#offer").hidden = !0),
     (S.give = 0),
     (S.no ||= {}),
-    bxTalk(i.id)
+    phTalk(i.id)
+      ? phTalk(i.id)(s, i)
+      : bxTalk(i.id)
       ? bxTalk(i.id)(s, i)
       : stepFor(i.id) && !stepFor(i.id).inside
       ? playStep(s, i, stepFor(i.id))
@@ -110,7 +114,7 @@ async function talkJob(i, e) {
       ((S.no[t] = 1), (S.pick = null), (el("#talk").hidden = !0), await speak([n.no]), i() && leave());
       return;
     }
-    ((Q.fm = 0), (Q.bx.on = 0), (S.pick = null), Q.active.push(t), (Q.money += n.give), n.give && [1319, 1568].forEach((c, u) => ding(c, u * 0.08)), save(), note(n.todo, "", `Earns ${n.reward} yuan`));
+    ((Q.fm = 0), (Q.bx.on = 0), phOff(), (S.pick = null), Q.active.push(t), (Q.money += n.give), n.give && [1319, 1568].forEach((c, u) => ding(c, u * 0.08)), save(), note(n.todo, "", `Earns ${n.reward} yuan`));
   }
   if (n.want) {
     ((el("#talk").hidden = !0), await speak([n.wish]), await wait(900), i() && leave());
@@ -145,7 +149,7 @@ var finishJob = (i) => {
   S.last_ = t;
   i === "driver" && (Q.free = 1); // the next ride is on him
   // the story goes on where it was
-  Q.bx.rang && bxLive() && (Q.bx.on = 1);
+  Q.bx.rang && bxLive() && !phOn() && (Q.bx.on = 1);
   (did("job"),
     GIVERS.filter(isOpen).every((s) => Q.done[s]) && newRounds(),
     save(),
@@ -379,7 +383,7 @@ var place = (i, e, t, n) => {
   };
 async function knock(i) {
   if ((note("Visit Granny Li"), menu([["Say", "hi imlin neighbor byew"]], "Words"), await wait(350), knockSound(), await wait(900), !i())) return;
-  if (perk() < 2 && Q.tea === void 0 && !bxTalk("li")) {
+  if (perk() < 2 && Q.tea === void 0 && !bxTalk("li") && !phTalk("li")) {
     (note("Nobody answers", "Granny Li opens her door at level 2"), await wait(1900), i() && leave());
     return;
   }
@@ -398,6 +402,8 @@ async function knock(i) {
 }
 var lr = {};
 async function granny(i) {
+  if (phTalk("li")) return phTalk("li")(i, SPOTS.find((t) => t.id === "li"));
+  meetFirst("li");
   if (bxTalk("li")) return grannyTalk(i, SPOTS.find((t) => t.id === "li"));
   let story = nowStep();
   if (story && story.at === "knock" && story.run) return playStep(i, SPOTS.find((t) => t.id === "li"), story);
@@ -678,6 +684,8 @@ var room = (i, e, t, n) => {
       [659, 784, 1047].forEach((r, o) => ding(r, o * 0.13)));
   },
   onward = () => {
+    hangUp();
+    el("#phone").hidden = !0;
     (stopVoice(),
       (el("#prog").hidden = !0),
       (el("#found").hidden = !0),

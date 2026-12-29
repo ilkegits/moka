@@ -353,7 +353,7 @@
           me = h[W.hair],
           le = (Ae, gt) => add(recolor(Ae, gt), voxMat, 0, 0, 0, 0, { to: ee, nr: 1 });
         ((oe.head = le(me.head.geometry, W.head)), (oe.shut = le(me.shut.geometry, W.head)), (oe.body = le(l.body.geometry, W.body)), (oe.legs = le(l.legs.geometry, legTint(W.leg))), (oe.armR = le(l.armR.geometry, armTint(W.arm))), (oe.armL = le(l.armL.geometry, armTint(W.arm))));
-        ((oe.shut.visible = !1), (ee.P = oe), (ee.ph = D * 0.9 + 1), ee.position.set(-300 - D * 3, 0, 0), scene.add(ee), (FOLK[P] = ee));
+        ((oe.shut.visible = !1), (ee.P = oe), (ee.ph = D * 0.9 + 1), ee.scale.setScalar(W.small || 1), ee.position.set(-300 - D * 3, 0, 0), scene.add(ee), (FOLK[P] = ee));
         r({}, ee, W, { id: P, path: [], stay: 1, lane: 0 });
       }),
       (REDBOX = add(alone({ item: "redbox" }), voxMat, 0, 0.17, 0, 0.4, { nr: 1 })),
@@ -552,7 +552,7 @@
               ? onward()
               : (P.code === "KeyB" && S.bike) ? getOff() : (P.code === "KeyE" || (P.code === "Enter" && document.activeElement?.tagName !== "BUTTON")) && S.near
                 ? meet(S.near)
-                : P.code === "KeyM" && /third|first/.test(S.mode) ? openMap() : P.code === "KeyF" && eatNow();
+                : P.code === "KeyP" && /third|first/.test(S.mode) ? (S.ring ? answerIt() : openPhone()) : P.code === "KeyM" && /third|first/.test(S.mode) ? openMap() : P.code === "KeyF" && eatNow();
     }),
       addEventListener("keyup", (P) => {
         keys.run = P.shiftKey ? 1 : 0;
@@ -580,6 +580,12 @@
       (el("#act").onclick = () => {
         (wakeAudio(), S.near && meet(S.near));
       }),
+      (el("#cell").onclick = () => (wakeAudio(), S.ring ? answerIt() : openPhone())),
+      (el("#take").onclick = answerIt),
+      (el("#drop").onclick = missIt),
+      (el("#phone").onclick = phoneTap),
+      (el("#shut5").onclick = onward),
+      badge(),
       (el("#jobs").onclick = el("#lvl").onclick = openLog),
       (el("#eat").onclick = () => (wakeAudio(), eatNow())),
       (el("#ok").onclick = () => {
@@ -723,6 +729,7 @@
         CUT: CUT,
         view: { deck, arm: ARM, air: AIRMAP, freeWay, tex: Vs, SCREEN, trains: () => [TRAIN, TRAIN2] },
         dress: dress,
+        phone: { STORY, open: openPhone, dial, text, ring: ringUp, answer: answerIt, miss: missIt, due, shoot, at: AT, target: phTarget, go: phGo, clockText },
         box: { RB, PHONES, TAIL, SUSPECTS, ringing, step: bxStep, target: bxTarget, eat: eatNow, spare, snack },
         pause: (P) => {
           U = P;

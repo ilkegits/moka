@@ -80,6 +80,7 @@ var save = () => {
     for (let e in keys) keys[e] = 0;
   },
   guide = () => {
+    if (phOn()) return phGuide();
     if (Q.bx.on && bxLive()) return bxGuide();
     let i = !Q.fm && current(),
       e = i && roundOf(i),
@@ -478,7 +479,7 @@ var save = () => {
   marked = (i) => {
     if (!shown(i) || i.id === "passer" || i.id === "hail") return !1;
     if (i.shop || i.extra) return !0;
-    if (Q.bx.on && bxTalk(i.id)) return !0;
+    if (phTalk(i.id) || (Q.bx.on && bxTalk(i.id))) return !0;
     return nowStep()?.at === i.id || isActive(i.id) || (GIVERS.includes(i.id) && isOpen(i.id) && !Q.done[i.id] && !inStory(i.id));
   },
   folkOf = (i) =>
@@ -486,6 +487,7 @@ var save = () => {
   // where the yellow arrow points
   bridgeEnd = (side) => ({ id: "bridge", at: () => [BRIDGE.x, side < 0 ? 67.4 : 106.8] }),
   target = (i) => {
+    if (!i && phOn()) return phTarget();
     if (!i && Q.bx.on && bxLive()) return bxTarget();
     let job = i || S.pick || (!Q.fm && current());
     if (job && !(S.pick === job && Q.done[job])) {

@@ -6,6 +6,7 @@ var FOOD = /^(meat|veg|tegg|soy|apple|banana|orange|melon|haw|berry|grape|water|
   // everything the missions still ask for, from the small jobs and from the rest of this level
   promised = () => [
     ...Q.active.map((j) => roundOf(j).want),
+    ...(Q.ph.kai === 1 ? [{ item: "sunf", n: 1 }] : []),
     ...(LEVELS[Q.lv]?.steps || []).slice(Q.st).flatMap((s) => [s.has, s.need, s.keep]),
   ].filter(Boolean),
   spare = (b) => {
@@ -60,6 +61,7 @@ var FOOD = /^(meat|veg|tegg|soy|apple|banana|orange|melon|haw|berry|grape|water|
   },
   // how high the hand is, 0 to 1: three times up to the mouth
   lift = (t) => {
+    if (S.call) return 0.92;
     if (!S.eat) return 0;
     let k = t - S.eat.from;
     return k < 0.2 ? k / 0.2 : k > 1.75 ? Math.max(0, 1 - (k - 1.75) / 0.2) : 1 - 0.28 * (Math.floor(((k - 0.2) / 0.56) * 2) % 2);

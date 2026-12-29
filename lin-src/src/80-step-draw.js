@@ -129,13 +129,14 @@ function step(i) {
   let l = target();
   if (((arrow.visible = a && !!l && !l.rest && !!l.inn === !!S.home), l)) {
     let [h, c] = l.at();
-    S.at = [h, l.id === "doudou" ? 1.1 : 2, c];
+    S.at = [h, (l.id === "doudou" ? 1.1 : 2) + deck(h, c), c];
     let u = Math.round(Math.hypot(S.x - h, S.z - c)),
       f = arrow.visible && !S.home && S.told && u > 3 ? NAV.html || `${u} m` : "";
     S.race && (f = `${Math.ceil(S.race.t)} s`);
+    S.clock && (f = clockText());
     f !== S.far && ((S.far = f), (el("#far").innerHTML = f));
   } else {
-    let f = S.race ? `${Math.ceil(S.race.t)} s` : "";
+    let f = S.race ? `${Math.ceil(S.race.t)} s` : S.clock ? clockText() : "";
     f !== S.far && ((S.far = f), (el("#far").innerHTML = f));
   }
   stepNav(i, arrow.visible ? l : null);
@@ -146,6 +147,7 @@ function step(i) {
       h !== S.busy && (h.g.rotation.y = h.r));
   stepTown(i);
   stepBox(i);
+  stepPhone(i);
   stepTraffic(i);
   stepTaxi(i);
   sailBoats(i);
@@ -253,7 +255,7 @@ function pose(i) {
       a)
     ) {
       let [r, o] = s.p.at(),
-        l = s.p.floor || 0.024;
+        l = (s.p.floor || 0.024) + deck(r, o);
       s.m.forEach((h) => h.position.set(r, l, o));
     }
   }),
@@ -327,7 +329,7 @@ function stepTown(i) {
     (FOLK.dali.position.set(x, y, z), (FOLK.dali.rotation.y = r), (S.sh = ""));
   }
   let k = FOLK.kai,
-    want = Q.lv === 4 && Q.st > 1 ? (Q.st > 5 ? 2 : 1) : 0;
+    want = Q.ph.kai === 1 ? 2 : Q.lv === 4 && Q.st > 1 ? (Q.st > 5 ? 2 : 1) : 0;
   if (S.kai !== want && S.mode !== "talk") {
     S.kai = want;
     let [x, z, r] = [[25.2, -7.1, -1.9], [-68.6, 38.9, 1.9], [-79.5, 37.3, 2.6]][want];
@@ -393,7 +395,7 @@ function draw(i) {
     ((t = fovFor(46)), (e.visible = !0), (HANDS.visible = !1), pose(i), (S.go = 0));
     (cam.position.set(S.x + Math.sin(a) * 2.5, 1.25, S.z + Math.cos(a) * 2.5), cam.lookAt(S.x, 0.62, S.z), (n = Md));
   } else if (S.mode === "talk" || (S.face && /^(end|test|log)$/.test(S.mode)))
-    ((t = fovFor(53)), (e.visible = !1), cam.position.set(...S.cam), cam.lookAt(...S.look), (n = Md * 0.92), S.bow != null && bowView(i));
+    ((t = fovFor(53)), (e.visible = !!S.call || !!S.seeLin), cam.position.set(...S.cam), cam.lookAt(...S.look), (n = Md * 0.92), S.bow != null && bowView(i));
   else if (S.mode === "view") {
     (t = fovFor(58)), (e.visible = !1), cam.up.set(0, 1, 0);
     let h = clamp(S.el, -0.5, 0.9);
@@ -438,7 +440,7 @@ function draw(i) {
   }
   for (let h of walkers)
     h.g.visible =
-      h === S.busy ||
+      S.shooting ? S.shooting.includes(h.id) : h === S.busy || /^(xm|hong)$/.test(h.id) ||
       (!(/end|test|log|map|look/.test(S.mode) && !S.face && Math.hypot(h.x - S.x, h.z - S.z) < 3.2) &&
         Math.hypot(h.x - cam.position.x, h.z - cam.position.z) > 0.95 &&
         !(S.mode === "talk" && Math.hypot(h.x - S.look[0], h.z - S.look[2]) < 3.2 && h !== S.busy && Math.hypot(h.x - cam.position.x, h.z - cam.position.z) < 2.2));

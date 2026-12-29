@@ -30,3 +30,15 @@ Rules from ilkem: no answer lists; talks start with a button; the microphone sta
 - During a race the arrow stays away until the last 9 seconds: the place is in what the voice says. After a lost race there are 10 more seconds. While looking for the man there is no arrow at all.
 - The five people of the story (`BX_LOOKS`) stand far outside the town when they are not needed. The unknown caller has the baker's voice, only deeper: that is the clue.
 - `92-eat.js`: the Eat, Drink or Open button at the bottom, and "Eat it now" on the card after buying. What a mission still needs is never offered (`promised`: `has` and `need` of a step, or `keep` when the step only looks at it). Eating makes you 14% faster for a minute (`S.full`).
+
+## Lin's phone
+- `93-phone.js` is the phone itself: messages, contacts and calls. The button stands above the eye, with a dot for what is new; P opens it. Nobody starts to talk by himself: a call rings, and the player answers with a tap (or lets it be, then it rings again later).
+- Everybody you have talked to is a contact (`metBy`), and you can call and just chat. While you are on the phone `S.call` is set: the camera looks at Lin, the other voice goes through the telephone filter (`onPhone`), except for whoever stands next to him (`S.call.here`).
+- The faces and photos are pictures of the town itself, drawn once more from another place (`shoot`). `only` = who may be in it.
+- `94-calls.js` has the three stories that start on the phone. `Q.ph.wn`, `Q.ph.ph`, `Q.ph.kai` are their steps, `Q.ph.on` says which of them the arrow follows, `wne`, `phe`, `kaie` how they ended. Messages about the ending come later (`later`).
+  - The wrong number (from level 2): a boy describes what he sees; he is Grandma's grandson and doesn't want to go home.
+  - Somebody is watching you (after The red box): photos of you, a place to recognise, and Granny Li's daughter. She is the unknown woman from the end of The red box.
+  - She looks at her watch (from level 5): flowers for Meimei's birthday, which is not her birthday.
+- There is no arrow where the clue is in what somebody says; it comes after a lost try or after a good minute (`helped`). A clock (`S.clock`) only runs while you walk. When it is over the same person calls again and you get more time.
+- Whoever comes with you walks in your footsteps (`S.mate`, `stepMate`).
+- A new story: add it to `STORY`, its texts to `phText`, who calls to `due`, and its talks to `phTalk` and `dialStory`.

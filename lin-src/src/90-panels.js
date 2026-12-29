@@ -141,15 +141,16 @@ var openLog = () => {
         let r = a.target.closest("button");
         if (!r) return;
         let o = r.dataset.id;
-        ((Q.fm = 0), (Q.bx.on = 0), isActive(o) ? ((S.pick = null), (Q.active = [...Q.active.filter((l) => l !== o), o])) : ((S.pick = o), (S.no[o] = 0)), save(), onward());
+        ((Q.fm = 0), (Q.bx.on = 0), phOff(), isActive(o) ? ((S.pick = null), (Q.active = [...Q.active.filter((l) => l !== o), o])) : ((S.pick = o), (S.no[o] = 0)), save(), onward());
       }));
     let L = nowLevel(),
       p = progress(),
       row = (done, on, text, sub, id) => `<li class="${done ? "ok" : on ? "on" : "off"}">${id && !done ? `<button data-go="${id}">` : "<div>"}<span>${text}${sub ? `<small>${sub}</small>` : ""}</span>${id && !done ? "<em>Go</em></button>" : "</div>"}</li>`;
     S.no ||= {};
-    ((el("#boxrow").innerHTML = bxRow()),
+    ((el("#boxrow").innerHTML = bxRow() + phRows()),
       (el("#boxrow").onclick = (a) => {
-        a.target.closest("[data-go]") && ((Q.bx.rang = Q.bx.on = 1), (S.pick = null), save(), onward());
+        let g = a.target.closest("[data-go]")?.dataset.go;
+        g && (g === "box" ? ((Q.bx.rang = Q.bx.on = 1), phOff(), (S.pick = null), save(), onward()) : phGo(g));
       }),
       (el("#head").innerHTML = `<div><b>Level ${Q.lv}: ${L.title}</b><i><u style="width:${(p.done / p.all) * 100}%"></u></i><small>${p.done} of ${p.all} done</small></div>`),
       (el("#steps").innerHTML =
@@ -157,7 +158,7 @@ var openLog = () => {
         (L.steps.length - Q.st > 2 ? row(0, 0, `${L.steps.length - Q.st - 2} more after that`) : "") +
         L.tasks.map((t) => row(taskDone(t), 1, t.t, t.n > 1 && !taskDone(t) ? `${Q.did[t.id] || 0} of ${t.n}` : "Any time in this level")).join("")),
       (el("#steps").onclick = (a) => {
-        a.target.closest("[data-go]") && ((Q.fm = 1), (Q.bx.on = 0), (S.pick = null), save(), onward());
+        a.target.closest("[data-go]") && ((Q.fm = 1), (Q.bx.on = 0), phOff(), (S.pick = null), save(), onward());
       }),
       (el("#today").textContent = `${Object.keys(Q.said).length} word${Object.keys(Q.said).length === 1 ? "" : "s"} spoken. Red envelopes today: ${Q.env ? Q.env.l.filter((a) => a[2]).length : 0} of 5.`),
       (el("#sum").textContent = e.length ? `You know ${t} of ${e.length} words from your missions.` : "Finish a mission to test its words."),
@@ -235,12 +236,12 @@ var openLog = () => {
   pin = (i, e) => `left:${((i - MAP.x0) / (MAP.x1 - MAP.x0)) * 100}%;top:${((e - MAP.z0) / (MAP.z1 - MAP.z0)) * 100}%`,
   openMap = () => {
     // no jumping across town while the clock runs
-    if (S.race || (Q.bx.on && Q.bx.s === RB.CHASE)) return pop("No time for the map", "<small>Run!</small>");
+    if (S.race || S.clock || (Q.bx.on && Q.bx.s === RB.CHASE)) return pop("No time for the map", "<small>Run!</small>");
     (stopVoice(), (S.face = 0));
     let i = target();
     ((el("#pins").innerHTML =
       PLACES.map(([e, t, n], s) => `<button data-i="${s}" style="${pin(t, n)}">${e}</button>`).join("") +
-      SPOTS.filter((e) => !e.shop && !e.door && !e.inn && !/^(bike|ferry2?|passer|doudou|hail|phone\d|bx\d|redbox)$/.test(e.id) && shown(e))
+      SPOTS.filter((e) => !e.shop && !e.door && !e.inn && !/^(bike|ferry2?|passer|doudou|hail|phone\d|bx\d|redbox|xm|hong|oldpic)$/.test(e.id) && shown(e))
         .map((e) => {
           let [t, n] = e.at();
           return `<u class="${e === i ? "next" : ""}" style="${pin(t, n)}"></u>`;
