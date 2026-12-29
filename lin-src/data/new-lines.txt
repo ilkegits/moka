@@ -649,3 +649,9 @@ W3_l|小凯，你真好！|Kai, you're so sweet!
 W3_m|哈哈，我知道！他每年都忘！|Haha, I know! He forgets every year!
 W3_n|我们一起说吧！|Let's say it together!
 W3_s3|小凯说花是他买的。可是他手机里有你的电话！哈哈！|Kai says he bought the flowers. But your call is on his phone! Haha!
+# the basketball court (95)
+@Lin
+HP_ball|篮球！|Basketball!
+HP_in|进了！|It's in!
+HP_nice|好球！|Nice shot!
+HP_out|没进！|Missed!

@@ -55,7 +55,7 @@ var angle = (i) => Math.atan2(Math.sin(i), Math.cos(i)),
   };
 function step(i) {
   let first = S.mode === "first",
-    a = S.mode === "third" || first,
+    a = (S.mode === "third" || first) && !(BALL.shot && BALL.has), // his feet stay where they are until the ball is gone
     n = 0,
     head = null; // where the player wants to go, as a direction in the world
   if (a && stick.id !== null && stick.fx !== void 0) {
@@ -109,9 +109,10 @@ function step(i) {
   stepSplash(i);
   stepBike();
   stepRules();
+  stepHoops(i);
   follow(i, going && !first ? head : null);
   let o = FOLK.lin;
-  (o.position.set(S.x, (S.bike ? 0.3 : S.lie || 0) + (S.dip || 0) + deck(S.x, S.z), S.z), o.rotation.set(S.tip ? S.tip : S.go && !S.bike ? 0.15 * S.run : S.bike ? 0.1 : 0, S.r, 0, "YXZ"));
+  (o.position.set(S.x, (S.bike ? 0.3 : S.lie || 0) + (S.dip || 0) + (S.hop || 0) + deck(S.x, S.z), S.z), o.rotation.set(S.tip ? S.tip : S.go && !S.bike ? 0.15 * S.run : S.bike ? 0.1 : 0, S.r, 0, "YXZ"));
   {
     let h = null,
       c = 9;
@@ -171,13 +172,14 @@ function pose(i) {
       c = l,
       u = 0;
     if (s === "lin") {
-      let f = S.go ? Math.floor(S.ph * 8) % 8 : -1;
+      let f = S.go ? Math.floor(S.ph * 8) % 8 : -1,
+        cup = S.cup && !ballHands();
       (FRAMES.forEach((g, _) => {
-        ((g.legs.visible = _ === f), (g.armL.visible = _ === f), (g.armR.visible = _ === f && !S.cup));
+        ((g.legs.visible = _ === f), (g.armL.visible = _ === f), (g.armR.visible = _ === f && !cup));
       }),
         (a.legs.visible = a.armL.visible = f < 0),
-        (a.armR.visible = f < 0 && !S.cup),
-        (cupArm.visible = !!S.cup),
+        (a.armR.visible = f < 0 && !cup),
+        (cupArm.visible = !!cup),
         f >= 0 && (c = FRAMES[f].y));
       for (let g of FRAMES) g.armL.position.y = g.armR.position.y = g.legs.position.y = g.y;
       ((cupArm.position.y = a.body.position.y = c), f < 0 && (a.body.position.y = 0));
@@ -204,6 +206,7 @@ function pose(i) {
         MOUTHS[s] && (MOUTHS[s].position.y = c));
     }
     ((a.head.position.y = a.shut.position.y = c), (a.armL.position.y = a.armR.position.y = c), (a.head.visible = !h && !u), (a.shut.visible = h && !u));
+    s === "lin" && ballArms(a, c);
     let rides = s === "lin" ? !!S.bike : !!r?.wheels;
     if (rides || a.ride) {
       a.ride = rides;
@@ -383,7 +386,7 @@ function draw(i) {
       [HANDS.c, 0],
     ]) {
       let _ = c < 0 ? 0 : Math.cos(2 * PI * (c / 8 + g));
-      ((f.visible = f === HANDS.c ? !!S.cup : c >= 0 && _ > -0.3 && !(f === HANDS.r && S.cup)),
+      ((f.visible = f === HANDS.c ? !!S.cup && !ballHands() : ballHands() ? !!BALL.has : c >= 0 && _ > -0.3 && !(f === HANDS.r && S.cup)),
         f.scale.setScalar(0.6),
         f.position.set(f === HANDS.l ? -0.062 : 0.062, f === HANDS.c ? -0.19 + Math.round(_) * PX : -0.25 + Math.round(_ * 7) * PX, f === HANDS.c ? 0.2 : 0.17 + _ * 0.06));
     }

@@ -402,6 +402,7 @@
       { nc: 1, nr: 1 },
     );
     navSign();
+    makeBall();
     let p = () => {
       let P = devicePixelRatio || 1,
         D = P < 2 ? P * 2 : 2;
@@ -479,6 +480,7 @@
       v = 104,
       y = 0,
       w = 0,
+      tap = null,
       L = () => {
         ((stick.id = null), (stick.fx = void 0), (stick.push = 0), (y = 0));
       },
@@ -488,6 +490,7 @@
       };
     (canvas.addEventListener("contextmenu", (P) => P.preventDefault()),
       canvas.addEventListener("pointerdown", (P) => {
+        tap = x.size ? null : { x: P.clientX, y: P.clientY, t: P.timeStamp, v: P.button };
         (wakeAudio(),
           LOOKABLE() &&
             (canvas.setPointerCapture(P.pointerId),
@@ -503,7 +506,7 @@
           oe = W - D[0],
           me = ee - D[1];
         if ((x.set(P.pointerId, [W, ee]), P.pointerId === stick.id)) {
-          ((stick.fx = W), (stick.fy = ee));
+          ((stick.fx = W), (stick.fy = ee), tap && Math.hypot(W - tap.x, ee - tap.y) > 12 && (tap = null));
           let pe = W - stick.ox,
             Ee = ee - stick.oy,
             ue = Math.hypot(pe, Ee);
@@ -529,6 +532,9 @@
       }));
     for (let P of ["pointerup", "pointercancel"])
       canvas.addEventListener(P, (D) => {
+        // a touch that did not slide, however long (slow phones stretch it): with the ball in his hands it is a shot
+        let q = tap;
+        ((tap = null), q && P === "pointerup" && !q.v && Math.hypot(D.clientX - q.x, D.clientY - q.y) < 12 && shootBall());
         (D.pointerId === stick.id && L(), x.delete(D.pointerId), (C = 0));
       });
     canvas.addEventListener(
@@ -552,7 +558,7 @@
               ? onward()
               : (P.code === "KeyB" && S.bike) ? getOff() : (P.code === "KeyE" || (P.code === "Enter" && document.activeElement?.tagName !== "BUTTON")) && S.near
                 ? meet(S.near)
-                : P.code === "KeyP" && /third|first/.test(S.mode) ? (S.ring ? answerIt() : openPhone()) : P.code === "KeyM" && /third|first/.test(S.mode) ? openMap() : P.code === "KeyF" && eatNow();
+                : P.code === "KeyP" && /third|first/.test(S.mode) ? (S.ring ? answerIt() : openPhone()) : P.code === "KeyM" && /third|first/.test(S.mode) ? openMap() : P.code === "KeyF" ? eatNow() : P.code === "Space" && document.activeElement?.tagName !== "BUTTON" && !P.repeat && shootBall();
     }),
       addEventListener("keyup", (P) => {
         keys.run = P.shiftKey ? 1 : 0;
@@ -662,6 +668,7 @@
         routes: ROUTES,
         carFree: carFree,
         STILL: STILL,
+        hoops: { BALL, COURT, shoot: shootBall, step: stepHoops },
         ferry: ferry,
         getOff: getOff,
         openLog: openLog,

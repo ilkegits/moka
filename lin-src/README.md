@@ -32,6 +32,9 @@ Rules from ilkem: no answer lists; talks start with a button; the microphone sta
 - The five people of the story (`BX_LOOKS`) stand far outside the town when they are not needed. The unknown caller has the baker's voice, only deeper: that is the clue.
 - `92-eat.js`: the Eat, Drink or Open button at the bottom, and "Eat it now" on the card after buying. What a mission still needs is never offered (`promised`: `has` and `need` of a step, or `keep` when the step only looks at it). Eating makes you 14% faster for a minute (`S.full`).
 
+## The basketball court
+- `95-hoops.js`: walk onto the court in Pudong and the ball rolls to Lin; a tap that does not slide (or the space bar) shoots at the hoop he looks at. The ball really flies, and rim, board, floor and fence push it. What goes in depends on the distance and on standing still: 1.5 m always, 3 m about 9 in 10, 5 m half, 8 m a quarter (`letGo`, `off`).
+
 ## Lin's phone
 - `93-phone.js` is the phone itself: messages, contacts and calls. The button stands above the eye, with a dot for what is new; P opens it. Nobody starts to talk by himself: a call rings, and the player answers with a tap (or lets it be, then it rings again later).
 - Everybody you have talked to is a contact (`metBy`), and you can call and just chat. While you are on the phone `S.call` is set: the camera looks at Lin, the other voice goes through the telephone filter (`onPhone`), except for whoever stands next to him (`S.call.here`).

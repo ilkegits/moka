@@ -21255,6 +21255,60 @@
 ],
 "en": "Kai says he bought the flowers. But your call is on his phone! Haha!"
 },
+"HP_ball": {
+"who": "Lin",
+"zh": [
+[
+"篮球！",
+"lánqiú",
+0
+]
+],
+"en": "Basketball!"
+},
+"HP_in": {
+"who": "Lin",
+"zh": [
+[
+"进",
+"jìn",
+0
+],
+[
+"了！",
+"le",
+0
+]
+],
+"en": "It's in!"
+},
+"HP_nice": {
+"who": "Lin",
+"zh": [
+[
+"好球！",
+"hǎoqiú",
+0
+]
+],
+"en": "Nice shot!"
+},
+"HP_out": {
+"who": "Lin",
+"zh": [
+[
+"没",
+"méi",
+0
+],
+[
+"进！",
+"jìn",
+0
+]
+],
+"en": "Missed!"
+},
 "w_n_coat": {
 "who": "Lin",
 "zh": [
