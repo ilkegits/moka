@@ -14,6 +14,7 @@ Rules from ilkem: no answer lists; talks start with a button; the microphone sta
 
 ## Camera and houses, cars, falling in the water
 - Nothing of a building is ever cut or hidden. 42-camera.js: the town is stored once as cubes of 25 cm (`AIRMAP`, from everything drawn before `mergeAll`), and `cameraArm` stops the camera in front of walls and roofs, a bit more from above where it is tight, then lets it go back. Thin things (posts, bamboo, railings) are no obstacle and are only left out within 1.1 m of the lens. A tree in the way goes as a whole (`treesAway`).
+- Talks: `talkSide` picks the side to look from, as near to the player as possible, with nothing in front of the person. For that `AIRMAP.slim` keeps the posts, pillars, signs and trees that are no obstacle while walking. Spots with their own `cam` do not use it.
 - Cars are always whole (`CARMAT`). Only the one the camera is inside of is not drawn.
 - 43-splash.js: riding a bike over the open end of a ferry pier is a fall into the river, then back at the last dry place (`S.dry`).
 - While walking only the goal line stands at the top. Level and money are in the Missions panel; the money shows for 4.5 s when it changes.

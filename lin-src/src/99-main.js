@@ -727,7 +727,7 @@
         land: land,
         PLACES: PLACES,
         CUT: CUT,
-        view: { deck, arm: ARM, air: AIRMAP, freeWay, tex: Vs, SCREEN, trains: () => [TRAIN, TRAIN2] },
+        view: { deck, arm: ARM, air: AIRMAP, freeWay, hiddenFrom, talkSide, tex: Vs, SCREEN, trains: () => [TRAIN, TRAIN2] },
         dress: dress,
         phone: { STORY, open: openPhone, dial, text, ring: ringUp, answer: answerIt, miss: missIt, due, shoot, at: AT, target: phTarget, go: phGo, clockText },
         box: { RB, PHONES, TAIL, SUSPECTS, ringing, step: bxStep, target: bxTarget, eat: eatNow, spare, snack },

@@ -14,16 +14,10 @@ function meet(i) {
   else {
     let p = i.id === "passer" && passer(),
       a = p ? p.g : folkOf(i.id),
-      r = Math.atan2(S.x - e, S.z - t),
-      o = r;
-    for (let h of [0, 0.35, -0.35, 0.7, -0.7, 1.1, -1.1, 1.6, -1.6])
-      if (air(e + Math.sin(r + h) * 2.1, 1.44 + up, t + Math.cos(r + h) * 2.1)) {
-        o = r + h;
-        break;
-      }
-    ((S.cam = [e + Math.sin(o - 0.05) * 2.05, 1.42 + up, t + Math.cos(o - 0.05) * 2.05]), (S.look = [e, 0.86 + up, t]), (a.rotation.y = o + 0.04));
+      { a: o, d } = talkSide(e, up, t, Math.atan2(S.x - e, S.z - t));
+    ((S.cam = [e + Math.sin(o) * d, 1.42 + up, t + Math.cos(o) * d]), (S.look = [e, 0.86 + up, t]), (a.rotation.y = o + 0.09));
     let l = walkers.find((h) => h.g === a);
-    (l && (l.r = o + 0.04), (S.busy = l), i.id === "girl" && !dogState() && barkSound(), p && (NPC.passer.k = p.kind));
+    (l && (l.r = o + 0.09), (S.busy = l), i.id === "girl" && !dogState() && barkSound(), p && (NPC.passer.k = p.kind));
   }
   let n = ++talkId,
     s = () => n === talkId;

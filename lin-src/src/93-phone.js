@@ -158,15 +158,16 @@ var CONTACTS = {
   callView = () => {
     let y = deck(S.x, S.z),
       h = S.home && HOME[S.home],
-      ok = (a, d) => {
+      ok = (a, d, slim) => {
         for (let u = 0.3; u <= d; u += 0.3) {
           let [x, z] = [S.x + Math.sin(a) * u, S.z + Math.cos(a) * u];
-          if (h ? Math.abs(x - h.x) > h.w / 2 - 0.15 || Math.abs(z) > h.d / 2 - 0.15 : !air(x, y + 1.2, z)) return !1;
+          if (h ? Math.abs(x - h.x) > h.w / 2 - 0.15 || Math.abs(z) > h.d / 2 - 0.15 : !air(x, y + 1.2, z) || (slim && u > 0.5 && AIRMAP.full(x, y + 1.2, z, AIRMAP.slim))) return !1;
         }
         return !0;
       },
       best = null;
-    for (let d of [2.3, 1.7, 1.2]) for (let a of [0.3, -0.3, 0.7, -0.7, 1.2, -1.2, 1.8, -1.8, 2.5, -2.5, 3.1]) best ||= ok(S.r + a, d) && [a, d];
+    // no post or tree in front of him either, if there is such a place
+    for (let slim of [1, 0]) for (let d of [2.3, 1.7, 1.2]) for (let a of [0.3, -0.3, 0.7, -0.7, 1.2, -1.2, 1.8, -1.8, 2.5, -2.5, 3.1]) best ||= ok(S.r + a, d, slim) && [a, d];
     let [a, d] = best || [0.3, 1.2];
     // he turns a little towards you, so his face can be seen from any side
     Math.abs(a) > 0.8 && ((S.r += a - Math.sign(a) * 0.4), (a = Math.sign(a) * 0.4));
