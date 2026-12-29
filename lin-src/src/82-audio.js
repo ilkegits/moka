@@ -225,5 +225,6 @@ try {
   Object.keys(old).length && old.tod === undefined && (old.tod = 235); // whoever comes back sees the new evening soon
   if (old.v === 2 && !(old.up >= 4)) old.news = 1; // the red box, and eating
   if (old.v === 2 && !(old.up >= 5)) old.news = 1; // the phone
-  Object.assign(Q, old, { v: 2, up: 5 });
+  if (old.v === 2 && !(old.up >= 6)) (old.news = 1), (old.fined = 1); // guards, deliveries, things worth a lot
+  Object.assign(Q, old, { v: 2, up: 6 });
 } catch {}

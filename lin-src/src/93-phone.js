@@ -7,7 +7,7 @@ var CONTACTS = {
   },
   free = () => /^(third|first)$/.test(S.mode),
   // the two callers without a name, until you have met them
-  stranger = (id) => (id === "xm" && Q.ph.wn < 4) || (id === "hong" && Q.ph.ph < 4),
+  stranger = (id) => (id === "tw" && Q.ph.tw < TW.PARK) || (id === "xm" && Q.ph.wn < 4) || (id === "hong" && Q.ph.ph < 4),
   nameOf = (id) => (stranger(id) ? "Unknown number" : NPC[id].n),
   metBy = (id) => {
     if (id === "xm") return Q.ph.wn >= 4;
@@ -46,8 +46,9 @@ var CONTACTS = {
   faceOf = (id) => {
     if (stranger(id)) return "";
     if (FACES[id]) return FACES[id];
-    let g = FOLK[id],
-      { x, y, z } = g.position,
+    let g = FOLK[id];
+    if (!g) return "";
+    let { x, y, z } = g.position,
       s = g.scale.y;
     // somebody who is not in town at the moment gets the picture later
     if (x < -250) return "";
@@ -241,11 +242,11 @@ var CONTACTS = {
     }
     for (let m of Q.ph.q) m.s -= dt;
     let k = Q.ph.q.findIndex((m) => m.s <= 0);
-    if (k >= 0 && !S.ring && !S.clock) {
+    if (k >= 0 && !S.ring && !S.clock && !S.heat && !S.cr && !S.opn) {
       let [m] = Q.ph.q.splice(k, 1);
       text(m.w, m.l);
     }
-    if (!Q.ph.hi && metBy("uncle") && Q.intro) ((Q.ph.hi = 1), later("uncle", "P0_a", 7));
+    if (!Q.ph.hi && metBy("uncle") && Q.intro && !S.opn) ((Q.ph.hi = 1), later("uncle", "P0_a", 7));
     if (S.ring) {
       let r = S.ring;
       ((r.t += dt), (r.s -= dt));

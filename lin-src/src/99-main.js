@@ -126,7 +126,7 @@
     }
     let o = {},
       l = FOLK.lin.P,
-      h = { lin: FOLK.lin.P, girl: FOLK.girl.P, uncle: FOLK.uncle.P, auntie: FOLK.auntie.P, clerk: FOLK.clerk.P },
+      h = { lin: FOLK.lin.P, girl: FOLK.girl.P, uncle: FOLK.uncle.P, auntie: FOLK.auntie.P, clerk: FOLK.clerk.P, guard: FOLK.guard.P },
       c = [
         [-19.5, -22.6],
         [-19.5, 17.4],
@@ -312,8 +312,10 @@
       lanes = { 10: 2.9, 12: 2.7, 21: 1.25, 22: 1.1, 23: 1.05, 25: 0.4, 27: 1.05, 28: 1.25, 35: 0.3, 36: 0.3, 43: 1.1 }, // how far to the right of their line they keep
       riders = { 37: "yellow", 43: "blue", 21: "blue", 22: "yellow", 23: "blue", 27: "yellow", 28: "blue", 31: "yellow" };
     for (let P in BIKE_COLORS) bikeGeo[P] = recolor(BUILT.bike, BIKE_COLORS[P]);
+    ((bikeGeo.loan = scootGeo("#3A8AD8", "#F6C21E")), (bikeGeo.mine = scootGeo("#E8322E")));
     startTraffic();
     for (let P of BIKES) ((P.g = add(bikeGeo[P.color], voxMat, P.x, 0, P.z, P.r, { nr: 1 })));
+    for (let [g, x, z, r] of wantDoors()) add(g, voxMat, x, 0, z, r);
     (m.forEach((P, D) => {
       let W = CROWD[D % CROWD.length],
         ee = new THREE.Group(),
@@ -353,7 +355,12 @@
           me = h[W.hair],
           le = (Ae, gt) => add(recolor(Ae, gt), voxMat, 0, 0, 0, 0, { to: ee, nr: 1 });
         ((oe.head = le(me.head.geometry, W.head)), (oe.shut = le(me.shut.geometry, W.head)), (oe.body = le(l.body.geometry, W.body)), (oe.legs = le(l.legs.geometry, legTint(W.leg))), (oe.armR = le(l.armR.geometry, armTint(W.arm))), (oe.armL = le(l.armL.geometry, armTint(W.arm))));
-        ((oe.shut.visible = !1), (ee.P = oe), (ee.ph = D * 0.9 + 1), ee.scale.setScalar(W.small || 1), ee.position.set(-300 - D * 3, 0, 0), scene.add(ee), (FOLK[P] = ee));
+        if (W.cap) {
+        let q = (oe.head.geometry.computeBoundingBox(), oe.head.geometry.boundingBox),
+          cap = (w, y, d, z, c) => { for (let m of [oe.head, oe.shut]) add(new THREE.BoxGeometry(w, y, d), flat(c), (q.min.x + q.max.x) / 2, q.max.y + 0.01, (q.min.z + q.max.z) / 2 + z, 0, { to: m, nr: 1 }); };
+        (cap(q.max.x - q.min.x + 0.03, 0.13, q.max.z - q.min.z + 0.03, 0, W.cap), cap((q.max.x - q.min.x) * 0.8, 0.04, 0.16, (q.max.z - q.min.z) / 2 + 0.05, "#0E1424"));
+      }
+      ((oe.shut.visible = !1), (ee.P = oe), (ee.ph = D * 0.9 + 1), ee.scale.setScalar(W.small || 1), ee.position.set(-300 - D * 3, 0, 0), scene.add(ee), (FOLK[P] = ee));
         r({}, ee, W, { id: P, path: [], stay: 1, lane: 0 });
       }),
       (REDBOX = add(alone({ item: "redbox" }), voxMat, 0, 0.17, 0, 0.4, { nr: 1 })),
@@ -596,6 +603,8 @@
       (el("#eat").onclick = () => (wakeAudio(), eatNow())),
       (el("#ok").onclick = () => {
         (wakeAudio(), ((Q.intro = 1), (Q.news = 0), save()), onward());
+        let f = S.after;
+        ((S.after = null), f && f());
       }),
       (el("#maps").onclick = openMap),
       mapHands(),
@@ -737,6 +746,11 @@
         view: { deck, arm: ARM, air: AIRMAP, freeWay, hiddenFrom, talkSide, tex: Vs, SCREEN, trains: () => [TRAIN, TRAIN2] },
         dress: dress,
         phone: { STORY, open: openPhone, dial, text, ring: ringUp, answer: answerIt, miss: missIt, due, shoot, at: AT, target: phTarget, go: phGo, clockText },
+        heat: { start: startHeat, end: endHeat, sees, text: heatText, place: copPlace },
+        cr: { start: crStart, give: crGive, end: crEnd, target: crTarget, shop: crShop, TO: CR_TO },
+        want: { SELL, haggle, zhNum, passNow, dark, WHISPER, SECRET, enter, own: ownsIt },
+        tw: { TW, step: phStep, peek, call: twCall, at: TWIN_AT },
+        solid: SOLIDS,
         box: { RB, PHONES, TAIL, SUSPECTS, ringing, step: bxStep, target: bxTarget, eat: eatNow, spare, snack },
         pause: (P) => {
           U = P;
@@ -746,7 +760,8 @@
     try {
       ((AC = new (window.AudioContext || window.webkitAudioContext)()), loadMusic());
     } catch {}
-    ((!Q.intro || Q.news) && welcome(), el("#engb").onclick = () => helper.open(el("#eng").hidden), el("#speak2").onclick = helper.hear, el("#go2").onclick = helper.go, (el("#ask2").onkeydown = (P) => { P.stopPropagation(); P.key === "Enter" && helper.go(); }), (el("#look3").onclick = avatar), eyesLabel(), document.body.classList.add("ready"), (window.READY = 1));
+    sellersHere();
+    (Q.intro ? Q.news && welcome() : opening(), el("#engb").onclick = () => helper.open(el("#eng").hidden), el("#speak2").onclick = helper.hear, el("#go2").onclick = helper.go, (el("#ask2").onkeydown = (P) => { P.stopPropagation(); P.key === "Enter" && helper.go(); }), (el("#look3").onclick = avatar), eyesLabel(), document.body.classList.add("ready"), (window.READY = 1));
     let j = performance.now();
     window.F = [];
     let B = 0;

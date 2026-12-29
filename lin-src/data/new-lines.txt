@@ -649,6 +649,143 @@ W3_l|小凯，你真好！|Kai, you're so sweet!
 W3_m|哈哈，我知道！他每年都忘！|Haha, I know! He forgets every year!
 W3_n|我们一起说吧！|Let's say it together!
 W3_s3|小凯说花是他买的。可是他手机里有你的电话！哈哈！|Kai says he bought the flowers. But your call is on his phone! Haha!
+
+# ---- guards, deliveries, haggling, the secret door, and the story of the other Lin (95 to 98)
+@Guard
+HT_stop|站住！别跑！|Stop! Don't run!
+HT_a|你跑什么？|Why are you running?
+HT_b|说吧，怎么回事？|Go on, what happened?
+HT_sorry|知道错了就好。|Good, you know it was wrong.
+HT_why|哦，是这样。|Oh, so that's how it was.
+HT_next|好，我相信你。|All right, I believe you.
+HT_kind|哈哈，你真会说话！|Haha, you know how to talk!
+HT_same|你上次也这么说！|You said that last time, too!
+HT_deny|我都看见了！|I saw everything!
+HT_more|还有呢？|What else?
+HT_free|算了，你走吧！|Never mind, off you go!
+HT_f4|罚款四块。|The fine is 4 yuan.
+HT_f8|罚款八块。|The fine is 8 yuan.
+HT_f12|罚款十二块。|The fine is 12 yuan.
+HT_f16|罚款十六块。|The fine is 16 yuan.
+HT_f24|罚款二十四块。|The fine is 24 yuan.
+HT_f36|罚款三十六块。|The fine is 36 yuan.
+@*
+BP_a|小心一点！|Be careful!
+@Xiaoyu
+XY_back|小林，快跑！保安在你后面！|Xiao Lin, run! The guard is behind you!
+XY_left|保安在你左边！|The guard is on your left!
+XY_right|保安在你右边！|The guard is on your right!
+XY_front|保安在你前面！|The guard is in front of you!
+@Taxi driver
+TX_run|喂！你还没给钱！|Hey! You haven't paid!
+TX_owe|又是你！你上次没给钱！|You again! You didn't pay last time!
+TX_double|先给二十块，我们再走。|First give me 20 yuan, then we go.
+@Baker
+BK_lie|你骗过我！今天贵两块！|You lied to me! Today it costs 2 yuan more!
+BK_ok|好吧，我不生气了。|All right, I'm not angry any more.
+E2_a|林！你昨天拿了十个包子，没给钱！|Lin! Yesterday you took ten buns and didn't pay!
+@Voice
+CR_go|新的外卖来了！|A new order is here!
+CR_from_bun|去包子铺拿包子。|Get buns at the bun shop.
+CR_from_fruit|去水果店拿苹果。|Get apples at the fruit shop.
+CR_from_bake|去面包房拿面包。|Get bread at the bakery.
+CR_from_flower|去花店拿花。|Get flowers at the flower shop.
+CR_from_tea|去奶茶店拿奶茶。|Get milk tea at the tea shop.
+CR_from_cafe|去咖啡店拿咖啡。|Get coffee at the coffee shop.
+CR_from_super|去超市拿水。|Get water at the supermarket.
+CR_to_park|送到公园。|Bring it to the park.
+CR_to_yu|送到豫园。|Bring it to Yu Garden.
+CR_to_bund|送到外滩。|Bring it to the Bund.
+CR_to_station|送到火车站。|Bring it to the railway station.
+CR_to_jingan|送到静安寺。|Bring it to Jing'an Temple.
+CR_to_palace|送到故宫。|Bring it to the palace.
+CR_to_nanjing|送到南京路。|Bring it to Nanjing Road.
+CR_to_pier|送到码头。|Bring it to the pier.
+CR_col_blue|客人穿蓝色的衣服。|The customer is wearing blue.
+CR_col_green|客人穿绿色的衣服。|The customer is wearing green.
+CR_col_white|客人穿白色的衣服。|The customer is wearing white.
+CR_col_black|客人穿黑色的衣服。|The customer is wearing black.
+CR_col_red|客人穿红色的衣服。|The customer is wearing red.
+CR_late|太慢了！客人不要了。|Too slow! The customer doesn't want it any more.
+@Man
+CU_yes|谢谢！你真快！|Thank you! You're really fast!
+CU_no|这不是我的。|This isn't mine.
+OP_a|拿着！快跑！|Take this! Run!
+OP_b|谢谢！你没看见我，好吗？|Thanks! You didn't see me, okay?
+SW_a|今天的口令是什么？|What's the password today?
+@Scooter seller
+HS_hi|你好！这是上海最快的车！|Hello! This is the fastest scooter in Shanghai!
+HS_600|六百块。|600 yuan.
+HS_520|五百二十块。|520 yuan.
+HS_450|四百五十块。|450 yuan.
+HS_380|三百八十块。|380 yuan.
+HS_320|三百二十块。|320 yuan.
+@House agent
+HF_hi|你好！在这里可以看到外滩！|Hello! From up here you can see the Bund!
+HF_1500|一千五百块。|1500 yuan.
+HF_1350|一千三百五十块。|1350 yuan.
+HF_1200|一千二百块。|1200 yuan.
+HF_1050|一千零五十块。|1050 yuan.
+HF_900|九百块。|900 yuan.
+@Madam Ye
+HJ_hi|这件金色的衣服，全上海只有一件！|This golden shirt: there is only one in all of Shanghai!
+HJ_200|两百块。|200 yuan.
+HJ_170|一百七十块。|170 yuan.
+HJ_140|一百四十块。|140 yuan.
+HJ_120|一百二十块。|120 yuan.
+HJ_100|一百块。|100 yuan.
+DN_ask|口令？|The password?
+DN_bad|不对。走吧。|Wrong. Go away.
+DN_in|进来吧。|Come in.
+DN_gift|我喜欢聪明的人。给你！|I like clever people. This is for you!
+DN_hi|又是你！坐吧。|You again! Sit down.
+SW_moon|口令是月亮。|The password is moon.
+SW_sun|口令是太阳。|The password is sun.
+SW_tiger|口令是老虎。|The password is tiger.
+SW_snow|口令是下雪。|The password is snow.
+SW_tea|口令是红茶。|The password is black tea.
+@*
+HG_no|太少了！|That's too little!
+HG_angry|你开玩笑吗？|Are you joking?
+HG_out|不卖了！你明天再来吧！|I'm not selling! Come back tomorrow!
+HG_back|等一下！别走！|Wait! Don't go!
+HG_last|这是最低的价格！|That's the lowest price!
+HG_deal|好，卖给你！|All right, it's yours!
+HG_poor|你的钱不够。|You don't have enough money.
+HG_kind|你真会说话！|You know how to talk!
+HG_how|你想给多少钱？|How much do you want to pay?
+@Florist
+E2_b|你昨天送我花，今天不认识我了？|Yesterday you gave me flowers, and today you don't know me?
+E2_b2|你说你要去大桥。|You said you were going to the big bridge.
+@A whisper
+E1_a|林。今天晚上别回家。|Lin. Don't go home tonight.
+E1_b|有人在你家。|Somebody is in your home.
+E1_c|去看看。可是别进去！|Go and look. But don't go in!
+@The other Lin
+E2_c|你好，林。|Hello, Lin.
+E2_d|对不起，我去了你家。|I'm sorry, I went to your home.
+E2_e|看看这张照片。|Look at this photo.
+E2_f|保安来了！去问李奶奶！|The guards are coming! Ask Granny Li!
+@Granny Li
+E3_a|你看见他了？|You saw him?
+E3_b|他叫小木。他是你哥哥。|His name is Xiaomu. He is your older brother.
+E3_c|两个木是一个林。你们是一家人。|Two 木 make one 林. You are one family.
+E3_d|他在公园。保安在找他。帮帮他！|He's in the park. The guards are looking for him. Help him!
+@Xiaomu
+E3_e|弟弟！你来了！|Little brother! You came!
+E3_f|我拿了包子。我三天没吃饭。|I took the buns. I hadn't eaten for three days.
+E3_k|谢谢你，弟弟！|Thank you, little brother!
+E3_l|没关系。再见，弟弟。|It's all right. Goodbye, little brother.
+E3_m|林，爸爸也在上海。|Lin, Dad is in Shanghai too.
+@Guard
+E3_g|你们谁拿了包子？|Which of you took the buns?
+E3_h|是你？给我五十块！|It was you? Give me 50 yuan!
+E3_i|你，跟我走！|You, come with me!
+E3_j|你哥哥？给了钱就没事了。|Your brother? Pay, and it's all right.
+@Xiaoyu
+TW_g|小林，你昨天在包子铺做了什么？大家都在说你！|Xiao Lin, what did you do at the bun shop yesterday? Everybody is talking about you!
+@Baker
+E2_a2|不是你？可是他穿你的衣服！你去问花店的人吧。|Not you? But he was wearing your clothes! Go and ask at the flower shop.
 # the basketball court (95)
 @Lin
 HP_ball|篮球！|Basketball!

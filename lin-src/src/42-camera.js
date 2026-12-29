@@ -109,7 +109,7 @@ var AIRMAP = {
       for (let k = 0; k <= 9; k++)
         for (let h of k ? [k * 0.35, -k * 0.35] : [0]) {
           let a = r + h, cx = x + Math.sin(a) * d, cz = z + Math.cos(a) * d,
-            cost = hiddenFrom(cx, y + 1.42, cz, x, y, z) * 10 + (air(cx, y + 1.44, cz) ? 0 : 20) + Math.abs(h) * 0.25 + (d < 2 ? 0.4 : 0);
+            cost = hiddenFrom(cx, y + 1.42, cz, x, y, z) * 10 + (air(cx, y + 1.44, cz) ? 0 : 20) + (BIKES.some((b) => b !== S.bike && Math.hypot(b.x - cx, b.z - cz) < 0.95) ? 12 : 0) + Math.abs(h) * 0.25 + (d < 2 ? 0.4 : 0);
           cost < best.cost - 1e-6 && (best = { cost, a, d });
         }
     return best;

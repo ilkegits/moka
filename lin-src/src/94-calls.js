@@ -31,6 +31,7 @@ var WN = { IDLE: 0, POND: 1, AGAIN: 2, STATION: 3, HOME: 4, END: 5 },
     waits(id, s) ? ["Answer your phone", "You can also call back"] : ({
       wn: [["Answer your phone", ""], ["Find the boy", "Where are there many red fish?"], ["Answer your phone", "It is the boy again"], ["Find the boy", "A very big building, and trains"], ["Bring Xiaoming home", "His grandma is at the supermarket"]],
       ph: [["Look at your phone", ""], ["Find the place in the photo", "The photo is in your phone"], ["Answer your phone", "She saw you"], ["Go to the big bridge", "She is leaving soon"], S.mate?.wait ? ["Talk to Xiaohong", "She doesn't dare to go on"] : ["Bring Xiaohong home", "Knock on Granny Li's door"]],
+      tw: TW_TEXT,
       kai: [["Answer your phone", ""], bringable({ item: "sunf", n: 1 }) ? ["Bring the flowers to Kai", "He is at Yu Garden"] : ["Buy yellow flowers", "The flower shop on Anfu Road"]],
     })[id][s],
   phGuide = () => {
@@ -47,6 +48,7 @@ var WN = { IDLE: 0, POND: 1, AGAIN: 2, STATION: 3, HOME: 4, END: 5 },
     let id = Q.ph.on,
       s = Q.ph[id];
     if (waits(id, s)) return null;
+    if (id === "tw") return S.home && s !== TW.LI ? null : twTarget(s);
     if (S.home && !(id === "ph" && s === PX_.WALK)) return null;
     if (!S.home && S.z > 90 && !(id === "ph" && s === PX_.BRIDGE)) return S.bike || Math.abs(S.x - BRIDGE.x) < Math.abs(S.x - PIER.x) ? bridgeEnd(1) : spotOf("ferry2");
     if (id === "wn") return s === WN.POND ? (helped(70) ? { id: "pond", at: () => [-75.5, 41] } : null) : s === WN.STATION ? (helped(60) ? spotOf("xm") : null) : s === WN.HOME ? spotOf("nana") : null;
@@ -82,6 +84,7 @@ var WN = { IDLE: 0, POND: 1, AGAIN: 2, STATION: 3, HOME: 4, END: 5 },
       s = Q.ph[id];
     if (!id) return null;
     if (id === "wn") return s === WN.AGAIN || (s === WN.POND && !S.clock) ? ["xm", boyCall] : s === WN.HOME && !Q.ph.told && S.mate?.walked > 22 ? ["nana", nanaCall] : null;
+    if (id === "tw") return null;
     if (id === "ph") return s === PX_.CALL || (s === PX_.BRIDGE && !S.clock) ? ["hong", womanCall] : null;
     return s === 1 && !S.clock ? ["kai", kaiCall] : null;
   },
@@ -98,6 +101,7 @@ var WN = { IDLE: 0, POND: 1, AGAIN: 2, STATION: 3, HOME: 4, END: 5 },
   phTalk = (id) => {
     let P = Q.ph,
       s = P[P.on];
+    if (twTalk(id)) return twTalk(id);
     if (id === "xm" && P.wn === WN.STATION) return boyTalk;
     if (id === "nana" && P.wn === WN.HOME && S.mate?.id === "xm") return nanaTalk;
     if (id === "hong" && P.ph === PX_.BRIDGE) return bridgeTalk;
@@ -406,11 +410,11 @@ var // somebody comes with you: at your side, a little behind, so that you both 
     // she gets afraid on the way
     if (id === "ph" && P.ph === PX_.WALK && S.mate && !P.brave && !S.mate.wait && !S.home && S.mate.walked > 12 && gone(AT.door) < 34) ((S.mate.wait = 1), pop("She stopped", "<small>Talk to her</small>"), guide());
     // somebody calls: the story that is on, or a new one when you are only walking around
-    if (S.ring || T < (S.nextRing ?? (S.nextRing = T + 14)) || S.boat || S.home || S.race) return;
+    if (S.ring || T < (S.nextRing ?? (S.nextRing = T + 14)) || S.boat || S.home || S.race || S.heat || S.cr || S.opn) return;
     let d = due();
     if (d) return ringUp(...d);
     if (id || Q.bx.on || Q.news || !Q.intro || (bxLive() && !Q.bx.rang) || S.z > 60 || S.bike || S.near) return;
-    let next = Object.values(STORY).find((m) => m.open() && Q.ph[Object.keys(STORY).find((k) => STORY[k] === m)] === 0);
+    let next = Object.values(STORY).find((m) => m.open() && (!m.night || dark()) && Q.ph[Object.keys(STORY).find((k) => STORY[k] === m)] === 0);
     next && ((S.nextRing = T + 60), next.start());
   };
 SPOTS.push(

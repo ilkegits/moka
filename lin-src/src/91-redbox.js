@@ -129,6 +129,7 @@ async function phoneTalk(i, spot) {
     if (!r) return;
     let was = Q.bx.open,
       lie = was && r === "no";
+    if (lie) Q.lied = 1; // see 97
     if (!(await tell(c, lie ? "B1_lie" : was ? "B1_true" : r === "yes" ? "B1_fun" : "B1_good", "B1_money"))) return;
     (take({ item: "redbox", n: 1 }), pay(lie ? 20 : 50));
     bxStep(RB.UNCLE);
@@ -297,7 +298,7 @@ var startRace = () => {
     if (!Q.bx) return;
     // the first phone rings as soon as it may, and the arrow goes there once
     let free = /^(third|first)$/.test(S.mode);
-    if (free && bxLive() && !Q.bx.rang && !current() && !S.pick && !phOn() && !S.ring) {
+    if (free && !S.heat && !S.cr && !S.opn && bxLive() && !Q.bx.rang && !current() && !S.pick && !phOn() && !S.ring) {
       (((Q.bx.rang = 1), (Q.bx.on = 1)), save(), pop("A phone is ringing", "<small>Who can that be?</small>"), guide());
     }
     if (S.bxs !== Q.bx.s && REDBOX && S.mode !== "talk") (bxSetup(), Q.bx.on && free && guide());

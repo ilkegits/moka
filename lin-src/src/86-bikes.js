@@ -6,6 +6,7 @@ var BIKE_SPEED = 9.6,
     let best = null,
       d = 1e9;
     for (let b of BIKES) {
+      if (b.lock && b.lock()) continue;
       let q = (b.x - S.x) ** 2 + (b.z - S.z) ** 2;
       q < d && ((d = q), (best = b));
     }

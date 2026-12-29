@@ -217,6 +217,7 @@ async function buyGoods(i, e) {
   let t = e.key,
     n = freshGoods(t, Q.money);
   menu(TILES[e.id], "Menu");
+  let more = () => (e.id === "bun" && Q.lied ? 2 : 0); // the baker remembers a lie until you say sorry
   let s = () => {
     let l = current(),
       h = l && roundOf(l);
@@ -229,20 +230,21 @@ async function buyGoods(i, e) {
           ? h.todo
           : { b: "Buy something to eat", f: "Buy some fruit", h: "Buy a tanghulu", s: "Buy what you need", a: "Buy coffee or bread", bk: "Buy something sweet", fl: "Buy some flowers", pa: "Buy a book or a pen", xl: "Buy something warm", gi: "Buy a souvenir", cv: "Buy a drink or a snack" }[t],
       "",
-      n.item ? (cost(n) > Q.money ? `${cost(n)} yuan, but you have ${Q.money}` : `${cost(n)} of your ${Q.money} yuan`) : `You have ${Q.money} yuan`,
+      n.item ? (cost(n) + more() > Q.money ? `${cost(n) + more()} yuan, but you have ${Q.money}` : `${cost(n)}${more() ? " + 2" : ""} of your ${Q.money} yuan`) : `You have ${Q.money} yuan`,
     );
   };
   lend(e.id);
-  n.money = Q.money;
+  n.money = Q.money - more();
   s();
   if (e.id === "bun" && (await bakerGift(i), !i())) return;
-  if ((await speak([t + "_hello"]), !i())) return;
+  if ((await speak(more() ? ["BK_lie"] : [t + "_hello"]), !i())) return;
   let a = speak([t + "_ask"]);
   for (;;) {
     let l = await listen(i, a);
     if (!i()) return;
     let known = readGoods(l),
       x = aside(e.id, l, known.acts);
+    if (more() && /对不起|不好意思|抱歉|错了/.test(l.join("|"))) ((Q.lied = 0), (n.money = Q.money), save(), ding(988), s(), (x = ["BK_ok"]));
     if (x) {
       a = speak([...x, ...trade(n, { acts: ["again"] }).say]);
       continue;
@@ -254,7 +256,7 @@ async function buyGoods(i, e) {
       break;
     }
   }
-  Q.money -= cost(n);
+  Q.money -= cost(n) + more();
   let r = Q.bag.find((l) => l.item === n.item);
   (r ? ((r.n += n.n), Q.bag.push(...Q.bag.splice(Q.bag.indexOf(r), 1))) : Q.bag.push({ item: n.item, n: n.n }), trimBag(), save(), await carry());
   (e.id === "cafe" && did("cafe"), e.id === "gift" && did("gift"));
@@ -295,7 +297,7 @@ async function buyClothes(i, e) {
   Q.money -= clothesCost(t);
   let a = { cloth: t.cloth, color: t.color, size: t.size },
     r = Q.active.find((o) => roundOf(o).want && fits(roundOf(o).want, a));
-  (r || did("wear"), r ? (Q.bag.push(a), trimBag()) : ((Q.wear[t.cloth] = t.color), Q.own.some((o) => o.cloth === t.cloth && o.color === t.color) || Q.own.push({ cloth: t.cloth, color: t.color }), dress()),
+  (r || did("wear"), r ? (Q.bag.push(a), trimBag()) : ((Q.wear[t.cloth] = t.color), Q.own.some((o) => o.cloth === t.cloth && o.color === t.color) || Q.own.push({ cloth: t.cloth, color: t.color }), dress(), newLook()),
     save(),
     await carry(),
     bought(
@@ -367,6 +369,8 @@ var place = (i, e, t, n) => {
     ((S.home = i), Object.assign(S, { x: e, z: t, yaw: n, r: n + PI, d: 3.4 * EYE.zoom, told: 1, side: void 0 }), cut(), (S.sh = ""));
   },
   enter = (i) => {
+    if (doorShut()) return;
+    if (i === "lin" && Q.ph.tw === TW.PEEK && Q.ph.on === "tw") return void peek();
     (getOff(1), doorSound(), place(i, HOME[i].x, HOME[i].d / 2 - 1.15, 0), onward());
   },
   goOut = () => {
@@ -515,7 +519,7 @@ var room = (i, e, t, n) => {
       i.length < 3 ? "Buy more in the clothes shop." : "",
       (t) => {
         let n = i[t];
-        (n.color ? (Q.wear[n.cloth] = n.color) : delete Q.wear[n.cloth], dress(), save(), carry(), ding(988), closet());
+        (n.color ? (Q.wear[n.cloth] = n.color) : delete Q.wear[n.cloth], dress(), save(), carry(), ding(988), newLook(), closet());
       },
     );
   },
@@ -680,6 +684,7 @@ var room = (i, e, t, n) => {
   onward = () => {
     hangUp();
     el("#phone").hidden = !0;
+    el("#again").onclick = null;
     (stopVoice(),
       (el("#prog").hidden = !0),
       (el("#found").hidden = !0),

@@ -10,6 +10,9 @@ WHO = {'Lin': (U, '+0%', '+4Hz'), 'Voice': (X, '-5%', '+8Hz'), 'Clerk': (I, '-5%
  # the caller is the baker with a deeper voice: whoever listens well can guess it
  'Unknown caller': (J, '-10%', '-16Hz'), 'Unknown woman': (X, '-14%', '-20Hz'), 'Man': (U, '+2%', '-8Hz'),
  # the boy who calls the wrong number, and the woman who takes photos, once they have a name
+ 'Scooter seller': (J, '+2%', '+8Hz'), 'House agent': (X, '+2%', '+12Hz'), 'Madam Ye': (X, '-10%', '-26Hz'),
+ # the other Lin has Lin's own voice, only lower: that is the clue
+ 'A whisper': (U, '-14%', '-12Hz'), 'The other Lin': (U, '-6%', '-12Hz'), 'Xiaomu': (U, '-6%', '-12Hz'),
  'A boy': (A, '-6%', '+6Hz'), 'Xiaoming': (A, '-6%', '+6Hz'), 'Xiaohong': (X, '-14%', '-20Hz')}
 KIND = {'girl': (I, '-6%', '+0Hz'), 'woman': (X, '-5%', '+6Hz'), 'granny': (B, '-10%', '-14Hz'), 'boy': (U, '-4%', '-4Hz'), 'man': (N, '-6%', '-2Hz'), 'grandpa': (J, '-10%', '-10Hz')}
 jobs = []

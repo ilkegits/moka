@@ -93,7 +93,7 @@ var hasPup = () => Q.pup || (Q.old || 0) >= 7,
             if (!(await ask(c, ["M1_f"], "mynameis neighbor nicemeet", (z) => /叫|是|我|林/.test(z) && "ok"))) return;
             let r = await ask(c, ["M1_g"], "giveitw canw cant", (z, a, t) => (/给|吃吧/.test(z) && !/不/.test(z) ? "yes" : either(z, a, t)));
             if (!r) return;
-            r === "yes" && (take({ item: "meat", n: 1 }), barkSound());
+            r === "yes" ? (take({ item: "meat", n: 1 }), barkSound()) : (Q.mean = 1); // she remembers it (95)
             return tell(c, r === "yes" ? "M1_h" : "M1_i", "M1_j");
           },
         },
@@ -531,7 +531,7 @@ var hasPup = () => Q.pup || (Q.old || 0) >= 7,
     let old = Q.intro;
     el("#found h1").textContent = old ? "New in town" : "Welcome to Shanghai";
     el("#found ul").innerHTML = (old
-      ? ["Lin has a phone now, above the eye button", "Call people you know, and read their messages", "Three new stories start with a call or a message"]
+      ? ["Guards run after you now. Run, hide, or talk your way out", "Deliver food on a scooter. Every one in a row pays more", "A scooter, a flat, a golden shirt: talk the price down"]
       : ["Walk up to people and tap Talk", "Say it in Chinese. In English shows you how", "Follow the yellow arrow, level by level"]
     ).map((t) => `<li>${t}</li>`).join("");
     el("#hint").innerHTML = `<b>Level ${Q.lv}: ${nowLevel().title}</b>`;

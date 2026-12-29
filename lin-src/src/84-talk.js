@@ -80,6 +80,10 @@ var save = () => {
     for (let e in keys) keys[e] = 0;
   },
   guide = () => {
+    if (S.heat) return heatGuide();
+    if (S.opn === 2) return note("Talk to him", "", "The man with the red box");
+    if (S.cr) return crGuide();
+    if (S.wantTo) return wantGuide();
     if (phOn()) return phGuide();
     if (Q.bx.on && bxLive()) return bxGuide();
     let i = !Q.fm && current(),
@@ -487,6 +491,10 @@ var save = () => {
   // where the yellow arrow points
   bridgeEnd = (side) => ({ id: "bridge", at: () => [BRIDGE.x, side < 0 ? 67.4 : 106.8] }),
   target = (i) => {
+    if (S.heat || S.opn === 1) return null;
+    if (S.opn === 2) return spotOf("opm");
+    if (!i && S.cr) return crTarget();
+    if (!i && S.wantTo) return wantSpot();
     if (!i && phOn()) return phTarget();
     if (!i && Q.bx.on && bxLive()) return bxTarget();
     let job = i || S.pick || (!Q.fm && current());

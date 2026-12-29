@@ -100,7 +100,7 @@ function step(i) {
   let s = Math.max(stick.push, keys.run ? 1 : 0),
     going = a && head !== null && n > 0.16;
   S.go = 0;
-  let r = going ? (S.bike ? BIKE_SPEED * (0.78 + 0.1 * n + 0.12 * s) : 0.8 + (bo - 0.8) * n + (Xm * (perk() > 4 ? 1.12 : 1) * (S.full > (S.T || 0) ? 1.14 : 1) - bo) * s * Math.min(1, n * 1.4)) : 0;
+  let r = going ? (S.bike ? (S.bike.v || BIKE_SPEED) * (0.78 + 0.1 * n + 0.12 * s) : 0.8 + (bo - 0.8) * n + (Xm * (perk() > 4 ? 1.12 : 1) * (S.full > (S.T || 0) ? 1.14 : 1) - bo) * s * Math.min(1, n * 1.4)) : 0;
   (stepPup(S.T || 0, i),
     (S.v = S.bike ? Math.max(0, S.v + (r - S.v) * Math.min(1, i * (r ? 4 : 5))) : r ? Math.max(0.8, S.v + (r - S.v) * Math.min(1, i * 9)) : 0),
     (S.run += ((S.v > bo ? (S.v - bo) / (Xm - bo) : 0) - S.run) * Math.min(1, i * 7)));
@@ -143,6 +143,7 @@ function step(i) {
         if (!shown(u)) continue;
         let [f, g] = u.at(),
           _ = Math.hypot(S.x - f, S.z - g) + (u.id === "passer" ? 0.5 : 0); // whoever has a name comes first
+        if (u.first && _ < u.r) _ -= 0.7; // what you are in the middle of
         if (u.id === "hail") _ = 8.5; // and everybody before a taxi that drives by
         _ < u.r && _ < c && ((h = u), (c = _));
       }
@@ -157,9 +158,10 @@ function step(i) {
       f = arrow.visible && !S.home && S.told && u > 3 ? NAV.html || `${u} m` : "";
     S.race && (f = `${Math.ceil(S.race.t)} s`);
     S.clock && (f = clockText());
+    S.cr && (f = `${Math.ceil(S.cr.t)} s`);
     f !== S.far && ((S.far = f), (el("#far").innerHTML = f));
   } else {
-    let f = S.race ? `${Math.ceil(S.race.t)} s` : S.clock ? clockText() : "";
+    let f = S.heat ? heatText() : S.cr ? `${Math.ceil(S.cr.t)} s` : S.race ? `${Math.ceil(S.race.t)} s` : S.clock ? clockText() : "";
     f !== S.far && ((S.far = f), (el("#far").innerHTML = f));
   }
   stepNav(i, arrow.visible ? l : null);
@@ -170,6 +172,10 @@ function step(i) {
       h !== S.busy && (h.g.rotation.y = h.r));
   stepTown(i);
   stepBox(i);
+  stepHeat(i);
+  stepCourier(i);
+  stepWants(i);
+  stepTwin(i);
   stepPhone(i);
   stepTraffic(i);
   stepTaxi(i);
@@ -468,7 +474,7 @@ function draw(i) {
       S.shooting ? S.shooting.includes(h.id) : h === S.busy || /^(xm|hong)$/.test(h.id) ||
       (!(/end|test|log|map|look/.test(S.mode) && !S.face && Math.hypot(h.x - S.x, h.z - S.z) < 3.2) &&
         Math.hypot(h.x - cam.position.x, h.z - cam.position.z) > 0.95 &&
-        !(S.mode === "talk" && Math.hypot(h.x - S.look[0], h.z - S.look[2]) < 3.2 && h !== S.busy && Math.hypot(h.x - cam.position.x, h.z - cam.position.z) < 2.2));
+        !(S.mode === "talk" && Math.hypot(h.x - S.look[0], h.z - S.look[2]) < 3.2 && h !== S.busy && !inScene(h.id) && Math.hypot(h.x - cam.position.x, h.z - cam.position.z) < 2.2));
   ((cam.fov = t), pixelSize(n), (cam.aspect = ys / xa), cam.updateProjectionMatrix(), cam.updateMatrixWorld(!0));
   let r = (h, c) => {
     let u = Math.sin(S.yaw),

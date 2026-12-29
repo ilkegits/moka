@@ -147,10 +147,11 @@ var openLog = () => {
       p = progress(),
       row = (done, on, text, sub, id) => `<li class="${done ? "ok" : on ? "on" : "off"}">${id && !done ? `<button data-go="${id}">` : "<div>"}<span>${text}${sub ? `<small>${sub}</small>` : ""}</span>${id && !done ? "<em>Go</em></button>" : "</div>"}</li>`;
     S.no ||= {};
-    ((el("#boxrow").innerHTML = bxRow() + phRows()),
+    ((el("#boxrow").innerHTML = crRow() + bxRow() + phRows() + wantRows()),
       (el("#boxrow").onclick = (a) => {
         let g = a.target.closest("[data-go]")?.dataset.go;
-        g && (g === "box" ? ((Q.bx.rang = Q.bx.on = 1), phOff(), (S.pick = null), save(), onward()) : phGo(g));
+        if (/^(cr|want_)/.test(g || "")) return wantGo(g);
+    g && ((S.wantTo = ""), 1) && (g === "box" ? ((Q.bx.rang = Q.bx.on = 1), phOff(), (S.pick = null), save(), onward()) : phGo(g));
       }),
       (el("#head").innerHTML = `<div><b>Level ${Q.lv}: ${L.title}</b><i><u style="width:${(p.done / p.all) * 100}%"></u></i><small>${p.done} of ${p.all} done</small></div>`),
       (el("#steps").innerHTML =
@@ -237,12 +238,12 @@ var openLog = () => {
   pin = (i, e) => `left:${((i - MAP.x0) / (MAP.x1 - MAP.x0)) * 100}%;top:${((e - MAP.z0) / (MAP.z1 - MAP.z0)) * 100}%`,
   openMap = () => {
     // no jumping across town while the clock runs
-    if (S.race || S.clock || (Q.bx.on && Q.bx.s === RB.CHASE)) return pop("No time for the map", "<small>Run!</small>");
+    if (S.race || S.clock || S.heat || S.cr || S.opn || (Q.bx.on && Q.bx.s === RB.CHASE)) return pop("No time for the map", "<small>Run!</small>");
     (stopVoice(), (S.face = 0));
     let i = target();
     ((el("#pins").innerHTML =
       PLACES.map(([e, t, n], s) => `<button data-i="${s}" style="${pin(t, n)}">${e}</button>`).join("") +
-      SPOTS.filter((e) => !e.shop && !e.door && !e.inn && !/^(bike|ferry2?|passer|doudou|hail|phone\d|bx\d|redbox|xm|hong|oldpic)$/.test(e.id) && shown(e))
+      SPOTS.filter((e) => !e.shop && !e.door && !e.inn && !/^(bike|ferry2?|passer|doudou|hail|phone\d|bx\d|redbox|xm|hong|oldpic|cr_pick|cu_\w+|tw|opm|secret)$/.test(e.id) && shown(e))
         .map((e) => {
           let [t, n] = e.at();
           return `<u class="${e === i ? "next" : ""}" style="${pin(t, n)}"></u>`;

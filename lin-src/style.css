@@ -100,4 +100,8 @@ body:not([data-mode=third],[data-mode=first]) :is(#cell,#ringing),[data-fall] :i
 .miss{align-self:center;margin:0;padding:5px 14px;color:#E8BFC4;font-weight:500;font-size:15px}#screen .none:not(.face){margin:auto;padding:24px;text-align:center;text-wrap:balance;font-weight:500;color:#E8BFC4}
 #shut5{min-height:50px;border:3px solid #3A100C;background:#8E2620;color:#FFF0CC}.old{display:block;width:min(100%,280px);margin:0 auto 12px;padding:9px 9px 26px;background:#F2E6CC;border:3px solid #3A100C;filter:sepia(.85) contrast(.92);image-rendering:pixelated;rotate:-2deg}
 @media(prefers-reduced-motion:reduce){#cell.on{animation:none}}
+/* a guard is after you: the one line at the top turns bright, and goes dark while you hide */
+[data-heat]:is([data-mode=third],[data-mode=first]) #goal{background:#F6CC6C;border-color:#3A100C;animation:alarm .5s steps(2) infinite}[data-heat]:is([data-mode=third],[data-mode=first]) #goal :is(b,#far){color:#4A160E}
+[data-heat][data-hid]:is([data-mode=third],[data-mode=first]) #goal{background:#2C1220;animation:none}[data-heat][data-hid]:is([data-mode=third],[data-mode=first]) #goal :is(b,#none){color:#FFF8F2}[data-heat][data-hid]:is([data-mode=third],[data-mode=first]) #goal #far{color:#F6CC6C}
+@keyframes alarm{50%{background:#FFF0CC}}@media(prefers-reduced-motion:reduce){[data-heat] #goal{animation:none!important}}
 </style></head>
