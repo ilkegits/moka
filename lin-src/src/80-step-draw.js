@@ -458,7 +458,7 @@ function draw(i) {
     // the panel covers the lower half, so the face goes into the upper half
     let a = S.r + 0.3;
     ((t = fovFor(46)), (e.visible = !0), (HANDS.visible = !1), pose(i), (S.go = 0));
-    (cam.position.set(S.x + Math.sin(a) * 2.5, 1.25, S.z + Math.cos(a) * 2.5), cam.lookAt(S.x, 0.62, S.z), (n = Md));
+    (cam.position.set(S.x + Math.sin(a) * 2.5, 1.25, S.z + Math.cos(a) * 2.5), cam.lookAt(S.x, 0.7, S.z), (n = Md));
   } else if (S.mode === "talk" || (S.face && /^(end|test|log)$/.test(S.mode)))
     ((t = fovFor(53)), (e.visible = !!S.call || !!S.seeLin), cam.position.set(...S.cam), cam.lookAt(...S.look), (n = Md * 0.92), S.bow != null && bowView(i));
   else if (S.mode === "view") {

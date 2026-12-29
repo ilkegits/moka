@@ -794,14 +794,15 @@ var COLORS = {
       leg: ["#8E8A84", "#6E6A64", "#5A4030"],
     },
   ];
+// a whole head: the hair (or hat), the ears and the face. u = eyes shut, f = mouth open
+var headShape = (hair, face) => (u, f) => (g, _, m) =>
+  hair(g, _, m) || (uw(g, _, m) ? SKIN : hw(g, _, m) ? lw(g, _, m, f ? { ...face, open: 1 } : face, u) || SKIN : g === 0 && (_ === 30 || _ === 31) && m < 14 && m > 0 ? SKIN2 : 0);
 function makeParts(i) {
   let e = LOOKS[i],
     t = (u) => (e.tint ? recolor(u, e.tint) : u),
     n = (u, f) => (Mw[u] ||= f()),
     s = {},
-    a = (u, f) => (g, _, m) =>
-      HAIRS[e.hair](g, _, m) ||
-      (uw(g, _, m) ? SKIN : hw(g, _, m) ? lw(g, _, m, f ? { ...e.face, open: 1 } : e.face, u) || SKIN : g === 0 && (_ === 30 || _ === 31) && m < 14 && m > 0 ? SKIN2 : 0),
+    a = headShape(HAIRS[e.hair], e.face),
     r = [
       [-24, 24],
       [-6, 41],

@@ -60,3 +60,7 @@ Rules from ilkem: no answer lists; talks start with a button; the microphone sta
 - People remember: lie to the baker and everything costs 2 more until you say sorry (`Q.lied`), the next taxi wants the old fare first (`Q.debt`), Xiaoyu tells you where the guards are unless you were mean to her (`Q.mean`).
 - Never add anything that punishes a missed day.
 - Tests without a browser: `tests/` (see `tests/sim.mjs`): the whole game runs in Node with a fast clock, only the drawing is left out. `node tests/build.mjs`, then `node tests/heat.mjs` and so on.
+
+## Hair and hats
+- `88-hair-hats.js` holds the shapes: `CUTS` (short, buzz, bald, curtain, bob, bun) and `HATS` (cap, beanie, bucket, straw, beret, headphones). `headOf(cut, hat)` makes a head once, when it is first chosen. `line` of a hat = from where down the hair shows; every hat has to fit every haircut.
+- `89-avatar.js` is the screen (tabs Hair, Hat, Skin, Eyes) and the colours. Hats are drawn in `HA` and `HB` and changed to the colour picked. A new haircut or hat needs one shape in 88 and one name in `LOOK_SETS`. The twin (98) always has the player's hair and hat.
