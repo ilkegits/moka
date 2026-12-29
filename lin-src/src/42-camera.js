@@ -252,17 +252,19 @@ var AIRMAP = {
     offWall(from, dt);
     ((ARM.from = { x: from.x, y: from.y, z: from.z }), (ARM.el = el), (ARM.far = far));
     footsteps(deck(S.x, S.z));
-    let gate = throughGate(from, yaw, el, far, dt, was);
+    // the gate rule counts from the height it already has, or it would come down below every roof edge and go up again
+    let base = (ARM.base = ARM.gate > 0 ? ARM.base || 0 : el < 0 ? 0 : Math.max(0, ARM.to || 0)),
+      gate = throughGate(from, yaw, el + base, far, dt, was);
     // over a gate the lens is always under the open sky, never below another roof
-    if (gate && el > 0.55) {
+    if (gate && el + base > 0.55) {
       let u = el + ARM.lift, c = Math.cos(u) * S.d;
       if (!lensOk(from.x + Math.sin(yaw) * c, from.y + Math.sin(u) * S.d, from.z + Math.cos(yaw) * c, !0)) gate = ARM.gate = ARM.tilt = 0;
     }
     if (gate) {
-      if (!was) ((ARM.lift = ARM.tilt), (S.d = gate));
+      if (!was) ((ARM.lift = base + ARM.tilt), (S.d = gate));
       let by = (x, v, goal, w) => ((v += ((goal - x) * w * w - 2 * w * v) * dt), [x + v * dt, v]);
       // never a sudden swing, least of all from far away
-      [ARM.lift, ARM.liftV] = by(ARM.lift, clamp(ARM.liftV, -3 / far, 3 / far), ARM.tilt, 5);
+      [ARM.lift, ARM.liftV] = by(ARM.lift, clamp(ARM.liftV, -3 / far, 3 / far), base + ARM.tilt, 5);
       [S.d, ARM.v] = by(S.d, ARM.v, gate, gate < S.d ? 5 : 1.6);
       S.d = clamp(S.d, 0.25, far);
       let u = el + ARM.lift,
@@ -272,7 +274,7 @@ var AIRMAP = {
         while (S.d > 0.3 && inside(S.d)) S.d -= 0.05;
         ARM.v = 0;
       }
-      Object.assign(ARM, { near: gate, to: ARM.tilt, back: 0.3, wait: 0 });
+      Object.assign(ARM, { near: gate, to: base + ARM.tilt, back: ARM.back || 0, wait: 0 });
       return u;
     }
     if (ARM.dark >= 3) ARM.hid = Math.max(ARM.hid, 1.6);
@@ -284,10 +286,11 @@ var AIRMAP = {
       to = ARM.to || 0,
       flat = el < 0 ? 0 : shut(0);
     if (el < 0) to = 0;
-    else if (!flat) (ARM.back = (ARM.back || 0) - dt) <= 0 && (to = 0);
+    // while he stands still and is in sight nothing moves by itself: it only comes down again once he walks or the player turns it
+    else if (!flat) (S.go || S.look_) && (ARM.back = (ARM.back || 0) - dt) <= 0 && (to = 0);
     else {
-      ARM.back = 1.2;
-      let cost = (up, n = shut(up)) => (n ? 0.5 + n : 0) + Math.abs(up) * 0.3 + (up < 0 ? 0.05 : 0),
+      ARM.back = 5;
+      let cost = (up, n = shut(up)) => (n ? 0.5 + n : 0) + Math.abs(up) * 0.3 + (up < 0 ? 0.3 : 0),
         now = shut(to);
       if (now) {
         let best = cost(to, now) - 0.04;
@@ -297,6 +300,8 @@ var AIRMAP = {
           let c = cost(up);
           c < best && ((best = c), (to = up));
         }
+        // a little higher than needed, so that the next roof does not lift it again
+        for (let more = 2; more > 0 && to > 0; more--) if (el + to + more * 0.09 < 1.42 && !shut(to + more * 0.09)) { to += more * 0.09; break; }
       }
     }
     // Out of sight and neither up nor round is enough, below an awning for example: look for the nearest side and height together.
@@ -313,7 +318,7 @@ var AIRMAP = {
     }
     // nowhere to stand with a free view: then closer is right, and without waiting
     if (ARM.lost > 0.4 && ARM.seek === 0.5 && !ARM.plan && !S.go) ARM.hid = Math.max(ARM.hid, HIDE);
-    ARM.plan && ((to = ARM.plan.up), (ARM.back = 1.2));
+    ARM.plan && ((to = ARM.plan.up), (ARM.back = 5));
     ARM.to = to;
     // up is not enough close to a wall, below the edge of the roof: then `swing` goes round to the open side
     ARM.lost = el >= 0 && !AIRMAP.full(from.x, from.y, from.z) && inSight(from, yaw, el + to, far) < far ? (ARM.lost || 0) + dt : 0;
@@ -325,7 +330,7 @@ var AIRMAP = {
       let a = (goal - x) * w * w - 2 * w * v;
       return [x + (v + a * dt) * dt, v + a * dt];
     };
-    [ARM.lift, ARM.liftV] = soft(ARM.lift, clamp(ARM.liftV, -0.9, RISE), to, to > ARM.lift ? 7 : 2);
+    [ARM.lift, ARM.liftV] = soft(ARM.lift, clamp(ARM.liftV, -0.9, RISE), to, to > ARM.lift ? 5 : 1.2);
     // small differences are not worth a move
     goal < ARM.near - 0.02 ? ((ARM.near = goal), (ARM.wait = 1)) : goal > ARM.near + 0.25 || goal >= far ? (ARM.wait -= dt) <= 0 && (ARM.near = goal) : (ARM.wait = 1);
     let most = far * 0.4;
