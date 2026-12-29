@@ -185,8 +185,9 @@ var AIRMAP = {
   },
   // Through a gate or a tunnel the camera keeps its distance: this gives that distance, or 0 where the normal rule holds.
   // Low, it dips a little and follows through the opening. High up it stays over the roof, and the player comes out on the other side.
-  throughGate = (from, yaw, el, far, dt) => {
-    if (el < 0) return (ARM.gate = 0);
+  throughGate = (from, yaw, el, far, dt, was) => {
+    // only where he has really just been under something
+    if (el < 0 || !ARM.path.some((q, k) => k < 45 && q.over)) return (ARM.gate = ARM.dark = ARM.tilt = 0);
     // low, it looks a little ahead, so that it is below the beam before it gets there
     let high = el > 0.55,
       next = high || !S.go ? null : { x: from.x + (S.mx || 0) * 0.6, y: from.y, z: from.z + (S.mz || 0) * 0.6 };
@@ -197,15 +198,20 @@ var AIRMAP = {
       only = gateOnly(from, yaw, el, far) || (ARM.gate > 0 && gateOnly(from, yaw, el + ARM.tilt, far)),
       best = 0,
       want = null;
-    if (!only && !(ARM.gate > 0) && !ARM.path.some((q, k) => k < 24 && q.over)) return 0;
+    // a beam that passes by is no reason to move: only when the lens would run into it, or he stays hidden
+    let clearLens = (p) => !p || lensOk(p.x + Math.sin(yaw) * Math.cos(el) * far, p.y + Math.sin(el) * far, p.z + Math.cos(yaw) * Math.cos(el) * far, !1);
+    if (!high && !ARM.tilt && clearLens(from) && clearLens(next) && gateOnly(from, yaw, el, far)) {
+      if (freeWay(from, yaw, el, far, 0.1) >= far) return (ARM.beam = 0);
+      if ((ARM.beam = (ARM.beam || 0) + dt) < 1.0) return (ARM.gate = 0.25), far;
+    } else ARM.beam = 0;
     if (room(ARM.tilt) >= far) ((best = far), (want = ARM.tilt));
     for (let k = 1; k < 13 && best < far; k++)
-      for (let t of high ? [k * 0.05] : [-k * 0.05, k * 0.05]) {
-        let r = t < -0.42 ? 0 : room(t);
+      for (let t of high ? (was ? [] : [k * 0.05]) : [-k * 0.05, k * 0.05]) {
+        let r = t < -0.42 || (!high && t > 0.2) ? 0 : room(t);
         r >= far * 0.8 && r > best + 0.05 && ((best = r), (want = t));
       }
     if (!only && !(want !== null && (ARM.gate > 0 || (!high && want <= 0 && best >= far)))) return (ARM.gate = 0);
-    ARM.gate = 0.25;
+    ARM.gate = 1.2;
     if (want !== null) return (ARM.dark = 0), (ARM.tilt = want), best;
     // hidden for long, or standing still below the roof: then it does come to him
     return (ARM.dark += S.go ? dt : dt * 2) < 3 ? far : 0;
@@ -227,7 +233,12 @@ var AIRMAP = {
     offWall(from, dt);
     ((ARM.from = { x: from.x, y: from.y, z: from.z }), (ARM.el = el), (ARM.far = far));
     footsteps(deck(S.x, S.z));
-    let gate = throughGate(from, yaw, el, far, dt);
+    let gate = throughGate(from, yaw, el, far, dt, was);
+    // over a gate the lens is always under the open sky, never below another roof
+    if (gate && el > 0.55) {
+      let u = el + ARM.lift, c = Math.cos(u) * S.d;
+      if (!lensOk(from.x + Math.sin(yaw) * c, from.y + Math.sin(u) * S.d, from.z + Math.cos(yaw) * c, !0)) gate = ARM.gate = ARM.tilt = 0;
+    }
     if (gate) {
       if (!was) ((ARM.lift = ARM.tilt), (S.d = gate));
       let by = (x, v, goal, w) => ((v += ((goal - x) * w * w - 2 * w * v) * dt), [x + v * dt, v]);
@@ -242,7 +253,7 @@ var AIRMAP = {
         while (S.d > 0.3 && inside(S.d)) S.d -= 0.05;
         ARM.v = 0;
       }
-      Object.assign(ARM, { near: gate, to: ARM.tilt, back: 0.3, wait: 0, hid: 0 });
+      Object.assign(ARM, { near: gate, to: ARM.tilt, back: 0.3, wait: 0 });
       return u;
     }
     if (ARM.dark >= 3) ARM.hid = Math.max(ARM.hid, 1.6);
