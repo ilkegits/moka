@@ -52,9 +52,31 @@ var angle = (i) => Math.atan2(Math.sin(i), Math.cos(i)),
       ease = far > 54 && !S.look_ ? far + (54 - far) * (1 - Math.exp(-i * 2.5)) : far;
     ((stick.ox = stick.fx - Math.sin(way) * ease), (stick.oy = stick.fy + Math.cos(way) * ease));
   };
+// into the tunnel on foot; the picture only changes once the dark has him
+function intoTunnel(from, to) {
+  if (S.into) return;
+  // with the camera on the tunnel's side there is nothing to look at
+  if (Math.sin(S.yaw) < 0.2 && S.mode === "third") return land(...to, -PI / 2), fromTunnel();
+  (getOff(1), (S.into = { x: from[0] - 3.3, z: from[1], to, t: 0 }));
+}
+function stepInto(i) {
+  let q = S.into,
+    dx = q.x - S.x,
+    dz = q.z - S.z,
+    l = Math.hypot(dx, dz),
+    d = Math.min(l, 2.9 * i),
+    u = Math.floor(S.ph * 2);
+  // whoever is taken somewhere else on the way does not go on into the tunnel
+  if (S.home || l > 7) return (S.into = null);
+  if (l < 0.1 || (q.t += i) > 3) return (S.into = null), land(...q.to, -PI / 2), fromTunnel();
+  ((S.x += (dx / l) * d), (S.z += (dz / l) * d), (S.ph += d / ig), (S.dist += d), (S.go = 1), (S.v = 2.9), (S.mx = S.mz = 0));
+  S.r += angle(Math.atan2(dx, dz) - S.r) * (1 - Math.exp(-i * 13));
+  S.mode === "first" && (S.yaw += angle(S.r - PI - S.yaw) * (1 - Math.exp(-i * 6)));
+  Math.floor(S.ph * 2) !== u && footstep();
+}
 function step(i) {
   let first = S.mode === "first",
-    a = (S.mode === "third" || first) && !(BALL.shot && BALL.has), // his feet stay where they are until the ball is gone
+    a = (S.mode === "third" || first) && !S.into && !(BALL.shot && BALL.has), // his feet stay where they are until the ball is gone
     n = 0,
     head = null; // where the player wants to go, as a direction in the world
   if (a && stick.id !== null && stick.fx !== void 0) {
@@ -103,6 +125,7 @@ function step(i) {
     } else S.bike && (S.v *= 0.6);
     S.bike || (S.r += angle(head - S.r) * (1 - Math.exp(-i * 13)));
   }
+  S.into && (S.mode === "third" || first) && stepInto(i);
   { let d = overEdge(); d && fallIn(d); }
   S.sail && S.sail(i);
   stepSplash(i);
@@ -428,6 +451,8 @@ function draw(i) {
       S.d < 0.62 && (e.visible = !1),
       Math.abs(u) > 1.5 ? cam.up.set(-Math.sin(S.yaw), 0, -Math.cos(S.yaw)) : cam.up.set(0, 1, 0),
       cam.position.copy(d).addScaledVector(g, S.d),
+      // he walks into the tunnel, the camera stays outside and watches
+      S.into && cam.position.copy((S.into.cam ||= cam.position.clone())),
       cam.lookAt(d),
       !S.home)
     )

@@ -676,8 +676,8 @@ SPOTS.push(
   { id: "lan", say: "Talk to Xiaolan", inn: 1, r: 1.6, at: () => whereIs("lan") },
   { id: "huo", say: "Order hot pot", extra: 1, inn: 1, r: 1.5, at: () => whereIs("huo"), cam: [HOME.hot.x + 0.95, 1.42, 3.65], look: [HOME.hot.x + 1.5, 0.92, 1.7], talk: async (i) => { let c = { i, who: "huo" }; (await hotpot(c)) && i() && leave(); } },
   { id: "dali", say: "Talk to Dali", r: 1.5, when: () => S.dali === 1 || S.dali === 3, at: () => whereIs("dali") },
-  { id: "tun1", say: "Go through the tunnel", extra: 1, r: 1.9, at: () => TUNNEL.a, act: () => (land(TUNNEL.b[0] + 0.6, TUNNEL.b[1], -PI / 2)) },
-  { id: "tun2", say: "Go through the tunnel", extra: 1, r: 1.9, at: () => TUNNEL.b, act: () => (land(TUNNEL.a[0] + 0.6, TUNNEL.a[1], -PI / 2)) },
+  { id: "tun1", say: "Go through the tunnel", extra: 1, r: 1.9, at: () => TUNNEL.a, act: () => intoTunnel(TUNNEL.a, [TUNNEL.b[0] + 0.6, TUNNEL.b[1]]) },
+  { id: "tun2", say: "Go through the tunnel", extra: 1, r: 1.9, at: () => TUNNEL.b, act: () => intoTunnel(TUNNEL.b, [TUNNEL.a[0] + 2.4, TUNNEL.a[1]]) },
   { id: "rail", say: "Ask at the ticket desk", extra: 1, r: 1.5, at: () => [-105.6, 44.7], cam: [-105.55, 1.44, 44.75], look: [-105.6, 1, 42.4], talk: railLady },
   { id: "train", say: "Get on the train", extra: 1, r: 1.7, when: () => !S.railed || !!S.rails, at: () => [-114, 34.6], act: () => trainRide() },
 );
