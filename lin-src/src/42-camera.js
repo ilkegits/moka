@@ -114,6 +114,11 @@ var AIRMAP = {
         }
     return best;
   },
+  // how many seconds ahead a house in the way is noticed, how long he may be out of sight before the camera comes closer, how fast it goes up
+  AHEAD = [0.25, 0.5],
+  HIDE = 1.5,
+  RISE = 2.2,
+  SIDES = Array.from({ length: 37 }, (_, k) => k - 18),
   ARM = { path: [], tilt: 0, gate: 0, dark: 0, x: 0, z: 0, up: 0, lift: 0, liftV: 0, v: 0, wait: 0, hid: 0, near: 0, from: null },
   // with a shoulder against a wall the camera looks at a point a little away from that wall, otherwise it starts inside it
   offWall = (from, dt) => {
@@ -147,6 +152,18 @@ var AIRMAP = {
     if (way >= far || !pass) return way;
     let c = Math.cos(el) * far;
     return lensOk(from.x + Math.sin(yaw) * c, from.y + Math.sin(el) * far, from.z + Math.cos(yaw) * c, !0) ? far : way;
+  },
+  // how far the player can be seen from that side; a thin edge that only touches the picture does not count
+  inSight = (from, yaw, el, far) => {
+    let way = freeWay(from, yaw, el, far, 0.12);
+    if (way < far) return way;
+    // close to a wall the camera looks past his shoulder (offWall): his body itself has to be in sight too
+    let c = Math.cos(el) * far,
+      x = ARM.x + Math.sin(yaw) * c,
+      y = ARM.up + 0.15 + Math.sin(el) * far,
+      z = ARM.z + Math.cos(yaw) * c;
+    for (let t = 0.35; t < far; t += 0.15) if (AIRMAP.full(from.x - ARM.x + (x * t) / far, from.y - ARM.up - 0.15 + (y * t) / far, from.z - ARM.z + (z * t) / far)) return t;
+    return far;
   },
   // The way the player just walked. What hangs over it is a gate or a tunnel, not a house in the way.
   footsteps = (y) => {
@@ -187,13 +204,13 @@ var AIRMAP = {
   // Low, it dips a little and follows through the opening. High up it stays over the roof, and the player comes out on the other side.
   throughGate = (from, yaw, el, far, dt, was) => {
     // only where he has really just been under something
-    if (el < 0 || !ARM.path.some((q, k) => k < 45 && q.over)) return (ARM.gate = ARM.dark = ARM.tilt = 0);
+    if (el < 0 || !ARM.path.some((q, k) => k < 45 && q.over)) return (ARM.eave = ARM.gate = ARM.dark = ARM.tilt = 0);
     // low, it looks a little ahead, so that it is below the beam before it gets there
     let high = el > 0.55,
       next = high || !S.go ? null : { x: from.x + (S.mx || 0) * 0.6, y: from.y, z: from.z + (S.mz || 0) * 0.6 };
     if (next && (Math.hypot(S.mx || 0, S.mz || 0) > 6 || AIRMAP.full(next.x, next.y, next.z))) next = null;
     let way = (e) => Math.min(freeWay(from, yaw, e, far, 0.1), next ? freeWay(next, yaw, e, far, 0.1) : far);
-    if (way(el) >= far) return (ARM.gate -= dt) > 0 ? far : ((ARM.dark = 0), (ARM.tilt = 0));
+    if (way(el) >= far) return (ARM.eave = 0), (ARM.gate -= dt) > 0 ? far : ((ARM.dark = 0), (ARM.tilt = 0));
     let room = (t) => (el + t > 0.02 && el + t < 1.35 ? way(el + t) : 0),
       only = gateOnly(from, yaw, el, far) || (ARM.gate > 0 && gateOnly(from, yaw, el + ARM.tilt, far)),
       best = 0,
@@ -211,6 +228,8 @@ var AIRMAP = {
         r >= far * 0.8 && r > best + 0.05 && ((best = r), (want = t));
       }
     if (!only && !(want !== null && (ARM.gate > 0 || (!high && want <= 0 && best >= far)))) return (ARM.gate = 0);
+    // An awning or the edge of a roof is no gate: there is an open side next to him, and the camera goes there instead of waiting.
+    if (high && want === null && ((ARM.eave || 0) >= 0.2 || SIDES.some((k) => k && Math.abs(k) < 11 && inSight(from, yaw + k * 0.14, el, far) >= far)) && (ARM.eave = (ARM.eave || 0) + dt) >= 0.2) return (ARM.gate = ARM.dark = ARM.tilt = 0);
     ARM.gate = 1.2;
     if (want !== null) return (ARM.dark = 0), (ARM.tilt = want), best;
     // hidden for long, or standing still below the roof: then it does come to him
@@ -224,7 +243,7 @@ var AIRMAP = {
     let was = ARM.from;
     if (!was || Math.hypot(was.x - from.x, was.z - from.z) > 3) {
       // somewhere else in town: a fresh start
-      Object.assign(ARM, { x: 0, z: 0, up: 0, lift: 0, liftV: 0, to: 0, v: 0, hid: 0, side: 0 });
+      Object.assign(ARM, { x: 0, z: 0, up: 0, lift: 0, liftV: 0, to: 0, v: 0, hid: 0, side: 0, lost: 0, plan: null });
       S.d = ARM.near = freeWay(from, yaw, el, far);
     } else if (far !== ARM.far) {
       // the player pinches: that works at once
@@ -257,57 +276,76 @@ var AIRMAP = {
       return u;
     }
     if (ARM.dark >= 3) ARM.hid = Math.max(ARM.hid, 1.6);
-    let pass = ARM.hid < 1.5;
-    let least = (up) => roomFor(from, yaw, el + up, far, pass),
-      // for the angle it also counts what comes in a quarter of a second, so it is under or over a roof in time
-      soon = S.go ? { x: from.x + (S.mx || 0) * 0.25, y: from.y, z: from.z + (S.mz || 0) * 0.25 } : null,
-      both = (up) => Math.min(least(up), soon ? roomFor(soon, yaw, el + up, far, pass) : far),
-      goal,
-      flat = both(0),
-      to = ARM.to || 0;
+    // Lin has to stay in sight. A house that comes in between is seen a moment ahead, and the camera goes up over it in time;
+    // it only comes closer when he stays hidden from up there as well.
+    let at0 = [from, ...(S.go ? AHEAD.map((t) => ({ x: from.x + (S.mx || 0) * t, y: from.y, z: from.z + (S.mz || 0) * t })) : [])],
+      // how much of the way to the lens is blocked, now and in a moment: 0 = all free
+      shut = (up) => at0.reduce((n, p, k) => n + (AIRMAP.full(p.x, p.y, p.z) ? 0 : (1 - inSight(p, yaw, el + up, far) / far) * (k ? 0.7 : 1)), 0),
+      to = ARM.to || 0,
+      flat = el < 0 ? 0 : shut(0);
     if (el < 0) to = 0;
-    else if (flat >= far) (ARM.back = (ARM.back || 0) - dt) <= 0 && (to = 0);
+    else if (!flat) (ARM.back = (ARM.back || 0) - dt) <= 0 && (to = 0);
     else {
-      ARM.back = 1;
-      if (both(to) < far * 0.9) {
-        // up over a low house, or down a little to go through under a gate
-        let best = both(to) + 0.1 * far;
-        for (let k of [1, -1, 2, -2, 3, -3, 4, -4, 5, 6, 7]) {
+      ARM.back = 1.2;
+      let cost = (up, n = shut(up)) => (n ? 0.5 + n : 0) + Math.abs(up) * 0.3 + (up < 0 ? 0.05 : 0),
+        now = shut(to);
+      if (now) {
+        let best = cost(to, now) - 0.04;
+        for (let k = -3; k < 16; k++) {
           let up = k * 0.09;
-          if (el + up > 1.27 || el + up < 0.04) continue;
-          let r = both(up) - Math.abs(up) * 0.25 * far;
-          r > best && ((best = r), (to = up));
+          if (el + up > 1.42 || el + up < 0.04) continue;
+          let c = cost(up);
+          c < best && ((best = c), (to = up));
         }
       }
     }
+    // Out of sight and neither up nor round is enough, below an awning for example: look for the nearest side and height together.
+    if (ARM.plan && (!ARM.lost || S.look_ > 0.6 || Math.hypot(ARM.plan.x - from.x, ARM.plan.z - from.z) > 1)) ARM.plan = null;
+    if (ARM.lost > 0.3 && !ARM.plan && !(S.look_ > 0.6) && (ARM.seek = (ARM.seek || 0) - dt) <= 0) {
+      ARM.seek = 0.5;
+      let best = 9;
+      for (let up = -4; up < 5; up++)
+        for (let k of SIDES) {
+          let e = up * 0.15,
+            c = Math.abs(k) * 0.14 + Math.abs(e) * 0.8;
+          c < best && el + e > 0.12 && el + e < 1.42 && inSight(from, yaw + k * 0.14, el + e, far) >= far && ((best = c), (ARM.plan = { yaw: yaw + k * 0.14, up: e, x: from.x, z: from.z }));
+        }
+    }
+    // nowhere to stand with a free view: then closer is right, and without waiting
+    if (ARM.lost > 0.4 && ARM.seek === 0.5 && !ARM.plan && !S.go) ARM.hid = Math.max(ARM.hid, HIDE);
+    ARM.plan && ((to = ARM.plan.up), (ARM.back = 1.2));
     ARM.to = to;
+    // up is not enough close to a wall, below the edge of the roof: then `swing` goes round to the open side
+    ARM.lost = el >= 0 && !AIRMAP.full(from.x, from.y, from.z) && inSight(from, yaw, el + to, far) < far ? (ARM.lost || 0) + dt : 0;
     // what counts is the room up there, where it is going
-    goal = least(to);
+    let goal = ARM.lost ? roomFor(from, yaw, el + to, far, ARM.hid < HIDE) : far;
+    if (el < 0) goal = roomFor(from, yaw, el, far, ARM.hid < HIDE);
     // both move like something heavy: no start and no stop is sudden
     let soft = (x, v, goal, w) => {
       let a = (goal - x) * w * w - 2 * w * v;
       return [x + (v + a * dt) * dt, v + a * dt];
     };
-    [ARM.lift, ARM.liftV] = soft(ARM.lift, clamp(ARM.liftV, -0.9, 0.9), to, to ? 5 : 2);
+    [ARM.lift, ARM.liftV] = soft(ARM.lift, clamp(ARM.liftV, -0.9, RISE), to, to > ARM.lift ? 7 : 2);
     // small differences are not worth a move
     goal < ARM.near - 0.02 ? ((ARM.near = goal), (ARM.wait = 1)) : goal > ARM.near + 0.25 || goal >= far ? (ARM.wait -= dt) <= 0 && (ARM.near = goal) : (ARM.wait = 1);
     let most = far * 0.4;
-    [S.d, ARM.v] = soft(S.d, clamp(ARM.v, -far * 1.5, most), Math.min(ARM.near, far), ARM.near < S.d ? 5 : 1.6);
+    [S.d, ARM.v] = soft(S.d, clamp(ARM.v, -far * 1.5, most), Math.min(ARM.near, far), ARM.near < S.d ? 2.5 : 1.6);
     S.d = clamp(S.d, 0.25, far);
     let u = el + ARM.lift,
       at = (d) => [from.x + Math.sin(yaw) * Math.cos(u) * d, from.y + Math.sin(u) * d, from.z + Math.cos(yaw) * Math.cos(u) * d],
-      way = freeWay(from, yaw, u, S.d);
+      way = inSight(from, yaw, u, S.d);
     // the last word: never in a wall and never in a house
     if (way < S.d) {
       let d = S.d,
         // it slides out of the way; only with the lens right inside a wall is there no time for that
-        least = S.d - far * 1.6 * dt;
+        least = S.d - far * 0.8 * dt;
       while (d > way && !lensOk(...at(d), !0)) d -= 0.1;
       if (d < least) for (d = least; d > way && !lensOk(...at(d), !1, 0.08); ) d -= 0.1;
       d = Math.max(d, Math.min(way, S.d));
       d < S.d && ((S.d = d), (ARM.v = Math.min(0, ARM.v)));
-      ARM.hid += S.go ? dt : dt * 2;
-    } else if (freeWay(from, yaw, u, far) >= far) ARM.hid = Math.max(0, ARM.hid - dt * 2); // only a really free view counts, or it would go in and out
+      // on its way up or round he is back in a moment: that is no reason to come closer
+      if (ARM.lost || el < 0) ARM.hid += dt;
+    } else if (inSight(from, yaw, u, far) >= far) ARM.hid = Math.max(0, ARM.hid - dt * 2); // only a really free view counts, or it would go in and out
     return u;
   },
   // Behind the back again, in a wide calm arc. Where a house stands right there, it goes to the nearest side that is free:
@@ -315,22 +353,27 @@ var AIRMAP = {
   swing = (off, dt) => {
     let f = ARM.from,
       aim = off;
-    if (f && ARM.el >= 0) {
+    // under a real gate it stays right behind him
+    if (f && ARM.el >= 0 && !(ARM.gate > 0)) {
       let gx = S.go ? (S.mx || 0) * 0.4 : 0,
         gz = S.go ? (S.mz || 0) * 0.4 : 0,
         free = (a) => {
           let y = S.yaw + a;
-          return roomFor(f, y, ARM.el, ARM.far, !0) >= ARM.far && roomFor({ x: f.x + gx, y: f.y, z: f.z + gz }, y, ARM.el, ARM.far, !0) >= ARM.far;
+          return see(f, y) && see({ x: f.x + gx, y: f.y, z: f.z + gz }, y);
         },
+        see = (p, y) => inSight(p, y, ARM.el + Math.max(0, ARM.to || 0), ARM.far) >= ARM.far,
         side = ARM.side || 0;
       // the side it has already chosen stays while it is good
-      let list = [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6, 7, -7].map((k) => k * 0.14).sort((a, b) => Math.abs(a) + Math.abs(a - side) * 0.6 - Math.abs(b) - Math.abs(b - side) * 0.6),
+      let list = SIDES.map((k) => k * 0.14).sort((a, b) => Math.abs(a) + Math.abs(a - side) * 0.6 - Math.abs(b) - Math.abs(b - side) * 0.6),
         got = list.find((a) => free(off + a));
+      got === void 0 && (got = list.find((a) => see(f, S.yaw + off + a)));
       ARM.side = got === void 0 ? 0 : got;
       aim = off + ARM.side;
     }
-    let most = S.v > 6 ? 2.2 : 1.6,
-      want = clamp(aim * 2.4, -most, most) * Math.min(1, 0.35 + S.v / 3);
+    ARM.plan && ((ARM.side = 0), (aim = angle(ARM.plan.yaw - S.yaw)));
+    let lost = ARM.lost > 0.15,
+      most = lost ? 2.6 : S.v > 6 ? 2.2 : 1.6,
+      want = clamp(aim * 2.4, -most, most) * (lost ? 1 : Math.min(1, 0.35 + S.v / 3));
     S.turn = (S.turn || 0) + (want - (S.turn || 0)) * (1 - Math.exp(-dt * 5));
     return S.turn * dt;
   };

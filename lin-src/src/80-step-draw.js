@@ -35,12 +35,13 @@ var // does the line from a to b go through the box? gives the place where it en
 var angle = (i) => Math.atan2(Math.sin(i), Math.cos(i)),
   // The camera belongs behind the back. While he walks it swings there at an even pace, however he turned;
   // while he stands it stays where it is, so his face can be looked at. Two fingers win for a moment.
+  // Only when a building hides him does it move by itself in those cases too.
   follow = (i, head) => {
     S.look_ = Math.max(0, (S.look_ || 0) - i);
     let off = head === null ? 0 : angle(head - PI - S.yaw),
       by = 0;
     if (S.mode !== "third") return (S.turn = 0);
-    if (head === null || S.look_) by = (S.turn = (S.turn || 0) * Math.exp(-i * 12)) * i;
+    if (S.look_ > 0.6 || ((S.look_ || head === null) && !(ARM.lost > 0.3 && !S.home))) by = (S.turn = (S.turn || 0) * Math.exp(-i * 12)) * i;
     else by = swing(off, i);
     S.yaw += by;
     if (stick.id === null || stick.fx === void 0) return;
@@ -380,6 +381,40 @@ function bowView(i) {
     d = Math.sin(k * PI) ** 1.5;
   (cam.position.set(S.cam[0], S.cam[1] - d * 0.62, S.cam[2] - d * 0.25), cam.lookAt(S.look[0], S.look[1] - d * 3.4, S.look[2] + d * 3.2));
 }
+// While a building is between him and the lens, Lin (and his bike) show through it as a plain shape. The building itself stays whole.
+var SHAPE = {
+  scene: new THREE.Scene(),
+  pool: [],
+  mat: new THREE.ShaderMaterial({
+    depthWrite: !1,
+    depthFunc: THREE.GreaterDepth,
+    // measured as if he stood 0.9 m nearer: his own arms, or a railing next to him, are not "in between"
+    vertexShader: "void main(){vec4 p=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;vec4 q=projectionMatrix*vec4(p.xy,min(p.z+.9,-.1),1.);gl_Position.z=q.z/q.w*gl_Position.w;}",
+    fragmentShader: "void main(){gl_FragColor=vec4(.93,.62,.2,1.);}",
+  }),
+  draw() {
+    if (S.mode !== "third" || S.home || S.into || S.cab || !FOLK.lin.visible) return;
+    let c = cam.position,
+      y = deck(S.x, S.z) + (S.lie || 0),
+      l = Math.hypot(c.x - S.x, c.y - y - 1, c.z - S.z),
+      shut = [1.4, 0.9, 0.4].some((h) => {
+        for (let t = 0.9; t < l; t += 0.12) {
+          let q = t / l;
+          if (AIRMAP.full(S.x + (c.x - S.x) * q, y + h + (c.y - y - h) * q, S.z + (c.z - S.z) * q)) return !0;
+        }
+      });
+    if (!shut) return;
+    let n = 0;
+    for (let g of [FOLK.lin, S.bike?.g])
+      g?.traverseVisible((m) => {
+        if (!m.isMesh) return;
+        let q = (this.pool[n] ||= Object.assign(new THREE.Mesh(m.geometry, this.mat), { matrixAutoUpdate: !1, matrixWorldAutoUpdate: !1, frustumCulled: !1 }));
+        (q.parent || this.scene.add(q), (q.geometry = m.geometry), q.matrixWorld.copy(m.matrixWorld), (q.visible = !0), n++);
+      });
+    for (; n < this.pool.length; n++) this.pool[n].visible = !1;
+    gl.render(this.scene, cam);
+  },
+};
 function draw(i) {
   let e = FOLK.lin;
   ((e.visible = !0), (HANDS.visible = !1), pose(i));
@@ -516,6 +551,7 @@ function draw(i) {
   (gl.setRenderTarget(SCREEN),
     gl.clear(),
     gl.render(scene, cam),
+    SHAPE.draw(),
     (Ql.material = eb),
     gl.setRenderTarget(SCREEN2),
     gl.render(wd, jm),
