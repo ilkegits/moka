@@ -35,13 +35,12 @@ var // does the line from a to b go through the box? gives the place where it en
 var angle = (i) => Math.atan2(Math.sin(i), Math.cos(i)),
   // The camera belongs behind the back. While he walks it swings there at an even pace, however he turned;
   // while he stands it stays where it is, so his face can be looked at. Two fingers win for a moment.
-  // Only when a building hides him does it move by itself in those cases too.
   follow = (i, head) => {
     S.look_ = Math.max(0, (S.look_ || 0) - i);
     let off = head === null ? 0 : angle(head - PI - S.yaw),
       by = 0;
     if (S.mode !== "third") return (S.turn = 0);
-    if (S.look_ > 0.6 || ((S.look_ || head === null) && !(ARM.lost > 0.3 && !S.home))) by = (S.turn = (S.turn || 0) * Math.exp(-i * 12)) * i;
+    if (S.look_ || head === null) by = (S.turn = (S.turn || 0) * Math.exp(-i * 12)) * i;
     else by = swing(off, i);
     S.yaw += by;
     if (stick.id === null || stick.fx === void 0) return;
@@ -390,7 +389,7 @@ var SHAPE = {
     depthFunc: THREE.GreaterDepth,
     // measured as if he stood 0.9 m nearer: his own arms, or a railing next to him, are not "in between"
     vertexShader: "void main(){vec4 p=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;vec4 q=projectionMatrix*vec4(p.xy,min(p.z+.9,-.1),1.);gl_Position.z=q.z/q.w*gl_Position.w;}",
-    fragmentShader: "void main(){gl_FragColor=vec4(.93,.62,.2,1.);}",
+    fragmentShader: "void main(){if(mod(floor(gl_FragCoord.x)+floor(gl_FragCoord.y),2.)<1.)discard;gl_FragColor=vec4(.96,.9,.78,1.);}",
   }),
   draw() {
     if (S.mode !== "third" || S.home || S.into || S.cab || !FOLK.lin.visible) return;
@@ -524,21 +523,8 @@ function draw(i) {
       f = Math.min(c ? ((c > 0 ? h.w / 2 : -h.w / 2) - (S.x - h.x)) / c : 99, u ? ((u > 0 ? h.d / 2 : -h.d / 2) - S.z) / u : 99);
     r(Math.max(0.35, f - 0.7), CUT);
   } else CUT.value.set(0, 0, 0, 1);
-  {
-    // the way leads there: the next corner, not the goal behind the houses
-    let to = NAV.aim ? v3(NAV.aim[0], 1.2, NAV.aim[1]) : arrow.position,
-      h = to.clone().project(cam),
-      c = -Math.sin(S.yaw) * (to.x - cam.position.x) - Math.cos(S.yaw) * (to.z - cam.position.z) > 0,
-      u =
-        arrow.visible && !(c && Math.abs(h.x) < 0.92)
-          ? Math.cos(S.yaw) * (to.x - cam.position.x) - Math.sin(S.yaw) * (to.z - cam.position.z) > 0
-            ? "right"
-            : "left"
-          : "";
-    // right in front of the lens it would cover the whole screen
-    arrow.visible && arrow.position.distanceTo(cam.position) < 1.9 && (arrow.visible = !1);
-    u !== S.way && ((S.way = u), (el("#way").dataset.side = u));
-  }
+  // right in front of the lens it would cover the whole screen
+  arrow.visible && arrow.position.distanceTo(cam.position) < 1.9 && (arrow.visible = !1);
   NEARBY.value = S.mode === "third" && !S.home ? 1.1 : 0;
   zd.position.copy(cam.position);
   let o = Math.round(S.z / 4) * 4,

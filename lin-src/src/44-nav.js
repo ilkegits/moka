@@ -208,8 +208,8 @@ var NAV = { c: 0.5, x0: -142, z0: -35, w: 460, h: 442, clr: null, dist: null, go
     let look = S.yaw + PI,
       near = ahead[Math.min(5, ahead.length - 1)] || [x, z],
       side = angle(Math.atan2(near[0] - S.x, near[1] - S.z) - look),
-      now = Math.abs(side) > 2.1 ? "back" : n && n.d < 4 ? (Math.abs(side) < 0.6 ? "up" : side > 0 ? "left" : "right") : "";
-    NAV.html = NAV.left < 4 ? "" : now === "back" ? `${navIcon(now)}${NAVWORD[now]}` : now ? `${navIcon(now)}${now === "up" ? "Straight on" : `Turn ${now} now`}` : !n ? `${NAV.left} m` : `${navIcon(n.way)}${NAVWORD[n.way]}${n.way === "up" ? "" : ` in ${n.d} m`}`;
+      now = Math.abs(side) > 2.1 ? "back" : Math.abs(side) > 1.2 ? (side > 0 ? "left" : "right") : n && n.d < 4 ? (Math.abs(side) < 0.6 ? "up" : side > 0 ? "left" : "right") : "";
+    NAV.html = NAV.left < 4 ? "" : now === "back" ? `${navIcon(now)}${NAVWORD[now]}` : now ? `${navIcon(now)}${now === "up" ? "Straight on" : `Turn ${now} now`}` : !n ? `${navIcon("up")}${NAV.left} m` : `${navIcon(n.way)}${NAVWORD[n.way]}${n.way === "up" ? "" : ` in ${n.d} m`}`;
   },
   drawNav = (t) => {
     let g = NAV.sign,
