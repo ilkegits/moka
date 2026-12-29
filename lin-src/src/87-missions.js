@@ -668,6 +668,7 @@ async function hotpot(c, story) {
 }
 SPOTS.push(
   front("cv", "Buy a drink or a snack", "cv", 40.2, 134),
+  front("snack", "Buy something warm", "xl", MARKET.x + 0.1, MARKET.z),
   { id: "officed", say: "Go up to the office", extra: 1, door: 1, r: 1.3, at: () => HOME.office.door, act: () => enter("office") },
   { id: "hotd", say: "Go inside", extra: 1, door: 1, r: 1.25, at: () => HOME.hot.door, act: () => enter("hot") },
   { id: "out4", say: "Go down", extra: 1, inn: 1, r: 1.1, at: () => [HOME.office.x, HOME.office.d / 2 - 0.7], floor: 0.05, act: () => goOut() },

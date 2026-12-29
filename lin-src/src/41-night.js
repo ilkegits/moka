@@ -96,7 +96,7 @@ function streetLamps(i) {
     spots = SPOTS.flatMap((p) => { try { return [p.at()]; } catch { return []; } }).filter((p) => p && isFinite(p[0])),
     put = [],
     good = (x, z, ox, oz) =>
-      walkable(x, z) && walkable(x + ox * 0.75, z + oz * 0.75) && !inRoad(x, z, 0.12) && inRoad(x - ox * 0.5, z - oz * 0.5, 0) &&
+      walkable(x, z) && walkable(x + ox * 0.75, z + oz * 0.75) && !MOUTHS_FREE.some((q) => x > q[0] && x < q[1] && z > q[2] && z < q[3]) && !inRoad(x, z, 0.12) && inRoad(x - ox * 0.5, z - oz * 0.5, 0) &&
       !POSTS.some((p) => Math.hypot(p[0] - x, p[1] - z) < p[2] + 0.75) && !put.some((p) => Math.hypot(p[0] - x, p[1] - z) < 6) &&
       ![[-1.3, 0], [1.3, 0], [0, -1.3], [0, 1.3]].some(([a, b]) => !inRoad(x + a, z + b, 0) && !walkable(x + a * 0.6, z + b * 0.6)) &&
       !lanes.some((w) => w.some((p) => !p.hide && Math.abs(p.x - x) < 1.25 && Math.abs(p.z - z) < 1.25)) &&

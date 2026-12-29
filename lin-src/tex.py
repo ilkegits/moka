@@ -57,6 +57,7 @@ def timetable():  # the departure board; the minutes are separate little picture
     for name, z in (('to_su', '苏州'), ('to_hang', '杭州'), ('to_bei', '北京')):
         im = Image.new('RGB', (64, 22), rgb('#101820')); g = text(z, 17, 800); im.paste(rgb('#F6A23A'), ((64 - g.width) // 2, (22 - g.height) // 2), g); im.save(T(name))
 timetable()
+sign('sign_market', '浦东夜市', '#9E2A22', 218, h=52, gap=10); sign('sign_snack', '小吃', '#C8602A', 348)
 STREET = dict(col='#FFFFFF')  # the street signs
 sign('sign_north', '北街', '#1E5AA0', 140, gap=18, **STREET); sign('sign_south', '南街', '#1E5AA0', 140, gap=18, **STREET); sign('sign_east', '东路', '#1E5AA0', 140, gap=18, **STREET); sign('sign_west', '西路', '#1E5AA0', 140, gap=18, **STREET)
 sign('sign_square', '市中心', '#1E5AA0', 208, gap=18, **STREET); sign('sign_tunnel', '过江隧道', '#1E5AA0', 240, gap=14, **STREET)

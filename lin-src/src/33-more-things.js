@@ -59,6 +59,7 @@
     dali: person0("lin", "lin", { brow: "#2A2024", smile: 1 }, jacket("#3E8A54", "#2C6A3E", 1)),
     huo: person0("clerk", "girl", LADY, { ...apron("#C8323A", "#9A2228", "#5A1418"), "#E8485A": "#F6D266" }),
     cvs: person0("clerk", "lin", { brow: "#2A2020", smile: 1 }, { ...apron("#3E9A72", "#2E7A5A", "#1E5A42"), "#F7F3EC": "#2E8A62" }),
+    snack: person0("clerk", "crop", { brow: "#2A2024", smile: 1 }, apron("#D8762E", "#B05A1E", "#6E3412")),
     gu1: person0("uncle", "uncle", { brow: "#2A2024" }, robe("#8A6A3E", "#6E5430", "#523E22")),
     gu2: person0("lin", "clerk", LADY, { ...jacket("#9A5A8A", "#74406A", 1), "#D8404A": "#F4F0EC" }),
     driver: person0("lin", "uncle", { brow: "#2A2024" }, jacket("#3E5E8A", "#2C466A")),

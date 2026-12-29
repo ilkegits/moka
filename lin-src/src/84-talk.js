@@ -172,7 +172,7 @@ var save = () => {
       ["Say", "want price menu scan cash byew"],
     ],
   },
-  cg = TILES.tea,
+  cg = ((TILES.snack = TILES.xlb), TILES.tea),
   dg = "Menu",
   Ys = [],
   menuOpen = (i) => {
