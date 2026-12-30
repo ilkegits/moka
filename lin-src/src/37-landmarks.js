@@ -1,5 +1,9 @@
 // Three places after photos from Shanghai: the bazaar behind Yu Garden with its curled roofs and red lanterns,
 // Nanjing Road (the part of East avenue without cars), and the round-nosed brick house where Anfu Road meets the avenue.
+// what stands upstairs in the bazaar: tables as [x, floor, z], and the silk from x to x
+var UP_TABLES = [[-90.6, 3.3, 24.5], [-86.6, 3.3, 24.5], [-79, 3.3, 24.6], [-76.2, 3.3, 24.6], [-73.4, 3.3, 24.6], [-78, 6.1, 24.6], [-74.4, 6.1, 24.6]],
+  UP_SILK = [-68.6, -59],
+  UP_LADDERS = [-66.2, -80.5, -72];
 function landmarks(i, tools, sh, my) {
   let { on, ground, solid, block, post, open } = tools,
     { add, plane, mat, flat } = i,
@@ -150,19 +154,36 @@ function landmarks(i, tools, sh, my) {
           b = w / n,
           me = nth++;
         on(m, f, s > 0 ? 0 : PI, () => {
-          (cube(WHITE, w, H, depth - 0.9, 0, H / 2, -depth / 2 - 0.45), cube(WHITE, 0.24, H, 0.9, -w / 2 + 0.12, H / 2, -0.45), cube(WHITE, 0.24, H, 0.9, w / 2 - 0.12, H / 2, -0.45));
+          // deep: upstairs is one open room from the railing to the back wall, where you can walk (96)
+          let L = o.deep ? 3.08 : H;
+          (cube(WHITE, w, L, depth - 0.9, 0, L / 2, -depth / 2 - 0.45), cube(WHITE, 0.24, L, 0.9, -w / 2 + 0.12, L / 2, -0.45), cube(WHITE, 0.24, L, 0.9, w / 2 - 0.12, L / 2, -0.45));
+          if (o.deep) {
+            (cube("#E2D2B4", w, H - 3.1, 0.14, 0, (H + 3.1) / 2, 0.07 - depth), cube(DARK, w, 0.1, depth, 0, H - 0.05, -depth / 2));
+            for (let q = 0; q < floors; q++) {
+              let y = 3.2 + q * 2.8;
+              (cube(DARK, w, 0.24, depth, 0, y - 0.02, -depth / 2), cube("#A06C44", w - 0.04, 0.02, depth, 0, y + 0.11, -depth / 2), cube("#5E241C", w, 0.8, 0.04, 0, y + 0.5, 0.22));
+              // the ends: a wall, or a wide way through to the next house
+              for (let e of [-1, 1]) {
+                let way = !q && o.deep.includes(e < 0 ? "e" : "w"),
+                  x = e * (w / 2 - 0.08);
+                way ? (cube("#E2D2B4", 0.16, 2.6, depth - 2.5, x, y + 1.4, -(depth + 2.5) / 2), cube(RED, 0.18, 0.4, depth, x, y + 2.5, -depth / 2)) : cube("#E2D2B4", 0.16, 2.6, depth, x, y + 1.4, -depth / 2);
+              }
+            }
+          }
           for (let k = 0; k < n; k++) {
             let x = -w / 2 + b * (k + 0.5);
             add(plane(SHOPS[(k + me) % 3], b, 3.1, { fit: 1 }), mat(SHOPS[(k + me) % 3], G), x, 1.55, -0.86, 0, { nc: 1 });
           }
+          // where you can walk upstairs the lanterns hang outside the railing, out of your eyes, and not in front of a ladder
+          let hang = (x, y) => (o.deep ? UP_LADDERS.every((l) => Math.abs((a + c) / 2 - x - l) > 0.75) && lantern(x, y, 0.62, 0.24) : lantern(x, y, -0.12, 0.27));
           for (let q = 0; q < floors; q++) {
             let y = 3.2 + q * 2.8;
             (cube(DARK, w, 0.24, 1.3, 0, y - 0.02, -0.35), cube(WHITE, w + 0.04, 0.16, 0.06, 0, y - 0.02, 0.31), cube("#FFE9C0", w - 0.5, 0.06, 0.05, 0, y + 2.42, -0.8, 0, { glow: 1, nc: 1 }));
             for (let k = 0; k < n; k++) {
               let x = -w / 2 + b * (k + 0.5);
-              (add(plane("bz_win", b, 2.5, { fit: 1 }), mat("bz_win", G), x, y + 1.35, -0.87, 0, { nc: 1 }), add(plane("bz_rail", b, 0.8, { fit: 1 }), mat("bz_rail", G), x, y + 0.5, 0.26, 0), add(plane("bz_fret", b, 0.4, { fit: 1 }), mat("bz_fret", { cut: 1, two: 1 }), x, y + 2.35, 0.2));
-              ((k + q + me) % 3 !== 2 || o.full) && [-0.62, 0, 0.62].forEach((e, j) => lantern(x + e * (b / 2.7), y + 1.8 - (j % 2) * 0.12, -0.12, 0.27));
-              (k + q + me) % 3 === 0 && [-0.35, 0.35].forEach((e) => lantern(x + e, y + 1.22, -0.12, 0.2));
+              (add(plane("bz_win", b, 2.5, { fit: 1 }), mat("bz_win", G), x, y + 1.35, o.deep ? 0.15 - depth : -0.87, 0, { nc: 1 }), add(plane("bz_rail", b, 0.8, { fit: 1 }), mat("bz_rail", G), x, y + 0.5, 0.26, 0), add(plane("bz_fret", b, 0.4, { fit: 1 }), mat("bz_fret", { cut: 1, two: 1 }), x, y + 2.35, 0.2));
+              ((k + q + me) % 3 !== 2 || o.full) && [-0.62, 0, 0.62].forEach((e, j) => hang(x + e * (b / 2.7), y + 1.8 - (j % 2) * 0.12));
+              !o.deep && (k + q + me) % 3 === 0 && [-0.35, 0.35].forEach((e) => lantern(x + e, y + 1.22, -0.12, 0.2));
             }
             cube("#8A3A2A", w, 0.09, 0.14, 0, y + 0.94, 0.26);
           }
@@ -184,7 +205,7 @@ function landmarks(i, tools, sh, my) {
         let z0 = s > 0 ? f - depth : f,
           z1 = s > 0 ? f : f + depth,
           zm = (z0 + z1) / 2;
-        (swept(m, zm + s * 0.1, w + 1.5, depth + 1.7, H, 1.9, 1.25, w - depth * 0.7), solid(a, c, z0, z1, 0, H + 0.4), solid(a - 0.7, c + 0.7, z0 - 0.7, z1 + 0.7, H, H + 1.9));
+        (swept(m, zm + s * 0.1, w + 1.5, depth + 1.7, H, 1.9, 1.25, w - depth * 0.7), o.deep ? (solid(a, c, z0, z1, 0, 3.1), solid(a, c, z1 - 0.3, z1, 3.1, H + 0.4)) : solid(a, c, z0, z1, 0, H + 0.4), solid(a - 0.7, c + 0.7, z0 - 0.7, z1 + 0.7, H, H + 1.9));
         return [m, zm, H];
       };
     // north side
@@ -216,9 +237,17 @@ function landmarks(i, tools, sh, my) {
       add(mn(0.02, 0.05, 1, 6), flat("#E8B23A", G), x, H + 8, z);
     }
     // south side, with its back to the garden
-    hall(-1, 22, -93, -82.4, 3.7, 1, { tall: "bz_v3", at: -2.65 });
-    hall(-1, 22, -82, -70.4, 3.7, 2, { sign: "bz_tea" });
-    hall(-1, 22, -70, -57.2, 3.7, 1, { sign: "bz_silk", full: 1 });
+    hall(-1, 22, -93, -82.4, 3.7, 1, { tall: "bz_v3", at: -2.65, deep: "e" });
+    hall(-1, 22, -82, -70.4, 3.7, 2, { sign: "bz_tea", deep: "ew" });
+    hall(-1, 22, -70, -57.2, 3.7, 1, { sign: "bz_silk", full: 1, deep: "w" });
+    // upstairs: a bridge over the two gaps, the tea house, and the silk on its shelves
+    for (let x of [-82.2, -70.2]) (cube(DARK, 0.5, 0.24, 3.7, x, 3.18, 23.85), cube("#A06C44", 0.5, 0.02, 3.7, x, 3.31, 23.85), cube("#5E241C", 0.5, 0.86, 0.1, x, 3.72, 21.76), cube("#E2D2B4", 0.5, 2.7, 0.14, x, 4.6, 25.6), cube(DARK, 0.5, 0.1, 3.7, x, 5.95, 23.85));
+    for (let [x, y, z] of UP_TABLES) {
+      (cube("#6A3A22", 0.95, 0.07, 0.8, x, y + 0.62, z), cube("#4E2A1A", 0.14, 0.6, 0.14, x, y + 0.3, z), cube("#EDE6DA", 0.17, 0.15, 0.17, x, y + 0.73, z), cube("#3A7A6A", 0.1, 0.08, 0.1, x - 0.27, y + 0.69, z + 0.15), cube("#3A7A6A", 0.1, 0.08, 0.1, x + 0.27, y + 0.69, z - 0.15));
+      for (let e of [-1, 1]) (cube("#8A4A2A", 0.36, 0.07, 0.36, x + e * 0.78, y + 0.38, z), cube("#4E2A1A", 0.1, 0.36, 0.1, x + e * 0.78, y + 0.18, z));
+    }
+    for (let x = UP_SILK[0], k = 0; x < UP_SILK[1]; x += 0.42, k++) for (let j = 0; j < 3; j++) cube(["#C8323A", "#3A7ABE", "#E8B23A", "#4A9A6A", "#B85A9A"][(k + j * 2) % 5], 0.34, 0.3, 0.3, x, 3.55 + j * 0.42, 25.3);
+    for (let j = 0; j < 4; j++) cube("#6A3A22", UP_SILK[1] - UP_SILK[0] + 0.2, 0.06, 0.4, (UP_SILK[0] + UP_SILK[1]) / 2 - 0.1, 3.36 + j * 0.42, 25.3);
     // a gate at the east end
     for (let z of [14.7, 21.3]) (cube(RED, 0.34, 5, 0.34, -56.6, 2.5, z), cube("#B8B2A6", 0.6, 0.4, 0.6, -56.6, 0.2, z), post(-56.6, z, 0.42), lantern(-56.2, 3.1, z, 0.3), lantern(-57, 3.1, z, 0.3));
     (cube(DARK, 0.3, 0.4, 6.9, -56.6, 3.9, 18), cube(RED, 0.24, 0.9, 6.5, -56.6, 4.55, 18), swept(-56.6, 18, 8.2, 2, 5.05, 0.9, 0.7, 6.6, W), solid(-57.6, -55.6, 14, 22, 3.6, 7));

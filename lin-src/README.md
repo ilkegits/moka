@@ -40,8 +40,11 @@ Rules from ilkem: no answer lists; talks start with a button; the microphone sta
 
 ## The kite on the roof, floors and films
 - `96-kite.js` is the one mission that goes upstairs (ilkem, 30 December 2026: one longer mission with a film, to see how it looks): borrow a ladder, climb two floors of the bazaar behind Yu Garden, walk the roof ridge.
-- `S.up` is the floor, `S.ky` the height. Upstairs he can only walk in `KT_FLOOR`, spots need the same `up`, and the camera looks from the street. Lantern strings and poles in the first 4.4 m are left out there; the house itself is always whole.
-- A film is a list of shots for `ktFilm` (camera, end camera, sentence, what moves), with Skip. Test: `node tests/kite.mjs`.
+- `S.up` is the floor, `S.ky` the height. The south side of the bazaar has real rooms upstairs (`deep` in `hall`, 37): open from the railing to the back wall, with a way through all three houses. He walks there like in the street (`KT_FLOOR`, tables in `UP_TABLES`).
+- The roof has the height of the real tiles (`ktRoofAt`), he can go anywhere on it, and past the eaves he falls (`ktFeet`): onto a lower roof or into the street, then "Ouch!" and up again. Nothing is lost.
+- Narrow places (`narrow` in 42: the bazaar street, the floors, the roof) keep the lens near him however far the player zoomed out; outside them his own view is back. When the lens is outside the railing, what hangs between it and Lin is not drawn. That is the one exception to "nothing is ever cut".
+- What he carries is in his hand for 4 seconds, then in his bag (`stepHand` in 92). The red box stays in his arms. Test: `node tests/hand.mjs`.
+- A film is a list of shots for `ktFilm` (camera, end camera, sentence, what moves), with Skip. Films are drawn with about 1.8 times as many pixel rows as play, on real time; keep moving shots slow (7 s). Test: `node tests/kite.mjs`.
 - No shop leaves you stuck: `lend` in 88 pays for what a mission needs. Test: `node tests/lend.mjs`.
 
 ## The basketball court

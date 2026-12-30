@@ -79,7 +79,7 @@ function stepInto(i) {
 }
 function step(i) {
   let first = S.mode === "first",
-    a = (S.mode === "third" || first) && !S.into && !S.climb && !(BALL.shot && BALL.has), // his feet stay where they are until the ball is gone
+    a = (S.mode === "third" || first) && !S.into && !S.climb && !S.fall && !(BALL.shot && BALL.has), // his feet stay where they are until the ball is gone
     n = 0,
     head = null; // where the player wants to go, as a direction in the world
   if (a && stick.id !== null && stick.fx !== void 0) {
@@ -94,8 +94,6 @@ function step(i) {
     keys.d && !S.back ? (S.steer = S.r + PI) : !S.keyed && (S.steer = keys.u ? S.yaw + PI : S.r);
     ((S.back = keys.d ? 1 : 0), (S.keyed = 1), (S.steer -= side * i * (S.keySide === side ? 2.6 : 5)), (S.keySide = side), (head = S.steer), (n = 1));
   } else ((S.keyed = 0), (S.back = 0), (S.keySide = 0));
-  // upstairs the camera looks from the street, so left is left and right is right
-  if (a && !first && S.up && (keys.l || keys.r)) ((head = keys.l ? PI / 2 : -PI / 2), (n = 1), (S.r = head));
   if (first) {
     let e = head === null ? (keys.r ? 1 : 0) - (keys.l ? 1 : 0) : Math.sin(PI + S.yaw - head) * n,
       t = head === null ? (keys.u ? 1 : 0) - (keys.d ? 1 : 0) : Math.cos(PI + S.yaw - head) * n;
@@ -137,7 +135,8 @@ function step(i) {
   stepBike();
   stepRules();
   stepHoops(i);
-  S.up || S.climb || follow(i, going && !first ? head : null);
+  S.climb || follow(i, going && !first ? head : null);
+  ktFeet(i);
   let o = FOLK.lin;
   (o.position.set(S.x, (S.bike ? 0.3 : S.lie || 0) + (S.dip || 0) + (S.hop || 0) + deck(S.x, S.z), S.z), o.rotation.set(S.tip ? S.tip : S.go && !S.bike ? 0.15 * S.run : S.bike ? 0.1 : 0, S.r, 0, "YXZ"));
   {
@@ -182,6 +181,7 @@ function step(i) {
   stepHeat(i);
   stepCourier(i);
   stepKite(i);
+  stepHand(i);
   stepWants(i);
   stepTwin(i);
   stepPhone(i);
@@ -424,7 +424,6 @@ var SHAPE = {
 };
 function draw(i) {
   cam.userData.near ??= cam.near;
-  if (!S.up && !S.climb) S.kcam = null;
   let e = FOLK.lin;
   ((e.visible = !0), (HANDS.visible = !1), pose(i));
   let t,
@@ -470,14 +469,14 @@ function draw(i) {
     let a = S.r + 0.3;
     ((t = fovFor(46)), (e.visible = !0), (HANDS.visible = !1), pose(i), (S.go = 0));
     (cam.position.set(S.x + Math.sin(a) * 2.5, 1.25, S.z + Math.cos(a) * 2.5), cam.lookAt(S.x, 0.7, S.z), (n = Md));
-  } else if ((S.up || S.climb) && S.mode === "third") {
-    // from the street, level with him and a little above: like looking at a doll's house
+  } else if ((S.climb || S.fall) && S.mode === "third") {
+    // on a ladder: seen from the street, a little from the side. Falling: seen from the side he falls to
     let ky = S.ky || 0,
-      want = v3(S.x, ky + 2, S.z - 6.4 * Math.max(0.8, Math.min(1.5, S.zoom))),
-      k = 1 - Math.exp(-clamp(i - (S.drawn ?? i), 0, 0.1) * 5);
-    (S.kcam ||= cam.position.clone()).lerp(want, k);
-    ((S.drawn = i), (S.yaw = PI), (t = fovFor(54)), (e.visible = !0), (HANDS.visible = !1), (n = Md));
-    (cam.position.copy(S.kcam), cam.up.set(0, 1, 0), cam.lookAt(S.x, ky + 0.7, S.z));
+      dt = clamp(i - (S.drawn ?? i), 0, 0.1),
+      to = S.fall ? Math.atan2(S.fall.vx, S.fall.vz) : PI - 0.27;
+    (S.kcam ||= cam.position.clone()).lerp(v3(S.x + Math.sin(to) * (S.fall ? 4 : 4.8), ky + 1.9, S.z + Math.cos(to) * (S.fall ? 4 : 4.8)), 1 - Math.exp(-dt * 5));
+    ((S.drawn = i), (S.kmix = 1), (S.yaw = to), (t = fovFor(52)), (e.visible = !0), (HANDS.visible = !1), (n = Md * 1.5));
+    (cam.position.copy(S.kcam), cam.up.set(0, 1, 0), cam.lookAt(S.x, ky + 0.9, S.z));
   } else if (S.mode === "film" || S.mode === "talk" || (S.face && /^(end|test|log)$/.test(S.mode)))
     ((t = fovFor(53)), (e.visible = !!S.call || !!S.seeLin), cam.position.set(...S.cam), cam.lookAt(...S.look), (n = Md * 0.92), S.bow != null && bowView(i));
   else if (S.mode === "view") {
@@ -494,8 +493,9 @@ function draw(i) {
       full = end ? S.stand.d * S.zoom : 3.4 * S.zoom,
       d = v3(S.x, (S.lie || 0) + deck(S.x, S.z) + (end ? 0.86 : 1.16), S.z);
     S.drawn = i;
+    if (!end) (stepNarrow(full, dt), (full *= ROOM.far));
     if (S.cab) e.visible = !1; // sits in the taxi
-    let u = end ? 0.02 : S.el,
+    let u = end ? 0.02 : camEl(),
       g = f(u),
       _ = full,
       p = end || S.home || (S.boat && !S.cab);
@@ -513,6 +513,8 @@ function draw(i) {
       q.d < 0.62 && (e.visible = !1),
       Math.abs(u) > 1.5 ? cam.up.set(-Math.sin(S.yaw), 0, -Math.cos(S.yaw)) : cam.up.set(0, 1, 0),
       cam.position.copy(d).addScaledVector(g, q.d),
+      // from the ladder back behind him, in one move
+      S.kmix > 0 && S.kcam && ((S.kmix = Math.max(0, S.kmix - dt * 1.6)), cam.position.lerp(S.kcam, S.kmix * S.kmix * (3 - 2 * S.kmix)), S.kmix || (S.kcam = null)),
       // he walks into the tunnel, the camera stays outside and watches
       S.into && cam.position.copy((S.into.cam ||= cam.position.clone())),
       cam.lookAt(d),
@@ -533,8 +535,8 @@ function draw(i) {
         Math.hypot(h.x - cam.position.x, h.z - cam.position.z) > 0.95 &&
         !(S.mode === "talk" && Math.hypot(h.x - S.look[0], h.z - S.look[2]) < 3.2 && h !== S.busy && !inScene(h.id) && Math.hypot(h.x - cam.position.x, h.z - cam.position.z) < 2.2));
   // upstairs and in a film, lantern strings and poles right in front of the lens are left out (never the house itself)
-  cam.near = S.mode === "film" ? S.fnear || (cam.userData.near ??= cam.near) : (S.up || S.climb) && S.mode === "third" ? 4.4 : (cam.userData.near ??= cam.near);
-  ((cam.fov = t), pixelSize(n), (cam.aspect = ys / xa), cam.updateProjectionMatrix(), cam.updateMatrixWorld(!0));
+  cam.near = S.mode === "film" ? S.fnear || (cam.userData.near ??= cam.near) : (S.climb || S.fall) && S.mode === "third" ? clamp(Math.hypot(cam.position.x - S.x, cam.position.z - S.z) - 0.9, 0.1, 2.6) : (S.up === 1 || S.up === 2) && S.mode === "third" && cam.position.z < 21.95 ? Math.max(0.1, Math.hypot(cam.position.x - S.x, cam.position.z - S.z) - 0.42) : (cam.userData.near ??= cam.near);
+  ((cam.fov = t), pixelSize(S.mode === "film" ? n * 1.9 : n), (cam.aspect = ys / xa), cam.updateProjectionMatrix(), cam.updateMatrixWorld(!0));
   let r = (h, c) => {
     let u = Math.sin(S.yaw),
       f = Math.cos(S.yaw),

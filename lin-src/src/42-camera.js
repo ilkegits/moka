@@ -114,6 +114,23 @@ var AIRMAP = {
         }
     return best;
   },
+  // Narrow places: the lens never stands further away or steeper than there is room for, however far the player has zoomed out
+  // (ilkem, 30 December 2026: too many walls between him and the camera in the bazaar). Coming out, his own view is back.
+  // [furthest, flattest, steepest]
+  narrow = () =>
+    S.home || S.boat ? null
+    : S.up === 3 ? [5.4, 0.46, 0.9]
+    : S.up ? [3.7, 0.08, 0.24]
+    : S.x > -98 && S.x < -55 && S.z > 13.5 && S.z < 22.3 ? [5.1, 0.2, 0.42]
+    : null,
+  ROOM = { far: 1, el: 0 },
+  camEl = () => S.el + ROOM.el,
+  stepNarrow = (full, dt) => {
+    let q = narrow(),
+      e = 1 - Math.exp(-dt * 4);
+    ((ROOM.far += ((q ? Math.min(1, q[0] / full) : 1) - ROOM.far) * e), (ROOM.el += ((q ? clamp(S.el, q[1], q[2]) - S.el : 0) - ROOM.el) * e));
+    Math.abs(ROOM.far - 1) < 1e-3 && !q && ((ROOM.far = 1), Math.abs(ROOM.el) < 1e-3 && (ROOM.el = 0));
+  },
   ARM = { x: 0, z: 0, up: 0, v: 0, wait: 0, near: 0, far: 0, from: null },
   // with a shoulder against a wall the camera looks at a point a little away from that wall, otherwise it starts inside it
   offWall = (from, dt) => {
@@ -140,7 +157,7 @@ var AIRMAP = {
     return !0;
   },
   // may the lens stand here: in the open. An awning or the edge of a roof close above it is no house
-  outside = (x, y, z) => lensOk(x, y, z, !1, 0.12) && (lensOk(x, y, z, !0, 0.12) || AIRMAP.full(x, y + 0.9, z) || AIRMAP.full(x, y + 0.5, z)),
+  outside = (x, y, z) => lensOk(x, y, z, !1, 0.12) && (S.up || lensOk(x, y, z, !0, 0.12) || AIRMAP.full(x, y + 0.9, z) || AIRMAP.full(x, y + 0.5, z)),
   // is a building between Lin, standing at x, z, and a lens there? Only when most of him is gone
   behind = (x, y, z, lx, ly, lz) => {
     let l = Math.hypot(lx - x, ly - y - 1, lz - z),
@@ -158,9 +175,9 @@ var AIRMAP = {
       mx = (S.mx || 0) * ahead,
       mz = (S.mz || 0) * ahead,
       y = deck(S.x, S.z) + (S.lie || 0),
-      dx = Math.sin(yaw) * Math.cos(S.el),
-      dy = Math.sin(S.el),
-      dz = Math.cos(yaw) * Math.cos(S.el);
+      dx = Math.sin(yaw) * Math.cos(camEl()),
+      dy = Math.sin(camEl()),
+      dz = Math.cos(yaw) * Math.cos(camEl());
     for (let d = far; d > 0.9; d -= 0.3) {
       let q = [f.x + mx + dx * d, f.y + dy * d, f.z + mz + dz * d];
       if (outside(...q) && !behind(S.x + mx, y, S.z + mz, ...q)) return d;

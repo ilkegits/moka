@@ -5,16 +5,24 @@ const climb = async (id) => { ok(id + ' is offered', S.near?.id === id, S.near?.
 await run(1); S.nextRing = 1e9; land(-76, 15.8, 0); await run(.5); ok('the girl is there', S.near?.id === 'kt_girl', S.near?.id);
 await click('#act'); await run(2); G.tell('好'); await run(2); ok('film before', S.mode === 'film', S.mode); await run(60, () => !S.film); await run(.5); ok('step 1', Q.kt.s === 1 && S.mode === 'third', Q.kt.s + ' ' + S.mode); console.log(line());
 ok('girl stands on free ground', G.walkable(-76, 16.6)); ok('man stands on free ground', G.walkable(-59, 15.9));
-await walk(-59, 16.4); ok('the old man', S.near?.id === 'kt_man', S.near?.id); await click('#act'); await run(2); G.tell('好'); await run(6, () => Q.kt.s === 2 && S.mode === 'third'); ok('ladder borrowed', Q.kt.s === 2 && S.mode === 'third', Q.kt.s + ' ' + S.mode);
-ok('foot of the ladder is free', G.walkable(-60, 20.9)); await walk(-60, 20.4); ok('put up', S.near?.id === 'kt_up0', S.near?.id); await click('#act'); await run(.6); await climb('kt_up0'); ok('first floor', S.up === 1 && S.ky === 3.3, S.up + ' ' + S.ky);
-// walk the balcony with the keys' way of walking: it stops at the ends and at the rail
-ok('to the far end', await goWalk(-80.6)); await climb('kt_up1'); ok('second floor', S.up === 2, S.up);
-ok('to the roof ladder', await goWalk(-72)); await climb('kt_up2'); ok('on the roof', S.up === 3, S.up);
-ok('along the ridge', await goWalk(-79.8)); ok('kite is offered', S.near?.id === 'kt_take', S.near?.id); console.log(line());
+await walk(-59, 16.4); ok('the old man', S.near?.id === 'kt_man', S.near?.id); await click('#act'); await run(2); G.tell('好'); await run(12, () => Q.kt.s === 2 && S.mode === 'third'); ok('ladder borrowed', Q.kt.s === 2 && S.mode === 'third', Q.kt.s + ' ' + S.mode);
+ok('foot of the ladder is free', G.walkable(-66.2, 20.9)); await walk(-66.2, 20.5); await climb('kt_up0'); ok('first floor', S.up === 1 && S.ky === 3.3, S.up + ' ' + S.ky);
+// the floor is a room: in to the back, never through the railing or a table, through to the houses on both sides
+ok('into the room', await goTo2(-66.2, 24.4)); await push(0, -1, 3); ok('the railing holds', S.z >= 22.05 && S.up === 1 && S.ky === 3.3, S.z.toFixed(2));
+ok('to the silk end', await goTo2(-58.2, 23)); ok('through to the last house', await goTo2(-70.2, 23) && await goTo2(-82.2, 23) && await goTo2(-91.8, 23));
+await goTo2(-79, 23); await push(0, 1, 3); ok('the table holds', S.z < 24.1, S.z.toFixed(2));
+ok('to the next ladder', await goTo2(-80.5, 22.5)); await climb('kt_up1'); ok('second floor', S.up === 2 && S.ky === 6.1, S.up);
+ok('to the back wall', await goTo2(-76, 24)); await goTo2(-76, 22.8); ok('to the roof ladder', await goTo2(-72, 22.5)); await climb('kt_up2'); ok('on the roof', S.up === 3 && S.ky > 9 && S.ky < 10, S.ky.toFixed(2));
+ok('up to the ridge', await goTo2(-73, 23.75) && S.ky > 10.4, S.ky.toFixed(2)); ok('down the back a little', await goTo2(-75, 24.8) && S.ky < 10.6 && S.ky > 9.2, S.ky.toFixed(2)); await goTo2(-76, 23.75);
+await push(0, -1, 5); ok('over the edge: in the street', !S.up && S.ky == null && !S.fall && G.walkable(S.x, S.z) && S.z < 22, [S.x, S.z].map((v) => v.toFixed(1)).join(' ')); await run(.5);
+// and up again, this time over the back
+const again = async () => { await walk(-66.2, 20.5); await climb('kt_up0'); await goTo2(-80.5, 22.5); await climb('kt_up1'); await goTo2(-72, 22.5); await climb('kt_up2'); await goTo2(-73, 23.75); };
+await again(); await push(0, 1, 5); ok('over the back: in the street too', !S.up && G.walkable(S.x, S.z) && S.z < 22, S.z.toFixed(1));
+await again(); await push(1, 0, 6); ok('off the end: onto the lower roof', S.up === 3 && S.ky > 5.9 && S.ky < 8.3, S.ky?.toFixed(2)); await push(0, -1, 5); ok('and down', !S.up, S.up);
+await again(); ok('along the ridge', await goTo2(-79.8, 23.75)); ok('kite is offered', S.near?.id === 'kt_take', S.near?.id); console.log(line());
 await click('#act'); await run(1); ok('film after', S.mode === 'film', S.mode); await run(60, () => !S.film); await run(3); ok('done and paid', Q.kt.s === 3 && Q.money === 40 && !S.up && S.ky == null && S.mode === 'third' && G.walkable(S.x, S.z), `${Q.kt.s} ${Q.money} ${S.up} ${S.mode}`);
 m.done();
-async function goWalk(x) {
-  // a finger slid to the left or right: upstairs the camera looks from the street, so screen right is west
-  Object.assign(G.stick, { id: 1, ox: 0, oy: 0, fx: x < S.x ? 90 : -90, fy: 0, push: 1 });
-  const r = await run(30, () => Math.abs(S.x - x) < .25); Object.assign(G.stick, { id: null, push: 0, fx: undefined }); await run(.5); return r;
-}
+function stick(dx, dz) { const a = Math.PI + S.yaw - Math.atan2(dx, dz); Object.assign(G.stick, { id: 1, ox: 0, oy: 0, fx: Math.sin(a) * 60, fy: -Math.cos(a) * 60, push: 0 }); }
+function free() { Object.assign(G.stick, { id: null, push: 0, fx: undefined }); }
+async function goTo2(x, z) { const r = await run(25, () => Math.hypot(S.x - x, S.z - z) < .3 || S.fall, () => stick(x - S.x, z - S.z)); free(); await run(.3); return r && !S.fall; }
+async function push(dx, dz, sec) { await run(sec, () => !S.up, () => stick(dx, dz)); free(); await run(1.5); }

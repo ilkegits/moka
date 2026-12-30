@@ -32,7 +32,7 @@ var FOOD = /^(meat|veg|tegg|soy|apple|banana|orange|melon|haw|berry|grape|water|
     let wet = drinks(b),
       from = S.T || 0;
     // into the hand first, when something else is there
-    if (Q.bag[Q.bag.length - 1] !== b) (Q.bag.push(...Q.bag.splice(Q.bag.indexOf(b), 1)), await carry());
+    if (Q.bag[Q.bag.length - 1] !== b || !S.cup) (Q.bag.push(...Q.bag.splice(Q.bag.indexOf(b), 1)), await carry());
     S.eat = { from: S.T || from, wet };
     eatLabel();
     for (let k = 0; k < 3; k++) {
@@ -51,6 +51,12 @@ var FOOD = /^(meat|veg|tegg|soy|apple|banana|orange|melon|haw|berry|grape|water|
     pop(`${ruby(LINES[id].zh)} ${LINES[id].en}`, "<small>You run faster for a minute</small>");
     [784, 988, 1319].forEach((f, k) => ding(f, k * 0.08, 0.06));
     /third|first/.test(S.mode) && speakOne(id, "Lin");
+  },
+  // What he carries is in his hand for a moment, then in his bag (ilkem, 30 December 2026: he kept a bun in his hand for ever).
+  // The red box stays in his arms.
+  stepHand = (dt) => {
+    if (!S.cup || S.call || S.eat || S.opn || !free() || Q.bag[Q.bag.length - 1]?.item === "redbox") return (S.cupT = 0);
+    if ((S.cupT = (S.cupT || 0) + dt) > 4) ((S.cup = 0), (S.cupT = 0), (S.sh = ""));
   },
   // on the card after buying: eat it right away
   eatCard = () => {
