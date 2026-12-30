@@ -118,21 +118,23 @@ function temples(i, tools, sh, my, h) {
       });
     },
     c = (col, w, a, d, x, y, z, o = {}) => cube(col, w, a, d, x, y, z, 0, { ...IN, ...o }),
+    // everything about him a bit bigger than he was made
+    big = (x, z, r, tint, hold) => i.into(x, 0, z, r, () => king(0, 0, 0, tint, hold)).scale.setScalar(1.18),
     kings = (cx, z, X, dz) => {
       // east: white, plays the lute. south: blue, the sword. west: red, a golden snake. north: green, the umbrella
-      king(cx + X, z + dz, -W, { [SK]: "#E8D8C4", [SK2]: "#CDB49C", [RO]: "#3E8A9A", [RO2]: "#2A5E70", [SC]: "#B83A5A" }, () => {
+      big(cx + X, z + dz, -W, { [SK]: "#E8D8C4", [SK2]: "#CDB49C", [RO]: "#3E8A9A", [RO2]: "#2A5E70", [SC]: "#B83A5A" }, () => {
         (add(mn(0.34, 0.34, 0.14, 12), flat("#C87E3A", G), 0.1, 1.32, 0.86, 0, { rx: W, nc: 1 }), c("#8A4E22", 0.12, 1.1, 0.1, 0.52, 1.85, 0.86, { rz: -0.62 }), c("#F0E8D6", 0.12, 0.62, 0.03, 0.14, 1.36, 0.95, { rz: -0.62 }), c("#2A1A14", 0.34, 0.14, 0.1, 0.86, 2.28, 0.86, { rz: -0.62 }));
       });
-      king(cx + X, z - dz, -W, { [SK]: "#4A78B0", [SK2]: "#345888", [RO]: "#C8483A", [RO2]: "#8E2A28", [SC]: "#3E9A5A" }, () => {
+      big(cx + X, z - dz, -W, { [SK]: "#4A78B0", [SK2]: "#345888", [RO]: "#C8483A", [RO2]: "#8E2A28", [SC]: "#3E9A5A" }, () => {
         (c("#DDE4EC", 0.12, 1.5, 0.05, 0.88, 2.86, 0.8), c("#AEB8C4", 0.04, 1.5, 0.06, 0.88, 2.86, 0.8), c("#E0AE3A", 0.44, 0.09, 0.12, 0.88, 2.1, 0.8), c("#8E2A28", 0.08, 0.34, 0.08, 0.88, 1.92, 0.8));
       });
-      king(cx - X, z + dz, W, {}, () => {
+      big(cx - X, z + dz, W, {}, () => {
         // the snake goes round his arm and looks at the pearl in his other hand
         for (let k = 0; k < 26; k++) { let t = k / 25, a = t * 7; c(k & 1 ? "#E8B83C" : "#C8922A", 0.17, 0.17, 0.17, -0.98 + cos(a) * 0.3 + t * 0.3, 0.6 + t * 1.15, 0.62 + sin(a) * 0.32, { rz: a }); }
         (c("#E8B83C", 0.24, 0.17, 0.32, -0.5, 1.82, 1.02), c("#D8402E", 0.05, 0.04, 0.2, -0.5, 1.78, 1.24));
         add(new THREE.SphereGeometry(0.11, 8, 6), flat("#F6D266", G), 0.88, 2.2, 0.78);
       });
-      king(cx - X, z - dz, W, { [SK]: "#8A6244", [SK2]: "#6A4830", [RO]: "#3E9A5A", [RO2]: "#2A6A40", [SC]: "#D8703A" }, () => {
+      big(cx - X, z - dz, W, { [SK]: "#8A6244", [SK2]: "#6A4830", [RO]: "#3E9A5A", [RO2]: "#2A6A40", [SC]: "#D8703A" }, () => {
         (add(mn(0.035, 0.035, 2.4, 6), flat("#E8D8B8", G), 0.88, 2.2, 0.82), add(mn(0.13, 0.26, 1.2, 10), flat("#D8483A", G), 0.88, 2.95, 0.82));
         for (let q of [2.45, 2.75, 3.1]) add(mn(0.27 - (q - 2.4) * 0.16, 0.29 - (q - 2.4) * 0.16, 0.08, 10), flat(q > 2.6 && q < 3 ? "#F0E8D6" : "#3A5EA8", G), 0.88, q, 0.82);
         add(new THREE.SphereGeometry(0.1, 8, 6), flat("#E0AE3A", G), 0.88, 3.62, 0.82);
@@ -226,7 +228,7 @@ function temples(i, tools, sh, my, h) {
           (cube(yellow, b - a, y1 - y0, e - c2, (a + b) / 2, Y + (y0 + y1) / 2, (c2 + e) / 2), solid(a, b, c2, e, Y + y0, Y + y1));
           y0 || block(a - 0.32, b + 0.32, c2 - 0.32, e + 0.32);
         },
-        inner = (len, a, b, r, y0 = 0) => pic("su_brown", len, H - y0, a, Y + (H + y0) / 2, b, r);
+        inner = (len, a, b, r, y0 = 0) => rep("su_brown", len, H - y0, 1.6, Math.max(1, Math.round((H - y0) / 2.4)), a, Y + (H + y0) / 2, b, r, G);
       for (let s of [-1, 1]) (part(s < 0 ? x - w / 2 : x + w / 2 - t, s < 0 ? x - w / 2 + t : x + w / 2, z - d / 2, z + d / 2), inner(d - 2 * t, x + s * (w / 2 - t - 0.01), z, -s * W));
       for (let s of [-1, 1]) {
         let [a, b] = s < 0 ? [z - d / 2, z - d / 2 + t] : [z + d / 2 - t, z + d / 2],
@@ -240,6 +242,29 @@ function temples(i, tools, sh, my, h) {
         u = p.attributes.uv;
       for (let e = 0; e < u.count; e++) u.setXY(e, (u.getX(e) * (w - 0.7)) / 1.2, (u.getY(e) * (d - 0.7)) / 1.2);
       add(p, mat("su_floor", { glow: 0.55 }), x, Y + 0.03, z, 0, { rx: -W, nc: 1 });
+      HALLS.push({ x0: x - w / 2 + t, x1: x + w / 2 - t, z0: SU.z + z - d / 2 + t, z1: SU.z + z + d / 2 - t, both });
+    },
+    // what makes a hall rich: red columns with gold rings against the walls, beams across, a carpet, silk flags, small lanterns
+    adorn = (x, z, w, d, Y, H, door, both) => {
+      let red = "#9A2A20",
+        gold = "#E0A83A",
+        column = (a, b) => (add(mn(0.24, 0.24, H - 0.5, 12), flat(red, G), a, Y + (H - 0.5) / 2, b, 0, { nc: 1 }), add(mn(0.36, 0.42, 0.3, 12), flat("#D8D2C4", G), a, Y + 0.15, b, 0, { nc: 1 }), [0.5, H - 1.3, H - 1.05].forEach((y) => add(mn(0.27, 0.27, 0.1, 12), flat(gold, G), a, Y + y, b, 0, { nc: 1 })));
+      for (let s of [-1, 1]) {
+        for (let q of both ? [-1, 0, 1] : [1]) column(x + s * (w / 2 - 0.3), z + q * (d / 2 - 0.3));
+        for (let q of both ? [-1, 1] : [1]) {
+          let zz = z + q * (d / 2 - 0.3),
+            r = q > 0 ? PI : 0;
+          (column(x + s * (door / 2 + 0.55), zz), pic("su_flag", 0.62, 3, x + s * (door / 2 + 1.55), Y + H - 2.5, z + q * (d / 2 - 0.06), r, { ...G, cut: 1, two: 1 }));
+          lantern(x + s * (door / 2 + 1.55), Y + H - 0.95, z + q * (d / 2 - 0.5), 0.2);
+        }
+      }
+      // a gold board over the door, and beams across under the ceiling
+      for (let q of both ? [-1, 1] : [1]) (cube("#3A100E", door + 0.4, 0.9, 0.06, x, Y + 4.25, z + q * (d / 2 - 0.05), 0, IN), rep("su_beam", door + 0.2, 0.7, 3, 1, x, Y + 4.25, z + q * (d / 2 - 0.1), q > 0 ? PI : 0, G));
+      for (let k = -2; k <= 2; k++) (cube("#7A2018", 0.26, 0.3, d, x + (k * w) / 5, Y + H - 0.2, z, 0, IN), cube(gold, 0.3, 0.05, d, x + (k * w) / 5, Y + H - 0.36, z, 0, IN));
+      // the carpet, from door to door or up to the cushions
+      let [a, b] = both ? [z - d / 2, z + d / 2] : [z - d / 2 + 6, z + d / 2];
+      (cube(gold, 2.3, 0.02, b - a, x, Y + 0.04, (a + b) / 2, 0, IN), cube("#A8241E", 2.06, 0.02, b - a, x, Y + 0.05, (a + b) / 2, 0, IN), cube(gold, 1.72, 0.02, b - a, x, Y + 0.055, (a + b) / 2, 0, IN), cube("#8A1A18", 1.62, 0.02, b - a, x, Y + 0.06, (a + b) / 2, 0, IN));
+      for (let q = a + 0.9; q < b - 0.4; q += 1.8) cube(gold, 0.42, 0.02, 0.42, x, Y + 0.065, q, PI / 4, IN);
     };
-  return { lion, kings, greatRoom, ceiling, shell };
+  return { lion, kings, greatRoom, ceiling, shell, adorn };
 }

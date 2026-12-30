@@ -512,7 +512,7 @@ function draw(i) {
       p = end || S.home || (S.boat && !S.cab);
     t = end ? 42 : 52;
     g.y < 0 && (_ = Math.min(_, (d.y - 0.2) / -g.y));
-    if (!p && RC.k < 1) ((u = steady(d, S.yaw, u, _, dt)), (g = f(u)));
+    if (!p && RC.k < 1) ((u = steady(d, S.yaw, u, _, dt)), (g = f(u)), (t += 9 * ARM.in));
     else if (p) S.d = Math.abs(_ - S.d) < 0.01 ? _ : S.d + (_ - S.d) * ease(18);
     let q = { y: d.y, el: u, d: S.d, fov: t, size: Math.max(3.4 * S.zoom, 2.2) };
     end || (q = roomView(dt, q));

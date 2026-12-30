@@ -204,9 +204,11 @@ function suzhouTown(i, tools, sh, my) {
         TEM.shell(cx, z, w, d, Y, H, [3, 3.3], 0, YEL);
         for (let s of [-1, 1]) (cube("#7E8488", side + n * 1.5 - 1.5, 0.4, 0.08, cx + s * (1.5 + (side + n * 1.5 - 1.5) / 2), Y + 0.2, f + 0.02), cube("#7E8488", 0.08, 0.4, d, cx + s * (w / 2 + 0.02), Y + 0.2, z));
         for (let s of [-1, 1]) for (let r of [-W, W]) pic("su_door", 1.35, 3.2, cx + s * 1.44 + (r > 0 ? 0.02 : -0.02), Y + 1.62, f - 1.1, r);
-        TEM.greatRoom(cx, z, w - 0.7, d - 0.7, Y, H);
+        (TEM.greatRoom(cx, z, w - 0.7, d - 0.7, Y, H), TEM.adorn(cx, z, w - 0.7, d - 0.7, Y, H, 3, 0));
       } else (cube(YEL, w, H, d, cx, Y + H / 2, z), cube("#7E8488", w + 0.1, 0.4, d + 0.1, cx, Y + 0.2, z));
-      for (let k = 0; k < n; k++) (inside && k === (n - 1) / 2) || pic(k === (n - 1) / 2 ? "su_buddha" : "su_door", 3, H - 0.1, cx + (k - (n - 1) / 2) * 3, Y + H / 2, f + 0.07);
+      for (let k = 0; k < n; k++) (inside && k === (n - 1) / 2) || pic(k === (n - 1) / 2 ? "su_buddha" : "su_door", 3, min(H, 5) - 0.1, cx + (k - (n - 1) / 2) * 3, Y + min(H, 5) / 2, f + 0.07);
+      // a high hall has a second row of windows and a painted beam above the doors
+      if (H > 5) (rep("su_beam", w, 0.6, 3, 1, cx, Y + 5.2, f + 0.09, 0, G), rep("ja_eave", w, 1.2, 1.2, 1, cx, Y + 6.1, f + 0.08, 0, G));
       for (let s of [-1, 1]) {
         let x = cx + s * (doors / 2 + side / 2);
         (rep("su_yellow", side, 2.9, 2, 1, x, Y + 1.85, f + 0.03), side > 3 ? (pic("su_square", 1.25, 1.05, x - s * 0.75, Y + 1.85, f + 0.06), pic("su_wheel", 1.05, 1.05, x + s * 0.85, Y + 1.85, f + 0.06, 0, { ...G, cut: 1 })) : pic("su_wheel", 1.3, 1.3, x, Y + 1.95, f + 0.06, 0, { ...G, cut: 1 }));
@@ -416,7 +418,7 @@ function suzhouTown(i, tools, sh, my) {
       for (let s of [-1, 1]) (pot(cx + s * 4.9, 98.7), toro(cx + s * 6.4, 99.3, 0.9), LAMPLIGHT.push([cx + s * 2.4, 2.6, 98.8, 5, 1, 0.7, 0.4, 0.6]));
     }
     // the great hall
-    (terrace(T), greatHall(cx, 70.9, 16, 9, 0.9, 3, 5, 1), burner(cx, 79.2, 0.9, 0.7));
+    (terrace(T), greatHall(cx, 70.85, 16, 10.7, 0.9, 3, 7, 1), burner(cx, 79.2, 0.9, 0.7));
     for (let s of [-1, 1]) (TEM.lion(cx + s * 4.5, 81.9, 0, s), TEM.lion(cx + s * 3, 99.5, 0, s));
     // on the yellow walls: wheels, four stones with one word each, the golden board with the verse
     for (let z of [57, 63, 89, 94]) pic("su_wheel", 1.4, 1.4, -57.47, 1.6, z, W, { ...G, cut: 1 });
@@ -510,34 +512,49 @@ function suzhouTown(i, tools, sh, my) {
     // the Hall of Heavenly Kings: a long yellow wall with three black arches
     {
       // you walk through it, between the four kings
-      let z = 72.2,
-        d = 7.2,
+      let z = 72,
+        d = 10.8,
         f = z + d / 2,
-        IN = 5.75, // half as wide as the room
-        H = 5.5; // higher than it has to be, so that the lens fits under the roof
-      (TEM.shell(cx, z, IN * 2, d, 0, H, [2.4, 2.75], 1, YEL), TEM.ceiling(cx, z, IN * 2 - 0.7, d - 0.7, 0, H), TEM.kings(cx, z, 4.05, 1.62));
-      for (let s of [-1, 1]) (block(cx + (s < 0 ? -IN : 2.7), cx + (s < 0 ? -2.7 : IN), z - d / 2, z + d / 2), solid(cx + (s < 0 ? -5.4 : 3), cx + (s < 0 ? -3 : 5.4), z - 2.9, z - 0.5, 0, 3.7), solid(cx + (s < 0 ? -5.4 : 3), cx + (s < 0 ? -3 : 5.4), z + 0.5, z + 2.9, 0, 3.7), TEM.lion(cx + s * 3.5, f + 1.15, 0, s));
+        IN = 7.9, // half as wide as the hall in the middle
+        H = 7.2, // much higher than it has to be: the camera hangs under this roof and looks down at him
+        // the lower wings on both sides
+        zw = 72.2,
+        dw = 7.2,
+        fw = zw + dw / 2,
+        Hw = 4.7;
+      (TEM.shell(cx, z, IN * 2, d, 0, H, [3.2, 3.4], 1, YEL), TEM.ceiling(cx, z, IN * 2 - 0.7, d - 0.7, 0, H), TEM.kings(cx, z, 5.6, 2.5), TEM.adorn(cx, z, IN * 2 - 0.7, d - 0.7, 0, H, 3.2, 1));
+      for (let s of [-1, 1]) (block(cx + (s < 0 ? -IN : 4.1), cx + (s < 0 ? -4.1 : IN), z - d / 2, z + d / 2), [-2.5, 2.5].forEach((q) => solid(cx + (s < 0 ? -7.4 : 4.3), cx + (s < 0 ? -4.3 : 7.4), z + q - 1.5, z + q + 1.5, 0, 4.4)), TEM.lion(cx + s * 3.7, f + 1.15, 0, s));
       for (let s of [-1, 1]) {
-        let [a, b] = s < 0 ? [12.5, cx - 1.2] : [cx + 1.2, 42.4],
-          m = (a + b) / 2,
-          w = b - a,
-          far = [s < 0 ? 12.5 : cx + IN, s < 0 ? cx - IN : 42.4];
-        (cube(YEL, far[1] - far[0], H, d, (far[0] + far[1]) / 2, H / 2, z), solid(...far, z - d / 2, z + d / 2, 0, H + 1.2));
-        for (let q of [-1, 1]) (rep("su_yellow", w, H - 0.5, 2, 1, m, 0.5 + (H - 0.5) / 2, z + q * (d / 2 + 0.015), q > 0 ? 0 : PI), rep("su_base", w, 0.55, 2, 1, m, 0.275, z + q * (d / 2 + 0.03), q > 0 ? 0 : PI), pic("su_arch", 1.6, 2.63, cx + s * 4.7, 1.32, z + q * (d / 2 + 0.05), q > 0 ? 0 : PI, { ...G, cut: 1 }), pic("su_wheel", 1.7, 1.7, cx + s * 7.6, 1.95, z + q * (d / 2 + 0.05), q > 0 ? 0 : PI, { ...G, cut: 1 }), q < 0 && (cube("#8A5E22", 1.22, 2.76, 0.06, cx + s * 10.4, 1.95, z - d / 2 - 0.04), pic("su_verse", 1.14, 2.68, cx + s * 10.4, 1.95, z - d / 2 - 0.08, PI)));
-        for (let k of [9.6, 11.4, 13.2]) (cube("#E8D48A", 0.42, 0.72, 0.03, cx + s * k, 1.9, f + 0.02), cube("#C89A2A", 0.3, 0.6, 0.03, cx + s * k, 1.9, f + 0.035));
-        (swept(cx + s * 12.4, z, 6.6, 9.6, H + 0.05, 1.5, 0.7, 4), lantern(cx + s * 1.9, 2.75, f + 0.45, 0.28), pot(cx + s * 2.6, f + 0.6), pot(cx + s * 8, f + 0.6), LAMPLIGHT.push([cx + s * 5.4, 3, f + 1.6, 5.4, 1, 0.72, 0.4, 0.62], [cx + s * 5.4, 3, z - 5, 5, 1, 0.72, 0.4, 0.55], [cx + s * 2.6, 2.6, z, 5.5, 1, 0.68, 0.38, 0.85]));
+        let far = [s < 0 ? 12.5 : cx + IN, s < 0 ? cx - IN : 42.4],
+          w = far[1] - far[0],
+          m = (far[0] + far[1]) / 2,
+          half = IN - 1.6;
+        (cube(YEL, w, Hw, dw, m, Hw / 2, zw), solid(...far, zw - dw / 2, zw + dw / 2, 0, Hw + 1.2));
+        for (let q of [-1, 1]) {
+          let r = q > 0 ? 0 : PI,
+            zz = z + q * (d / 2 + 0.015),
+            zq = zw + q * (dw / 2 + 0.015);
+          (rep("su_yellow", w, Hw - 0.5, 2, 1, m, 0.5 + (Hw - 0.5) / 2, zq, r), rep("su_base", w, 0.55, 2, 1, m, 0.275, zq + q * 0.015, r));
+          (rep("su_yellow", half, 4.4, 2, 1, cx + s * (1.6 + half / 2), 2.7, zz, r), rep("su_base", half, 0.55, 2, 1, cx + s * (1.6 + half / 2), 0.275, zz + q * 0.015, r));
+          (pic("su_arch", 1.9, 3.12, cx + s * 4.1, 1.57, zz + q * 0.035, r, { ...G, cut: 1 }), pic("su_wheel", 1.8, 1.8, cx + s * 6.5, 2.2, zz + q * 0.035, r, { ...G, cut: 1 }));
+          q < 0 && (cube("#8A5E22", 1.22, 2.76, 0.06, cx + s * 10.4, 1.95, zw - dw / 2 - 0.04), pic("su_verse", 1.14, 2.68, cx + s * 10.4, 1.95, zw - dw / 2 - 0.08, PI));
+        }
+        for (let k of [9.6, 11.4, 13.2]) (cube("#E8D48A", 0.42, 0.72, 0.03, cx + s * k, 1.9, fw + 0.02), cube("#C89A2A", 0.3, 0.6, 0.03, cx + s * k, 1.9, fw + 0.035));
+        (swept(m, zw, w + 1.4, 9.6, Hw + 0.05, 1.5, 0.7, 4.4), lantern(cx + s * 2.5, 3.4, f + 0.5, 0.28), pot(cx + s * 2.4, f + 0.6), pot(cx + s * 7.2, f + 0.6), LAMPLIGHT.push([cx + s * 5.4, 3, f + 1.6, 5.4, 1, 0.72, 0.4, 0.62], [cx + s * 5.4, 3, z - 6.6, 5, 1, 0.72, 0.4, 0.55], [cx + s * 3.4, 2.6, z - 2.4, 6, 1, 0.68, 0.38, 0.85], [cx + s * 3.4, 2.6, z + 2.4, 6, 1, 0.68, 0.38, 0.85]));
       }
       solid(cx - IN, cx + IN, z - d / 2, z + d / 2, H, H + 1.2);
+      // a painted beam round the hall under the eaves
+      for (let q of [-1, 1]) rep("su_beam", IN * 2, 0.6, 3, 1, cx, H - 1.95, z + q * (d / 2 + 0.03), q > 0 ? 0 : PI, G);
       // the corners that make the way through round
-      for (let q of [-1, 1]) for (let s of [-1, 1]) (cube(YEL, 0.46, 0.22, 0.12, cx + s * 0.94, 2.58, z + q * (d / 2 - 0.04)), cube(YEL, 0.26, 0.3, 0.12, cx + s * 1.03, 2.36, z + q * (d / 2 - 0.04)));
-      (cube("#33363C", 19.4, 0.24, d + 0.6, cx, H + 0.1, z), swept(cx, z, 21, 11, H + 0.1, 2.3, 1.1, 13.4), solid(cx - 9.6, cx + 9.6, z - 4.8, z + 4.8, H + 0.05, H + 1.9));
-      (cube("#5A1410", 3.1, 0.92, 0.08, cx, H - 0.3, f + 0.4), pic("sign_su_wang", 2.95, 0.82, cx, H - 0.3, f + 0.46), lantern(cx, 3.9, z, 0.34));
-      open(cx - 2.7, cx + 2.7, 68, 77);
+      for (let q of [-1, 1]) for (let s of [-1, 1]) (cube(YEL, 0.46, 0.22, 0.12, cx + s * 1.34, 3.22, z + q * (d / 2 - 0.04)), cube(YEL, 0.26, 0.3, 0.12, cx + s * 1.43, 3, z + q * (d / 2 - 0.04)));
+      (cube("#33363C", IN * 2 + 0.6, 0.24, d + 0.6, cx, H + 0.1, z), swept(cx, z, IN * 2 + 3.6, d + 3.8, H + 0.1, 2.6, 1.2, 11), solid(cx - IN - 0.6, cx + IN + 0.6, z - d / 2 - 1.2, z + d / 2 + 1.2, H + 0.05, H + 1.9));
+      (cube("#5A1410", 3.1, 0.92, 0.08, cx, 4.3, f + 0.1), pic("sign_su_wang", 2.95, 0.82, cx, 4.3, f + 0.16));
+      open(cx - 4.1, cx + 4.1, 65.4, 79);
     }
     // the yard, and the great hall behind it
-    (open(13.2, 41.9, 42.2, 68.2), terrace(T), greatHall(cx, 49.4, 15, 6.6, T[4], 3), burner(cx, 64.6, 0, 1));
+    (open(13.2, 41.9, 42.2, 68.2), terrace(T), greatHall(cx, 49.4, 15, 6.6, T[4], 3), burner(cx, 62.4, 0, 1));
     for (let s of [-1, 1]) {
-      (tree(cx + s * 9.4, 65.6, GREEN), pine(cx + s * 8.6, 55.6, s), toro(cx + s * 4.2, 61.4), light(cx + s * 12.6, 59.6), bench(cx + s * 13.6, 66.4, -s * W), pot(cx + s * 3.2, 67.7), flowers(cx + s * 12, 67.7, ["#F6D266", "#E86A8A", "#F4F0EC"]));
+      (tree(cx + s * 9.8, 63.6, GREEN), pine(cx + s * 8.6, 55.6, s), toro(cx + s * 4.2, 60.2), light(cx + s * 12.6, 59.6), bench(cx + s * 13.6, 64.8, -s * W), pot(cx + s * 3.2, 65.8), flowers(cx + s * 12, 67.7, ["#F6D266", "#E86A8A", "#F4F0EC"]));
     }
     // ---- the west garden: a pond with a pavilion in the middle
     (wall(42.4, 42.9, 41.5, 63.55, 2.7, 1), wall(42.4, 42.9, 66.45, 91.15, 2.7, 1), wall(42.4, 42.9, 94.05, 97.5, 2.7, 1));

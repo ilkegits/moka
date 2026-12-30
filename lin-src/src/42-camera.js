@@ -136,7 +136,7 @@ var AIRMAP = {
     ((ROOM.far += ((q ? Math.min(1, q[0] / full) : 1) - ROOM.far) * e), (ROOM.el += ((q ? clamp(S.el, q[1], q[2]) - S.el : 0) - ROOM.el) * e));
     Math.abs(ROOM.far - 1) < 1e-3 && !q && ((ROOM.far = 1), Math.abs(ROOM.el) < 1e-3 && (ROOM.el = 0));
   },
-  ARM = { x: 0, z: 0, up: 0, tilt: 0, aim: 0, tv: 0, ask: 0, wait: 0, far: 0, from: null },
+  ARM = { x: 0, z: 0, up: 0, tilt: 0, aim: 0, tv: 0, in: 0, high: 0.6, ask: 0, wait: 0, far: 0, from: null },
   // with a shoulder against a wall the camera looks at a point a little away from that wall, otherwise it starts inside it
   offWall = (from, dt) => {
     let x = 0,
@@ -189,6 +189,9 @@ var AIRMAP = {
   },
   // after the river tunnel he stands somewhere else: a fresh start
   fromTunnel = () => (ARM.from = null),
+  // Halls to walk through, in the world; `both`: a door on the north side too. Their roofs are high for the camera.
+  HALLS = [],
+  hallHere = () => HALLS.find((h) => S.x > h.x0 && S.x < h.x1 && S.z > h.z0 && S.z < h.z1),
   // The arm, like in Roblox and most third-person games (ilkem, 30 December 2026: "always adjust the camera length and angle to
   // the distance that the next wall is away"). Walls and roofs are solid and always drawn. The lens hangs on a line behind Lin
   // and stops in front of the first wall or roof on it: in at once, out again calmly. Where that leaves too little room the
@@ -206,7 +209,27 @@ var AIRMAP = {
     ARM.up += (0.6 * clamp((2.3 - Math.min(S.d || far, far)) / 1.3, 0, 1) - ARM.up) * (1 - Math.exp(-(fresh ? 1 : dt) * 5));
     while (ARM.up > 0.02 && AIRMAP.full(from.x, from.y + ARM.up + 0.25, from.z)) ARM.up *= 0.7;
     from.y += ARM.up;
-    let enough = Math.min(far, 2.8);
+    // In a hall it rises to under the roof and looks down from there, further away than in the street (ilkem, 30 December 2026:
+    // "the pov from the roof"). Near the doors it is low, so it comes in under the beam and only then goes up.
+    let hall = hallHere(),
+      // on the way to the Buddha it stays in the open door a little longer: from there all of him is in the picture
+      late = hall && !hall.both ? 1.2 * clamp(1.7 - Math.abs(S.x - (hall.x0 + hall.x1) / 2), 0, 1) * clamp(Math.cos(yaw) * 3 - 1.6, 0, 1) : 0,
+      deep = hall ? clamp(Math.min(hall.z1 - S.z, hall.both ? S.z - hall.z0 : 99) - 2.5 - late, 0, 1) : 0,
+      high = 0.6,
+      pull = 0,
+      room = 9;
+    if (hall) {
+      // always inside the hall: the less room there is on that side, the steeper
+      let [s, c] = [Math.sin(yaw), Math.cos(yaw)];
+      room = Math.min(Math.abs((s > 0 ? hall.x1 : hall.x0) - S.x) / (Math.abs(s) + 1e-6), Math.abs((c > 0 ? hall.z1 : hall.z0) - S.z) / (Math.abs(c) + 1e-6)) - 0.4;
+      high = Math.max(high, Math.acos(clamp(room / 5, 0.36, 1)));
+      // it comes in through the door while he walks on, not in one jump
+      pull = clamp((room - 1.3 - late) / 1.2, 0, 1);
+    }
+    ((ARM.in = fresh ? deep : ARM.in + (deep - ARM.in) * (1 - Math.exp(-dt * 4))), (ARM.high = fresh ? high : ARM.high + (high - ARM.high) * (1 - Math.exp(-dt * 4))));
+    ((el += Math.max(0, ARM.high - el) * ARM.in), (from.y += 0.45 * ARM.in), (far = Math.max(far, 5.1) * 1.25 * ARM.in + far * (1 - ARM.in)));
+    far -= Math.max(0, far - room / Math.cos(el)) * pull;
+    let enough = Math.min(far, hall ? 3 : 2.8);
     if ((ARM.ask -= dt) <= 0) {
       ARM.ask = 0.1;
       // also from where he will be in a moment
