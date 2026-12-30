@@ -656,9 +656,14 @@
         Object.assign(S, P ? EYE : { el: 0.1 }),
         P && (S.d = 3.4 * EYE.zoom));
     };
-    ((el("#eyes").onpointerdown = z),
+    // "Get off" waits until the finger is up: it goes away at once, and the same tap would press what lies under it
+    let held = 0;
+    ((el("#eyes").onpointerdown = () => {
+      el("#eyes").dataset.on ? (held = 1) : z();
+    }),
       (el("#eyes").onclick = (P) => {
-        P.detail || z();
+        (held || !P.detail) && z();
+        held = 0;
       }),
       scene.traverse((P) => {
         P.isMesh && ((P.was = P.visible), (P.visible = !0), (P.frustumCulled = !1));

@@ -72,6 +72,6 @@ var FOOD = /^(meat|veg|tegg|soy|apple|banana|orange|melon|haw|berry|grape|water|
     it = say === "Open" ? Q.bag[Q.bag.length - 1] : b,
       now = say && say + JSON.stringify(it);
     if (now === eatLabel.now) return;
-    ((eatLabel.now = now), (el("#eat").hidden = !say), say && (el("#eat").innerHTML = picImg(itemPic(it)) || say));
+    ((eatLabel.now = now), (el("#eat").hidden = !say), say && (el("#eat").innerHTML = `${picImg(itemPic(it))}<span>${say}</span>`));
     say && el("#eat").setAttribute("aria-label", say === "Open" ? "Open the red box" : `${say} the ${itemName(b).toLowerCase().replace(/^(an?|two|three) /, "")}`);
   };

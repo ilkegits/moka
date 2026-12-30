@@ -1,4 +1,4 @@
-// The screen around the town. Walking: the phone with the live way bottom left, round buttons bottom right.
+// The screen around the town. Walking: the square map with the live way bottom left, the buttons in one block next to it.
 // The menu: four tabs (Missions, Map, Look, Settings) over the darkened street. Also the small pictures on buttons.
 
 // ---- small pictures: a voxel shape drawn straight onto a little canvas, without touching the game's own drawing
@@ -52,16 +52,12 @@ var PICS = {},
     return (PICS[k] ??= snapShape([alone(one)], { n: 32, ry: 0.5, rx: 0.3 }));
   },
   picImg = (src) => (src ? `<img src="${src}" alt="">` : ""),
-  // ---- the big round button. Who you talk to stands in the white circle, so "Talk" is enough there
+  // ---- the big button: what you can do here
   actLabel = (h) => {
-    let b = el("#act"),
-      say = h ? (/^Talk\b/.test(h.say) ? "Talk" : h.say) : "";
-    b.hidden = !h;
-    if (!h) return;
-    b.querySelector?.("span") ? (b.querySelector("span").textContent = say) : (el("#act span").textContent = say);
-    (b.setAttribute("aria-label", h.say), (b.dataset.long = say.length > 11 ? 1 : ""));
+    let b = el("#act");
+    ((b.hidden = !h), h && ((el("#act span").textContent = h.say), (b.dataset.long = h.say.length > 17 ? 1 : "")));
   },
-  // ---- the live way on the phone: the town from above, turned so that up is where you look
+  // ---- the live way on the small map: the town from above, turned so that up is where you look
   MINI = { px: 0.55, was: "", wait: 0 },
   drawMini = (dt) => {
     if (!/third|first/.test(S.mode) || (MINI.wait -= dt) > 0) return;

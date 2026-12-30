@@ -89,24 +89,25 @@ body:not([data-mode=third],[data-mode=first]) :is(#cell,#ringing),[data-fall] :i
 [data-heat][data-hid]:is([data-mode=third],[data-mode=first]) #goal{background:#2C1220;animation:none}[data-heat][data-hid]:is([data-mode=third],[data-mode=first]) #goal :is(b,#none){color:#FFF8F2}[data-heat][data-hid]:is([data-mode=third],[data-mode=first]) #goal #far{color:#F6CC6C}
 @keyframes alarm{50%{background:#FFF0CC}}@media(prefers-reduced-motion:reduce){[data-heat] #goal{animation:none!important}}
 </style></head>
-/* the screen around the town. Everything round is a circle of big dots: .rnd is the button, its two layers are the dark edge and the red (or gold) inside */
-body{--dot:polygon(66.67% 0%,66.67% 5.56%,77.78% 5.56%,77.78% 11.11%,83.33% 11.11%,83.33% 16.67%,88.89% 16.67%,88.89% 22.22%,94.44% 22.22%,94.44% 27.78%,94.44% 27.78%,94.44% 33.33%,100% 33.33%,100% 38.89%,100% 38.89%,100% 44.44%,100% 44.44%,100% 50%,100% 50%,100% 55.56%,100% 55.56%,100% 61.11%,100% 61.11%,100% 66.67%,94.44% 66.67%,94.44% 72.22%,94.44% 72.22%,94.44% 77.78%,88.89% 77.78%,88.89% 83.33%,83.33% 83.33%,83.33% 88.89%,77.78% 88.89%,77.78% 94.44%,66.67% 94.44%,66.67% 100%,33.33% 100%,33.33% 94.44%,22.22% 94.44%,22.22% 88.89%,16.67% 88.89%,16.67% 83.33%,11.11% 83.33%,11.11% 77.78%,5.56% 77.78%,5.56% 72.22%,5.56% 72.22%,5.56% 66.67%,0% 66.67%,0% 61.11%,0% 61.11%,0% 55.56%,0% 55.56%,0% 50%,0% 50%,0% 44.44%,0% 44.44%,0% 38.89%,0% 38.89%,0% 33.33%,5.56% 33.33%,5.56% 27.78%,5.56% 27.78%,5.56% 22.22%,11.11% 22.22%,11.11% 16.67%,16.67% 16.67%,16.67% 11.11%,22.22% 11.11%,22.22% 5.56%,33.33% 5.56%,33.33% 0%);--top:env(safe-area-inset-top);--low:env(safe-area-inset-bottom);--gold:linear-gradient(#F6CC6C 87%,#D9A440 87%)}
-.rnd{position:absolute;padding:0;border:0;background:none;color:#F6CC6C;display:grid;place-items:center;isolation:isolate}.rnd::before,.rnd::after{content:"";position:absolute;inset:0;z-index:-2;clip-path:var(--dot);background:#3A100C}.rnd::after{inset:4px;z-index:-1;background:linear-gradient(#C44234,#9E2E23)}.rnd.gold{color:#4A160E}.rnd.gold::after{background:var(--gold)}.rnd path:not([fill]){fill:currentColor}
+/* the screen around the town. .rnd is a small square button in the look of everything else, .gold the one that matters most */
+body{--top:env(safe-area-inset-top);--low:env(safe-area-inset-bottom)}
+.rnd{position:absolute;padding:0;border:3px solid #3A100C;background:linear-gradient(#C44234,#9E2E23);box-shadow:inset 0 0 0 4px #E8BE6E;color:#F6CC6C;display:flex;align-items:center;justify-content:center;gap:10px;font-size:17px}.rnd.gold{background:#F6CC6C;color:#4A160E;box-shadow:inset 0 -4px 0 #D9A440}.rnd path:not([fill]){fill:currentColor}.rnd>span{color:#FFF8F2}.rnd.gold>span{color:inherit}
 .rnd:active{translate:0 2px}
-/* top: the goal line and the menu. Bottom left: the phone with the way. Bottom right: what you can do */
-#more,#close{right:12px;top:calc(10px + var(--top));width:54px;height:54px}
-#eyes{right:12px;top:calc(72px + var(--top));width:54px;height:54px;font-size:14px;line-height:1.05}#eyes span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#eyes[data-on="1"]{top:auto;right:134px;bottom:calc(20px + var(--low));width:62px;height:62px;color:#4A160E}#eyes[data-on="1"]::after{background:var(--gold)}#eyes[data-on="1"] svg{display:none}#eyes[data-on="1"] span{position:static;width:44px;height:auto;clip-path:none}
-:is([data-mode=ride],[data-mode=view]) #eyes{right:14px!important;width:112px!important;height:112px!important;font-size:19px}:is([data-mode=ride],[data-mode=view]) #eyes span{width:80px!important}
-:is([data-mode=third],[data-mode=first]) #goal{max-width:calc(100% - 90px)!important;top:calc(14px + var(--top))}
+/* top: the goal line, the menu and the view */
+#more,#close{right:12px;top:calc(12px + var(--top));width:52px;height:52px}
+#eyes{right:12px;top:calc(72px + var(--top));width:52px;height:52px}#eyes:not([data-on="1"]) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:is([data-mode=third],[data-mode=first]) #goal{max-width:calc(100% - 84px)!important;top:calc(12px + var(--top))}
 #purse{left:12px;right:auto;width:auto;top:calc(70px + var(--top));min-height:44px}#pop{top:calc(134px + var(--top))}
-#way{position:absolute;left:14px;bottom:calc(-12px + var(--low));width:112px;height:172px;padding:8px;background:linear-gradient(#C44234,#9E2E23);border:3px solid #3A100C;box-shadow:inset 0 0 0 3px #E8BE6E}#way canvas{width:100%;height:100%;border:3px solid #3A100C;image-rendering:pixelated}
-#act{right:14px;bottom:calc(18px + var(--low));width:112px;height:112px;padding:0 15px;place-content:center;justify-items:center;gap:4px;font-size:19px;line-height:1.1;text-align:center;text-wrap:balance}#act svg path{fill:#8E2620}#act[data-long="1"]{font-size:16px}#act[data-long="1"] svg{display:none}
-#cell{right:16px;bottom:calc(140px + var(--low));width:62px;height:62px}#cell i{position:absolute;right:-4px;top:-5px}
-#eat{right:134px;bottom:calc(20px + var(--low));width:62px;height:62px;color:#FFF8F2;font-size:15px}#eat::after{background:#5A1410}#eat img{width:38px;height:38px;image-rendering:pixelated}
-#ringing{bottom:calc(218px + var(--low))}
+/* bottom: one block, 120 high. The square map on the left; next to it the big button, and under that a row that never moves */
+#way{position:absolute;left:12px;bottom:calc(12px + var(--low));width:120px;height:120px;padding:4px;background:#E8BE6E;border:3px solid #3A100C}#way canvas{width:100%;height:100%;border:3px solid #3A100C;image-rendering:pixelated}
+#act{left:140px;right:12px;bottom:calc(74px + var(--low));height:58px;padding:0 10px 3px;gap:12px;font-size:18px;line-height:1.1;text-align:left;text-wrap:balance}#act svg{flex:none}#act svg path{fill:#8E2620}#act[data-long="1"]{font-size:16px}
+#eat,#cell,#eyes[data-on="1"]{top:auto;bottom:calc(12px + var(--low));width:calc(50% - 80px);height:54px}#eat,#eyes[data-on="1"]{left:140px;right:auto}#cell{right:12px}
+body:not(:has(#eat:not([hidden]),#eyes[data-on="1"])) #cell{width:auto;left:140px}
+#eyes[data-on="1"] svg{display:none}#eat img{width:34px;height:34px;image-rendering:pixelated}#cell i{position:absolute;right:-3px;top:-3px}
+:is([data-mode=ride],[data-mode=view]) #eyes{left:12px!important;right:12px!important;width:auto!important;height:58px!important}
+#ringing{bottom:calc(144px + var(--low))}
 body:not([data-mode=third],[data-mode=first]) :is(#more,#way,#cell,#eat),[data-fall] :is(#more,#way,#cell,#eat,#act){display:none}
-@media(max-width:350px){#way{width:96px;height:150px}#eat,#eyes[data-on="1"]{right:128px;width:56px;height:56px}}
+@media(max-width:350px){:is(#eat,#cell)>span,#act[data-long="1"] svg{display:none}}
 /* the menu over the darkened street: four tabs, the panel, one big button */
 [data-panel=log]:is([data-mode=log]) #game,[data-panel=set] #game,[data-panel=map] #game{filter:brightness(.38) saturate(.8)}
 #bar h1{position:absolute;left:20px;top:calc(22px + var(--top));margin:0;font-size:24px;line-height:1.2}#bar nav{position:absolute;left:12px;right:12px;top:calc(80px + var(--top));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
