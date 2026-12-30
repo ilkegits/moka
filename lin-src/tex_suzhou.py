@@ -237,7 +237,10 @@ im.save(T('su_ceil'))
 im, d = pic(80, 80, '#7A1218')  # the towers of small lights: a tiny golden Buddha in every window
 for y in range(0, 80, 16): d.rectangle((0, y, 79, y + 2), fill=rgb('#E0A83A')); [(d.rectangle((x, y + 5, x + 6, y + 14), fill=rgb('#FF4A3A')), d.rectangle((x + 2, y + 8, x + 4, y + 13), fill=rgb('#FFE08A')), d.point((x + 3, y + 6), fill=rgb('#FFE08A'))) for x in range(1, 80, 10)]
 im.save(T('sign_su_tower'))
-im, d = pic(80, 80, '#DCD8CE'); speck(d, 74, 79, ('#D2CEC4', '#E6E2D8', '#CCC6BA'), 60); im.save(T('su_white'))  # plaster inside the halls
+im, d = pic(80, 80, '#6E4428')  # the walls inside the halls: brown boards (ilkem, 30 December 2026)
+for x, c in ((0, '#744A2C'), (20, '#6A4026'), (40, '#784D2E'), (60, '#6E4429')): d.rectangle((x, 0, x + 19, 79), fill=rgb(c)); d.line((x, 0, x, 79), fill=rgb('#4A2A18')); d.line((x + 1, 0, x + 1, 79), fill=rgb('#8A5C38'))
+for x, y, n in ((6, 4, 22), (13, 40, 26), (27, 18, 30), (34, 58, 16), (46, 8, 18), (52, 36, 30), (66, 24, 20), (74, 52, 24)): d.line((x, y, x, y + n), fill=rgb('#5E3820'))
+im.save(T('su_brown'))
 im, d = pic(96, 96, '#8A7F74')  # the floor inside: big square bricks, polished by feet
 for x, y, c in ((0, 0, '#9A8E82'), (48, 0, '#8F8478'), (0, 48, '#938779'), (48, 48, '#9F9387')): d.rectangle((x + 1, y + 1, x + 47, y + 47), fill=rgb(c)); d.line((x + 1, y + 1, x + 46, y + 1), fill=rgb('#B0A498'))
 speck(d, 94, 94, ('#A89C90', '#857A6E'), 40); im.save(T('su_floor'))

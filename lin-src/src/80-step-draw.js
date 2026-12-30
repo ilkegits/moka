@@ -45,7 +45,7 @@ var // does the line from a to b go through the box? gives the place where it en
   treePairs;
 var angle = (i) => Math.atan2(Math.sin(i), Math.cos(i)),
   // The camera belongs behind the back. While he walks it swings there at an even pace, however he turned;
-  // while he stands it stays where it is, so his face can be looked at, unless a house hides him. Two fingers win for a moment.
+  // while he stands it stays where it is, so his face can be looked at. Two fingers win for a moment.
   follow = (i, head) => {
     S.look_ = Math.max(0, (S.look_ || 0) - i);
     let off = head === null ? 0 : angle(head - PI - S.yaw),
@@ -54,7 +54,6 @@ var angle = (i) => Math.atan2(Math.sin(i), Math.cos(i)),
     if (S.mode !== "third") return (S.turn = 0);
     if (inside); // the room camera has turned already
     else if (S.look_) ((ARM.side = null), (by = (S.turn = (S.turn || 0) * Math.exp(-i * 12)) * i));
-    else if (head === null) by = unblock(i);
     else by = swing(off, i);
     inside || (S.yaw += by);
     if (stick.id === null || stick.fx === void 0) return;
@@ -440,6 +439,8 @@ function draw(i) {
   let t,
     n,
     inRoom = !1;
+  let since = clamp(i - (S.drew ?? i), 0, 0.1);
+  S.drew = i;
   /third|end|test|log|map|ride/.test(S.mode) && !S.face ? 0 : treesAway(null, 0, 1);
   if (
     (hr !== !!S.home &&
@@ -564,6 +565,7 @@ function draw(i) {
   } else CUT.value.set(0, 0, 0, 1);
   // right in front of the lens it would cover the whole screen
   arrow.visible && arrow.position.distanceTo(cam.position) < 1.9 && (arrow.visible = !1);
+  stepPeek(S.mode === "third" && !S.home && !S.into && !S.cab && !S.climb && !S.fall && RC.k < 1, since);
   NEARBY.value = S.mode === "third" && !S.home ? 1.1 : 0;
   zd.position.copy(cam.position);
   let o = Math.round(S.z / 4) * 4,

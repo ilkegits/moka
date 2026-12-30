@@ -226,7 +226,7 @@ function temples(i, tools, sh, my, h) {
           (cube(yellow, b - a, y1 - y0, e - c2, (a + b) / 2, Y + (y0 + y1) / 2, (c2 + e) / 2), solid(a, b, c2, e, Y + y0, Y + y1));
           y0 || block(a - 0.32, b + 0.32, c2 - 0.32, e + 0.32);
         },
-        inner = (len, a, b, r, y0 = 0) => pic("su_white", len, H - y0, a, Y + (H + y0) / 2, b, r);
+        inner = (len, a, b, r, y0 = 0) => pic("su_brown", len, H - y0, a, Y + (H + y0) / 2, b, r);
       for (let s of [-1, 1]) (part(s < 0 ? x - w / 2 : x + w / 2 - t, s < 0 ? x - w / 2 + t : x + w / 2, z - d / 2, z + d / 2), inner(d - 2 * t, x + s * (w / 2 - t - 0.01), z, -s * W));
       for (let s of [-1, 1]) {
         let [a, b] = s < 0 ? [z - d / 2, z - d / 2 + t] : [z + d / 2 - t, z + d / 2],
@@ -240,7 +240,7 @@ function temples(i, tools, sh, my, h) {
         u = p.attributes.uv;
       for (let e = 0; e < u.count; e++) u.setXY(e, (u.getX(e) * (w - 0.7)) / 1.2, (u.getY(e) * (d - 0.7)) / 1.2);
       add(p, mat("su_floor", { glow: 0.55 }), x, Y + 0.03, z, 0, { rx: -W, nc: 1 });
-      ROOMS.push({ id: both ? "kings" : "buddha", x0: x - w / 2 + t, x1: x + w / 2 - t, z0: SU.z + z - d / 2 + t, z1: SU.z + z + d / 2 - t, h: Y + H, y: Y + 1.35, out: both ? 2 : 1, look: both ? 1.45 : 0 });
+      HALLS.push([x - w / 2, x + w / 2, SU.z + z - d / 2 - 1, SU.z + z + d / 2 + 1]);
     };
   return { lion, kings, greatRoom, ceiling, shell };
 }

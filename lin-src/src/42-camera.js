@@ -1,5 +1,5 @@
 // The town as small cubes of 25 cm, made once from everything that is drawn. The camera feels its way through it,
-// so it stops in front of a wall, a roof or an eave, and nothing of a building ever has to be cut away.
+// so it knows when a wall, a roof or an eave is between Lin and the lens (`stepPeek`).
 var AIRMAP = {
     c: 0.25,
     x: -160,
@@ -121,7 +121,6 @@ var AIRMAP = {
     S.home || S.boat ? null
     : S.up === 3 ? [5.4, 0.46, 0.9]
     : S.up ? [3.7, 0.08, 0.24]
-    : S.x > -98 && S.x < -55 && S.z > 13.5 && S.z < 22.3 ? [5.1, 0.2, 0.42]
     : null,
   ROOM = { far: 1, el: 0 },
   camEl = () => S.el + ROOM.el,
@@ -132,24 +131,6 @@ var AIRMAP = {
     Math.abs(ROOM.far - 1) < 1e-3 && !q && ((ROOM.far = 1), Math.abs(ROOM.el) < 1e-3 && (ROOM.el = 0));
   },
   ARM = { x: 0, z: 0, up: 0, v: 0, wait: 0, near: 0, far: 0, from: null },
-  // with a shoulder against a wall the camera looks at a point a little away from that wall, otherwise it starts inside it
-  offWall = (from, dt) => {
-    let x = 0,
-      z = 0;
-    for (let k = 0; k < 8; k++) {
-      let a = (k * Math.PI) / 4,
-        s = Math.sin(a),
-        c = Math.cos(a);
-      for (let q of [0.25, 0.5]) if (AIRMAP.full(from.x + s * q, from.y, from.z + c * q)) { ((x -= s * (0.75 - q)), (z -= c * (0.75 - q))); break; }
-    }
-    let l = Math.hypot(x, z),
-      far = Math.min(0.4, l * 0.5),
-      e = 1 - Math.exp(-dt * 5);
-    ((ARM.x += ((l ? (x / l) * far : 0) - ARM.x) * e), (ARM.z += ((l ? (z / l) * far : 0) - ARM.z) * e));
-    // pinched close it looks over the head; only the pinch decides this, never a wall
-    ARM.up += (0.72 * clamp((2.5 - 3.4 * S.zoom) / 1.3, 0, 1) - ARM.up) * (1 - Math.exp(-dt * 3));
-    ((from.x += ARM.x), (from.z += ARM.z), (from.y += ARM.up));
-  },
   // may the lens be here: not in a wall, and not under a roof
   lensOk = (x, y, z, roof, r = 0.22) => {
     for (let [a, b, c] of [[0, 0, 0], [r, 0, 0], [-r, 0, 0], [0, r, 0], [0, -r, 0], [0, 0, r], [0, 0, -r]]) if (AIRMAP.full(x + a, y + b, z + c)) return !1;
@@ -184,102 +165,56 @@ var AIRMAP = {
     }
     return 0.8;
   },
-  // the nearest side, seen from `yaw`, with a free view of Lin. A bit less room is fine if it saves a long turn
-  freeSide = (yaw, far, most, ahead) => {
-    let best = null;
-    for (let k = 0; k * 0.14 <= most; k++)
-      for (let a of k ? [k * 0.14, -k * 0.14] : [0]) {
-        let r = sightRoom(yaw + a, far);
-        ahead && r > far * 0.6 && (r = Math.min(r, sightRoom(yaw + a, far, ahead), sightRoom(yaw + a, far, ahead * 2)));
-        let cost = Math.abs(a) + (1 - r / far) * 6;
-        (!best || cost < best.cost - 0.01) && (best = { a, r, cost });
-      }
-    return best;
-  },
-  // Lin stands still and a house has been in between for a moment: the camera walks round him, sideways only, to the
-  // nearest side with a free view, and stays there. With a free view it never moves by itself.
-  unblock = (dt) => {
-    let f = ARM.from,
-      want = 0;
-    if (f && S.mode === "third" && !S.home && !S.into && !S.cab && !S.boat) {
-      if (ARM.side == null && ARM.hid > 0.35) {
-        let q = freeSide(S.yaw, ARM.far, PI, 0);
-        // not worth it where every side is as narrow as this one; asks again after a second
-        q.a && q.r > sightRoom(S.yaw, ARM.far) + ARM.far * 0.12 ? (ARM.side = S.yaw + q.a) : (ARM.hid = -0.65);
-      }
-      if (ARM.side != null) {
-        let off = ARM.side - S.yaw;
-        Math.abs(off) < 0.02 ? (ARM.side = null) : (want = clamp(off * 2.6, -2.2, 2.2));
-      }
-    }
-    S.turn = (S.turn || 0) + (want - (S.turn || 0)) * (1 - Math.exp(-dt * (want ? 6 : 12)));
-    return S.turn * dt;
-  },
   // after the river tunnel he stands somewhere else: a fresh start
   fromTunnel = () => (ARM.from = null),
-  // The height is the player's and nothing else ever changes it. When a house comes in between, the camera first goes
-  // round it sideways (`swing`, `unblock`). What is left after that, or a lens that would end up inside a building,
-  // brings it closer along the same line, and it goes back once there has been room for a moment.
+  // The camera never dodges (ilkem, 30 December 2026: "the angle should almost remain the same and visibility is the most
+  // important"). Height and distance are the player's, no wall changes them. What stands between Lin and the lens is
+  // not drawn around him instead, see `stepPeek`.
   steady = (from, yaw, el, far, dt) => {
-    if (!dt) return el;
-    let dx = Math.sin(yaw) * Math.cos(el),
-      dy = Math.sin(el),
-      dz = Math.cos(yaw) * Math.cos(el),
-      at = (p, d, r, roof) => lensOk(p.x + dx * d, p.y + dy * d, p.z + dz * d, roof, r),
-      // the furthest the lens can stand in the open
-      open = (p) => {
-        for (let d = far; d > 1.2; d -= 0.2) if (outside(p.x + dx * d, p.y + dy * d, p.z + dz * d)) return d;
-        return freeWay(p, yaw, el, far);
-      },
-      was = ARM.from;
-    if (!was || Math.hypot(was.x - from.x, was.z - from.z) > 3) {
-      // somewhere else in town
-      Object.assign(ARM, { x: 0, z: 0, up: 0, v: 0, wait: 0, hid: 0, shut: 0, side: null });
-      offWall(from, dt);
-      S.d = ARM.near = open(from);
-    } else {
-      // the player pinches: that works at once
-      far !== ARM.far && ((S.d *= far / ARM.far), (ARM.near *= far / ARM.far));
-      offWall(from, dt);
-    }
-    ((ARM.from = { x: from.x, y: from.y, z: from.z }), (ARM.far = far));
-    let goal = open(from),
-      // measured at the full distance, so that coming closer does not count as "free again"
-      shut = behind(S.x, deck(S.x, S.z) + (S.lie || 0), S.z, from.x + dx * goal, from.y + dy * goal, from.z + dz * goal);
-    ((ARM.hid = shut ? (ARM.hid || 0) + dt : 0), (ARM.shut = shut ? (ARM.shut || 0) + dt : 0));
-    // half a second is for the turn; a house that only passes by moves nothing
-    ARM.shut > (S.go ? 1.6 : 0.5) && ARM.side == null && (goal = Math.min(goal, sightRoom(yaw, far)));
-    // small differences are not worth a move, and it only goes back when the room has lasted
-    goal < ARM.near - 0.1 ? (ARM.low = (ARM.low || 0) + dt) > 0.7 && ((ARM.near = goal), (ARM.wait = 1.2)) : (ARM.low = 0), goal < ARM.near - 0.1 ? 0 : goal > ARM.near + 0.4 || goal >= far ? (ARM.wait -= dt) <= 0 && (ARM.near = goal) : (ARM.wait = 1.2);
-    let w = ARM.near < S.d ? 2.5 : 1.4,
-      v = clamp(ARM.v, -far * 1.2, far * 0.3),
-      a = (Math.min(ARM.near, far) - S.d) * w * w - 2 * w * v;
-    v += a * dt;
-    S.d = clamp(S.d + v * dt, 0.25, far);
-    ARM.v = v;
-    // never inside a wall: out of it quickly, but not in one jump
-    if (!at(from, S.d, 0.08, !1)) {
-      let least = Math.max(0.3, S.d - 7 * dt); while (S.d > least && !at(from, S.d, 0.08, !1)) S.d -= 0.05;
-      ARM.v = 0;
-    }
+    // pinched close it looks over the head
+    dt && (ARM.up += (0.72 * clamp((2.5 - 3.4 * S.zoom) / 1.3, 0, 1) - ARM.up) * (1 - Math.exp(-dt * 3)));
+    from.y += ARM.up;
+    ((ARM.from = { x: from.x, y: from.y, z: from.z }), (ARM.far = far), (S.d = far));
     return el;
   },
-  // Behind the back again, in a wide calm arc. Where a house stands there or hides him, it settles beside it.
+  // Halls to walk through, in the world: the camera keeps its side in there, however he turns
+  HALLS = [],
+  inHall = () => HALLS.some((h) => S.x > h[0] && S.x < h[1] && S.z > h[2] && S.z < h[3]),
+  // Behind the back again, in a wide calm arc, but only when he really goes another way: small turns move nothing
   swing = (off, dt) => {
-    let f = ARM.from, aim = off;
-    ARM.side = null;
-    if (f && S.go) {
-      // looked up eight times a second, that is enough
-      if ((ARM.ask = (ARM.ask || 0) - dt) <= 0) {
-        ARM.ask = 0.12;
-        let was = ARM.by || 0, q = freeSide(S.yaw + off, ARM.far, 0.85, 0.5);
-        // stays on the side it is on while that is about as good
-        ARM.by = was && sightRoom(S.yaw + off + was, ARM.far) > q.r - 0.4 && sightRoom(S.yaw + off + was, ARM.far, 0.5) > q.r - 0.4 && Math.abs(was) < Math.abs(q.a) + 0.3 && q.a ? was : q.a;
-      }
-      aim = off + ARM.by;
-    }
-    let most = S.v > 6 ? 2.2 : 1.6,
-      want = clamp(aim * 2.4, -most, most) * Math.min(1, 0.35 + S.v / 3);
+    let a = Math.abs(off);
+    if (!S.go || inHall()) ((ARM.turn = 0), (ARM.off = 0));
+    else if (ARM.turn) a < 0.1 && ((ARM.turn = 0), (ARM.off = 0));
+    else (ARM.off = a > 0.55 ? (ARM.off || 0) + dt : 0) > 0.25 && (ARM.turn = 1);
+    let most = S.v > 6 ? 2.2 : 1.3,
+      want = ARM.turn ? clamp(off * 2, -most, most) * Math.min(1, 0.35 + S.v / 3) : 0;
     S.turn = (S.turn || 0) + (want - (S.turn || 0)) * (1 - Math.exp(-dt * 5));
     return S.turn * dt;
+  },
+  // The window: x, y, z of Lin's middle, how far it is open (0 to 1); and how near to him things stay whole
+  PEEK = { value: new THREE.Vector4() },
+  PEEKNEAR = { value: 0.25 },
+  stepPeek = (on, dt) => {
+    let v = PEEK.value,
+      c = cam.position,
+      y = deck(S.x, S.z) + (S.lie || 0),
+      l = Math.hypot(c.x - S.x, c.y - y - 1, c.z - S.z),
+      [sx, sz] = [((c.z - S.z) / l) * 0.22, (-(c.x - S.x) / l) * 0.22],
+      shut =
+        on &&
+        // the beam of a door close over his head counts too: it hides where he is going
+        [2.2, 1.4, 0.8].some((h) =>
+          [-1, 0, 1].some((k) => {
+            let [x, z] = [S.x + sx * k, S.z + sz * k];
+            for (let t = PEEKNEAR.value + 0.05; t < l; t += 0.12) {
+              let q = t / l,
+                at = [x + (c.x - x) * q, y + h + (c.y - y - h) * q, z + (c.z - z) * q];
+              if (AIRMAP.full(...at) || AIRMAP.full(...at, AIRMAP.slim)) return !0;
+            }
+          }),
+        );
+    // it opens at once and closes a little later, so a row of posts does not make it flicker
+    ARM.peek = shut ? 0.35 : (ARM.peek || 0) - dt;
+    v.set(S.x, y + 0.9, S.z, on ? clamp(v.w + (ARM.peek > 0 ? dt * 7 : -dt * 4), 0, 1) : 0);
+    PEEKNEAR.value = S.bike ? 1.1 : 0.25;
   };

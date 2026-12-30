@@ -791,7 +791,7 @@
         land: land,
         PLACES: PLACES,
         CUT: CUT,
-        view: { deck, arm: ARM, rc: RC, rooms: ROOMS, gone: TREEGONE, air: AIRMAP, freeWay, hiddenFrom, talkSide, tex: Vs, SCREEN, trains: () => [TRAIN, TRAIN2, SU.train] },
+        view: { deck, peek: PEEK.value, arm: ARM, rc: RC, rooms: ROOMS, gone: TREEGONE, air: AIRMAP, freeWay, hiddenFrom, talkSide, tex: Vs, SCREEN, trains: () => [TRAIN, TRAIN2, SU.train] },
         dress: dress,
         phone: { STORY, open: openPhone, dial, text, ring: ringUp, answer: answerIt, miss: missIt, due, shoot, at: AT, target: phTarget, go: phGo, clockText },
         heat: { start: startHeat, end: endHeat, sees, text: heatText, place: copPlace },
