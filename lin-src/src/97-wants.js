@@ -28,7 +28,7 @@ var GOLD = ["#F2BE34", "#C08A1E"],
       .map(([id, q]) => {
         let done = ownsIt(id),
           hid = id === "gold" && !Q.door;
-        return `<li class="${done ? "ok" : "on"}">${done ? "<div>" : `<button data-go="want_${id}">`}<span>${hid ? "The door without a name" : q.t}<small>${done ? q.own : hid ? "It opens at night, for a word. Two people whisper at the bazaar" : `${q.row}. First price ${q.p[0]} yuan`}</small></span>${done ? "</div>" : "<em>Go</em></button>"}</li>`;
+        return `<li class="${done ? "ok" : "on"}">${done ? "<div>" : `<button data-go="want_${id}">`}<span>${hid ? "The door without a name" : q.t}<small>${done ? q.own : hid ? "It opens at night, for a word. Two people whisper at the bazaar" : `${q.row}. First price ${q.p[0]} yuan`}</small></span>${done ? "</div>" : "</button>"}</li>`;
       })
       .join("");
   },

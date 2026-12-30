@@ -604,10 +604,13 @@
         AC && (document.hidden ? AC.suspend() : AC.resume());
       }),
       (el("#leave").onclick = leave),
-      (el("#gear").onclick = () => {
-        (stopVoice(), (S.face = 0), (el("#set").hidden = !1), mode("log"));
+      (el("#shut2").onclick = onward),
+      (el("#more").onclick = openLog),
+      (el("#close").onclick = () => (el("#avatar").hidden ? onward() : el("#shut4").onclick())),
+      (el("#bar nav").onclick = (P) => {
+        let D = P.target.closest("button")?.dataset.p;
+        D && D !== document.body.dataset.panel && openTab(D);
       }),
-      (el("#shut2").onclick = el("#shut3").onclick = onward),
       (el("#act").onclick = () => {
         (wakeAudio(), S.near && meet(S.near));
       }),
@@ -617,14 +620,13 @@
       (el("#phone").onclick = phoneTap),
       (el("#shut5").onclick = onward),
       badge(),
-      (el("#jobs").onclick = el("#lvl").onclick = openLog),
       (el("#eat").onclick = () => (wakeAudio(), eatNow())),
       (el("#ok").onclick = () => {
         (wakeAudio(), ((Q.intro = 1), (Q.news = 0), save()), onward());
         let f = S.after;
         ((S.after = null), f && f());
       }),
-      (el("#maps").onclick = openMap),
+      (el("#way").onclick = openMap),
       mapHands(),
       (el("#goal").onclick = () => /third|first/.test(S.mode) && openLog()));
     {
@@ -644,7 +646,7 @@
       }),
         P());
     }
-    ((el("#away").onclick = onward), (el("#shut").onclick = onward), hud());
+    hud();
     let z = () => {
       if (/ride|view/.test(S.mode)) return void (S.skip = 1);
       if (S.bike) return getOff();
@@ -779,7 +781,7 @@
       ((AC = new (window.AudioContext || window.webkitAudioContext)()), loadMusic());
     } catch {}
     sellersHere();
-    (Q.intro ? Q.news && welcome() : opening(), el("#engb").onclick = () => helper.open(el("#eng").hidden), el("#speak2").onclick = helper.hear, el("#go2").onclick = helper.go, (el("#ask2").onkeydown = (P) => { P.stopPropagation(); P.key === "Enter" && helper.go(); }), (el("#look3").onclick = avatar), eyesLabel(), document.body.classList.add("ready"), (window.READY = 1));
+    (Q.intro ? Q.news && welcome() : opening(), el("#engb").onclick = () => helper.open(el("#eng").hidden), el("#speak2").onclick = helper.hear, el("#go2").onclick = helper.go, (el("#ask2").onkeydown = (P) => { P.stopPropagation(); P.key === "Enter" && helper.go(); }), eyesLabel(), document.body.classList.add("ready"), (window.READY = 1));
     let j = performance.now();
     window.F = [];
     let B = 0;

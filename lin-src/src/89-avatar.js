@@ -32,16 +32,29 @@ var LOOK_SETS = {
       FOLK.tw && (FOLK.tw.P[k].geometry = s[k].geometry);
     }
   },
+  // the little heads on the buttons: this haircut or hat, with everything else as it is now
+  lookPic = (k, o) => {
+    let cut = k === "cut" ? o : lookNow("cut"),
+      hat = k === "hat" ? o : "none",
+      tint = lookTint(),
+      key = [cut, hat, JSON.stringify(tint)].join();
+    PICS[key] ??= headPic(cut, hat === "none" ? "" : hat, tint || {});
+    return PICS[key];
+  },
   lookTab = "cut",
   avatar = () => {
     let back = { yaw: S.yaw, el: S.el, zoom: S.zoom, d: S.d, r: S.r };
     getOff(1);
-    el("#set").hidden = !0;
     el("#avatar").hidden = !1;
+    bar("avatar");
     let names = { cut: "Hairstyle", hair: "Hair colour", hat: "Hat", hatc: "Hat colour", skin: "Skin", eyes: "Eyes" },
       // a colour for what is not there is not offered
       idle = (k) => k === "hatc" && lookNow("hat") === "none",
       paint = () => {
+        // the row of heads stays where you slid it
+        let slid = el("#looks .tiles")?.scrollLeft || 0,
+          tab = lookTab,
+          n = (paint.n = (paint.n || 0) + 1);
         el("#looks").innerHTML =
           `<nav aria-label="What to change">${Object.entries(LOOK_TABS)
             .map(([k, [n]]) => `<button data-tab="${k}" aria-pressed="${k === lookTab}">${n}</button>`)
@@ -50,11 +63,22 @@ var LOOK_SETS = {
             .filter((k) => !idle(k))
             .map((k) => {
               let words = typeof LOOK_SETS[k][LOOK_FIRST[k]] === "string";
-              return `<div role="group" aria-label="${names[k]}"><b>${names[k]}</b><span class="${words ? "words" : ""}">${Object.entries(LOOK_SETS[k])
-                .map(([o, v]) => (words ? `<button class="word" data-k="${k}" data-o="${o}" aria-pressed="${o === lookNow(k)}">${v}</button>` : `<button data-k="${k}" data-o="${o}" aria-label="${cap(o)}" aria-pressed="${o === lookNow(k)}" style="--c:${v[k === "hair" || k === "eyes" ? 1 : 0]}"></button>`))
+              return `<div role="group" aria-label="${names[k]}"><span class="${words ? "tiles" : "dots"}">${Object.entries(LOOK_SETS[k])
+                .map(([o, v]) => (words ? `<button class="word" data-k="${k}" data-o="${o}" aria-pressed="${o === lookNow(k)}"><i></i>${v}</button>` : `<button data-k="${k}" data-o="${o}" aria-label="${cap(o)}" aria-pressed="${o === lookNow(k)}" style="--c:${v[k === "hair" || k === "eyes" ? 1 : 0]}"></button>`))
                 .join("")}</span></div>`;
             })
             .join("");
+        let row = el("#looks .tiles");
+        if (!row) return;
+        (paint.tab === tab ? (row.scrollLeft = slid) : row.querySelector?.("[aria-pressed=true]")?.scrollIntoView?.({ inline: "center", block: "nearest" })), (paint.tab = tab);
+        // one head at a time, so the picture behind keeps moving
+        (async () => {
+          for (let b of row.querySelectorAll?.(".word") || []) {
+            if (n !== paint.n || el("#avatar").hidden) return;
+            b.firstChild.innerHTML = picImg(lookPic(b.dataset.k, b.dataset.o));
+            await wait(0);
+          }
+        })();
       };
     paint();
     el("#looks").onclick = (e) => {

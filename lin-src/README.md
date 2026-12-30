@@ -22,7 +22,7 @@ Rules from ilkem: no answer lists; talks start with a button; the microphone sta
 - Talks: `talkSide` picks the side to look from, as near to the player as possible, with nothing in front of the person. For that `AIRMAP.slim` keeps the posts, pillars, signs and trees that are no obstacle while walking. Spots with their own `cam` do not use it.
 - Cars are always whole (`CARMAT`). Only the one the camera is inside of is not drawn.
 - 43-splash.js: riding a bike over the open end of a ferry pier is a fall into the river, then back at the last dry place (`S.dry`).
-- While walking only the goal line stands at the top. Level and money are in the Missions panel; the money shows for 4.5 s when it changes.
+- While walking the goal line, the menu and the view button stand at the top. Level and money are in the Missions panel; the money shows for 4.5 s when it changes.
 
 ## The way, bikes, taxis
 - 44-nav.js: the way to the goal. The ground is cut into squares of 50 cm and the walk from every square is worked out once per goal, a little in every frame. From it come the words next to the goal ("Left in 18 m", "Turn around"), the big arrow sign at the next corner or crossing (drawn over everything, `top`), and the line on the map, which is made new each time the map opens. New ground, blocks and posts count by themselves.
@@ -41,7 +41,7 @@ Rules from ilkem: no answer lists; talks start with a button; the microphone sta
 - `95-hoops.js`: walk onto the court in Pudong and the ball rolls to Lin; a tap that does not slide (or the space bar) shoots at the hoop he looks at. The ball really flies, and rim, board, floor and fence push it. What goes in depends on the distance and on standing still: 1.5 m always, 3 m about 9 in 10, 5 m half, 8 m a quarter (`letGo`, `off`).
 
 ## Lin's phone
-- `93-phone.js` is the phone itself: messages, contacts and calls. The button stands above the eye, with a dot for what is new; P opens it. Nobody starts to talk by himself: a call rings, and the player answers with a tap (or lets it be, then it rings again later).
+- `93-phone.js` is the phone itself: messages, contacts and calls. The round button stands above the big one, with a dot for what is new; P opens it. Nobody starts to talk by himself: a call rings, and the player answers with a tap (or lets it be, then it rings again later).
 - Everybody you have talked to is a contact (`metBy`), and you can call and just chat. While you are on the phone `S.call` is set: the camera looks at Lin, the other voice goes through the telephone filter (`onPhone`), except for whoever stands next to him (`S.call.here`).
 - The faces and photos are pictures of the town itself, drawn once more from another place (`shoot`). `only` = who may be in it.
 - `94-calls.js` has the three stories that start on the phone. `Q.ph.wn`, `Q.ph.ph`, `Q.ph.kai` are their steps, `Q.ph.on` says which of them the arrow follows, `wne`, `phe`, `kaie` how they ended. Messages about the ending come later (`later`).
@@ -64,3 +64,10 @@ Rules from ilkem: no answer lists; talks start with a button; the microphone sta
 ## Hair and hats
 - `88-hair-hats.js` holds the shapes: `CUTS` (short, buzz, bald, curtain, bob, bun) and `HATS` (cap, beanie, bucket, straw, beret, headphones). `headOf(cut, hat)` makes a head once, when it is first chosen. `line` of a hat = from where down the hair shows; every hat has to fit every haircut.
 - `89-avatar.js` is the screen (tabs Hair, Hat, Skin, Eyes) and the colours. Hats are drawn in `HA` and `HB` and changed to the colour picked. A new haircut or hat needs one shape in 88 and one name in `LOOK_SETS`. The twin (98) always has the player's hair and hat.
+
+## The screen (ilkem's pick, 30 December 2026)
+ilkem chose from pictures: walking = a mix of "Lin's phone" and "Round map", menu and look = "Round map". Keep the red, the gold line, the dark brown edge, Satoshi and shapes made of big dots.
+- `83-screen.js`. Walking: bottom left the phone with the live way (`#way`, `drawMini`; up is where you look; a tap opens the map), bottom right the big round button (`#act`, `actLabel`: for a person only "Talk"), the thing to eat (`#eat`, its own picture) and the messages (`#cell`). Top right the menu (`#more`) and the view (`#eyes`; on a bike it is "Get off", down in the thumb row).
+- Menu: `bar(k)` shows the four tabs over `#log`, `#map`, `#set`; the look screen has only the cross. Every panel opens through its own function (`openLog`, `openMap`, `avatar`, `openSet`), and `onward` closes them all.
+- Missions: a tap chooses (`pick`), the big button does it. What you are doing now is chosen when it opens.
+- Small pictures: `itemPic` for things, `headPic` (88) for hair and hats. They are drawn without the game's own renderer.

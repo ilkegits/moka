@@ -70,7 +70,7 @@ var RB = { RING: 0, FOLLOW: 1, TAKE: 2, DELIVER: 3, UNCLE: 4, CALL: 5, RACE1: 6,
   bxRow = () => {
     if (!bxOpen()) return "";
     let done = Q.bx.s >= RB.END;
-    return `<li class="${done ? "ok" : "on"}">${done ? "<div>" : '<button data-go="box">'}<span>${done ? "The red box" : `The red box: ${PARTS[partOf()]}`}<small>${done ? { both: "They cook together now", home: "Granny Li has her book back", sold: "You sold the book" }[Q.bx.end] : `${bxText()[0]}. Part ${partOf() + 1} of 4`}</small></span>${done ? "</div>" : "<em>Go</em></button>"}</li>`;
+    return `<li class="${done ? "ok" : "on"}">${done ? "<div>" : '<button data-go="box">'}<span>${done ? "The red box" : `The red box: ${PARTS[partOf()]}`}<small>${done ? { both: "They cook together now", home: "Granny Li has her book back", sold: "You sold the book" }[Q.bx.end] : `${bxText()[0]}. Part ${partOf() + 1} of 4`}</small></span>${done ? "</div>" : "</button>"}</li>`;
   },
   bxStep = (s) => {
     ((Q.bx.s = s), (Q.bx.on = s < RB.END ? 1 : 0), (S.pick = null), (S.race = null), (S.bxs = null), save());

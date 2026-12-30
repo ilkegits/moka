@@ -64,7 +64,7 @@ var WN = { IDLE: 0, POND: 1, AGAIN: 2, STATION: 3, HOME: 4, END: 5 },
               done = s >= m.end,
               go = !done && m.open(),
               sub = done ? STORY_END[id][Q.ph[id + "e"]] : !go ? m.lock : s ? phText(id)[0] : id === "ph" ? "The unknown woman has your number" : "Somebody wants to call you";
-            return `<li class="${done ? "ok" : go ? "on" : "off"}">${go ? `<button data-go="${id}">` : "<div>"}<span>${m.t}<small>${sub}</small></span>${go ? "<em>Go</em></button>" : "</div>"}</li>`;
+            return `<li class="${done ? "ok" : go ? "on" : "off"}">${go ? `<button data-go="${id}">` : "<div>"}<span>${m.t}<small>${sub}</small></span>${go ? "</button>" : "</div>"}</li>`;
           })
           .join(""),
   STORY_END = {

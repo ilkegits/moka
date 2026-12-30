@@ -684,6 +684,7 @@ var room = (i, e, t, n) => {
   onward = () => {
     hangUp();
     el("#phone").hidden = !0;
+    bar("");
     el("#again").onclick = null;
     (stopVoice(),
       (el("#prog").hidden = !0),

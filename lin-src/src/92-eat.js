@@ -68,8 +68,10 @@ var FOOD = /^(meat|veg|tegg|soy|apple|banana|orange|melon|haw|berry|grape|water|
   },
   eatLabel = () => {
     let b = isShut() ? null : snack(),
-      say = S.eat || S.bike || S.boat || !/third|first/.test(S.mode) ? "" : isShut() ? "Open" : b ? (drinks(b) ? "Drink" : "Eat") : "";
-    if (say === eatLabel.now) return;
-    ((eatLabel.now = say), (el("#eat").hidden = !say), (el("#eat").textContent = say));
+      say = S.eat || S.bike || S.boat || !/third|first/.test(S.mode) ? "" : isShut() ? "Open" : b ? (drinks(b) ? "Drink" : "Eat") : "",
+    it = say === "Open" ? Q.bag[Q.bag.length - 1] : b,
+      now = say && say + JSON.stringify(it);
+    if (now === eatLabel.now) return;
+    ((eatLabel.now = now), (el("#eat").hidden = !say), say && (el("#eat").innerHTML = picImg(itemPic(it)) || say));
     say && el("#eat").setAttribute("aria-label", say === "Open" ? "Open the red box" : `${say} the ${itemName(b).toLowerCase().replace(/^(an?|two|three) /, "")}`);
   };

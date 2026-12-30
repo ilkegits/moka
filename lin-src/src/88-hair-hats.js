@@ -78,15 +78,52 @@ var stubble = (i, e, t) => (ui(i, e, t) > 0.62 ? HAIR2 : HAIR),
   },
   HEADS = {},
   // every head is made once, when it is first chosen
+  topOf = (cut, hat) => {
+    let c = CUTS[cut],
+      h = HATS[hat],
+      hair = (h && h.line && c.hat) || c.f,
+      top = h ? (i, e, t) => h.f(i, e, t) || (h.line && (e < h.line || (e < h.line + 6 && bn(i, t) > 15.4)) ? 0 : hair(i, e, t)) : hair;
+    return headShape(top, c.face);
+  },
   headOf = (cut, hat) => {
     let key = cut + (hat || "");
     if (HEADS[key]) return HEADS[key];
     let c = CUTS[cut],
       h = HATS[hat],
-      hair = (h && h.line && c.hat) || c.f,
-      top = h ? (i, e, t) => h.f(i, e, t) || (h.line && (e < h.line || (e < h.line + 6 && bn(i, t) > 15.4)) ? 0 : hair(i, e, t)) : hair,
-      shape = headShape(top, c.face),
+      shape = topOf(cut, hat),
       r = h ? 28 : 24,
       g = vox(shape(0), [-r, r], [-8, c.long ? 61 : 41], [-r, h ? 29 : 24], 4, { alts: [shape(1)] });
     return (HEADS[key] = { head: g, shut: g.alts[0] });
+  },
+  // a small picture of a head, read straight from the shape: much quicker than making the whole head.
+  // What is seen is kept, so another colour (tint: colour -> colour) costs nothing
+  SEEN = {},
+  headPic = (cut, hat, tint = {}, n = 60) => {
+    let q = (SEEN[cut + hat] ||= headSeen(cut, hat, n)),
+      c = document.createElement("canvas"),
+      g = c.getContext("2d"),
+      im = ((c.width = c.height = n), g.createImageData(n, n));
+    q.forEach((v, o) => v && (rgbOf(tint[v[0]] || v[0]).forEach((k, e) => (im.data[o * 4 + e] = Math.min(255, k * 255 * v[1]))), (im.data[o * 4 + 3] = 255)));
+    return (g.putImageData(im, 0, 0), c.toDataURL());
+  },
+  headSeen = (cut, hat, n) => {
+    let f = topOf(cut, hat)(0),
+      out = Array(n * n).fill(0),
+      far = new Float32Array(n * n).fill(-99),
+      [co, si] = [Math.cos(0.35), Math.sin(0.35)];
+    for (let b = 0; b < n; b++)
+      for (let a = 0; a < n; a++) {
+        let u = a + 0.5 - n / 2,
+          y = b - n / 2 + 19 + (CUTS[cut].long ? 4 : 0),
+          deep = Math.floor(Math.sqrt(Math.max(0, 30 * 30 - u * u))),
+          o = b * n + a;
+        for (let d = deep; d > -deep; d--) {
+          let q = f(Math.round(u * co - d * si), y, Math.round(u * si + d * co));
+          if (!q) continue;
+          far[o] = d;
+          out[o] = [q, 0.99 + (b ? Math.max(-0.12, Math.min(0.1, (d - far[o - n]) * 0.03)) : 0)];
+          break;
+        }
+      }
+    return out;
   };

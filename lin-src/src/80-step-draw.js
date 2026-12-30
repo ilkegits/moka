@@ -147,7 +147,7 @@ function step(i) {
         if (u.id === "hail") _ = 8.5; // and everybody before a taxi that drives by
         _ < u.r && _ < c && ((h = u), (c = _));
       }
-    h !== S.near && ((S.near = h), (el("#act").hidden = !h), h && (el("#act span").textContent = h.say));
+    h !== S.near && ((S.near = h), actLabel(h));
   }
   !S.told && S.dist > 1.6 && ((S.told = 1), guide());
   let l = target();
@@ -165,6 +165,7 @@ function step(i) {
     f !== S.far && ((S.far = f), (el("#far").innerHTML = f));
   }
   stepNav(i, arrow.visible ? l : null);
+  drawMini(i);
   S.told && (ib.t += i);
   for (let h of walkers)
     (h.step(i, a ? (S.near && walkers.find((c) => c.id === S.near.id)) || null : S.busy, [...others(), S], (x, z) => walkable(x, z) && carFree(x, z, h.x, h.z, 1)),

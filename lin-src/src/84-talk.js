@@ -9,12 +9,6 @@ var save = () => {
     // the money shows for a moment when it changes; otherwise it stands in the Missions panel
     if (hud.money !== undefined && hud.money !== Q.money) (el("#purse").classList.add("show"), clearTimeout(hud.t), (hud.t = setTimeout(() => el("#purse").classList.remove("show"), 4500)));
     hud.money = Q.money;
-    let i = GIVERS.filter((t) => isOpen(t) && !Q.done[t]).length;
-    ((el("#jobs i").textContent = i), (el("#jobs i").hidden = !i));
-    let e = progress();
-    ((el("#lvl b").textContent = `Level ${Q.lv}`),
-      (el("#lvl i").style.width = (e.done / e.all) * 100 + "%"),
-      el("#lvl").setAttribute("aria-label", `Level ${Q.lv}, ${e.done} of ${e.all} steps done`));
   },
   isOpen = (i) => perk() >= fo[i] || isActive(i) || Q.seen.includes(i),
   roundOf = (i) => {

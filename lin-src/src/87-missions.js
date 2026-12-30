@@ -358,7 +358,7 @@ var hasPup = () => Q.pup || (Q.old || 0) >= 7,
           },
         },
       ],
-      tasks: [{ id: "sleep", t: "Sleep in your own bed", at: "home" }, { id: "look", t: "Change how you look in Settings" }],
+      tasks: [{ id: "sleep", t: "Sleep in your own bed", at: "home" }, { id: "look", t: "Change how you look in the menu" }],
       gift: ["A fish tank for your home", "You know everybody now. The town goes on"],
     },
     8: {

@@ -186,7 +186,7 @@ var NAV = { c: 0.5, x0: -142, z0: -35, w: 460, h: 442, clr: null, dist: null, go
   stepNav = (dt, l) => {
     let on = /third|first/.test(S.mode) && l && !l.rest && !S.home && !S.boat && S.told,
       goal = l && (l.to || l);
-    if (!on) return ((NAV.next = NAV.aim = null), (NAV.html = ""));
+    if (!on) return ((NAV.next = NAV.aim = NAV.path = null), (NAV.html = ""));
     let [x, z] = goal.at();
     // a new goal, or somebody who walked away: work it out again, a little in every frame
     if (!NAV.work && (!NAV.goal || Math.hypot(NAV.goal.x - x, NAV.goal.z - z) > 4)) NAV.work = navStart(x, z);
@@ -195,6 +195,7 @@ var NAV = { c: 0.5, x0: -142, z0: -35, w: 460, h: 442, clr: null, dist: null, go
     NAV.wait = 0.2;
     let g = NAV.goal,
       p = g && Math.hypot(g.x - x, g.z - z) < 7 && navPath(g, S.x, S.z);
+    NAV.path = p || null;
     if (!p) return ((NAV.next = NAV.aim = null), (NAV.html = ""));
     NAV.left = Math.round(navLength(p));
     let n = navNext(p),

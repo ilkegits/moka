@@ -8,7 +8,7 @@ function test(i) {
   let r = 0,
     o = 0,
     l = 0;
-  (hush(), (el("#end").hidden = el("#log").hidden = !0), (a.hidden = !1), (S.face = S.face || 0), mode("test"));
+  (hush(), (el("#end").hidden = el("#log").hidden = !0), bar(""), (a.hidden = !1), (S.face = S.face || 0), mode("test"));
   let h = (m) => LINES["w_" + m].zh[0][0].replace(/[。，！？]/g, ""),
     c = (m) =>
       m
@@ -111,7 +111,8 @@ function test(i) {
 }
 var openLog = () => {
     stopVoice();
-    el("#cash").textContent = `You have ${Q.money} yuan`;
+    el("#cash").textContent = `${Q.money} yuan`;
+    el("#lv").textContent = `Level ${Q.lv}`;
     let i = (a) => {
         let r = roundOf(a),
           o = isActive(a)
@@ -124,7 +125,7 @@ var openLog = () => {
                 ? `Earns ${r.reward} yuan`
                 : `Opens at level ${fo[a]}`,
           l = Q.done[a] || !isOpen(a);
-        return `<li><button data-id="${a}" ${l ? "disabled" : ""}><span><b>${r.title}</b><span>${o}</span></span>${l ? "" : "<em>Go</em>"}</button></li>`;
+        return `<li><button data-id="${a}" ${l ? "disabled" : ""}><span><b>${r.title}</b><span>${o}</span></span></button></li>`;
       },
       e = [...new Set(Q.seen.flatMap(testWords))],
       t = e.filter((a) => Q.known[a]).length;
@@ -141,26 +142,35 @@ var openLog = () => {
         let r = a.target.closest("button");
         if (!r) return;
         let o = r.dataset.id;
-        ((Q.fm = 0), (Q.bx.on = 0), phOff(), isActive(o) ? ((S.pick = null), (Q.active = [...Q.active.filter((l) => l !== o), o])) : ((S.pick = o), (S.no[o] = 0)), save(), onward());
+        pick(o, () => ((Q.fm = 0), (Q.bx.on = 0), phOff(), isActive(o) ? ((S.pick = null), (Q.active = [...Q.active.filter((l) => l !== o), o])) : ((S.pick = o), (S.no[o] = 0)), save(), onward()));
       }));
     let L = nowLevel(),
       p = progress(),
-      row = (done, on, text, sub, id) => `<li class="${done ? "ok" : on ? "on" : "off"}">${id && !done ? `<button data-go="${id}">` : "<div>"}<span>${text}${sub ? `<small>${sub}</small>` : ""}</span>${id && !done ? "<em>Go</em></button>" : "</div>"}</li>`;
+      row = (done, on, text, sub, id) => `<li class="${done ? "ok" : on ? "on" : "off"}">${id && !done ? `<button data-go="${id}">` : "<div>"}<span>${text}${sub ? `<small>${sub}</small>` : ""}</span>${id && !done ? "</button>" : "</div>"}</li>`;
     S.no ||= {};
-    ((el("#boxrow").innerHTML = crRow() + bxRow() + phRows() + wantRows()),
-      (el("#boxrow").onclick = (a) => {
+    let s = L.steps[Q.st],
+      left = L.tasks.find((t) => !taskDone(t)),
+      first = s || left;
+    ((el("#boxrow").innerHTML = (first ? row(0, 1, first.t, s ? s.sub : "Any time in this level", "main") : "") + bxRow() + phRows()),
+      (el("#jobrow").innerHTML = crRow()),
+      (el("#wants").innerHTML = wantRows()),
+      (el("#wants").previousElementSibling && (el("#wants").previousElementSibling.hidden = !el("#wants").innerHTML)),
+      (el("#boxrow").onclick = el("#jobrow").onclick = el("#wants").onclick = (a) => {
         let g = a.target.closest("[data-go]")?.dataset.go;
-        if (/^(cr|want_)/.test(g || "")) return wantGo(g);
-    g && ((S.wantTo = ""), 1) && (g === "box" ? ((Q.bx.rang = Q.bx.on = 1), phOff(), (S.pick = null), save(), onward()) : phGo(g));
+        if (!g) return;
+        if (/^(cr|want_)/.test(g)) return pick(g, () => wantGo(g));
+        pick(g, () => {
+          S.wantTo = "";
+          if (g === "main") ((Q.fm = 1), (Q.bx.on = 0), phOff(), (S.pick = null), save(), onward());
+          else if (g === "box") ((Q.bx.rang = Q.bx.on = 1), phOff(), (S.pick = null), save(), onward());
+          else phGo(g);
+        });
       }),
       (el("#head").innerHTML = `<div><b>Level ${Q.lv}: ${L.title}</b><i><u style="width:${(p.done / p.all) * 100}%"></u></i><small>${p.done} of ${p.all} done</small></div>`),
       (el("#steps").innerHTML =
-        L.steps.map((s, k) => (k > Q.st + 1 ? "" : row(k < Q.st, k === Q.st, k > Q.st ? "Then: " + s.t[0].toLowerCase() + s.t.slice(1) : s.t, k === Q.st ? s.sub : "", k === Q.st ? "main" : ""))).join("") +
+        L.steps.map((s, k) => (k > Q.st + 1 || k === Q.st ? "" : row(k < Q.st, 0, k > Q.st ? "Then: " + s.t[0].toLowerCase() + s.t.slice(1) : s.t))).join("") +
         (L.steps.length - Q.st > 2 ? row(0, 0, `${L.steps.length - Q.st - 2} more after that`) : "") +
         L.tasks.map((t) => row(taskDone(t), 1, t.t, t.n > 1 && !taskDone(t) ? `${Q.did[t.id] || 0} of ${t.n}` : "Any time in this level")).join("")),
-      (el("#steps").onclick = (a) => {
-        a.target.closest("[data-go]") && ((Q.fm = 1), (Q.bx.on = 0), phOff(), (S.pick = null), save(), onward());
-      }),
       (el("#today").textContent = `${Object.keys(Q.said).length} word${Object.keys(Q.said).length === 1 ? "" : "s"} spoken. Red envelopes today: ${Q.env ? Q.env.l.filter((a) => a[2]).length : 0} of 5.`),
       (el("#sum").textContent = e.length ? `You know ${t} of ${e.length} words from your missions.` : "Finish a mission to test its words."),
       (el("#testall").hidden = !e.length),
@@ -170,7 +180,18 @@ var openLog = () => {
       }),
       (S.face = 0),
       (el("#log").hidden = !1),
+      bar("log"),
       mode("log"));
+    // what you are doing now is marked; the big button takes you there
+    let now = S.cr ? "cr" : S.wantTo ? ({ cr: "cr", hsc: "want_scoot", hfl: "want_flat" }[S.wantTo] || "want_gold") : phOn() || (Q.bx.on && bxLive() ? "box" : S.pick || (!Q.fm && current()) || "main"),
+      all = [...document.querySelectorAll("#log li button")],
+      b = all.find((q) => (q.dataset.go || q.dataset.id) === now) || all[0];
+    (b?.click(), el("#tall").scrollTo?.(0, 0), b && b.offsetTop > 300 && b.scrollIntoView?.({ block: "center" }));
+  },
+  // one mission is chosen, and "Show me the way" does it
+  pick = (k, go) => {
+    for (let b of document.querySelectorAll("#log li button")) b.setAttribute("aria-pressed", (b.dataset.go || b.dataset.id) === k);
+    ((el("#going").textContent = k === "cr" && S.cr ? "Stop delivering" : STORY[k] && !Q.ph[k] ? "Start" : "Show me the way"), (el("#going").onclick = go));
   },
   land = (i, e, t, n = 0) => {
     getOff(1);
@@ -241,7 +262,7 @@ var openLog = () => {
   pin = (i, e) => `left:${((i - MAP.x0) / (MAP.x1 - MAP.x0)) * 100}%;top:${((e - MAP.z0) / (MAP.z1 - MAP.z0)) * 100}%`,
   openMap = () => {
     // no jumping across town while the clock runs
-    if (S.race || S.clock || S.heat || S.cr || S.opn || (Q.bx.on && Q.bx.s === RB.CHASE)) return pop("No time for the map", "<small>Run!</small>");
+    if (noMap()) return pop("No time for the map", "<small>Run!</small>");
     (stopVoice(), (S.face = 0));
     let i = target();
     ((el("#pins").innerHTML =
@@ -263,6 +284,7 @@ var openLog = () => {
         typeof n[3] == "string" ? goTo(SPOTS.find((s) => s.id === n[3])) : land(n[3], n[4], n[5]);
       }),
       (el("#map").hidden = !1),
+      bar("map"),
       mode("map"),
       zoomMap(1, null));
     let way = navMap(i);

@@ -132,7 +132,7 @@ var CR_AT = [6.2, 19.9],
   crRow = () => {
     if (!Q.intro) return "";
     let on = !!S.cr;
-    return `<li class="on"><button data-go="cr"><span>Deliver food<small>${on ? `${S.cr.pot} yuan so far` : Q.crb > 1 ? `Your best: ${Q.crb} in a row` : "Listen to the order. Every one in a row pays more"}</small></span><em>${on ? "Stop" : "Go"}</em></button></li>`;
+    return `<li class="on"><button data-go="cr"><span>Deliver food<small>${on ? `${S.cr.pot} yuan so far` : Q.crb > 1 ? `Your best: ${Q.crb} in a row` : "Listen to the order. Every one in a row pays more"}</small></span></button></li>`;
   };
 BIKES.push(LOAN);
 CONTACTS.cr = ["外卖", "Wàimài"];
