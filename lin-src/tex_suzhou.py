@@ -156,3 +156,88 @@ d.rectangle((0, 0, 199, 5), fill=rgb('#4A2E1E')); d.rectangle((0, 74, 199, 80), 
 im, d = pic(160, 8, '#E8B84A'); [d.line((x, 2, x + 9, 2), fill=rgb('#FFE8A0'), width=3) for x in range(0, 160, 14)]; im.save(T('sign_pj_led'))
 board('sign_pj_tea', '茶馆', 128, 56, 40, '#2A2422', step=50); board('sign_pj_ping', '评弹', 128, 56, 40, '#7A1E1A', step=50); board('sign_pj_book', '书店', 128, 56, 40, '#24423A', step=50); board('sign_pj_cake', '糕点', 128, 56, 40, '#7A1E1A', step=50); board('sign_pj_noodle', '面馆', 128, 56, 40, '#2A2422', step=50)
 plate('sign_pj_road', '平江路', '#1E5AA0', 140, '#F4F0EC', 40); plate('sign_pj_boat', '码头', '#1E5AA0', 104, '#F4F0EC', 40); plate('sign_pj_river', '平江路河', '#2E6A78', 168, '#F4F0EC', 38)
+
+# ---- inside the temples, and what hangs on their walls; after ilkem's photos of 30 December 2026
+def big(w, h, c=None, k=4): im = Image.new('RGBA', (w * k, h * k), (rgb(c) + (255,)) if c else (0, 0, 0, 0)); return im, ImageDraw.Draw(im)
+def small(im, name, cut=0, k=4):
+    im = im.resize((im.width // k, im.height // k), Image.BOX)
+    if cut: im.putalpha(im.getchannel('A').point(lambda v: 255 if v > 127 else 0))
+    (im if cut else im.convert('RGB')).save(T(name))
+def curve(d, pts, w, c):
+    d.line(pts, fill=c, width=w, joint='curve')
+    for x, y in (pts[0], pts[-1]): d.ellipse((x - w / 2, y - w / 2, x + w / 2, y + w / 2), fill=c)
+# the round window like a wheel: seven white arms that curl at the rim, a red lattice behind them
+im, d = big(128, 128); d.ellipse((0, 0, 511, 511), fill=rgb('#8E949C')); d.ellipse((12, 12, 499, 499), fill=rgb('#C4C8CE')); d.ellipse((34, 34, 477, 477), fill=rgb('#A4AAB2')); d.ellipse((50, 50, 461, 461), fill=rgb('#1E1418'))
+q = Image.new('L', im.size, 0); ImageDraw.Draw(q).ellipse((50, 50, 461, 461), fill=255); l = Image.new('RGBA', im.size, (0, 0, 0, 0)); e = ImageDraw.Draw(l)
+for x in (120, 190, 256, 322, 392): e.line((x, 110, x, 402), fill=rgb('#8E2230'), width=22 if x == 256 else 12)
+for y in (110, 200, 312, 402): e.line((110, y, 402, y), fill=rgb('#8E2230'), width=14)
+im.paste(l, (0, 0), Image.composite(l.getchannel('A'), Image.new('L', im.size, 0), q))
+at = lambda r, a: (256 + r * math.cos(a), 256 + r * math.sin(a)); white = rgb('#F0F0EE')
+for k in range(7):  # from the hub to the rim, and back in a hook
+    a = k * math.tau / 7; curve(d, [at(34 + t * 1.6, a + .5 * math.sin(t / 100 * math.pi * 1.25)) for t in range(0, 101, 4)], 18, white)
+    x, y = at(152, a + .17); g = a + 1.0; curve(d, [(x + (38 - t * .2) * math.cos(g - t * .045), y + (38 - t * .2) * math.sin(g - t * .045)) for t in range(0, 92, 4)], 14, white)
+d.ellipse((216, 216, 296, 296), fill=white); d.ellipse((232, 232, 280, 280), fill=rgb('#1E1418')); d.ellipse((44, 44, 467, 467), outline=white, width=12); small(im, 'su_wheel', 1)
+KAI = next((f for f in ('C:/Windows/Fonts/simkai.ttf', 'C:/Windows/Fonts/STKAITI.TTF', 'C:/Windows/Fonts/msyh.ttc') if os.path.exists(f)))
+def brush(im, c, x, y, size, col, bold=1): m = Image.new('L', im.size, 0); ImageDraw.Draw(m).text((x, y), c, 255, ImageFont.truetype(KAI, size), anchor='mm', stroke_width=bold); im.paste(rgb(col), (0, 0), m.point(lambda v: 255 if v > 110 else 0))
+# four stones in the wall, read from the right: far from dust, clear and pure
+for n, c in zip('1234', '離垢清淨'): im, d = pic(88, 88, '#8E9298'); d.rectangle((3, 3, 84, 84), outline=rgb('#B4B8BC'), width=2); d.rectangle((9, 9, 78, 78), fill=rgb('#C8C6C0')); speck(d, 76, 78, ('#BEBCB6', '#D2D0CA'), 40); d.rectangle((0, 0, 87, 87), outline=rgb('#6E7278'), width=2); brush(im, c, 44, 44, 58, '#17171A', 0); im.save(T('su_li' + n))
+# the golden board with a verse of the Buddha: from greed comes sorrow, from greed comes fear ...
+im, d = pic(132, 312, '#B8862E'); d.rectangle((3, 3, 128, 308), fill=rgb('#E8AC48')); d.rectangle((8, 8, 123, 303), outline=rgb('#4A2418'), width=2)
+for x, y, f in ((28, 26, 1), (102, 286, -1)):
+    for u, v, r in ((-6, 0, 7), (5, -4, 8), (16, 1, 6)): d.ellipse((x + f * u - r, y + v - r, x + f * u + r, y + v + r), outline=rgb('#B8763A'), width=2)
+    d.arc((x - 14, y + 2, x + 26, y + 16), 0, 180, fill=rgb('#B8763A'), width=2)
+for col, x in (('由貪愛生憂由貪愛生怖', 88), ('若離于貪愛無憂亦無怖', 44)):
+    for k, c in enumerate(col): brush(im, c, x, 58 + k * 21 + (k > 4) * 8, 21, '#1E1210', 0)
+im.save(T('su_verse'))
+# the pair of red boards on the pillars: two lines of the poem about this temple
+for n, s in (('a', '姑苏城外寒山寺'), ('b', '夜半钟声到客船')):
+    im, d = pic(44, 240, '#7A1E1C'); d.rectangle((0, 0, 43, 239), outline=rgb('#3A100E'), width=3); d.rectangle((5, 5, 38, 234), outline=rgb('#C8922E'), width=1)
+    for k, c in enumerate(s): brush(im, c, 22, 27 + k * 31, 28, '#F0C24A', 0)
+    im.save(T('su_pair_' + n))
+# red silk with a blue border, a golden dragon, clouds and waves; the left half, the right one is turned round
+im, d = big(152, 328); red, blue = rgb('#C4182C'), rgb('#2438B0')
+edge = [(600, 0)] + [(600 - 40 * min(1, y / 500) - (230 * min(1, max(0, (y - 560) / 240)) ** 2) + 0, y) for y in range(0, 1313, 16)]
+d.polygon([(0, 0)] + edge + [(0, 1312)], fill=blue); d.polygon([(0, 0)] + [(x - 30, y) for x, y in edge] + [(0, 1312)], fill=red)
+for x in range(20, 560, 62): d.line([(x + 6 * math.sin(y / 90 + x), y) for y in range(0, 1312, 20) if x < 570 - 40 * min(1, y / 500) - (230 * min(1, max(0, (y - 560) / 240)) ** 2) - 44], fill=rgb('#A81224'), width=9)
+G1, G2 = rgb('#F0C24A'), rgb('#B8801E')
+body = [(270 + 150 * math.sin(t / 100 * math.tau * 1.15), 120 + t * 5.2) for t in range(101)]
+for w, c in ((66, G2), (50, G1)): curve(d, body, w, c)
+for k in range(2, 99, 3): x, y = body[k]; d.arc((x - 16, y - 16, x + 16, y + 16), 20, 160, fill=G2, width=6)
+for k in range(4, 98, 6):
+    (x, y), (u, v) = body[k], body[k + 1]; n = math.hypot(u - x, v - y) or 1; nx, ny = (v - y) / n, -(u - x) / n; d.polygon([(x + nx * 30 - 8, y + ny * 30 - 10), (x + nx * 54, y + ny * 54), (x + nx * 30 + 8, y + ny * 30 + 10)], fill=rgb('#3E9A5A'))
+x, y = body[0]; d.ellipse((x - 62, y - 66, x + 62, y + 40), fill=G1); d.ellipse((x + 6, y - 30, x + 34, y - 2), fill=rgb('#FFFFFF')); d.ellipse((x + 14, y - 22, x + 28, y - 8), fill=rgb('#1E1210')); d.rectangle((x + 30, y, x + 96, y + 30), fill=G1); d.line((x + 34, y + 24, x + 96, y + 24), fill=rgb('#8E1A20'), width=8)
+for s in (-34, 4): curve(d, [(x + s, y - 54), (x + s - 26, y - 92), (x + s - 60, y - 100)], 12, rgb('#F8E0A0'))
+for k in (28, 66):
+    x, y = body[k]
+    for a in (-.6, 0, .6): curve(d, [(x, y), (x + 70 * math.cos(a + .5), y + 70 * math.sin(a + .5))], 12, G1)
+for x, y, c in ((90, 90, '#F08AB4'), (470, 330, '#F2A040'), (80, 470, '#9A6AD0'), (420, 560, '#7AC08A'), (110, 760, '#F08AB4'), (230, 900, '#F2A040')):
+    for u, v, r in ((-34, 0, 22), (0, -12, 28), (34, 2, 20)): d.ellipse((x + u - r, y + v - r, x + u + r, y + v + r), fill=rgb(c), outline=rgb('#F6E4B0'), width=5)
+    curve(d, [(x - 60 - t * 3, y + 22 + 10 * math.sin(t / 3)) for t in range(12)], 9, rgb(c))
+for r, c in ((150, '#2E8AC8'), (118, '#F4F0E8'), (92, '#3E9A5A'), (64, '#F0C24A'), (36, '#E86A8A')):
+    for x in (30, 230): d.pieslice((x - r, 1312 - r, x + r, 1312 + r), 180, 360, fill=rgb(c))
+im.putalpha(Image.composite(im.getchannel('A'), Image.new('L', im.size, 0), im.getchannel('A'))); small(im, 'su_silk', 1)
+im, d = pic(160, 64, '#C4182C'); d.rectangle((0, 50, 159, 63), fill=rgb('#2438B0')); d.rectangle((0, 46, 159, 49), fill=rgb('#F0C24A'))  # the silk along the top; repeats
+for x in range(20, 160, 40): d.ellipse((x - 9, 12, x + 9, 30), fill=rgb(('#F0C24A', '#F08AB4')[x // 40 % 2])); d.ellipse((x - 4, 17, x + 4, 25), fill=rgb('#FBE8B0')); [d.ellipse((x + u - 4, 36, x + u + 4, 42), fill=rgb('#3E9A5A')) for u in (-12, 12)]
+im.save(T('su_valance'))
+im, d = clear(48, 232); d.polygon([(0, 0), (47, 0), (47, 206), (24, 231), (0, 206)], fill=rgb('#F0C24A')); d.polygon([(4, 0), (43, 0), (43, 204), (24, 225), (4, 204)], fill=rgb('#C4182C'))  # a long silk flag
+for y, c in ((26, '#F08AB4'), (72, '#7AC08A'), (118, '#F2A040'), (164, '#6AA8E0')):
+    for a in range(6): X, Y = 24 + 10 * math.cos(a * math.tau / 6), y + 10 * math.sin(a * math.tau / 6); d.ellipse((X - 6, Y - 6, X + 6, Y + 6), fill=rgb(c))
+    d.ellipse((19, y - 5, 29, y + 5), fill=rgb('#FBE8B0')); d.line((8, y + 23, 39, y + 23), fill=rgb('#F0C24A'), width=2)
+im.save(T('su_flag'))
+# painted beams: bands of blue, green and red with white cloud edges and a small picture in the middle; repeats
+im, d = pic(240, 40, '#1E3A7A')
+for x, w, c in ((0, 26, '#A82A24'), (26, 8, '#F2EEE2'), (34, 22, '#2E7A4E'), (56, 8, '#E0A83A'), (176, 8, '#E0A83A'), (184, 22, '#2E7A4E'), (206, 8, '#F2EEE2'), (214, 26, '#A82A24')): d.rectangle((x, 0, x + w - 1, 39), fill=rgb(c))
+d.polygon([(70, 20), (84, 5), (156, 5), (170, 20), (156, 34), (84, 34)], fill=rgb('#F2EEE2')); d.line((92, 27, 120, 16, 148, 22), fill=rgb('#6A4A34'), width=2)
+for x, y in ((102, 22), (112, 15), (124, 14), (136, 18), (146, 22)): d.ellipse((x - 4, y - 4, x + 4, y + 4), fill=rgb('#E0566A'))
+for x in (13, 45, 195, 227): d.ellipse((x - 7, 13, x + 7, 27), outline=rgb('#F2EEE2'), width=2)
+d.rectangle((0, 0, 239, 2), fill=rgb('#E0A83A')); d.rectangle((0, 37, 239, 39), fill=rgb('#E0A83A')); im.save(T('su_beam'))
+im, d = pic(96, 96, '#3A1A18'); d.rectangle((7, 7, 88, 88), fill=rgb('#EFE6D2')); d.ellipse((15, 15, 80, 80), fill=rgb('#1E4A4A'), outline=rgb('#C8922E'), width=3); d.polygon([(28, 52), (44, 40), (66, 30), (54, 46), (68, 54), (48, 56), (38, 66)], fill=rgb('#F4F0E8'))  # the ceiling: a crane in every square
+for x, y in ((14, 14), (81, 14), (14, 81), (81, 81)): d.ellipse((x - 5, y - 5, x + 5, y + 5), fill=rgb('#D8505A'))
+im.save(T('su_ceil'))
+im, d = pic(80, 80, '#7A1218')  # the towers of small lights: a tiny golden Buddha in every window
+for y in range(0, 80, 16): d.rectangle((0, y, 79, y + 2), fill=rgb('#E0A83A')); [(d.rectangle((x, y + 5, x + 6, y + 14), fill=rgb('#FF4A3A')), d.rectangle((x + 2, y + 8, x + 4, y + 13), fill=rgb('#FFE08A')), d.point((x + 3, y + 6), fill=rgb('#FFE08A'))) for x in range(1, 80, 10)]
+im.save(T('sign_su_tower'))
+im, d = pic(80, 80, '#DCD8CE'); speck(d, 74, 79, ('#D2CEC4', '#E6E2D8', '#CCC6BA'), 60); im.save(T('su_white'))  # plaster inside the halls
+im, d = pic(96, 96, '#8A7F74')  # the floor inside: big square bricks, polished by feet
+for x, y, c in ((0, 0, '#9A8E82'), (48, 0, '#8F8478'), (0, 48, '#938779'), (48, 48, '#9F9387')): d.rectangle((x + 1, y + 1, x + 47, y + 47), fill=rgb(c)); d.line((x + 1, y + 1, x + 46, y + 1), fill=rgb('#B0A498'))
+speck(d, 94, 94, ('#A89C90', '#857A6E'), 40); im.save(T('su_floor'))
