@@ -117,6 +117,7 @@ function step(i) {
   (stepPup(S.T || 0, i),
     (S.v = S.bike ? Math.max(0, S.v + (r - S.v) * Math.min(1, i * (r ? 4 : 5))) : r ? Math.max(0.8, S.v + (r - S.v) * Math.min(1, i * 9)) : 0),
     (S.run += ((S.v > bo ? (S.v - bo) / (Xm - bo) : 0) - S.run) * Math.min(1, i * 7)));
+  S.gait = !S.bike && S.run > (S.gait ? 0.25 : 0.4) ? 8 : 0; // which eight drawings: walking or running
   // a bike rolls where it points, and points where you steer
   if (S.bike && going) S.r += clamp(angle(head - S.r), -3.4 * i, 3.4 * i);
   if (going || (S.bike && S.v > 0.4)) {
@@ -148,7 +149,7 @@ function step(i) {
   S.climb || follow(i, going && !first ? head : null);
   ktFeet(i);
   let o = FOLK.lin;
-  (o.position.set(S.x, (S.bike ? 0.3 : S.lie || 0) + (S.dip || 0) + (S.hop || 0) + deck(S.x, S.z), S.z), o.rotation.set(S.tip ? S.tip : S.go && !S.bike ? 0.15 * S.run : S.bike ? 0.1 : 0, S.r, 0, "YXZ"));
+  (o.position.set(S.x, (S.bike ? 0.3 : S.lie || 0) + (S.dip || 0) + (S.hop || 0) + deck(S.x, S.z), S.z), o.rotation.set(S.tip ? S.tip : S.go && !S.bike ? 0.24 * S.run : S.bike ? 0.1 : 0, S.r, 0, "YXZ"));
   {
     let h = null,
       c = 9;
@@ -218,7 +219,7 @@ function pose(i) {
       c = l,
       u = 0;
     if (s === "lin") {
-      let f = S.go ? Math.floor(S.ph * 8) % 8 : -1,
+      let f = S.go ? S.gait + (Math.floor(S.ph * 8) % 8) : -1,
         cup = S.cup && !ballHands();
       (FRAMES.forEach((g, _) => {
         ((g.legs.visible = _ === f), (g.armL.visible = _ === f), (g.armR.visible = _ === f && !cup));
@@ -242,7 +243,7 @@ function pose(i) {
       s === "clerk" && ((clerkArm.position.y = c), (a.armR.visible = !!S.give), (clerkArm.visible = !S.give)),
       r)
     ) {
-      let f = r.go ? Math.floor((r.dist / ig) * 8) % 8 : -1;
+      let f = r.go ? (r.fast ? 8 : 0) + (Math.floor((r.dist / (r.fast ? ig + 0.75 : ig)) * 8) % 8) : -1;
       (r.fr.forEach((g, _) => {
         g.legs.visible = g.armL.visible = g.armR.visible = _ === f;
       }),

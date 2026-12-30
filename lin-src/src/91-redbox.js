@@ -255,7 +255,7 @@ var startRace = () => {
       d = Math.hypot(dx, dz),
       m = Math.min(d, v * dt);
     if (d > 0.01) {
-      ((w.x += (dx / d) * m), (w.z += (dz / d) * m), (w.dist += m), (w.go = 1));
+      ((w.x += (dx / d) * m), (w.z += (dz / d) * m), (w.dist += m), (w.go = 1), (w.fast = v > 2.6));
       w.r += angle(Math.atan2(dx, dz) - w.r) * Math.min(1, dt * 8);
     }
     return d < 0.12;

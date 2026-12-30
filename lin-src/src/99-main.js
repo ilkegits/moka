@@ -52,7 +52,7 @@
       person("gu2", HOME.hot.x - 2.1, 1.66, -2.4, -0.28, 1),
       person("guide", -10.8, 116.1, PI, 0, 1),
       person("bro", HOME.li.x + 1.15, -0.95, -0.75, -0.3, 1),
-      (FRAMES = walkFrames().map((P) => {
+      (FRAMES = [...walkFrames(), ...walkFrames(8, 1)].map((P) => {
         let D = { y: P.y };
         for (let W of ["legs", "armL", "armR"]) ((D[W] = add(P[W], voxMat, 0, 0, 0, 0, { to: i })), (D[W].visible = !1));
         return D;
@@ -552,7 +552,8 @@
           ue > v && ((stick.ox += pe * (1 - v / ue)), (stick.oy += Ee * (1 - v / ue)));
           let Ae = clamp(P.timeStamp - w, 4, 60);
           ((w = P.timeStamp), (y += (Math.hypot(oe, me) / Ae - y) * Math.min(1, Ae / 14)));
-          let gt = clamp((ue - 58) / (v - 62), 0, 1),
+          // a finger about 2 cm from where it came down is a full run
+          let gt = clamp((ue - 52) / 22, 0, 1),
             H = clamp((y - 0.28) / 0.5, 0, 1);
           stick.push = ue < I * 0.7 ? 0 : Math.max(stick.push * (ue < I ? 0.8 : 1), gt, H);
           return;

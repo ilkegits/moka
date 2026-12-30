@@ -827,7 +827,8 @@ var eo = Math.PI / 180,
       s = i[2] - e[2];
     return [i[0], e[1] + n * Math.cos(t) - s * Math.sin(t), e[2] + s * Math.cos(t) + n * Math.sin(t)];
   };
-function walkFrames(i = 8) {
+// run = the same eight drawings for running: long high strides, arms bent and pumping, both feet off the ground twice a round
+function walkFrames(i = 8, run = 0) {
   let e = LOOKS.lin,
     t = legShape(...e.legs),
     n = [];
@@ -835,7 +836,10 @@ function walkFrames(i = 8) {
     let a = {},
       r = [0, 1].map((o) => {
         let l = (s / i + o * 0.5) % 1;
-        return [25 * eo * Math.cos(2 * Math.PI * l), eo * (l < 0.5 ? 7 * Math.sin(2 * Math.PI * l) : 56 * Math.sin(Math.PI * Bc(1, (l - 0.5) / 0.44)))];
+        return [
+          (run ? 44 : 25) * eo * Math.cos(2 * Math.PI * l) + (run ? 8 * eo : 0),
+          eo * (l < 0.5 ? (run ? 18 + 14 : 7) * Math.sin(2 * Math.PI * l) + (run ? 8 : 0) : (run ? 8 : 0) + (run ? 112 : 56) * Math.sin(Math.PI * Bc(1, (l - 0.5) / 0.44))),
+        ];
       });
     ((a.legs = vox(
       (o, l, h) => {
@@ -847,20 +851,21 @@ function walkFrames(i = 8) {
       },
       [-14, 14],
       [72, 136],
-      [-40, 40],
+      run ? [-60, 60] : [-40, 40],
       1,
     )),
       a.legs.computeBoundingBox(),
-      (a.y = -PX / 2 - a.legs.boundingBox.min.y));
+      (a.y = -PX / 2 - a.legs.boundingBox.min.y + (run ? [5, 2, 1, 3][s % 4] * PX : 0)));
     for (let [o, l] of [
       ["armL", 1],
       ["armR", 0],
     ]) {
       let [h, c, u] = e[o === "armL" ? "L" : "R"],
-        f = 21 * eo * Math.cos(2 * Math.PI * ((s / bw + l * 0.5) % 1)),
+        A = run ? 55 : 21,
+        f = A * eo * Math.cos(2 * Math.PI * ((s / bw + l * 0.5) % 1)),
         g = Nc(c, h, f),
-        _ = Nc(Nc(u, h, f), g, (10 + 14 * so(0, f / eo / 21)) * eo);
-      a[o] = vox(armShape(h, g, _, ...e.sleeve), o === "armL" ? [-26, -4] : [4, 26], [28, 82], [-26, 30], 3);
+        _ = Nc(Nc(u, h, f), g, ((run ? 80 : 10) + (run ? 15 : 14) * so(0, f / eo / A)) * eo);
+      a[o] = vox(armShape(h, g, _, ...e.sleeve), o === "armL" ? [-26, -4] : [4, 26], run ? [22, 82] : [28, 82], run ? [-44, 46] : [-26, 30], 3);
     }
     n.push(a);
   }

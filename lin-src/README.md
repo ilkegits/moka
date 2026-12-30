@@ -48,6 +48,7 @@ Rules from ilkem: no answer lists; talks start with a button; the microphone sta
 - No shop leaves you stuck: `lend` in 88 pays for what a mission needs. Test: `node tests/lend.mjs`.
 
 ## The basketball court
+- Running has its own eight drawings (`walkFrames(8, 1)`, FRAMES 8 to 15): `S.gait` picks them above about 3.4 m a second, walkers moved faster than 2.6 by `strideTo` (guards, a thief) use them too. A finger 2 cm from where it came down is a full run.
 - `95-hoops.js`: walk onto the court in Pudong and the ball rolls to Lin; a tap that does not slide (or the space bar) shoots at the hoop he looks at. The ball really flies, and rim, board, floor and fence push it. What goes in depends on the distance and on standing still: 1.5 m always, 3 m about 9 in 10, 5 m half, 8 m a quarter (`letGo`, `off`).
 
 ## Lin's phone
