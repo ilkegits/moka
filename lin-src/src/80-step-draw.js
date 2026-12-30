@@ -34,13 +34,14 @@ var // does the line from a to b go through the box? gives the place where it en
   treePairs;
 var angle = (i) => Math.atan2(Math.sin(i), Math.cos(i)),
   // The camera belongs behind the back. While he walks it swings there at an even pace, however he turned;
-  // while he stands it stays where it is, so his face can be looked at. Two fingers win for a moment.
+  // while he stands it stays where it is, so his face can be looked at, unless a house hides him. Two fingers win for a moment.
   follow = (i, head) => {
     S.look_ = Math.max(0, (S.look_ || 0) - i);
     let off = head === null ? 0 : angle(head - PI - S.yaw),
       by = 0;
     if (S.mode !== "third") return (S.turn = 0);
-    if (S.look_ || head === null) by = (S.turn = (S.turn || 0) * Math.exp(-i * 12)) * i;
+    if (S.look_) ((ARM.side = null), (by = (S.turn = (S.turn || 0) * Math.exp(-i * 12)) * i));
+    else if (head === null) by = unblock(i);
     else by = swing(off, i);
     S.yaw += by;
     if (stick.id === null || stick.fx === void 0) return;

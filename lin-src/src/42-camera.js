@@ -139,26 +139,85 @@ var AIRMAP = {
     if (roof) for (let h = y; h < AIRMAP.ny * AIRMAP.c; h += AIRMAP.c) if (AIRMAP.full(x, h, z)) return !1;
     return !0;
   },
+  // may the lens stand here: in the open. An awning or the edge of a roof close above it is no house
+  outside = (x, y, z) => lensOk(x, y, z, !1, 0.12) && (lensOk(x, y, z, !0, 0.12) || AIRMAP.full(x, y + 0.9, z) || AIRMAP.full(x, y + 0.5, z)),
+  // is a building between Lin, standing at x, z, and a lens there? Only when most of him is gone
+  behind = (x, y, z, lx, ly, lz) => {
+    let l = Math.hypot(lx - x, ly - y - 1, lz - z),
+      n = 0;
+    for (let h of [1.4, 0.9, 0.4])
+      for (let t = 0.5; t < l; t += 0.12) {
+        let q = t / l;
+        if (AIRMAP.full(x + (lx - x) * q, y + h + (ly - y - h) * q, z + (lz - z) * q)) { n++; break; }
+      }
+    return n > 1;
+  },
+  // how far back the lens can be on that side with Lin still in sight. `ahead` looks a little further along his way
+  sightRoom = (yaw, far, ahead = 0) => {
+    let f = ARM.from,
+      mx = (S.mx || 0) * ahead,
+      mz = (S.mz || 0) * ahead,
+      y = deck(S.x, S.z) + (S.lie || 0),
+      dx = Math.sin(yaw) * Math.cos(S.el),
+      dy = Math.sin(S.el),
+      dz = Math.cos(yaw) * Math.cos(S.el);
+    for (let d = far; d > 0.9; d -= 0.3) {
+      let q = [f.x + mx + dx * d, f.y + dy * d, f.z + mz + dz * d];
+      if (outside(...q) && !behind(S.x + mx, y, S.z + mz, ...q)) return d;
+    }
+    return 0.8;
+  },
+  // the nearest side, seen from `yaw`, with a free view of Lin. A bit less room is fine if it saves a long turn
+  freeSide = (yaw, far, most, ahead) => {
+    let best = null;
+    for (let k = 0; k * 0.14 <= most; k++)
+      for (let a of k ? [k * 0.14, -k * 0.14] : [0]) {
+        let r = sightRoom(yaw + a, far);
+        ahead && r > far * 0.6 && (r = Math.min(r, sightRoom(yaw + a, far, ahead), sightRoom(yaw + a, far, ahead * 2)));
+        let cost = Math.abs(a) + (1 - r / far) * 6;
+        (!best || cost < best.cost - 0.01) && (best = { a, r, cost });
+      }
+    return best;
+  },
+  // Lin stands still and a house has been in between for a moment: the camera walks round him, sideways only, to the
+  // nearest side with a free view, and stays there. With a free view it never moves by itself.
+  unblock = (dt) => {
+    let f = ARM.from,
+      want = 0;
+    if (f && S.mode === "third" && !S.home && !S.into && !S.cab && !S.boat) {
+      if (ARM.side == null && ARM.hid > 0.35) {
+        let q = freeSide(S.yaw, ARM.far, PI, 0);
+        // not worth it where every side is as narrow as this one; asks again after a second
+        q.a && q.r > sightRoom(S.yaw, ARM.far) + ARM.far * 0.12 ? (ARM.side = S.yaw + q.a) : (ARM.hid = -0.65);
+      }
+      if (ARM.side != null) {
+        let off = ARM.side - S.yaw;
+        Math.abs(off) < 0.02 ? (ARM.side = null) : (want = clamp(off * 2.6, -2.2, 2.2));
+      }
+    }
+    S.turn = (S.turn || 0) + (want - (S.turn || 0)) * (1 - Math.exp(-dt * (want ? 6 : 12)));
+    return S.turn * dt;
+  },
   // after the river tunnel he stands somewhere else: a fresh start
   fromTunnel = () => (ARM.from = null),
-  // The camera keeps still. Its height and angle are the player's and nothing else ever changes them. A house that
-  // comes in between moves nothing: Lin shows through it (SHAPE). Only a lens that would end up inside a building
-  // or under a roof comes closer, slowly, and goes back once there has been room for a moment.
+  // The height is the player's and nothing else ever changes it. When a house comes in between, the camera first goes
+  // round it sideways (`swing`, `unblock`). What is left after that, or a lens that would end up inside a building,
+  // brings it closer along the same line, and it goes back once there has been room for a moment.
   steady = (from, yaw, el, far, dt) => {
     if (!dt) return el;
     let dx = Math.sin(yaw) * Math.cos(el),
       dy = Math.sin(el),
       dz = Math.cos(yaw) * Math.cos(el),
       at = (p, d, r, roof) => lensOk(p.x + dx * d, p.y + dy * d, p.z + dz * d, roof, r),
-      // the furthest the lens can stand in the open. An awning or the edge of a roof close above it is no house
+      // the furthest the lens can stand in the open
       open = (p) => {
-        for (let d = far; d > 1.2; d -= 0.2) if ((at(p, d, 0.12, !1) && (at(p, d, 0.12, !0) || AIRMAP.full(p.x + dx * d, p.y + dy * d + 0.9, p.z + dz * d) || AIRMAP.full(p.x + dx * d, p.y + dy * d + 0.5, p.z + dz * d)))) return d;
+        for (let d = far; d > 1.2; d -= 0.2) if (outside(p.x + dx * d, p.y + dy * d, p.z + dz * d)) return d;
         return freeWay(p, yaw, el, far);
       },
       was = ARM.from;
     if (!was || Math.hypot(was.x - from.x, was.z - from.z) > 3) {
       // somewhere else in town
-      Object.assign(ARM, { x: 0, z: 0, up: 0, v: 0, wait: 0 });
+      Object.assign(ARM, { x: 0, z: 0, up: 0, v: 0, wait: 0, hid: 0, shut: 0, side: null });
       offWall(from, dt);
       S.d = ARM.near = open(from);
     } else {
@@ -168,9 +227,11 @@ var AIRMAP = {
     }
     ((ARM.from = { x: from.x, y: from.y, z: from.z }), (ARM.far = far));
     let goal = open(from),
-      // half a second ahead, so that it starts to come closer early and not all at once
-      next = S.go ? { x: from.x + (S.mx || 0) * 0.5, y: from.y, z: from.z + (S.mz || 0) * 0.5 } : null;
-    0 && next && !AIRMAP.full(next.x, next.y, next.z) && (goal = Math.min(goal, open(next)));
+      // measured at the full distance, so that coming closer does not count as "free again"
+      shut = behind(S.x, deck(S.x, S.z) + (S.lie || 0), S.z, from.x + dx * goal, from.y + dy * goal, from.z + dz * goal);
+    ((ARM.hid = shut ? (ARM.hid || 0) + dt : 0), (ARM.shut = shut ? (ARM.shut || 0) + dt : 0));
+    // half a second is for the turn; a house that only passes by moves nothing
+    ARM.shut > (S.go ? 1.6 : 0.5) && ARM.side == null && (goal = Math.min(goal, sightRoom(yaw, far)));
     // small differences are not worth a move, and it only goes back when the room has lasted
     goal < ARM.near - 0.1 ? (ARM.low = (ARM.low || 0) + dt) > 0.7 && ((ARM.near = goal), (ARM.wait = 1.2)) : (ARM.low = 0), goal < ARM.near - 0.1 ? 0 : goal > ARM.near + 0.4 || goal >= far ? (ARM.wait -= dt) <= 0 && (ARM.near = goal) : (ARM.wait = 1.2);
     let w = ARM.near < S.d ? 2.5 : 1.4,
@@ -186,14 +247,19 @@ var AIRMAP = {
     }
     return el;
   },
-  // Behind the back again, in a wide calm arc. Where a house stands on that spot, it settles a little beside it.
+  // Behind the back again, in a wide calm arc. Where a house stands there or hides him, it settles beside it.
   swing = (off, dt) => {
     let f = ARM.from, aim = off;
+    ARM.side = null;
     if (f && S.go) {
-      let c = Math.cos(S.el) * ARM.far, sy = Math.sin(S.el) * ARM.far,
-        open = (a) => [0, 0.5, 1].every((t) => !AIRMAP.full(f.x + (S.mx || 0) * t + Math.sin(S.yaw + a) * c, f.y + sy, f.z + (S.mz || 0) * t + Math.cos(S.yaw + a) * c)),
-        k = [0, 1, -1, 2, -2, 3, -3, 4, -4].map((q) => q * 0.14).find((q) => open(off + q));
-      k !== void 0 && (aim = off + k);
+      // looked up eight times a second, that is enough
+      if ((ARM.ask = (ARM.ask || 0) - dt) <= 0) {
+        ARM.ask = 0.12;
+        let was = ARM.by || 0, q = freeSide(S.yaw + off, ARM.far, 0.85, 0.5);
+        // stays on the side it is on while that is about as good
+        ARM.by = was && sightRoom(S.yaw + off + was, ARM.far) > q.r - 0.4 && sightRoom(S.yaw + off + was, ARM.far, 0.5) > q.r - 0.4 && Math.abs(was) < Math.abs(q.a) + 0.3 && q.a ? was : q.a;
+      }
+      aim = off + ARM.by;
     }
     let most = S.v > 6 ? 2.2 : 1.6,
       want = clamp(aim * 2.4, -most, most) * Math.min(1, 0.35 + S.v / 3);
