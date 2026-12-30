@@ -330,7 +330,7 @@ function stepTown(i) {
   // what is too far away to be seen well does not have to be drawn
   let all = S.mode === "view" || S.mode === "map",
     close = (x, z, r) => all || (!S.home && (x - S.x) ** 2 + (z - S.z) ** 2 < r * r);
-  { let on = close(-40, 0, 45); on && stepSmoke(t); for (let q of SMOKE) q.m.visible = on; }
+  { let on = close(-40, 0, 45); on && stepSmoke(t); for (let q of SMOKE) q.m.visible = on && v3().setFromMatrixPosition(q.m.matrixWorld).distanceTo(cam.position) > (S.d || 0) + 1; }
   for (let b of BIKES) b.g && (b.g.visible = b === S.bike ? S.mode !== "first" : close(b.x, b.z, 60));
   for (let w of walkers) w.kind && (w.g.visible = close(w.x, w.z, 60));
   for (let n in FOLK) { let p = FOLK[n].position; n === "lin" || (p.x > 90 ? (FOLK[n].visible = !!S.home) : FOLK[n].visible = close(p.x, p.z, 60)); }
@@ -439,8 +439,6 @@ function draw(i) {
   let t,
     n,
     inRoom = !1;
-  let since = clamp(i - (S.drew ?? i), 0, 0.1);
-  S.drew = i;
   /third|end|test|log|map|ride/.test(S.mode) && !S.face ? 0 : treesAway(null, 0, 1);
   if (
     (hr !== !!S.home &&
@@ -565,8 +563,7 @@ function draw(i) {
   } else CUT.value.set(0, 0, 0, 1);
   // right in front of the lens it would cover the whole screen
   arrow.visible && arrow.position.distanceTo(cam.position) < 1.9 && (arrow.visible = !1);
-  stepPeek(S.mode === "third" && !S.home && !S.into && !S.cab && !S.climb && !S.fall && RC.k < 1, since);
-  NEARBY.value = S.mode === "third" && !S.home ? 1.1 : 0;
+  NEARBY.value = S.mode === "third" && !S.home ? 1.6 : 0;
   zd.position.copy(cam.position);
   let o = Math.round(S.z / 4) * 4,
     l = Math.round(S.x / 4) * 4;

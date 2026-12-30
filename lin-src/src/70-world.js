@@ -47,7 +47,7 @@ var v3 = (i, e, t) => new THREE.Vector3(i, e, t),
       (e.onBeforeCompile = (t) => {
         ((t.uniforms.cut = CUT),
           Object.assign(t.uniforms, { nt: NIGHT.nt, lm: NIGHT.lm, lr: NIGHT.lr }, EM[i.t] && { em: { value: EM[i.t] }, gd: { value: new THREE.Vector3(...(PANES[i.t] || [1, 1]), /^tw_/.test(i.t) ? 0.34 : 0.6) } }),
-          Object.assign(t.uniforms, { gt: TREEGONE, nb: NEARBY, pk: PEEK, pn: PEEKNEAR }),
+          Object.assign(t.uniforms, { gt: TREEGONE, nb: NEARBY }),
           (t.vertexShader = t.vertexShader
             .replace(
               "#include <common>",
@@ -66,22 +66,13 @@ vD=dot(cut.xyz,mvPosition.xyz)+cut.w;vN=thin;vW=(modelMatrix*vec4(transformed,1.
             .replace(
               "#include <common>",
               `#include <common>
-varying float vD;varying float vN;varying vec3 vW;uniform vec4 gt[4];uniform float nb;uniform vec4 pk;uniform float pn;
+varying float vD;varying float vN;varying vec3 vW;uniform vec4 gt[4];uniform float nb;
 ${NIGHTHEAD}`,
             )
             .replace(
               "#include <clipping_planes_fragment>",
               `#ifdef CUTS
 if(vD<0.||vN>.5&&distance(vW,cameraPosition)<nb)discard;
-// what is between Lin and the lens is left out in an oval around him, with a dotted edge. The ground stays
-if(pk.w>0.&&vW.y>pk.y-.7){vec3 A=pk.xyz-cameraPosition,B=vW-cameraPosition;float l=length(A),t=dot(B,A)/(l*l),n=pn;
-#ifdef WHO
-n=1.1;
-#endif
-
-// straight up and down next to him, so a wall is left out or stays from top to bottom
-if(dot(B.xz,A.xz)<dot(A.xz,A.xz)-n*length(A.xz)||t<1.-max(1.3,n)/l){vec3 q=B/max(t,.01)-A;float r=length(vec2(dot(q,vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]))/max(.38*l,.95),dot(q,vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]))/max(.5*l,1.4)))/pk.w;
-vec2 g=mod(floor(gl_FragCoord.xy),4.),h=mod(g,2.),i=floor(g*.5);if(r<1.-.18*(mod(2.*h.x+3.*h.y,4.)*4.+mod(2.*i.x+3.*i.y,4.))/16.)discard;}}
 #endif
 #ifdef TREE
 for(int i=0;i<4;i++)if(gt[i].w>0.&&max(abs(vW.x-gt[i].x),abs(vW.z-gt[i].y))<gt[i].z+.6)discard;

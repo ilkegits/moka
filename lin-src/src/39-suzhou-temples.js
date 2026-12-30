@@ -240,7 +240,6 @@ function temples(i, tools, sh, my, h) {
         u = p.attributes.uv;
       for (let e = 0; e < u.count; e++) u.setXY(e, (u.getX(e) * (w - 0.7)) / 1.2, (u.getY(e) * (d - 0.7)) / 1.2);
       add(p, mat("su_floor", { glow: 0.55 }), x, Y + 0.03, z, 0, { rx: -W, nc: 1 });
-      HALLS.push([x - w / 2, x + w / 2, SU.z + z - d / 2 - 1, SU.z + z + d / 2 + 1]);
     };
   return { lion, kings, greatRoom, ceiling, shell };
 }

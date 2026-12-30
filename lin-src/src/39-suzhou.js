@@ -218,7 +218,8 @@ function suzhouTown(i, tools, sh, my) {
       for (let k = 0; k <= n; k++) { let x = cx + (k - n / 2) * 3; (add(mn(0.15, 0.15, H, 10), flat("#A83226"), x, Y + H / 2, f + 1.05), add(mn(0.25, 0.28, 0.18, 10), flat("#E8E2D6"), x, Y + 0.09, f + 1.05), post(x, f + 1.05, 0.34)); }
       for (let s of [-1, 1]) (add(mn(0.15, 0.15, H, 10), flat("#A83226"), cx + s * (w / 2 + 0.6), Y + H / 2, f + 1.05), post(cx + s * (w / 2 + 0.6), f + 1.05, 0.34));
       (cube(beam, w + 1.6, 0.34, 0.16, cx, Y + H - 0.12, f + 1.05), rep("ja_eave", w + 1.6, 0.34, 1.2, 1, cx, Y + H - 0.12, f + 1.15, 0, G));
-      for (let k = 0; k < n; k++) lantern(cx + (k - (n - 1) / 2) * 3, Y + 2.75, f + 1.45, 0.26);
+      // none in the middle of an open door, it would hang in front of the lens
+      for (let k = 0; k < n; k++) (inside && k === (n - 1) / 2) || lantern(cx + (k - (n - 1) / 2) * 3, Y + 2.75, f + 1.45, 0.26);
       swept(cx, z, w + 4.4, d + 4.4, Y + H + 0.1, 1.35, 0.85, w - 1.4);
       // between the roofs: the four red panels with the name of the hall
       let y2 = Y + H + 1.95;
@@ -513,7 +514,7 @@ function suzhouTown(i, tools, sh, my) {
         d = 7.2,
         f = z + d / 2,
         IN = 5.75, // half as wide as the room
-        H = 4.7;
+        H = 5.5; // higher than it has to be, so that the lens fits under the roof
       (TEM.shell(cx, z, IN * 2, d, 0, H, [2.4, 2.75], 1, YEL), TEM.ceiling(cx, z, IN * 2 - 0.7, d - 0.7, 0, H), TEM.kings(cx, z, 4.05, 1.62));
       for (let s of [-1, 1]) (block(cx + (s < 0 ? -IN : 2.7), cx + (s < 0 ? -2.7 : IN), z - d / 2, z + d / 2), solid(cx + (s < 0 ? -5.4 : 3), cx + (s < 0 ? -3 : 5.4), z - 2.9, z - 0.5, 0, 3.7), solid(cx + (s < 0 ? -5.4 : 3), cx + (s < 0 ? -3 : 5.4), z + 0.5, z + 2.9, 0, 3.7), TEM.lion(cx + s * 3.5, f + 1.15, 0, s));
       for (let s of [-1, 1]) {

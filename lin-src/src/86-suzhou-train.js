@@ -45,7 +45,7 @@ var CITY = { now: null, maps: [], areas: [{ x0: -140, x1: 86, z0: -33, z1: 184 }
     }
     for (let q of SU.smoke) {
       let u = (Math.floor(t * 8) / 8 * 0.16 + q.k) % 1;
-      (q.m.position.set(q.x + Math.sin(u * 5 + q.k * 6) * 0.25 + u * 0.4, q.y + u * 2.4, q.z), q.m.scale.setScalar((0.6 + u * 1.5) * (u > 0.8 ? (1 - u) * 5 : 1)));
+      (q.m.position.set(q.x + Math.sin(u * 5 + q.k * 6) * 0.25 + u * 0.4, q.y + u * 2.4, q.z), q.m.scale.setScalar((0.6 + u * 1.5) * (u > 0.8 ? (1 - u) * 5 : 1)), (q.m.visible = v3().setFromMatrixPosition(q.m.matrixWorld).distanceTo(cam.position) > (S.d || 0) + 1));
     }
   };
 // way: 1 to Suzhou, -1 back to Shanghai. You see the train leave one station and stop at the other
