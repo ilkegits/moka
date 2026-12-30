@@ -151,7 +151,7 @@ var openLog = () => {
     let s = L.steps[Q.st],
       left = L.tasks.find((t) => !taskDone(t)),
       first = s || left;
-    ((el("#boxrow").innerHTML = (first ? row(0, 1, first.t, s ? s.sub : "Any time in this level", "main") : "") + bxRow() + phRows()),
+    ((el("#boxrow").innerHTML = (first ? row(0, 1, first.t, s ? s.sub : "Any time in this level", "main") : "") + ktRow() + bxRow() + phRows()),
       (el("#jobrow").innerHTML = crRow()),
       (el("#wants").innerHTML = wantRows()),
       (el("#wants").previousElementSibling && (el("#wants").previousElementSibling.hidden = !el("#wants").innerHTML)),
@@ -162,6 +162,7 @@ var openLog = () => {
         pick(g, () => {
           S.wantTo = "";
           if (g === "main") ((Q.fm = 1), (Q.bx.on = 0), phOff(), (S.pick = null), save(), onward());
+          else if (g === "kite") ktGo();
           else if (g === "box") ((Q.bx.rang = Q.bx.on = 1), phOff(), (S.pick = null), save(), onward());
           else phGo(g);
         });
@@ -183,7 +184,7 @@ var openLog = () => {
       bar("log"),
       mode("log"));
     // what you are doing now is marked; the big button takes you there
-    let now = S.cr ? "cr" : S.wantTo ? ({ cr: "cr", hsc: "want_scoot", hfl: "want_flat" }[S.wantTo] || "want_gold") : phOn() || (Q.bx.on && bxLive() ? "box" : S.pick || (!Q.fm && current()) || "main"),
+    let now = S.cr ? "cr" : ktOn() ? "kite" : S.wantTo ? ({ cr: "cr", hsc: "want_scoot", hfl: "want_flat" }[S.wantTo] || "want_gold") : phOn() || (Q.bx.on && bxLive() ? "box" : S.pick || (!Q.fm && current()) || "main"),
       all = [...document.querySelectorAll("#log li button")],
       b = all.find((q) => (q.dataset.go || q.dataset.id) === now) || all[0];
     (b?.click(), el("#tall").scrollTo?.(0, 0), b && b.offsetTop > 300 && b.scrollIntoView?.({ block: "center" }));
@@ -208,6 +209,7 @@ var openLog = () => {
   land = (i, e, t, n = 0) => {
     getOff(1);
     [i, e] = freeGround(i, e);
+    ktDown();
     S.boat = 0;
     ((S.home = null), Object.assign(S, { x: i, z: e, yaw: t + n, r: t + PI, d: 3.4 * EYE.zoom, told: 1, side: void 0 }), cut(), onward());
   },

@@ -38,6 +38,12 @@ Rules from ilkem: no answer lists; talks start with a button; the microphone sta
 - The five people of the story (`BX_LOOKS`) stand far outside the town when they are not needed. The unknown caller has the baker's voice, only deeper: that is the clue.
 - `92-eat.js`: the Eat, Drink or Open button at the bottom, and "Eat it now" on the card after buying. What a mission still needs is never offered (`promised`: `has` and `need` of a step, or `keep` when the step only looks at it). Eating makes you 14% faster for a minute (`S.full`).
 
+## The kite on the roof, floors and films
+- `96-kite.js` is the one mission that goes upstairs (ilkem, 30 December 2026: one longer mission with a film, to see how it looks): borrow a ladder, climb two floors of the bazaar behind Yu Garden, walk the roof ridge.
+- `S.up` is the floor, `S.ky` the height. Upstairs he can only walk in `KT_FLOOR`, spots need the same `up`, and the camera looks from the street. Lantern strings and poles in the first 4.4 m are left out there; the house itself is always whole.
+- A film is a list of shots for `ktFilm` (camera, end camera, sentence, what moves), with Skip. Test: `node tests/kite.mjs`.
+- No shop leaves you stuck: `lend` in 88 pays for what a mission needs. Test: `node tests/lend.mjs`.
+
 ## The basketball court
 - `95-hoops.js`: walk onto the court in Pudong and the ball rolls to Lin; a tap that does not slide (or the space bar) shoots at the hoop he looks at. The ball really flies, and rim, board, floor and fence push it. What goes in depends on the distance and on standing still: 1.5 m always, 3 m about 9 in 10, 5 m half, 8 m a quarter (`letGo`, `off`).
 

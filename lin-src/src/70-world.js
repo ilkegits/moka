@@ -633,6 +633,7 @@ var eb = new THREE.ShaderMaterial({
   HANDS;
 var others = () => STILL.concat(walkers),
   clear = (i, e) =>
+    S.up ? ktClear(i, e) :
     walkable(i, e) &&
     carFree(i, e, S.x, S.z) &&
     others().every((t) => {

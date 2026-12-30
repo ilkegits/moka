@@ -39,7 +39,7 @@ var WN = { IDLE: 0, POND: 1, AGAIN: 2, STATION: 3, HOME: 4, END: 5 },
     note(t, "", sub);
   },
   // another mission is on now
-  phOff = () => ((Q.ph.on = ""), (S.clock = null)),
+  phOff = () => ((Q.ph.on = ""), (S.clock = null), Q.kt && (Q.kt.on = 0)),
   clockText = () => (S.clock.name === "Battery" ? `Battery ${Math.max(1, Math.ceil((S.clock.t / S.clock.of) * 15))}%` : `${Math.ceil(S.clock.t)} s`),
   spotOf = (id) => SPOTS.find((s) => s.id === id),
   // help comes late: after a lost try, or after a good while of looking

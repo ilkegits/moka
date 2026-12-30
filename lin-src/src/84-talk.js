@@ -78,6 +78,7 @@ var save = () => {
     if (S.opn === 2) return note("Talk to him", "", "The man with the red box");
     if (S.cr) return crGuide();
     if (S.wantTo) return wantGuide();
+    if (ktOn()) return ktGuide();
     if (phOn()) return phGuide();
     if (Q.bx.on && bxLive()) return bxGuide();
     let i = !Q.fm && current(),
@@ -495,6 +496,7 @@ var save = () => {
     if (S.opn === 2) return spotOf("opm");
     if (!i && S.cr) return crTarget();
     if (!i && S.wantTo) return wantSpot();
+    if (!i && ktOn()) return ktTarget();
     if (!i && phOn()) return phTarget();
     if (!i && Q.bx.on && bxLive()) return bxTarget();
     let job = i || S.pick || (!Q.fm && current());

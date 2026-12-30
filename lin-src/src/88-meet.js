@@ -164,7 +164,7 @@ var finishJob = (i) => {
 };
 async function buyTea(i) {
   let e = freshTea(Q.money);
-  if ((menu(TILES.tea, "Menu"), noteTea(e), await speak(["line00"]), !i())) return;
+  if ((lend("tea"), menu(TILES.tea, "Menu"), noteTea(e), await speak(["line00"]), !i())) return;
   let t = speak(["line02"]);
   for (;;) {
     let c = await listen(i, t);
@@ -265,6 +265,7 @@ async function buyGoods(i, e) {
 }
 async function buyClothes(i, e) {
   let t = freshClothes(Q.money);
+  lend("cloth");
   menu(TILES.cloth, "Menu");
   let n = () => {
     let o = current(),
@@ -640,13 +641,14 @@ var room = (i, e, t, n) => {
     (tintMesh(r.body, l), tintMesh(r.armL, l), tintMesh(r.armR, l), tintMesh(r.legs, h), (S.sh = ""));
   },
   andList = (i) => (i.length > 1 ? i.slice(0, -1).join(", ") + " and " + i[i.length - 1] : i[0]),
-  // never stuck: a neighbour helps out when the money for the mission is gone
+  // never stuck: in every shop, what a mission needs can be paid for
   lend = (shop) => {
-    let s = nowStep();
-    if (!s || s.at !== shop || !s.has?.item) return;
-    let key = SPOTS.find((x) => x.id === shop).key,
-      need = STOCK[key][s.has.item] * (s.has.n || 1);
-    if (Q.money < need) ((Q.money = need), save(), pop("The uncle lends you some money", `<small>You have ${need} yuan now</small>`));
+    let s = nowStep(),
+      wants = [s && s.at === shop && s.has, ...Q.active.map(roundOf).filter((r) => r.shop === shop && r.want && !bringable(r.want)).map((r) => r.want)].filter(Boolean),
+      key = SPOTS.find((x) => x.id === shop)?.key,
+      price = (w) => (w.drink ? (Bw[w.drink] || Math.max(...Object.values(Bw))) * (w.n || 1) : w.cloth ? CLOTH_COST[w.cloth] : (STOCK[key]?.[w.item] || 0) * (w.n || 1)),
+      need = wants.reduce((n, w) => n + price(w), 0);
+    if (Q.money < need) ((Q.money = need), save(), ding(988), pop("The uncle lends you some money", `<small>You have ${need} yuan now</small>`));
   },
   bought = (i, e, t, n) => {
     if (checkHas()) {

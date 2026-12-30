@@ -800,3 +800,15 @@ HP_ball|篮球！|Basketball!
 HP_in|进了！|It's in!
 HP_nice|好球！|Nice shot!
 HP_out|没进！|Missed!
+@Little girl
+KT_hi|你好！你可以帮我吗？|Hello! Can you help me?
+KT_see|看！我的风筝飞得很高！|Look! My kite is flying very high!
+KT_snap|哎呀！线断了！|Oh no! The string broke!
+KT_roof|我的风筝在屋顶上！|My kite is on the roof!
+KT_clue|那个爷爷有梯子。|That grandpa has a ladder.
+KT_back|我的风筝！谢谢你！|My kite! Thank you!
+@Ladder man
+KT_ask|你要借梯子吗？|Do you want to borrow the ladder?
+KT_care|好，小心一点儿！|All right, be careful!
+@Lin
+KT_got|拿到了！|Got it!

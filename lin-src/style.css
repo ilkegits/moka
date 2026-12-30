@@ -88,6 +88,13 @@ body:not([data-mode=third],[data-mode=first]) :is(#cell,#ringing),[data-fall] :i
 [data-heat]:is([data-mode=third],[data-mode=first]) #goal{background:#F6CC6C;border-color:#3A100C;animation:alarm .5s steps(2) infinite}[data-heat]:is([data-mode=third],[data-mode=first]) #goal :is(b,#far){color:#4A160E}
 [data-heat][data-hid]:is([data-mode=third],[data-mode=first]) #goal{background:#2C1220;animation:none}[data-heat][data-hid]:is([data-mode=third],[data-mode=first]) #goal :is(b,#none){color:#FFF8F2}[data-heat][data-hid]:is([data-mode=third],[data-mode=first]) #goal #far{color:#F6CC6C}
 @keyframes alarm{50%{background:#FFF0CC}}@media(prefers-reduced-motion:reduce){[data-heat] #goal{animation:none!important}}
+
+/* a film: two black bars, the sentence in the lower one, and Skip */
+body[data-mode=film] main>:not(canvas):not(#film):not(#cut){display:none!important}
+#film{position:absolute;inset:0;pointer-events:none}#film[hidden]{display:none}#film i{position:absolute;left:0;right:0;top:0;height:9%;background:#120A08}
+#film p{position:absolute;left:0;right:0;bottom:0;margin:0;min-height:19%;padding:14px 16px calc(14px + env(safe-area-inset-bottom));box-sizing:border-box;background:#120A08;color:#FFF4E2;text-align:center;font-size:24px}
+#film p small{display:block;margin-top:6px;font-size:15px;color:#F6CC6C}
+#fskip{position:absolute;right:12px;top:calc(9% + 10px);pointer-events:auto;padding:8px 16px;background:#8E2620;color:#FFF4E2;border:2px solid #F6CC6C;font:700 15px Satoshi,sans-serif}
 </style></head>
 /* the screen around the town. .rnd is a small square button in the look of everything else, .gold the one that matters most */
 body{--top:env(safe-area-inset-top);--low:env(safe-area-inset-bottom)}

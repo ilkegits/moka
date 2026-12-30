@@ -79,7 +79,7 @@ function stepInto(i) {
 }
 function step(i) {
   let first = S.mode === "first",
-    a = (S.mode === "third" || first) && !S.into && !(BALL.shot && BALL.has), // his feet stay where they are until the ball is gone
+    a = (S.mode === "third" || first) && !S.into && !S.climb && !(BALL.shot && BALL.has), // his feet stay where they are until the ball is gone
     n = 0,
     head = null; // where the player wants to go, as a direction in the world
   if (a && stick.id !== null && stick.fx !== void 0) {
@@ -94,6 +94,8 @@ function step(i) {
     keys.d && !S.back ? (S.steer = S.r + PI) : !S.keyed && (S.steer = keys.u ? S.yaw + PI : S.r);
     ((S.back = keys.d ? 1 : 0), (S.keyed = 1), (S.steer -= side * i * (S.keySide === side ? 2.6 : 5)), (S.keySide = side), (head = S.steer), (n = 1));
   } else ((S.keyed = 0), (S.back = 0), (S.keySide = 0));
+  // upstairs the camera looks from the street, so left is left and right is right
+  if (a && !first && S.up && (keys.l || keys.r)) ((head = keys.l ? PI / 2 : -PI / 2), (n = 1), (S.r = head));
   if (first) {
     let e = head === null ? (keys.r ? 1 : 0) - (keys.l ? 1 : 0) : Math.sin(PI + S.yaw - head) * n,
       t = head === null ? (keys.u ? 1 : 0) - (keys.d ? 1 : 0) : Math.cos(PI + S.yaw - head) * n;
@@ -135,7 +137,7 @@ function step(i) {
   stepBike();
   stepRules();
   stepHoops(i);
-  follow(i, going && !first ? head : null);
+  S.up || S.climb || follow(i, going && !first ? head : null);
   let o = FOLK.lin;
   (o.position.set(S.x, (S.bike ? 0.3 : S.lie || 0) + (S.dip || 0) + (S.hop || 0) + deck(S.x, S.z), S.z), o.rotation.set(S.tip ? S.tip : S.go && !S.bike ? 0.15 * S.run : S.bike ? 0.1 : 0, S.r, 0, "YXZ"));
   {
@@ -143,7 +145,7 @@ function step(i) {
       c = 9;
     if (a)
       for (let u of SPOTS) {
-        if (!shown(u)) continue;
+        if (!shown(u) || (u.up || 0) !== (S.up || 0)) continue;
         let [f, g] = u.at(),
           _ = Math.hypot(S.x - f, S.z - g) + (u.id === "passer" ? 0.5 : 0); // whoever has a name comes first
         if (u.first && _ < u.r) _ -= 0.7; // what you are in the middle of
@@ -156,7 +158,7 @@ function step(i) {
   let l = target();
   if (((arrow.visible = a && !!l && !l.rest && !!l.inn === !!S.home), l)) {
     let [h, c] = l.at();
-    S.at = [h, (l.id === "doudou" ? 1.1 : 2) + deck(h, c), c];
+    S.at = [h, (l.id === "doudou" ? 1.1 : 2) + (l.high || deck(h, c)), c];
     let u = Math.round(Math.hypot(S.x - h, S.z - c)),
       f = arrow.visible && !S.home && S.told && u > 3 ? NAV.html || `${u} m` : "";
     S.race && (f = `${Math.ceil(S.race.t)} s`);
@@ -167,7 +169,7 @@ function step(i) {
     let f = S.heat ? heatText() : S.cr ? `${Math.ceil(S.cr.t)} s` : S.race ? `${Math.ceil(S.race.t)} s` : S.clock ? clockText() : "";
     f !== S.far && ((S.far = f), (el("#far").innerHTML = f));
   }
-  stepNav(i, arrow.visible ? l : null);
+  stepNav(i, arrow.visible && !S.up && !S.climb ? l : null);
   drawMini(i);
   S.told && (ib.t += i);
   for (let h of walkers)
@@ -179,6 +181,7 @@ function step(i) {
   stepBox(i);
   stepHeat(i);
   stepCourier(i);
+  stepKite(i);
   stepWants(i);
   stepTwin(i);
   stepPhone(i);
@@ -420,6 +423,8 @@ var SHAPE = {
   },
 };
 function draw(i) {
+  cam.userData.near ??= cam.near;
+  if (!S.up && !S.climb) S.kcam = null;
   let e = FOLK.lin;
   ((e.visible = !0), (HANDS.visible = !1), pose(i));
   let t,
@@ -465,7 +470,15 @@ function draw(i) {
     let a = S.r + 0.3;
     ((t = fovFor(46)), (e.visible = !0), (HANDS.visible = !1), pose(i), (S.go = 0));
     (cam.position.set(S.x + Math.sin(a) * 2.5, 1.25, S.z + Math.cos(a) * 2.5), cam.lookAt(S.x, 0.7, S.z), (n = Md));
-  } else if (S.mode === "talk" || (S.face && /^(end|test|log)$/.test(S.mode)))
+  } else if ((S.up || S.climb) && S.mode === "third") {
+    // from the street, level with him and a little above: like looking at a doll's house
+    let ky = S.ky || 0,
+      want = v3(S.x, ky + 2, S.z - 6.4 * Math.max(0.8, Math.min(1.5, S.zoom))),
+      k = 1 - Math.exp(-clamp(i - (S.drawn ?? i), 0, 0.1) * 5);
+    (S.kcam ||= cam.position.clone()).lerp(want, k);
+    ((S.drawn = i), (S.yaw = PI), (t = fovFor(54)), (e.visible = !0), (HANDS.visible = !1), (n = Md));
+    (cam.position.copy(S.kcam), cam.up.set(0, 1, 0), cam.lookAt(S.x, ky + 0.7, S.z));
+  } else if (S.mode === "film" || S.mode === "talk" || (S.face && /^(end|test|log)$/.test(S.mode)))
     ((t = fovFor(53)), (e.visible = !!S.call || !!S.seeLin), cam.position.set(...S.cam), cam.lookAt(...S.look), (n = Md * 0.92), S.bow != null && bowView(i));
   else if (S.mode === "view") {
     (t = fovFor(58)), (e.visible = !1), cam.up.set(0, 1, 0);
@@ -519,6 +532,8 @@ function draw(i) {
       (!(/end|test|log|map|look/.test(S.mode) && !S.face && Math.hypot(h.x - S.x, h.z - S.z) < 3.2) &&
         Math.hypot(h.x - cam.position.x, h.z - cam.position.z) > 0.95 &&
         !(S.mode === "talk" && Math.hypot(h.x - S.look[0], h.z - S.look[2]) < 3.2 && h !== S.busy && !inScene(h.id) && Math.hypot(h.x - cam.position.x, h.z - cam.position.z) < 2.2));
+  // upstairs and in a film, lantern strings and poles right in front of the lens are left out (never the house itself)
+  cam.near = S.mode === "film" ? S.fnear || (cam.userData.near ??= cam.near) : (S.up || S.climb) && S.mode === "third" ? 4.4 : (cam.userData.near ??= cam.near);
   ((cam.fov = t), pixelSize(n), (cam.aspect = ys / xa), cam.updateProjectionMatrix(), cam.updateMatrixWorld(!0));
   let r = (h, c) => {
     let u = Math.sin(S.yaw),

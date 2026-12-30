@@ -24628,6 +24628,270 @@
 ],
 "en": "Missed!"
 },
+"KT_hi": {
+"who": "Little girl",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"可以",
+"kěyǐ",
+0
+],
+[
+"帮",
+"bāng",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Hello! Can you help me?"
+},
+"KT_see": {
+"who": "Little girl",
+"zh": [
+[
+"看！",
+"kàn",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"风筝",
+"fēngzhēng",
+0
+],
+[
+"飞得",
+"fēidé",
+0
+],
+[
+"很",
+"hěn",
+0
+],
+[
+"高！",
+"gāo",
+0
+]
+],
+"en": "Look! My kite is flying very high!"
+},
+"KT_snap": {
+"who": "Little girl",
+"zh": [
+[
+"哎呀！",
+"āiyā",
+0
+],
+[
+"线",
+"xiàn",
+0
+],
+[
+"断",
+"duàn",
+0
+],
+[
+"了！",
+"le",
+0
+]
+],
+"en": "Oh no! The string broke!"
+},
+"KT_roof": {
+"who": "Little girl",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"风筝",
+"fēngzhēng",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"屋顶",
+"wūdǐng",
+0
+],
+[
+"上！",
+"shàng",
+0
+]
+],
+"en": "My kite is on the roof!"
+},
+"KT_clue": {
+"who": "Little girl",
+"zh": [
+[
+"那个",
+"nàge",
+0
+],
+[
+"爷爷",
+"yéyé",
+0
+],
+[
+"有",
+"yǒu",
+0
+],
+[
+"梯子。",
+"tīzi",
+0
+]
+],
+"en": "That grandpa has a ladder."
+},
+"KT_back": {
+"who": "Little girl",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"风筝！",
+"fēngzhēng",
+0
+],
+[
+"谢谢",
+"xièxie",
+0
+],
+[
+"你！",
+"nǐ",
+0
+]
+],
+"en": "My kite! Thank you!"
+},
+"KT_ask": {
+"who": "Ladder man",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"借",
+"jiè",
+0
+],
+[
+"梯子",
+"tīzi",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Do you want to borrow the ladder?"
+},
+"KT_care": {
+"who": "Ladder man",
+"zh": [
+[
+"好，",
+"hǎo",
+0
+],
+[
+"小心",
+"xiǎoxīn",
+0
+],
+[
+"一点儿！",
+"yìdiǎn'ér",
+0
+]
+],
+"en": "All right, be careful!"
+},
+"KT_got": {
+"who": "Lin",
+"zh": [
+[
+"拿到",
+"nádào",
+0
+],
+[
+"了！",
+"le",
+0
+]
+],
+"en": "Got it!"
+},
 "w_n_coat": {
 "who": "Lin",
 "zh": [

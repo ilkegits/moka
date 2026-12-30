@@ -7,7 +7,7 @@ var BRIDGE = { x: -46, w: 2.6, a: 65.9, b: 108.3, h: 2.3 },
   setBoards = () => {},
   STEAM = [],
   // how high the ground is; the bridge goes up and down, and there are steps in Jing'an Temple (39)
-  deck = (x, z) => (z > SU.from ? suHill(x, z) : Math.abs(x - BRIDGE.x) < 3.4 && z > BRIDGE.a && z < BRIDGE.b ? BRIDGE.h * Math.sin((Math.PI * (z - BRIDGE.a)) / (BRIDGE.b - BRIDGE.a)) : hill(x, z)),
+  deck = (x, z) => (S.ky != null && Math.abs(x - S.x) < 0.02 && Math.abs(z - S.z) < 0.02 ? S.ky : z > SU.from ? suHill(x, z) : Math.abs(x - BRIDGE.x) < 3.4 && z > BRIDGE.a && z < BRIDGE.b ? BRIDGE.h * Math.sin((Math.PI * (z - BRIDGE.a)) / (BRIDGE.b - BRIDGE.a)) : hill(x, z)),
   // the boats turn around before they come to the bridge
   sailBoats = (dt) => {
     for (let b of BOATS) {
