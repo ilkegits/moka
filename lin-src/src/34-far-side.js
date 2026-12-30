@@ -178,6 +178,7 @@ function farSide(i, tools, sh, my) {
   (block(-92.6, -89.6, 51.8, 52.6), block(-87, -84, 51.8, 52.6), flowers(-90, 52.9, ["#C8323A", "#F6D266"], 9), flowers(-86.6, 52.9, ["#C8323A", "#F6D266"], 9));
 
   // ---- the railway station
+  // High on purpose (ilkem, 30 December 2026): the camera hangs inside, under the ceiling, and needs the room to look down
   let X = -115,
     F = 48;
   (ground("court", -131, -99, 41.4, 53, 0.016), ground("pave", -131, -99, 33.2, 41.4, 0.02), ground("court", -98.8, -94, 50, 53, 0.013));
@@ -187,15 +188,15 @@ function farSide(i, tools, sh, my) {
     red = "#A8442E";
   for (let k = 0; k <= 7; k++) {
     let x = X - 14 + k * 4;
-    (cube(wall, 0.9, 3.4, 0.9, x, 1.7, F), cube(trim, 1.05, 0.24, 1.05, x, 0.12, F), cube(trim, 1.05, 0.2, 1.05, x, 3.35, F), cube(wall, 0.7, 3.4, 0.7, x, 1.7, 42), post(x, F, 0.7), post(x, 42, 0.6), solid(x - 0.45, x + 0.45, F - 0.45, F + 0.45, 0, 3.4), solid(x - 0.35, x + 0.35, 41.65, 42.35, 0, 3.4));
+    (cube(wall, 0.9, 5.9, 0.9, x, 2.95, F), cube(trim, 1.05, 0.24, 1.05, x, 0.12, F), cube(trim, 1.05, 0.2, 1.05, x, 5.85, F), cube(wall, 0.7, 5.9, 0.7, x, 2.95, 42), post(x, F, 0.7), post(x, 42, 0.6), solid(x - 0.45, x + 0.45, F - 0.45, F + 0.45, 0, 5.9), solid(x - 0.35, x + 0.35, 41.65, 42.35, 0, 5.9));
   }
-  (cube(wall, 29.4, 2.6, 0.9, X, 4.7, F), cube(trim, 29.8, 0.3, 1.2, X, 3.5, F), cube(trim, 29.8, 0.34, 1.3, X, 6.1, F), cube(red, 29.4, 0.3, 7.2, X, 3.72, 45), solid(X - 14.9, X + 14.9, 41.4, 48.7, 3.4, 6.4));
-  for (let k = 0; k < 7; k++) if (k !== 3) (add(plane("win", 2, 1.3, { fit: 1 }), mat("win", G), X - 12 + k * 4, 4.75, F + 0.47, 0, { nc: 1 }), cube("#4A2A22", 2.2, 1.5, 0.04, X - 12 + k * 4, 4.75, F + 0.44));
-  (cube(red, 5, 4.4, 3, X, 8.4, F - 1.2), cube(trim, 5.4, 0.3, 3.4, X, 6.4, F - 1.2), cube(trim, 5.4, 0.3, 3.4, X, 10.7, F - 1.2), add(new THREE.ConeGeometry(3.3, 2.6, 4), flat("#4E8A74"), X, 12.1, F - 1.2, PI / 4), add(plane("bd_clock", 2.4, 2.4, { fit: 1 }), mat("bd_clock"), X, 8.7, F + 0.33, 0, { nc: 1 }), solid(X - 2.6, X + 2.6, F - 2.8, F + 0.4, 6.2, 13));
-  (sign("sign_station", 7.4, X, 4.72, F + 0.52), cube("#3A100C", 7.7, 1.55, 0.06, X, 4.72, F + 0.47));
-  for (let k = 0; k < 6; k++) lamp(X - 10 + k * 4, 2.7, 45);
+  (cube(wall, 29.4, 2.6, 0.9, X, 7.2, F), cube(trim, 29.8, 0.3, 1.2, X, 6, F), cube(trim, 29.8, 0.34, 1.3, X, 8.6, F), cube(red, 29.4, 0.3, 7.2, X, 6.22, 45), solid(X - 14.9, X + 14.9, 41.4, 48.7, 5.9, 8.9));
+  for (let k = 0; k < 7; k++) if (k !== 3) (add(plane("win", 2, 1.3, { fit: 1 }), mat("win", G), X - 12 + k * 4, 7.25, F + 0.47, 0, { nc: 1 }), cube("#4A2A22", 2.2, 1.5, 0.04, X - 12 + k * 4, 7.25, F + 0.44));
+  (cube(red, 5, 4.4, 3, X, 10.9, F - 1.2), cube(trim, 5.4, 0.3, 3.4, X, 8.9, F - 1.2), cube(trim, 5.4, 0.3, 3.4, X, 13.2, F - 1.2), add(new THREE.ConeGeometry(3.3, 2.6, 4), flat("#4E8A74"), X, 14.6, F - 1.2, PI / 4), add(plane("bd_clock", 2.4, 2.4, { fit: 1 }), mat("bd_clock"), X, 11.2, F + 0.33, 0, { nc: 1 }), solid(X - 2.6, X + 2.6, F - 2.8, F + 0.4, 8.7, 15.5));
+  (sign("sign_station", 7.4, X, 7.22, F + 0.52), cube("#3A100C", 7.7, 1.55, 0.06, X, 7.22, F + 0.47));
+  for (let k = 0; k < 6; k++) lamp(X - 10 + k * 4, 5, 45);
   // side walls of the hall
-  for (let s of [-1, 1]) (cube(wall, 0.4, 3.5, 6.4, X + s * 14.6, 1.75, 45), solid(X + s * 14.6 - 0.25, X + s * 14.6 + 0.25, 41.6, 48.4, 0, 3.5));
+  for (let s of [-1, 1]) (cube(wall, 0.4, 6, 6.4, X + s * 14.6, 3, 45), solid(X + s * 14.6 - 0.25, X + s * 14.6 + 0.25, 41.6, 48.4, 0, 6));
   (open(X - 14, X + 14, 41, 53), open(X - 14, X + 14, 33.7, 42));
   // the ticket desk and the big timetable
   (cube("#8A5A38", 5, 1, 0.8, X + 9.4, 0.5, 43.3), cube("#E8D0A8", 5.2, 0.07, 0.95, X + 9.4, 1.02, 43.3), cube("#1E5AA0", 5.2, 0.14, 0.86, X + 9.4, 0.8, 43.3), block(X + 6.6, X + 12.2, 41.4, 43.9));
@@ -213,15 +214,15 @@ function farSide(i, tools, sh, my) {
     for (let [m, n] of MINS) m.material = mat("min_" + mins[n], G);
     for (let m of TRAIN2.plates) m.material = mat(to, G);
   };
-  (departures(X + 9.4, 2.6, 42.18, 0, 4.6), departures(X + 3, 2.62, 36.64, 0, 3), departures(X + 3, 2.62, 36.56, PI, 3), departures(X - 8, 1.75, F + 1.5, 0, 3.2), block(X - 9.7, X - 6.3, F + 1.3, F + 1.7), [-1.3, 1.3].forEach((k) => cube("#3A4450", 0.14, 1.2, 0.14, X - 8 + k, 0.6, F + 1.46)), cube(wall, 5.4, 3.4, 0.12, X + 9.4, 1.7, 42.04));
+  (departures(X + 9.4, 2.6, 42.18, 0, 4.6), departures(X + 3, 3.4, 36.64, 0, 3), departures(X + 3, 3.4, 36.56, PI, 3), [-1.2, 1.2].forEach((k) => cube("#2E5E8E", 0.06, 2, 0.06, X + 3 + k, 4.9, 36.6)), departures(X - 8, 1.75, F + 1.5, 0, 3.2), block(X - 9.7, X - 6.3, F + 1.3, F + 1.7), [-1.3, 1.3].forEach((k) => cube("#3A4450", 0.14, 1.2, 0.14, X - 8 + k, 0.6, F + 1.46)), cube(wall, 5.4, 5.9, 0.12, X + 9.4, 2.95, 42.04));
   for (let s of [-1.6, 1.6]) (cube("#3A72B4", 0.5, 0.36, 0.05, X + 9.4 + s, 1.24, 43.4), cube("#2A2A30", 0.1, 0.12, 0.1, X + 9.4 + s, 1.08, 43.3));
   for (let k = 0; k < 3; k++) for (let q of [0, 1]) (cube("#3A72B4", 3, 0.08, 0.5, X - 11 + q * 4, 0.45, 43.4 + k * 1.5), cube("#3A72B4", 3, 0.5, 0.06, X - 11 + q * 4, 0.74, 43.16 + k * 1.5), cube("#5A5E66", 2.7, 0.42, 0.1, X - 11 + q * 4, 0.21, 43.4 + k * 1.5), block(X - 12.7 + q * 4, X - 9.3 + q * 4, 43 + k * 1.5, 43.8 + k * 1.5));
   // platform with a roof on posts, then two tracks
   cube("#F6D266", 29.6, 0.012, 0.22, X, 0.03, 34, 0, { nc: 1 });
   cube("#8E8A80", 32, 0.5, 0.3, X, -0.23, 33.3);
-  for (let k = 0; k < 5; k++) (add(mn(0.11, 0.13, 3.3, 8), flat("#2E5E8E"), X - 12 + k * 6, 1.65, 36.6), post(X - 12 + k * 6, 36.6, 0.35));
-  (cube("#E8E4DA", 29, 0.14, 4.6, X, 3.36, 36.6), cube("#2E5E8E", 29.2, 0.26, 0.14, X, 3.34, 34.26), solid(X - 14.6, X + 14.6, 34.2, 39, 3.2, 3.6));
-  for (let k of [-7, 7]) (cube("#1E5AA0", 1.1, 0.5, 0.08, X + k, 2.7, 36.6), sign(k < 0 ? "sign_p1" : "sign_p2", 1, X + k, 2.7, 36.65), sign(k < 0 ? "sign_p1" : "sign_p2", 1, X + k, 2.7, 36.55, PI));
+  for (let k = 0; k < 5; k++) (add(mn(0.11, 0.13, 5.8, 8), flat("#2E5E8E"), X - 12 + k * 6, 2.9, 36.6), post(X - 12 + k * 6, 36.6, 0.35));
+  (cube("#E8E4DA", 29, 0.14, 4.6, X, 5.86, 36.6), cube("#2E5E8E", 29.2, 0.26, 0.14, X, 5.84, 34.26), solid(X - 14.6, X + 14.6, 34.2, 39, 5.7, 6.1));
+  for (let k of [-7, 7]) (cube("#1E5AA0", 1.1, 0.5, 0.08, X + k, 3.2, 36.6), cube("#2E5E8E", 0.06, 2.4, 0.06, X + k, 4.6, 36.6), sign(k < 0 ? "sign_p1" : "sign_p2", 1, X + k, 3.2, 36.65), sign(k < 0 ? "sign_p1" : "sign_p2", 1, X + k, 3.2, 36.55, PI));
   (bench(X - 9, 37.4), bench(X - 3, 37.4), bench(X + 3, 37.4));
   cube("#8A857A", 80, 0.05, 9.4, -138.1, 0.02, 28.6, 0, { nc: 1 });
   for (let k = 0; k < 62; k++) for (let z of [30.9, 26.6]) cube("#5E4A3A", 0.3, 0.07, 2.4, -98.6 - k * 1, 0.05, z, 0, { nc: 1 });

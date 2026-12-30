@@ -28,6 +28,17 @@ var // does the line from a to b go through the box? gives the place where it en
       q.w = to && [1.5, 0.8, 0.2].some((h) => through(q.c, { x: S.x, y: y + h, z: S.z }, to, 0.3) >= 0 || through(q.t, { x: S.x, y: y + h, z: S.z }, to, 0.15) >= 0) ? 0.3 : q.w - dt;
       q.w > 0 && gone.push([Math.hypot(x - S.x, z - S.z), x, z, (q.c[1] - q.c[0]) / 2, q.t[3]]);
     }
+    // the columns of a station fade the same way, only the one that is in between
+    for (let r of ROOMS)
+      if (r.columns && S.x > r.x0 - 12 && S.x < r.x1 + 12 && S.z > r.z0 - 12 && S.z < r.z1 + 12)
+        for (let q of r.columns) {
+          let [x, z, w] = q,
+            box = [x - w, x + w, 0, r.h, z - w, z + w];
+          q.t = to && [1.5, 0.8, 0.2].some((h) => through(box, { x: S.x, y: y + h, z: S.z }, to, 0.3) >= 0) ? 0.3 : (q.t || 0) - dt;
+          q.f = clamp((q.f || 0) + (q.t > 0 ? dt : -dt) * 5, 0, 1);
+          let k = Math.round(q.f * 4);
+          k && gone.push([Math.hypot(x - S.x, z - S.z), x, z, -(w + 10 * k), r.h + 0.3]);
+        }
     gone.sort((a, b) => a[0] - b[0]);
     TREEGONE.value.forEach((v, k) => (gone[k] ? v.set(...gone[k].slice(1)) : v.set(0, 0, 0, 0)));
   },

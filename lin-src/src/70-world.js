@@ -35,7 +35,8 @@ var v3 = (i, e, t) => new THREE.Vector3(i, e, t),
   CUT = { value: new THREE.Vector4(0, 0, 0, 1) },
   // thin things closer to the lens than this are not drawn; only while walking behind the player
   NEARBY = { value: 0 },
-  // trees in the way, gone as a whole: x, z, half the crown, top of the trunk (0: none)
+  // trees in the way, gone as a whole: x, z, half the crown, top of the trunk (0: none).
+  // A column of a hall: x, z, -(half its width + 10 for every quarter it has faded), top. Its foot stays
   TREEGONE = { value: Array.from({ length: 4 }, () => new THREE.Vector4()) },
   va = scene,
   shader = (i = {}) => {
@@ -77,7 +78,7 @@ if(vD<0.||vN>.5&&distance(vW,cameraPosition)<nb)discard;
 for(int i=0;i<4;i++)if(gt[i].w>0.&&max(abs(vW.x-gt[i].x),abs(vW.z-gt[i].y))<gt[i].z+.6)discard;
 #endif
 #ifdef TRUNK
-if(vW.y>.07)for(int i=0;i<4;i++)if(vW.y<gt[i].w&&max(abs(vW.x-gt[i].x),abs(vW.z-gt[i].y))<.5)discard;
+if(vW.y>.07)for(int i=0;i<4;i++)if(vW.y<gt[i].w){float q=-gt[i].z,o=max(abs(vW.x-gt[i].x),abs(vW.z-gt[i].y));if(q<0.?o<.5:vW.y>.26&&o<mod(q,10.)&&fract(dot(floor(gl_FragCoord.xy),vec2(.5,.25)))*4.<floor(q/10.)-.5)discard;}
 #endif`,
             )),
           i.t ||

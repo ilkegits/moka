@@ -1,14 +1,19 @@
 // Inside a room the camera is not the street camera (ilkem, 30 December 2026: "it's not a street"). As soon as Lin comes
 // in it glides to a place high up under the ceiling, inside the same room, and looks down at him. It hangs there and only
 // turns after him; it moves along when he gets far away, and goes to another side when he comes right under it.
-var ROOMS = [
+// x, z and half the width of every column of a hall, and of the posts along its platform
+var COLUMNS = (x, a, b, p) => [...Array.from({ length: 16 }, (_, k) => [x - 14 + (k >> 1) * 4, k & 1 ? a : b, k & 1 ? 0.44 : 0.56]), ...Array.from({ length: 5 }, (_, k) => [x - 12 + k * 6, p, 0.18])],
+  ROOMS = [
     // walls and ceiling as seen from inside; `h` is the ceiling
     { id: "cafe", x0: -18.95, x1: -7.05, z0: 67.2, z1: 71.95, h: 3.02 },
     { id: "super", x0: 23.05, x1: 28.35, z0: 1.05, z1: 8.95, h: 2.88 },
     { id: "wear", x0: 23.05, x1: 27.55, z0: -11.95, z1: -6.05, h: 2.88 },
-    { id: "station", x0: -129.3, x1: -100.7, z0: 42.2, z1: 47.7, h: 3.4 },
+    // hall and platforms together. `big`: a large room, so the lens hangs further away. `front`: open and high
+    // there, so the lens may hang that far out in the entrance, under the edge of the roof, and needs no turn at the door
+    { id: "station", x0: -129.3, x1: -100.7, z0: 33.6, z1: 47.7, h: 5.7, big: 1.35, front: 5.2, columns: COLUMNS(-115, 42, 48, 36.6) },
+    { id: "sustation", x0: -14, x1: 14, z0: SU.z + 8.5, z1: SU.z + 21, h: 5.7, big: 1.35, front: 5.2, columns: COLUMNS(0, SU.z + 15, SU.z + 21, SU.z + 11.4) },
   ],
-  RC = { room: null, k: 0, x: null, z: 0, y: 2.4, far: 5.2, side: null, low: 0 },
+  RC = { room: null, k: 0, x: null, z: 0, y: 2.4, far: 5.2, side: null, low: 0, big: 1 },
   RC_NEAR = 1.7,
   roomOf = (id) => {
     let h = HOME[id];
@@ -39,7 +44,7 @@ var ROOMS = [
     let s = Math.sin(yaw),
       c = Math.cos(yaw),
       m = 0.3;
-    return Math.max(0.05, Math.min(Math.abs(s) < 1e-4 ? 99 : ((s > 0 ? r.x1 - m : r.x0 + m) - S.x) / s, Math.abs(c) < 1e-4 ? 99 : ((c > 0 ? r.z1 - m : r.z0 + m) - S.z) / c));
+    return Math.max(0.05, Math.min(Math.abs(s) < 1e-4 ? 99 : ((s > 0 ? r.x1 - m : r.x0 + m) - S.x) / s, Math.abs(c) < 1e-4 ? 99 : ((c > 0 ? r.z1 + (r.front || 0) - m : r.z0 + m) - S.z) / c));
   },
   // is his face or his chest behind something? Legs behind a shelf are normal in a shop
   roomHid = (yaw, d) => {
@@ -50,7 +55,7 @@ var ROOMS = [
   },
   // the furthest place on that side with Lin in sight: over a high shelf it has to hang closer
   roomFar = (r, yaw) => {
-    let most = Math.min(RC.far, roomRay(r, yaw));
+    let most = Math.min(RC.far * (r.big || 1), roomRay(r, yaw));
     if (!S.home) for (let d = most; d > 0.9; d -= 0.25) if (!roomHid(yaw, d)) return d < most ? Math.max(0.9, d - 0.3) : d;
     return S.home ? most : Math.min(most, 0.9);
   },
@@ -60,7 +65,7 @@ var ROOMS = [
     for (let k = 0; k * 0.14 < PI; k++)
       for (let a of k ? [k * 0.14, -k * 0.14] : [0]) {
         // more than a quarter turn would put it in front of his face
-        let cost = Math.abs(a) + Math.max(0, Math.abs(a) - 1.35) * 3 + Math.max(0, 3.6 - roomFar(r, yaw + a)) * 1.3;
+        let cost = Math.abs(a) + Math.max(0, Math.abs(a) - 1.35) * 3 + Math.max(0, 3.6 * (r.big || 1) - roomFar(r, yaw + a)) * 1.3;
         (!best || cost < best.cost - 0.01) && (best = { a, cost });
       }
     return yaw + best.a;
@@ -72,13 +77,13 @@ var ROOMS = [
     if (r !== RC.room) {
       ((RC.room = r), (RC.x = null), (RC.side = null), (RC.low = 0), (ARM.side = null), (S.turn = 0));
       if (r) {
-        RC.y = r.h - 0.32;
+        ((RC.y = r.h - 0.32), (RC.big = r.big || 1));
         // through a door in the dark: already there. Into an open shop: it glides
-        if (S.home) ((RC.k = 1), (S.yaw = roomSide(r, S.yaw)));
+        if (S.home || Math.abs(S.x - (RC.lx ?? S.x)) + Math.abs(S.z - (RC.lz ?? S.z)) > 3) ((RC.k = 1), (S.yaw = roomSide(r, S.yaw)));
         else RC.side = roomSide(r, S.yaw);
       } else ((ARM.from = null), S.home || (Math.abs(S.x - (RC.lx ?? S.x)) > 3 && (RC.k = 0)));
     }
-    RC.lx = S.x;
+    ((RC.lx = S.x), (RC.lz = S.z));
     if (!r) return null;
     if (S.mode !== "third") return ((RC.x = null), 0);
     if (RC.x !== null && (S.x < r.x0 || S.x > r.x1 || S.z < r.z0 || S.z > r.z1)) {
@@ -109,7 +114,7 @@ var ROOMS = [
     }
     // never nearer than it has to be, never further than the player wants
     let room = roomFar(r, S.yaw),
-      d = RC.x === null || RC.side !== null || S.look_ ? room : clamp(Math.hypot(RC.x - S.x, RC.z - S.z), Math.min(room, 2.8), room);
+      d = RC.x === null || RC.side !== null || S.look_ ? room : clamp(Math.hypot(RC.x - S.x, RC.z - S.z), Math.min(room, 2.8 * (r.big || 1)), room);
     // closer at once, back again calmly
     RC.d = RC.d === void 0 || RC.x === null ? d : RC.d + (d - RC.d) * (1 - Math.exp(-dt * (d < RC.d ? 12 : 3)));
     RC.d = Math.min(RC.d, roomRay(r, S.yaw));
@@ -136,7 +141,7 @@ var ROOMS = [
         let up = mix(high, RC.y, Math.min(1, k * 1.7)),
           far = mix(wide, d, clamp(k * 1.5 - 0.5, 0, 1)),
           eye = mix(v.y, y, k);
-        return { y: eye, el: Math.atan2(up - eye, far), d: Math.hypot(far, up - eye), fov: mix(v.fov, 66, k), size: mix(v.size, clamp(RC.far, 2.4, 5.2), k), far, up };
+        return { y: eye, el: Math.atan2(up - eye, far), d: Math.hypot(far, up - eye), fov: mix(v.fov, 66, k), size: mix(v.size, clamp(RC.far, 2.4, 5.2) * RC.big, k), far, up };
       },
       shut = (q) => {
         let s = Math.sin(S.yaw) * q.far,
