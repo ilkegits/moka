@@ -1,7 +1,7 @@
 // Between Shanghai and Suzhou: the train there and back, and what changes with the city: what is drawn, the map and the music.
 // Only one city is drawn at a time. Everything that belongs to Shanghai is on layer 1, Suzhou is on layer 2, and what is always
 // needed (you, the sky, the rooms, the arrow) stays on layer 0.
-var CITY = { now: null, maps: [], areas: [{ x0: -140, x1: 86, z0: -33, z1: 184 }, { x0: -79, x1: 79, z0: 223, z1: 355 }] },
+var CITY = { now: null, maps: [], areas: [{ x0: -140, x1: 86, z0: -33, z1: 184 }, { x0: -137, x1: 79, z0: 223, z1: 355 }] },
   cityMask = (su) => 1 | (su ? 4 : 2),
   cityLayers = () => {
     let keep = new Set(),
@@ -28,7 +28,7 @@ var CITY = { now: null, maps: [], areas: [{ x0: -140, x1: 86, z0: -33, z1: 184 }
   showCity = (k) => {
     let s = el("#map canvas"),
       c = CITY.maps[k];
-    (Object.assign(MAP, CITY.areas[k]), (s.width = c.width), (s.height = c.height), s.getContext("2d").drawImage(c, 0, 0), (MINI.was = ""), (mapWide = k ? 520 : 860));
+    (Object.assign(MAP, CITY.areas[k]), (s.width = c.width), (s.height = c.height), s.getContext("2d").drawImage(c, 0, 0), (MINI.was = ""), (mapWide = k ? 710 : 860));
   },
   stepCity = (dt, t) => {
     let su = inSu();
@@ -87,7 +87,7 @@ async function cityRide(way) {
   Object.assign(S, { boat: 0, lie: 0, rails: 0, board: "", skip: 0 });
   SU.train.position.x = 0;
   if (id !== talkId) return;
-  way > 0 ? land(0, SU.z + 10.4, PI) : land(-114, 35, PI);
+  way > 0 ? land(3, SU.z + 10.4, PI) : land(-114, 35.4, PI / 2); // along the platform: the train would stand between him and the camera
   (eyesLabel(), pop(way > 0 ? "Suzhou" : "Shanghai", way > 0 ? "<small>Two old temples are waiting for you</small>" : "<small>You are back at the railway station</small>"), speakOne(way > 0 ? "su_here" : "sh_here", "Voice"));
 }
 SPOTS.push({ id: "trainback", say: "Go back to Shanghai", extra: 1, r: 1.7, when: () => inSu(), at: () => [0, SU.z + 9.4], act: () => cityRide(-1) });

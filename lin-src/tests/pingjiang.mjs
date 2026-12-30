@@ -1,0 +1,9 @@
+// node tests/pingjiang.mjs : Pingjiang Road in Suzhou: every part on foot, the boat to the teahouse and on, and that no road leads there
+import { sim, SAVE } from './sim.mjs';
+const { G, S, run, land, ok, goTo, done } = await sim({ ...SAVE, money: 50 });
+const spot = id => G.spots.find(s => s.id === id), at = () => `${S.x.toFixed(1)} ${S.z.toFixed(1)}`;
+await run(1);
+for (const [n, x0, z0, x, z] of [['from the station street', -63, 268, -96, 268], ['along the water', -96, 268, -96, 294], ['over the north bridge', -96, 267, -114.6, 267], ['the lane behind the houses', -114.6, 267, -114.6, 296], ['over the south bridge', -114.6, 296, -96, 296], ['behind the houses in the water', -96, 296, -90, 325], ['to the big canal', -90, 325, -96, 331], ['back along the quay', -90, 331, -64, 331], ['the lane to Hanshan Temple', -90, 296, -64, 296]]) { land(x0, z0, 0); await run(.3); const r = await goTo(x, z); ok(n, Math.hypot(S.x - x, S.z - z) < 1.5, `${at()} ${r ?? ''}`); }
+land(-97.6, 276, 0); await run(.5); ok('boat spot beside the road', S.near?.id === 'boat1', S.near?.id);
+for (const [id, x, z] of [['boat1', -107, 311], ['boat2', -97.4, 325], ['boat3', -107, 311], ['boat4', -97.4, 276]]) { spot(id).act(); let low = 9, high = 0; await run(40, () => S.mode === 'third', () => { low = Math.min(low, Math.abs(S.x + 102.25)); if (S.mode === 'ride') high = Math.max(high, S.lie + G.view.deck(S.x, S.z)); }); await run(.6); ok(id + ' arrives', Number.isFinite(S.yaw) && S.mode === 'third' && Math.hypot(S.x - x, S.z - z) < 1.2 && low < .2 && high < .1, at() + ' ' + high.toFixed(2)); if (z === 311) { ok('the goal is the boat', G.target()?.id === 'boat4', G.target()?.id); const r = await goTo(-96, 331); ok('no way out on foot', S.x < -106 && S.z < 317, at()); land(-107, 311, 0); await run(.3); } }
+done();

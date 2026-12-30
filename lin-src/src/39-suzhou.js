@@ -23,6 +23,7 @@ var SU = {
   suHill = (x, Z) => {
     let z = Z - SU.z;
     if (z > SU.b0 && z < SU.b1) for (let b of SU.bridges) if (Math.abs(x - b) < 2.4) return SU.top * Math.sin((Math.PI * (z - SU.b0)) / (SU.b1 - SU.b0));
+    if (x < -90) for (let b of PJ.arches) if (Math.abs(z - b.z) < 2.4 && Math.abs(x - PJ.x) < b.half) return b.top * Math.sin((Math.PI * (x - PJ.x + b.half)) / (b.half * 2));
     for (let [x0, x1, z0, z1, y, a, b, out] of SU.floors) {
       if (x > x0 && x < x1 && z > z0 && z <= z1) return y;
       if (x > a && x < b && z > z1 && z < z1 + out) return y * (1 - (z - z1) / out);
@@ -70,7 +71,7 @@ function suzhouTown(i, tools, sh, my) {
     rail = (len, x, y, z, r = 0, g = CUT) => rep("ja_rail", len, 0.75, 2, 1, x, y + 0.375, z, r, g);
 
   // ---- the ground under everything; it stops at the canal
-  for (let [z0, z1] of [[-60, 104], [113, 175]]) ground("su_grass", -150, 89, z0, z1, -0.012);
+  for (let [x0, x1, z0, z1] of [[-150, -106, 12, 104], [-98.5, 89, 12, 104], [-150, 89, -60, 12], [-150, 89, 113, 175]]) ground("su_grass", x0, x1, z0, z1, -0.012);
   // ================ walls
   let // the yellow wall with its grey foot and dark tiles
     wall = (x0, x1, z0, z1, h = 2.7, white) => {
@@ -222,7 +223,7 @@ function suzhouTown(i, tools, sh, my) {
       for (let k = -1; k < 2; k++) LAMPLIGHT.push([cx + k * w * 0.32, Y + 3, f + 2.4, 5.4, 1, 0.72, 0.4, 0.62]);
     },
     // ================ a white house with dark tiles; the walls at its ends stand up in steps, like horses' heads
-    house = (x0, x1, z0, z1, r, { h = 3, up = 0, n = 0 } = {}) => {
+    house = (x0, x1, z0, z1, r, { h = 3, up = 0, n = 0, back } = {}) => {
       let w = x1 - x0,
         d = z1 - z0,
         [cx, cz] = [(x0 + x1) / 2, (z0 + z1) / 2],
@@ -247,6 +248,7 @@ function suzhouTown(i, tools, sh, my) {
         for (let s of [-1, 1]) for (let [k, y] of [[1, 0.35], [0.66, rise * 0.62 + 0.35], [0.3, rise + 0.4]]) (cube(WHITE, 0.26, y + 0.5, deep * k + 0.3, s * (l / 2 - 0.1), H + (y - 0.5) / 2, 0), cube("#33363C", 0.42, 0.12, deep * k + 0.5, s * (l / 2 - 0.1), H + y + 0.04, 0), [-1, 1].forEach((q) => cube("#33363C", 0.42, 0.2, 0.14, s * (l / 2 - 0.1), H + y + 0.17, q * (deep * k + 0.36) * 0.5)));
         gable(l - 0.4, deep + 0.7, H, rise);
       });
+      back && on(cx, cz, back[0], () => back[1](l, deep, H, up, n, h));
     },
     floorOf = Math.floor,
     // two slopes of dark tiles over a house, the ridge along x
@@ -256,13 +258,14 @@ function suzhouTown(i, tools, sh, my) {
       for (let q of [-1, 1]) { let m = add(i.box("tile", l, 0.12, s), mat("tile"), 0, y + h / 2 + 0.05, (q * d) / 4, 0, { rx: q * a }); m.castShadow = !0; }
       (cube("#4A4E54", l, 0.2, 0.24, 0, y + h + 0.16, 0), cube("#33363C", l, 0.08, d - 0.1, 0, y + 0.02, 0));
     },
-    row = (r, at, a, b, d, seed = 0, up = 0.4) => {
+    // back: [turn, how to draw it] for houses whose other side is seen too
+    row = (r, at, a, b, d, seed = 0, up = 0.4, back) => {
       let x = a,
         k = seed;
       while (x < b - 0.5) {
         let w = min(5.4 + rnd(k, seed, 5) * 2.6, b - x);
         if (b - x - w < 3.6) w = b - x;
-        let o = { h: 2.9 + rnd(k, 3, seed) * 0.3, up: rnd(k, seed, 9) < up, n: k };
+        let o = { h: 2.9 + rnd(k, 3, seed) * 0.3, up: rnd(k, seed, 9) < up, n: k, back };
         // r: which way the front looks; at: where the front stands
         abs(cos(r)) > 0.5 ? house(x + 0.02, x + w - 0.02, cos(r) > 0 ? at - d : at, cos(r) > 0 ? at : at + d, r, o) : house(sin(r) > 0 ? at - d : at, sin(r) > 0 ? at : at + d, x + 0.02, x + w - 0.02, r, o);
         ((x += w), k++);
@@ -309,8 +312,8 @@ function suzhouTown(i, tools, sh, my) {
   // ================ the streets: along the station, down both sides, and the quays
   (ground("su_lane", -66.5, 66.5, 34, 40.8, 0.012), ground("su_lane", -66.5, -60.4, 40.8, 104, 0.012), ground("su_lane", 60.4, 66.5, 40.8, 104, 0.012), ground("su_lane", -60.4, 60.4, 98, 104, 0.0125), ground("su_lane", -66.5, 66.5, 113, 118, 0.012));
   (open(-66, 66, 34.6, 40.4), open(-66, -61, 35, 103), open(61, 66, 35, 103), open(-66, 66, 98.5, 103.1), open(-66, 66, 113.9, 117.5));
-  (row(W, -66.5, 34, 104, 6.4, 2), row(-W, 66.5, 34, 104, 6.4, 7), row(PI, 118, -73, 73, 6.4, 4, 0.55), row(W, -66.5, 113, 118, 6.4, 3), row(-W, 66.5, 113, 118, 6.4, 6));
-  for (let s of [-1, 1]) for (let k = 0; k < 16; k++) far(s * (76.6 + (k & 1) * 2.4), 14 + k * 7, k % 4 === 1 ? FALL : GREEN, 1.15);
+  (row(W, -66.5, 40.8, 64.4, 6.4, 2), row(W, -66.5, 67.8, 91.6, 6.4, 23), row(-W, 66.5, 34, 104, 6.4, 7), row(PI, 118, -73, 73, 6.4, 4, 0.55), row(W, -66.5, 113, 118, 6.4, 3), row(-W, 66.5, 113, 118, 6.4, 6));
+  for (let s of [-1, 1]) for (let k = 0; k < (s > 0 ? 16 : 2); k++) far(s * (76.6 + (k & 1) * 2.4), 14 + k * 7, k % 4 === 1 ? FALL : GREEN, 1.15);
   for (let k = 0; k < 26; k++) far(-78 + k * 6.2, 128 + (k & 1) * 2.6, k % 5 === 1 ? FALL : GREEN, 1.15);
   for (let s of [-1, 1]) {
     for (let z of [46, 60, 74, 88]) (light(s * 61.3, z + 4, W), smallTree(s * 65.6, z, z));
@@ -323,12 +326,12 @@ function suzhouTown(i, tools, sh, my) {
     let Z0 = 104,
       Z1 = 113;
     (add(plane("su_water", 239, Z1 - Z0), mat("su_water", { keep: 1 }), -30.5, -0.62, (Z0 + Z1) / 2, 0, { rx: -W, nc: 1 }));
-    for (let [z, r] of [[Z0, 0], [Z1, PI]]) (rep("su_quay", 239, 1, 2, 1, -30.5, -0.5, z + (r ? -0.01 : 0.01), r), cube("#B4B4AA", 239, 0.12, 0.5, -30.5, 0.04, z + (r ? 0.2 : -0.2), 0, { nc: 1 }));
+    for (let [z, r, x, w] of [[Z0, 0, -4.75, 187.5], [Z0, 0, -128, 44], [Z1, PI, -30.5, 239]]) (rep("su_quay", w, 1, 2, 1, x, -0.5, z + (r ? -0.01 : 0.01), r), cube("#B4B4AA", w, 0.12, 0.5, x, 0.04, z + (r ? 0.2 : -0.2), 0, { nc: 1 }));
     // the canal goes on under the houses on both sides
-    for (let s of [-1, 1]) (cube(WHITE, 0.4, 5, 9, s * 69, 3.2, 108.5), cube("#33363C", 1, 0.2, 9.6, s * 69, 5.8, 108.5), cube("#2A3430", 0.2, 1.4, 9, s * 68.8, 0, 108.5));
+    for (let x of [-135, 69]) (cube(WHITE, 0.4, 5, 9, x, 3.2, 108.5), cube("#33363C", 1, 0.2, 9.6, x, 5.8, 108.5), cube("#2A3430", 0.2, 1.4, 9, x - Math.sign(x) * 0.2, 0, 108.5));
     // the edge of the quay: a stone railing, open at the bridges
     let edge = [[-66.4, -66], [-61, -2.5], [2.5, 61], [66, 66.4]];
-    for (let [z, out] of [[103.72, 1], [113.28, -1]]) for (let [a, b] of edge) (rail(b - a, (a + b) / 2, 0, z), solid(a, b, z - 0.06, z + 0.06, 0, 0.75).box = [[a, b, z - 0.06, z + 0.06], [a, b, z - 0.06, z + 0.06]]);
+    for (let [z, out] of [[103.72, 1], [113.28, -1]]) for (let [a, b] of out > 0 ? [[-98.3, -66.4], ...edge] : edge) (rail(b - a, (a + b) / 2, 0, z), solid(a, b, z - 0.06, z + 0.06, 0, 0.75).box = [[a, b, z - 0.06, z + 0.06], [a, b, z - 0.06, z + 0.06]]);
     // three bridges of stone with a round arch
     for (let X of SU.bridges) {
       let a = SU.b0,
@@ -579,4 +582,5 @@ function suzhouTown(i, tools, sh, my) {
   for (let k = 0; k < 130; k++) add(i.leaf, flat(["#E08A3A", "#D8B84A", "#C8502E"][k % 3]), k % 2 ? -4.8 + rnd(k, 3, 2) * 9.6 : -46 + rnd(k, 3, 2) * 22, 0.03 + k * 1e-5, k % 2 ? 42 + rnd(k, 4, 7) * 55 : 42 + rnd(k, 4, 7) * 15, k, { rx: -W, nc: 1 });
   // signs that show the way
   for (let [x, z, r, id, w] of [[-5.6, 39.2, 0, "sign_tohan", 1.4], [5.6, 39.2, 0, "sign_toxi", 1.4], [3.2, 100.4, 0, "sign_yunhe", 1.2], [-59.8, 41, 0, "sign_tohan", 1.4]]) (add(mn(0.045, 0.045, 2.7, 7), flat("#8E9298"), x, 1.35, z), post(x, z, 0.2), on(x, z, r, () => { for (let s of [0, PI]) pic(id, w, 0.38, 0, 2.45, s ? -0.05 : 0.05, s); cube("#F4F0EC", w + 0.04, 0.42, 0.08, 0, 2.45, 0); }));
+  pingjiang(i, tools, sh, my, { pic, rep, slab, rail, wall, tree, far, willow, light, pot, pine, row, bark, FALL, GREEN });
 }

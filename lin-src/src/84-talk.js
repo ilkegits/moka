@@ -487,6 +487,7 @@ var save = () => {
   // everything you can be asked to do is in Shanghai: from Suzhou the arrow points to the train
   target = (i) => {
     let t = goalOf(i);
+    if (t && onIsle()) return { ...spotOf("boat4"), to: t }; // the way back starts with the boat
     return t && inSu() && t.at()?.[1] < SU.from ? { ...spotOf("trainback"), to: t } : t;
   },
   goalOf = (i) => {

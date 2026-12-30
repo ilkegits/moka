@@ -264,6 +264,8 @@ var openLog = () => {
     ["Xiyuan Temple", 27, 322, 27, 332.4, 0],
     ["West garden", 52, 302, 52, 318.6, 0],
     ["Canal", 0, 338.5, 0, 345, 0],
+    ["Pingjiang Road", -96, 281, -95.6, 268.6, PI],
+    ["Teahouse", -113, 311, -97, 278.6, W2],
   ],
   MAP = {}, // the part of the world on the map, see CITY in 86-suzhou-train
   onMap = (z) => (z > SU.from) === (MAP.z0 > SU.from),

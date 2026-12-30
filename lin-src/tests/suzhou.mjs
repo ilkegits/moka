@@ -14,5 +14,5 @@ for (const [n, x0, z0, x, z] of [['the hall terrace', -35, 328, -32, 309.8], ['t
 land(0, 300, 0); const W = G.walkers.filter(w => w.z > 215), was = W.map(w => w.dist), last = [...was], still = W.map(() => 0), worst = W.map(() => 0);
 for (let k = 0; k < 1600; k++) { G.step(.05); W.forEach((w, i) => { still[i] = w.dist - last[i] < .001 ? still[i] + 1 : 0; last[i] = w.dist; worst[i] = Math.max(worst[i], still[i]); }); }
 const go = W.map((w, i) => [Math.round(w.dist - was[i]), Math.round(worst[i] / 20), +w.x.toFixed(1), +w.z.toFixed(1)]); console.log('metres, longest stop in s, where:', JSON.stringify(go)); ok('people live here', W.length >= 15, W.length); ok('walkers keep going', go.filter(r => r[0] > 0).length >= 12 && go.every(r => !r[0] || r[1] < 9));
-land(0, 239.6, 0); await run(.5); spot('trainback').act(); await run(20, () => S.mode === 'third' && S.z < 215); ok('back in Shanghai', S.z < 40 && S.x < -100, `${S.x.toFixed(1)} ${S.z.toFixed(1)}`); await run(.5); ok('saved in Shanghai', !Q.su2);
+land(0, 239.6, 0); await run(.5); spot('trainback').act(); await run(20, () => S.mode === 'third' && S.z < 215); ok('back in Shanghai', Number.isFinite(S.yaw) && S.z < 40 && S.x < -100, `${S.x.toFixed(1)} ${S.z.toFixed(1)}`); await run(.5); ok('saved in Shanghai', !Q.su2);
 done();

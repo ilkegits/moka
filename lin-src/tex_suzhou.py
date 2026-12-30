@@ -141,3 +141,18 @@ for x in (44, 66): d.ellipse((x - 5, 96, x + 5, 106), outline=rgb('#C8923A'), wi
 for x in (16, 62): d.rectangle((x, 18, x + 32, 176), outline=rgb('#4E362C'), width=2)
 im.save(T('su_hdoor'))
 im, d = pic(104, 88, '#3E2A22'); d.rectangle((7, 7, 96, 80), fill=rgb('#F0CC88')); lattice(d, 7, 7, 96, 80, '#4E342A', 12); d.line((52, 7, 52, 80), fill=rgb('#3E2A22'), width=5); im.save(T('su_win'))
+
+# Pingjiang Road: rough warm stones under the houses, a wooden upper floor, boards of the shops, the blue plate of the canal
+im, d = pic(160, 108, '#7E705C')
+for y in range(0, 108, 18):
+    x = -(y // 18 * 23 % 40)
+    while x < 160:
+        w = R.randint(22, 46); w = 160 - x if 160 - x - w < 16 else w; d.rectangle((x, y, x + w - 2, y + 16), fill=shade(rgb(R.choice(('#A08E72', '#94866E', '#AA987C', '#8C7E68'))), R.choice((.94, 1, 1.05)))); x += w
+im.save(T('pj_stone'))
+im, d = pic(200, 128, '#6E4A2E')  # warm boards below, a row of lattice windows above
+for x in range(0, 200, 10): d.line((x, 78, x, 127), fill=rgb('#5E3E26'), width=2)
+for x in range(4, 196, 39): d.rectangle((x, 8, x + 33, 72), fill=rgb('#F0C880')); lattice(d, x, 8, x + 33, 72, '#4A2E1E', 11)
+d.rectangle((0, 0, 199, 5), fill=rgb('#4A2E1E')); d.rectangle((0, 74, 199, 80), fill=rgb('#4A2E1E')); im.save(T('pj_wood'))
+im, d = pic(160, 8, '#E8B84A'); [d.line((x, 2, x + 9, 2), fill=rgb('#FFE8A0'), width=3) for x in range(0, 160, 14)]; im.save(T('sign_pj_led'))
+board('sign_pj_tea', '茶馆', 128, 56, 40, '#2A2422', step=50); board('sign_pj_ping', '评弹', 128, 56, 40, '#7A1E1A', step=50); board('sign_pj_book', '书店', 128, 56, 40, '#24423A', step=50); board('sign_pj_cake', '糕点', 128, 56, 40, '#7A1E1A', step=50); board('sign_pj_noodle', '面馆', 128, 56, 40, '#2A2422', step=50)
+plate('sign_pj_road', '平江路', '#1E5AA0', 140, '#F4F0EC', 40); plate('sign_pj_boat', '码头', '#1E5AA0', 104, '#F4F0EC', 40); plate('sign_pj_river', '平江路河', '#2E6A78', 168, '#F4F0EC', 38)
