@@ -82,7 +82,7 @@ var WN = { IDLE: 0, POND: 1, AGAIN: 2, STATION: 3, HOME: 4, END: 5 },
   due = () => {
     let id = phOn(),
       s = Q.ph[id];
-    if (!id) return null;
+    if (!id || inSu()) return null;
     if (id === "wn") return s === WN.AGAIN || (s === WN.POND && !S.clock) ? ["xm", boyCall] : s === WN.HOME && !Q.ph.told && S.mate?.walked > 22 ? ["nana", nanaCall] : null;
     if (id === "tw") return null;
     if (id === "ph") return s === PX_.CALL || (s === PX_.BRIDGE && !S.clock) ? ["hong", womanCall] : null;

@@ -257,8 +257,16 @@ var openLog = () => {
     ["River walk", -92, 112.6, -78, 112.8, W2],
     ["Garden", -88, 148, -88, 142.8, PI],
     ["Little park", 7, 175, 7.2, 169, 0],
+    // Suzhou has a map of its own
+    ["Suzhou station", 0, 248, 0, 254, 0],
+    ["Hanshan Temple", -35, 322, -35, 332.4, 0],
+    ["Pagoda", -35, 283, -35, 275.6, PI],
+    ["Xiyuan Temple", 27, 322, 27, 332.4, 0],
+    ["West garden", 52, 302, 52, 318.6, 0],
+    ["Canal", 0, 338.5, 0, 345, 0],
   ],
-  MAP = { x0: -140, x1: 86, z0: -33, z1: 184 },
+  MAP = {}, // the part of the world on the map, see CITY in 86-suzhou-train
+  onMap = (z) => (z > SU.from) === (MAP.z0 > SU.from),
   pin = (i, e) => `left:${((i - MAP.x0) / (MAP.x1 - MAP.x0)) * 100}%;top:${((e - MAP.z0) / (MAP.z1 - MAP.z0)) * 100}%`,
   openMap = () => {
     // no jumping across town while the clock runs
@@ -266,14 +274,14 @@ var openLog = () => {
     (stopVoice(), (S.face = 0));
     let i = target();
     ((el("#pins").innerHTML =
-      PLACES.map(([e, t, n], s) => `<button data-i="${s}" style="${pin(t, n)}">${e}</button>`).join("") +
-      SPOTS.filter((e) => !e.shop && !e.door && !e.inn && !/^(bike|ferry2?|passer|doudou|hail|phone\d|bx\d|redbox|xm|hong|oldpic|cr_pick|cu_\w+|tw|opm|secret)$/.test(e.id) && shown(e))
+      PLACES.map(([e, t, n], s) => (onMap(n) ? `<button data-i="${s}" style="${pin(t, n)}">${e}</button>` : "")).join("") +
+      SPOTS.filter((e) => !e.shop && !e.door && !e.inn && !/^(bike|ferry2?|passer|doudou|hail|phone\d|bx\d|redbox|xm|hong|oldpic|cr_pick|cu_\w+|tw|opm|secret)$/.test(e.id) && shown(e) && onMap(e.at()[1]))
         .map((e) => {
           let [t, n] = e.at();
           return `<u class="${e === i ? "next" : ""}" style="${pin(t, n)}"></u>`;
         })
         .join("") +
-      BIKES.filter((b, k) => k % 3 === 0 && b !== S.bike).map((b) => `<i style="${pin(b.x, b.z)}"></i>`).join("") +
+      BIKES.filter((b, k) => k % 3 === 0 && b !== S.bike && onMap(b.z)).map((b) => `<i style="${pin(b.x, b.z)}"></i>`).join("") +
       (i && (i.shop || i.door || !SPOTS.includes(i) || /^(bike|ferry2?|doudou)$/.test(i.id)) ? `<u class="next" style="${pin(...i.at())}"></u>` : "") +
       `<s style="${pin(...(S.home ? HOME[S.home].door : [S.x, S.z]))};--r:${Math.round(((PI - S.r) * 180) / PI)}deg"></s>`),
       (el("#pins").onclick = (e) => {
@@ -313,7 +321,7 @@ var openLog = () => {
       u = (s.scrollLeft + x) / old,
       v = (s.scrollTop + y) / w.offsetHeight;
     mapWide = clamp(mapWide * f, Math.min(s.clientWidth, 1000), 1700);
-    el("#pins").style.setProperty("--thin", 226 / mapWide);
+    el("#pins").style.setProperty("--thin", (MAP.x1 - MAP.x0) / mapWide);
     w.style.width = mapWide + "px";
     ((s.scrollLeft = u * mapWide - x), (s.scrollTop = v * w.offsetHeight - y));
     // names that would lie on top of each other: the first in the list stays
@@ -340,7 +348,7 @@ var openLog = () => {
     }, { passive: !1 });
     s.addEventListener("wheel", (e) => { e.ctrlKey && (e.preventDefault(), zoomMap(Math.exp(-e.deltaY * 0.004), [e.clientX, e.clientY])); }, { passive: !1 });
   },
-  drawMap = () => {
+  drawMap = (su) => {
     let e = MAP.x1 - MAP.x0,
       t = MAP.z1 - MAP.z0,
       n = new THREE.OrthographicCamera(-e / 2, e / 2, t / 2, -t / 2, 1, 90),
@@ -349,7 +357,7 @@ var openLog = () => {
       r = (MAP.z0 + MAP.z1) / 2,
       o = SUN.shadow.camera,
       l = [o.left, o.right, o.top, o.bottom, o.far];
-    (n.position.set(a, 60, r), n.up.set(0, 0, -1), n.lookAt(a, 0, r));
+    (n.position.set(a, 60, r), n.up.set(0, 0, -1), n.lookAt(a, 0, r), (n.layers.mask = cityMask(su)));
     let h = [...Object.values(FOLK), ...walkers.map((c) => c.blob), CLOUDS, zd, arrow, HANDS, ...rings.flatMap((c) => c.m)].map((c) => [c, c.visible]);
     (h.forEach((c) => {
       c[0].visible = !1;

@@ -237,6 +237,13 @@
         [[-107, 118], [-107, 155], [-72, 155], [-107, 155]],
         [[-77.4, 136.8]], [[-83, 139.2]], [[-94, 136.8]], [[-99.4, 139.2]],
         [[-90.9, 145.1]], [[-90.9, 148.9]],
+        // Suzhou: the street, the long walk, both quays, both temples, the garden; and people who stand and look
+        [[-63, 267.4], [63, 267.4]], [[0.8, 268], [0.8, 330.6], [-34, 331.6], [0.8, 330.6]], [[-2.4, 262], [-2.4, 330]],
+        [[-62.6, 331.4], [62.6, 331.4]], [[-62, 345.8], [62, 345.8]],
+        [[-37.4, 332], [-36, 326], [-37.6, 315], [-49, 314], [-49.4, 291], [-39.6, 276], [-49.4, 291], [-49, 314], [-37.6, 315], [-36, 326]],
+        [[26.2, 332], [26.2, 305], [22.6, 299], [22.4, 291.4], [22.6, 299], [26.2, 305]],
+        [[31.4, 326], [31.4, 308.6]], [[44.4, 300.9], [48.4, 300.9], [51.8, 303.6], [55, 303.3], [58.6, 303.3], [58.6, 296], [58.6, 303.3], [55, 303.3], [51.8, 303.6], [48.4, 300.9]], [[-3, 247], [3, 258], [2, 268], [3, 258]],
+        [[-33.6, 312.4]], [[28.4, 297.2]], [[52.8, 300.4]], [[-29.6, 332.6]], [[-31, 292.4]],
       ],
       d = [
         [0.3, 1, 1],
@@ -326,6 +333,8 @@
         [-99.4, 139.2, 0, 0],
         [-90.9, 145.1, 0, 0],
         [-90.9, 148.9, 0, PI],
+        [30, 267.4, 1], [0.8, 300, 1], [-2.4, 290, 0], [20, 331.4, 0], [-20, 345.8, 1], [-49, 310, 3], [26.2, 320, 1], [31.4, 315, 1], [58.6, 299, 6], [1, 252, 1],
+        [-33.6, 312.4, 0, PI], [28.4, 297.2, 0, PI], [52.8, 300.4, 0, 0.4], [-29.6, 332.6, 0, 0], [-31, 292.4, 0, PI],
       ],
       lanes = { 10: 2.9, 12: 2.7, 21: 1.25, 22: 1.1, 23: 1.05, 25: 0.4, 27: 1.05, 28: 1.25, 35: 0.3, 36: 0.3, 43: 1.1 }, // how far to the right of their line they keep
       riders = { 37: "yellow", 43: "blue", 21: "blue", 22: "yellow", 23: "blue", 27: "yellow", 28: "blue", 31: "yellow" };
@@ -383,20 +392,20 @@
       }),
       (REDBOX = add(alone({ item: "redbox" }), voxMat, 0, 0.17, 0, 0.4, { nr: 1 })),
       (REDBOX.visible = !1),
-      [0, 1, 2].forEach((P) => {
+      [0, 1, 2, 3, 4].forEach((P) => {
         let D = new THREE.Group(),
           W = {},
           ee = FOLK.monk.P;
         for (let $ in ee) W[$] = add(ee[$].geometry, voxMat, 0, 0, 0, 0, { to: D, nc: 1, nr: 1 });
         ((W.shut.visible = !1), (D.P = W), (D.ph = P * 2 + 1));
         let oe = LOOKS.monk,
-          me = P > 1 ? [[-34.6, -6.5], [-46.2, -6.5]] : [
+          me = P > 3 ? [[14.6, 308], [40, 308]] : P > 2 ? [[-42, 324], [-26, 324]] : P > 1 ? [[-34.6, -6.5], [-46.2, -6.5]] : [
             [-14.4, -3.4],
             [-14.4, -9.6],
             [-10.9, -9.6],
             [-10.9, -4.4],
           ];
-        (D.position.set(...(P > 1 ? [-37, 0, -6.5] : P ? [-10.9, 0, -8] : [-14.4, 0, -4])),
+        (D.position.set(...(P > 3 ? [22, 0, 308] : P > 2 ? [-38, 0, 324] : P > 1 ? [-37, 0, -6.5] : P ? [-10.9, 0, -8] : [-14.4, 0, -4])),
           scene.add(D),
           (FOLK["m" + P] = D),
           r((o.monk ||= { m: {}, w: null }), D, { leg: oe.legs, arm: ["#DE9232", "#A85E1A"] }, { route: me, at: P === 1 ? 3 : 1, v: 0.5, lane: 0 }));
@@ -442,7 +451,7 @@
         ),
       });
     for (let P = 0; P < 7; P++) vd.push(add(new THREE.BoxGeometry(0.085, 0.085, 0.085), flat(P % 2 ? "#E8E4DE" : "#F6F2EC", { glow: 1 }), 0, 1, 0, 0.6, { nc: 1, nr: 1 }));
-    (drawMap(), p(), addEventListener("resize", p), (S.at = [0, 2, 0]), (S.rang = -99), Q.eye && (([EYE.el, EYE.zoom] = Q.eye), Object.assign(S, EYE)), mode("third"), guide());
+    (drawMaps(), p(), addEventListener("resize", p), (S.at = [0, 2, 0]), (S.rang = -99), Q.eye && (([EYE.el, EYE.zoom] = Q.eye), Object.assign(S, EYE)), mode("third"), guide());
     for (let P of ["tee", "pants"]) Q.wear[P] && !Q.own.some((D) => D.cloth === P && D.color === Q.wear[P]) && Q.own.push({ cloth: P, color: Q.wear[P] });
     {
       let P = HOME.li.x;
@@ -671,14 +680,17 @@
       size(64, 64));
     {
       let P = S.mode;
-      (draw(0),
+      (cityLayers(),
+        draw(0),
+        cam.layers.enableAll(),
         scene.traverse((D) => {
           D.isMesh && (D.visible = !0);
         }),
         gl.setRenderTarget(SCREEN),
         gl.render(scene, cam),
         gl.setRenderTarget(null),
-        (S.mode = P));
+        (S.mode = P),
+        (cam.layers.mask = cityMask(0)));
     }
     (scene.traverse((P) => {
       P.isMesh && ((P.visible = P.was), (P.frustumCulled = !0));
@@ -768,7 +780,7 @@
         land: land,
         PLACES: PLACES,
         CUT: CUT,
-        view: { deck, arm: ARM, rc: RC, rooms: ROOMS, air: AIRMAP, freeWay, hiddenFrom, talkSide, tex: Vs, SCREEN, trains: () => [TRAIN, TRAIN2] },
+        view: { deck, arm: ARM, rc: RC, rooms: ROOMS, air: AIRMAP, freeWay, hiddenFrom, talkSide, tex: Vs, SCREEN, trains: () => [TRAIN, TRAIN2, SU.train] },
         dress: dress,
         phone: { STORY, open: openPhone, dial, text, ring: ringUp, answer: answerIt, miss: missIt, due, shoot, at: AT, target: phTarget, go: phGo, clockText },
         heat: { start: startHeat, end: endHeat, sees, text: heatText, place: copPlace },
@@ -783,10 +795,10 @@
       })));
     let U = !1;
     try {
-      ((AC = new (window.AudioContext || window.webkitAudioContext)()), loadMusic());
+      ((AC = new (window.AudioContext || window.webkitAudioContext)()), loadSong(Q.su2 ? 1 : 0));
     } catch {}
     sellersHere();
-    (Q.intro ? Q.news && welcome() : opening(), el("#engb").onclick = () => helper.open(el("#eng").hidden), el("#speak2").onclick = helper.hear, el("#go2").onclick = helper.go, (el("#ask2").onkeydown = (P) => { P.stopPropagation(); P.key === "Enter" && helper.go(); }), eyesLabel(), document.body.classList.add("ready"), (window.READY = 1));
+    (Q.intro ? (Q.su2 && land(0, SU.z + 23, PI), Q.news && welcome()) : opening(), el("#engb").onclick = () => helper.open(el("#eng").hidden), el("#speak2").onclick = helper.hear, el("#go2").onclick = helper.go, (el("#ask2").onkeydown = (P) => { P.stopPropagation(); P.key === "Enter" && helper.go(); }), eyesLabel(), document.body.classList.add("ready"), (window.READY = 1));
     let j = performance.now();
     window.F = [];
     let B = 0;

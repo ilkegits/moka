@@ -175,6 +175,7 @@ function step(i) {
       h.g.position.set(h.x, (h.wheels ? 0.3 : 0) + deck(h.x, h.z), h.z),
       h !== S.busy && (h.g.rotation.y = h.r));
   stepTown(i);
+  stepCity(i, performance.now() / 1e3);
   stepBox(i);
   stepHeat(i);
   stepCourier(i);
@@ -345,8 +346,8 @@ function stepTown(i) {
       now = `${here}${n % 2}${u < 30}${u > 54 || u < 8}`,
       x = one > -62 && one ? one : two;
     if (!S.rails) ((TRAIN.position.x = -114 + one), (S.railed = u > 29.5 && u < 59.9));
-    TRAIN2.position.x = -114 + two;
-    now !== S.board && ((S.board = now), setBoards([here && su === 2 ? 0 : su, here && su === 1 ? 0 : 3 - su, u < 30 ? 0 : 1], (u >= 40 && u < 56 ? su === 2 : su === 1) ? "to_su" : "to_hang"));
+    if (S.rails !== 2) TRAIN2.position.x = -114 + two;
+    S.rails !== 2 && now !== S.board && ((S.board = now), setBoards([here && su === 2 ? 0 : su, here && su === 1 ? 0 : 3 - su, u < 30 ? 0 : 1], (u >= 40 && u < 56 ? su === 2 : su === 1) ? "to_su" : "to_hang"));
     !S.rails && x && x > -40 && Math.abs(S.x + 114) < 40 && Math.floor(t * 6) !== S.clack && ((S.clack = Math.floor(t * 6)), noise(0, 180, 0.05, 0.09));
   }
   if (S.home === "hot") for (let q of STEAM) { let u = (Math.floor(t * 8) / 8 * 0.4 + q.k * 0.25) % 1; q.m.position.set(q.x + Math.sin(u * 7 + q.k) * 0.1, 1 + u * 0.9, q.z + Math.cos(u * 5 + q.k * 2) * 0.06); q.m.scale.setScalar(0.5 + u); }

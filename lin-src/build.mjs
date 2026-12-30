@@ -31,6 +31,7 @@ const hash = f => crypto.createHash('sha1').update(fs.readFileSync(f)).digest('h
 const css = `@font-face{font-family:Satoshi;font-weight:300 900;src:url(data:font/woff2;base64,${b64(at('font/satoshi.woff2'))})}
 @font-face{font-family:Zh;font-weight:600;src:url(data:font/woff2;base64,${b64(at('font/zh.woff2'))})}
 @font-face{font-family:Zh;font-weight:600;src:url(data:font/woff2;base64,${b64(at('font/zx.woff2'))});unicode-range:U+7f5a}
+@font-face{font-family:Zh;font-weight:600;src:url(data:font/woff2;base64,${b64(at('font/zy.woff2'))});unicode-range:U+5dde}
 @font-face{font-family:Zh;font-weight:600;src:url(zd.woff2?v=${hash(at('font/zd.woff2'))});unicode-range:${range}}\n` + read('style.css').replace(/<\/?style>|<\/head>/g, '');
 // The browser keeps the page for ten minutes. When it opens it asks for the newest version, and loads that one instead (once per version, so never in a loop).
 const now = hash(path.join(out, 'game.js')) + hash(at('style.css')).slice(0, 3) + hash(at('page.html')).slice(0, 3);

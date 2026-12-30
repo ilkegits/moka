@@ -7,7 +7,7 @@ var BRIDGE = { x: -46, w: 2.6, a: 65.9, b: 108.3, h: 2.3 },
   setBoards = () => {},
   STEAM = [],
   // how high the ground is; the bridge goes up and down, and there are steps in Jing'an Temple (39)
-  deck = (x, z) => (Math.abs(x - BRIDGE.x) < 3.4 && z > BRIDGE.a && z < BRIDGE.b ? BRIDGE.h * Math.sin((Math.PI * (z - BRIDGE.a)) / (BRIDGE.b - BRIDGE.a)) : hill(x, z)),
+  deck = (x, z) => (z > SU.from ? suHill(x, z) : Math.abs(x - BRIDGE.x) < 3.4 && z > BRIDGE.a && z < BRIDGE.b ? BRIDGE.h * Math.sin((Math.PI * (z - BRIDGE.a)) / (BRIDGE.b - BRIDGE.a)) : hill(x, z)),
   // the boats turn around before they come to the bridge
   sailBoats = (dt) => {
     for (let b of BOATS) {
@@ -241,11 +241,11 @@ function farSide(i, tools, sh, my) {
     block(x - 2.1, x + 2.1, 53.4, 55.4);
   }
   // the train itself; it leaves and comes back on its own
-  for (let two of [0, 1]) into(-114, 0, two ? 26.6 : 30.9, 0, () => {
+  for (let two of [0, 1, 2]) into(two > 1 ? 0 : -114, 0, two > 1 ? SU.z + 5 : two ? 26.6 : 30.9, 0, () => {
     let T = (c, w, h, d, x, y, z, g = 1) => { let m = cube(c, w, h, d, x, y, z, 0, { glow: g, nc: 1 }); return ((m.free = 1), m); };
     let body = T("#3A3E46", 25, 0.5, 2, 0, 0.42, 0).parent,
       plate = (id, x) => { let m = add(plane(id, 1.3, 0.45, { fit: 1 }), mat(id, G), x, 2.38, 1.29, 0, { nc: 1 }); return ((m.free = 1), m); };
-    two ? ((TRAIN2 = body), (TRAIN2.plates = [-8.4, -2.8, 2.8, 8.4].map((x) => plate("to_su", x)))) : ((TRAIN = body), [-8.4, -2.8, 2.8, 8.4].forEach((x) => plate("to_bei", x)));
+    two > 1 ? ((SU.train = body), (SU.plate = mat("to_su", G)), [-8.4, -2.8, 2.8, 8.4].forEach((x) => plate("to_sh", x))) : two ? ((TRAIN2 = body), (TRAIN2.plates = [-8.4, -2.8, 2.8, 8.4].map((x) => plate("to_su", x)))) : ((TRAIN = body), [-8.4, -2.8, 2.8, 8.4].forEach((x) => plate("to_bei", x)));
     for (let k of [-1, 1]) {
       (T("#F4F4F0", 11.6, 1.9, 2.5, k * 5.95, 1.65, 0), T("#F4F4F0", 11.6, 0.3, 2, k * 5.95, 2.72, 0), T("#1E5AA0", 11.62, 0.2, 2.54, k * 5.95, 1, 0), T("#C8323A", 11.62, 0.07, 2.54, k * 5.95, 0.82, 0));
       for (let n = 0; n < 7; n++) T("#22384E", 0.95, 0.62, 2.54, k * 5.95 - 4.3 + n * 1.4, 1.82, 0);

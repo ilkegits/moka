@@ -484,7 +484,12 @@ var save = () => {
     FOLK[{ lost: "traveller", uncle: "uncle", girl: "girl", monk: "monk", kai: "kai", nana: "nana", qing: "qing", zhou: "zhou", photo: "tourist", wish: "novice", chen: "chen", mei: "mei", tower: "guide", abbot: "abbot", boss: "boss", lan: "lan", rail: "rail", dali: "dali", huo: "huo", driver: "driver", cabby: TAXI.who, guard: "guard" }[i] || i],
   // where the yellow arrow points
   bridgeEnd = (side) => ({ id: "bridge", at: () => [BRIDGE.x, side < 0 ? 67.4 : 106.8] }),
+  // everything you can be asked to do is in Shanghai: from Suzhou the arrow points to the train
   target = (i) => {
+    let t = goalOf(i);
+    return t && inSu() && t.at()?.[1] < SU.from ? { ...spotOf("trainback"), to: t } : t;
+  },
+  goalOf = (i) => {
     if (S.heat || S.opn === 1) return null;
     if (S.opn === 2) return spotOf("opm");
     if (!i && S.cr) return crTarget();

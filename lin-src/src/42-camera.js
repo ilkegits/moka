@@ -6,7 +6,7 @@ var AIRMAP = {
     z: -70,
     nx: 1040,
     ny: 64,
-    nz: 1000, // up to 180, behind South street
+    nz: 1700, // up to 355, behind the last houses of Suzhou
     bits: null,
     // posts, pillars, signs and trees: no obstacle for the camera while walking, but they must not hide who you talk to
     slim: null,

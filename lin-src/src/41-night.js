@@ -15,7 +15,7 @@ var NIGHT = { nt: { value: 0 }, lm: { value: null }, lr: { value: new THREE.Vect
     for (let id in TEXS) {
       let sign = /^(sign.*|board.*|to_.*|min_.*|nj_v\d|bz_v\d|bz_silk|bz_tea|bz_gold|bz_post|nj_clockad|nj_ad\d|bd_clock|ring\d|nj_bund|nj_stop|ja_(sign|hall|buddha|tier|lotus))$/.test(id),
         shop = /^(sh_(?!door)|front_|bz_shop|nj_stone)/.test(id),
-        warm = /^(win|bz_win|nj_brown|wk_arch|nj_white|nj_glass|fridge|shelf|ja_(win|door|arch|round))$/.test(id),
+        warm = /^(win|bz_win|nj_brown|wk_arch|nj_white|nj_glass|fridge|shelf|ja_(win|door|arch|round)|su_(win|shop|door|buddha|dark|pagoda))$/.test(id),
         tower = /^(tw_|nj_glass)/.test(id),
         pane = PANES[id];
       if (!(sign || shop || warm || pane || id === "pearl" || id === "view_city")) continue;
@@ -129,7 +129,7 @@ var LAMPLIGHT = [];
 for (let x = -20; x <= 20; x += 5) LAMPLIGHT.push([x, 3.2, -26.6, 6.5, 1, 0.66, 0.36, 0.8]);
 // the town from above, 2 dots a metre; the fourth number of each dot is how high up its light hangs
 function lightMap() {
-  let x0 = -142, z0 = -36, w = 480, h = 460, k = 2,
+  let x0 = -142, z0 = -36, w = 480, h = 780, k = 2,
     acc = new Float32Array(w * h * 5),
     list = [...LAMPLIGHT],
     v = new THREE.Vector3(),

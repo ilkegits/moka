@@ -12128,6 +12128,180 @@
 ],
 "en": "You have a ticket! Please get on!"
 },
+"R_a2": {
+"who": "Station lady",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"北京",
+"běijīng",
+0
+],
+[
+"还是",
+"háishì",
+0
+],
+[
+"苏州？",
+"sūzhōu",
+0
+]
+],
+"en": "Hello! Are you going to Beijing or Suzhou?"
+},
+"R_i": {
+"who": "Station lady",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"哪里？",
+"nǎlǐ",
+0
+],
+[
+"北京",
+"běijīng",
+0
+],
+[
+"还是",
+"háishì",
+0
+],
+[
+"苏州？",
+"sūzhōu",
+0
+]
+],
+"en": "Where are you going? Beijing or Suzhou?"
+},
+"R_h": {
+"who": "Station lady",
+"zh": [
+[
+"去",
+"qù",
+0
+],
+[
+"苏州，",
+"sūzhōu",
+0
+],
+[
+"来回",
+"láihuí",
+0
+],
+[
+"十块。",
+"shíkuài",
+0
+],
+[
+"扫码",
+"sǎomǎ",
+0
+],
+[
+"还是",
+"háishì",
+0
+],
+[
+"现金？",
+"xiànjīn",
+0
+]
+],
+"en": "To Suzhou, 10 yuan there and back. Scan or cash?"
+},
+"R_j": {
+"who": "Station lady",
+"zh": [
+[
+"好的！",
+"hǎode",
+0
+],
+[
+"火车",
+"huǒchē",
+1
+],
+[
+"在",
+"zài",
+0
+],
+[
+"站台",
+"zhàntái",
+0
+],
+[
+"上，",
+"shàng",
+0
+],
+[
+"请",
+"qǐng",
+0
+],
+[
+"上车！",
+"shàngchē",
+0
+],
+[
+"苏州",
+"sūzhōu",
+0
+],
+[
+"很漂亮！",
+"hěnpiàoliang",
+0
+]
+],
+"en": "Okay! The train is at the platform. Please get on! Suzhou is very beautiful!"
+},
 "R_g": {
 "who": "Station lady",
 "zh": [
@@ -13666,13 +13840,8 @@
 0
 ],
 [
-"下",
-"xià",
-0
-],
-[
-"一站，",
-"yízhàn",
+"下一站，",
+"xiàyízhàn",
 0
 ],
 [
@@ -13698,6 +13867,130 @@
 ]
 ],
 "en": "We have arrived in Beijing!"
+},
+"train_su": {
+"who": "Voice",
+"zh": [
+[
+"火车",
+"huǒchē",
+1
+],
+[
+"要",
+"yào",
+0
+],
+[
+"开",
+"kāi",
+0
+],
+[
+"了，",
+"le",
+0
+],
+[
+"请",
+"qǐng",
+0
+],
+[
+"坐好。",
+"zuòhǎo",
+0
+],
+[
+"下一站，",
+"xiàyízhàn",
+0
+],
+[
+"苏州！",
+"sūzhōu",
+0
+]
+],
+"en": "The train is leaving. Please take a seat. Next stop, Suzhou!"
+},
+"su_here": {
+"who": "Voice",
+"zh": [
+[
+"苏州",
+"sūzhōu",
+0
+],
+[
+"到了！",
+"dàole",
+0
+]
+],
+"en": "We have arrived in Suzhou!"
+},
+"train_sh": {
+"who": "Voice",
+"zh": [
+[
+"火车",
+"huǒchē",
+1
+],
+[
+"要",
+"yào",
+0
+],
+[
+"开",
+"kāi",
+0
+],
+[
+"了，",
+"le",
+0
+],
+[
+"请",
+"qǐng",
+0
+],
+[
+"坐好。",
+"zuòhǎo",
+0
+],
+[
+"下一站，",
+"xiàyízhàn",
+0
+],
+[
+"上海！",
+"shànghǎi",
+0
+]
+],
+"en": "The train is leaving. Please take a seat. Next stop, Shanghai!"
+},
+"sh_here": {
+"who": "Voice",
+"zh": [
+[
+"上海",
+"shànghǎi",
+0
+],
+[
+"到了！",
+"dàole",
+0
+]
+],
+"en": "We have arrived in Shanghai!"
 },
 "w_brr": {
 "who": "Lin",
@@ -35088,6 +35381,17 @@
 ],
 "en": "No more, thank you."
 },
+"w_suzhouw": {
+"who": "Lin",
+"zh": [
+[
+"我要去苏州。",
+"wǒ yào qù sūzhōu",
+0
+]
+],
+"en": "I want to go to Suzhou."
+},
 "w_beijingw": {
 "who": "Lin",
 "zh": [
@@ -38753,6 +39057,32 @@
 ]
 ],
 "en": "is this a fine"
+},
+"V_137": {
+"who": "Lin",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"苏州。",
+"sūzhōu",
+0
+]
+],
+"en": "i am going to suzhou"
 },
 "w_p_want": {
 "who": "Lin",

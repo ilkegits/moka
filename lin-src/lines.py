@@ -171,6 +171,7 @@ lambw|羊肉|lamb
 greens|蔬菜|vegetables
 tofuw|豆腐|tofu
 enough|不要了，谢谢。|No more, thank you.
+suzhouw|我要去苏州。|I want to go to Suzhou.
 beijingw|我要去北京。|I'm going to Beijing.
 trainticket|买一张票|buy a ticket
 taxiw|出租车！|Taxi!

@@ -47,27 +47,39 @@ var fr = 0,
       n.start(a),
       n.stop(a + 0.55));
   },
-  ob = 106.6667,
-  TUNE = { buf: null, gain: null, at: 0, now: -1, rounds: 0 },
+  // a calm piece for each city, and how long one round of it is (music.py and music_suzhou.py)
+  SONGS = [{ url: "music.mp3", len: 106.6667 }, { url: "music-suzhou.mp3", len: 102.8571 }],
+  TUNE = { song: 0, on: [], buf: null, gain: null, at: 0, now: -1, rounds: 0 },
   stepMusic = () => {
     if (!AC || AC.state !== "running" || !TUNE.buf) return;
     if (
       (TUNE.gain || ((TUNE.gain = AC.createGain()), (TUNE.gain.gain.value = 0), TUNE.gain.connect(AC.destination), (TUNE.at = AC.currentTime + 0.1)), AC.currentTime > TUNE.at - 5)
     ) {
       let e = AC.createBufferSource();
-      ((e.buffer = TUNE.buf), e.connect(TUNE.gain), e.start(Math.max(TUNE.at, AC.currentTime)), (TUNE.at = Math.max(TUNE.at, AC.currentTime) + ob), TUNE.rounds++);
+      ((e.buffer = TUNE.buf), e.connect(TUNE.gain), e.start(Math.max(TUNE.at, AC.currentTime)), (TUNE.at = Math.max(TUNE.at, AC.currentTime) + SONGS[TUNE.song].len), TUNE.rounds++, TUNE.on.push(e), TUNE.on.length > 2 && TUNE.on.shift());
     }
     let i = Q.still || (S.ears && /talk|test/.test(S.mode)) ? 0 : voiceNow ? 0.1 : /talk|test/.test(S.mode) ? 0.16 : 0.48;
     i !== TUNE.now && ((TUNE.now = i), TUNE.gain.gain.cancelScheduledValues(AC.currentTime), TUNE.gain.gain.setTargetAtTime(i, AC.currentTime, i < 0.1 ? 0.08 : 0.5));
   },
-  loadMusic = () =>
-    fetch("music.mp3")
+  loadSong = (k) => {
+    if (!AC || SONGS[k].buf || SONGS[k].busy) return;
+    SONGS[k].busy = 1;
+    fetch(SONGS[k].url)
       .then((i) => i.arrayBuffer())
       .then((i) => AC.decodeAudioData(i))
-      .then((i) => {
-        TUNE.buf = i;
-      })
-      .catch(() => {}),
+      .then((i) => ((SONGS[k].buf = i), TUNE.song === k && (TUNE.buf = i)))
+      .catch(() => (SONGS[k].busy = 0));
+  },
+  // another city: the old piece fades away, the new one starts from its beginning
+  playSong = (k) => {
+    if (k === TUNE.song) return loadSong(k);
+    let { gain: g, on } = TUNE;
+    if (g) {
+      (g.gain.cancelScheduledValues(AC.currentTime), g.gain.setTargetAtTime(0, AC.currentTime, 0.7));
+      setTimeout(() => (on.forEach((s) => { try { s.stop(); } catch {} }), g.disconnect()), 4500);
+    }
+    (Object.assign(TUNE, { song: k, gain: null, on: [], now: -1, buf: SONGS[k].buf || null }), loadSong(k));
+  },
   stopVoice = () => {
     try {
       voiceNow?.stop();

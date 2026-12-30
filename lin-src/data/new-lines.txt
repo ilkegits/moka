@@ -383,6 +383,10 @@ R_c|好的！火车在站台上，请上车！|Okay! The train is at the platfor
 R_d|没关系，下次再来！|Never mind, come again another time!
 R_e|没有钱？没关系，今天免费！|No money? Never mind, it's free today!
 R_f|你有票了！请上车！|You have a ticket! Please get on!
+R_a2|你好！你要去北京还是苏州？|Hello! Are you going to Beijing or Suzhou?
+R_i|你要去哪里？北京还是苏州？|Where are you going? Beijing or Suzhou?
+R_h|去苏州，来回十块。扫码还是现金？|To Suzhou, 10 yuan there and back. Scan or cash?
+R_j|好的！火车在站台上，请上车！苏州很漂亮！|Okay! The train is at the platform. Please get on! Suzhou is very beautiful!
 R_g|那里的票还没开始卖。下次再来！|Tickets for there are not on sale yet. Come again another time!
 M9_d|你好！请问，你想知道什么？|Hello! What would you like to know?
 M9_e|北京来的火车？在二号站台，已经到了！|The train from Beijing? Platform two, it's already here!
@@ -429,6 +433,10 @@ M9_t|太好了！谢谢你帮我！|Great! Thank you for helping me!
 @Voice
 train_go|火车要开了，请坐好。下一站，北京！|The train is leaving. Please take a seat. Next stop, Beijing!
 train_end|北京到了！|We have arrived in Beijing!
+train_su|火车要开了，请坐好。下一站，苏州！|The train is leaving. Please take a seat. Next stop, Suzhou!
+su_here|苏州到了！|We have arrived in Suzhou!
+train_sh|火车要开了，请坐好。下一站，上海！|The train is leaving. Please take a seat. Next stop, Shanghai!
+sh_here|上海到了！|We have arrived in Shanghai!
 @Lin
 w_brr|好冷！|So cold!
 @Taxi driver

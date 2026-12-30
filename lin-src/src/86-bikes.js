@@ -174,36 +174,45 @@ async function towerGuide(i) {
     say = t.has("again") ? ["Gd_a"] : [...(answer("tower", heard) || ["G_huh"]), "Gd_a"];
   }
 }
-// ---- the railway station: a ticket, and a train to the palace
+// ---- the railway station: a ticket to Beijing (one way, to the palace) or to Suzhou (there and back)
 async function railLady(i) {
-  note("The railway station", "A ticket to Beijing is 10 yuan", `You have ${Q.money} yuan`);
-  menu([["Words", "beijingw trainticket scan cash"], ["Say", "hi yesw nothanks byew"]], "Words");
-  if (Q.train) return await speak(["R_f"]), await wait(300), i() && leave();
-  let say = ["R_a"],
-    pay = 0;
+  note("The railway station", "Beijing or Suzhou, 10 yuan", `You have ${Q.money} yuan`);
+  menu([["Words", "suzhouw beijingw trainticket scan cash"], ["Say", "hi yesw nothanks byew"]], "Words");
+  if (Q.train || Q.su) return await speak(["R_f"]), await wait(300), i() && leave();
+  let say = ["R_a2"],
+    pay = 0; // 1: Beijing, 2: Suzhou
   for (;;) {
     let heard = await listen(i, speak(say));
     if (!i()) return;
     let t = understand(heard),
       z = heard.join("|"),
       paid = /扫|码|现金|微信|支付|手机|给你|卡/.test(z);
-    if (t.has("bye") || (t.has("no") && !/北京|票/.test(z))) return (el("#talk").hidden = !0), await speak(["R_d"]), i() && leave();
-    if (/苏州|杭州|su ?zhou|hang ?zhou/i.test(z)) {
+    if (t.has("bye") || (t.has("no") && !/北京|苏州|票/.test(z))) return (el("#talk").hidden = !0), await speak(["R_d"]), i() && leave();
+    if (/苏州|su ?zhou/i.test(z) && !paid) {
+      ((pay = 2), (say = ["R_h"]));
+      continue;
+    }
+    if (/杭州|hang ?zhou/i.test(z)) {
       ((pay = 0), (say = ["R_g"]));
       continue;
     }
-    if (!pay && !paid && (/票|北京|坐火车/.test(z) || (t.has("yes", "want") && !t.noun))) {
+    if (!paid && (/北京/.test(z) || (!pay && /bei ?jing/i.test(z)))) {
       ((pay = 1), (say = ["R_b"]));
+      continue;
+    }
+    if (!pay && (paid || /票|坐火车/.test(z) || (t.has("yes", "want") && !t.noun))) {
+      say = ["R_i"];
       continue;
     }
     if (paid || (pay && t.has("yes"))) {
       let free = Q.money < 10;
       free || (Q.money -= 10);
-      ((Q.train = 1), save(), ding(988), ding(1319, 0.1), (el("#talk").hidden = !0));
-      await speak([free ? "R_e" : "R_c"]);
+      ((Q[pay === 2 ? "su" : "train"] = 1), save(), ding(988), ding(1319, 0.1), (el("#talk").hidden = !0));
+      await speak([free ? "R_e" : pay === 2 ? "R_j" : "R_c"]);
       return await wait(250), i() && leave();
     }
-    say = t.has("again") ? [pay ? "R_b" : "R_a"] : [...(answer("rail", heard) || ["G_huh"]), pay ? "R_b" : "R_a"];
+    let ask = pay ? (pay === 2 ? "R_h" : "R_b") : "R_i";
+    say = t.has("again") ? [ask] : [...(answer("rail", heard) || ["G_huh"]), ask];
   }
 }
 async function trainRide() {
