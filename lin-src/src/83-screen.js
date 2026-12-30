@@ -104,7 +104,12 @@ var PICS = {},
     for (let t in TABS) t !== k && (el("#" + t).hidden = !0);
   },
   noMap = () => !!(S.race || S.clock || S.heat || S.cr || S.opn || (Q.bx.on && Q.bx.s === RB.CHASE)),
+  povShow = () => {
+    // on a bike the view stays behind Lin
+    el("#pov").hidden = !!S.bike;
+    for (let b of document.querySelectorAll("#pov button")) b.setAttribute("aria-pressed", b.dataset.v === (S.last === "first" ? "first" : "third"));
+  },
   openSet = () => {
-    (stopVoice(), (S.face = 0), (el("#set").hidden = !1), bar("set"), mode("log"));
+    (stopVoice(), (S.face = 0), povShow(), (el("#set").hidden = !1), bar("set"), mode("log"));
   },
   openTab = (k) => ({ log: openLog, map: openMap, avatar, set: openSet })[k]();

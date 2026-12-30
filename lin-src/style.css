@@ -30,7 +30,7 @@ ruby{display:inline-ruby;white-space:nowrap}.w{display:inline-block}ruby{font:60
 #night{position:absolute;inset:0;display:grid;place-items:center;background:#1A1420;text-align:center;transition:background .8s steps(6)}#night.go{animation:dusk .7s steps(6)}@keyframes dusk{0%{opacity:0}}#night.day{background:#F6CC6C}#night p{margin:0}#night ruby{font-size:44px;color:#FFE6B8}#night rt{font-size:18px;color:#FFE6B8}#night.day :is(ruby,rt,small){color:#4A160E}#night small{display:block;margin-top:8px;font:500 17px Satoshi,sans-serif;color:#FADEC8}@media(max-width:600px){main{width:100vw;aspect-ratio:auto}}@media(max-height:560px){#order{bottom:6px}#menu{padding:8px;gap:6px}#tiles{max-height:calc(100dvh - 268px)!important}[data-mode=talk] #goal{display:none}}
 #hear2{width:100%}
 #line .w{cursor:pointer;display:inline-block;padding:2px 1px;margin-bottom:5px}#line .w ruby{border-bottom:2px dotted #E9A08C}#line .w.on ruby{border-bottom:2px solid #F6CC6C}#mean{position:absolute;z-index:5;max-width:calc(100% - 16px);padding:7px 13px;background:#FFF4E2;color:#3A1A14;border:3px solid #3A100C;font-weight:700;font-size:16px;pointer-events:none;animation:mean .12s steps(3)}#mean::after{content:"";position:absolute;left:var(--tip);bottom:-9px;width:9px;height:6px;margin-left:-4px;background:#3A100C}@keyframes mean{from{opacity:0;transform:translateY(6px)}}
-:is(#hsk,#when){display:grid;grid-template-columns:repeat(3,1fr);gap:8px}:is(#hsk,#when) span{grid-column:1/-1;font-size:17px}:is(#hsk,#when) button{min-height:50px;padding:0 4px;background:#7A1E18;color:#FFF0CC;border:3px solid #3A100C}:is(#hsk,#when) button[aria-pressed=true]{background:#F6CC6C;color:#4A160E;box-shadow:inset 0 -4px 0 #D9A440}
+#pov{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}#pov[hidden]{display:none}:is(#hsk,#when){display:grid;grid-template-columns:repeat(3,1fr);gap:8px}:is(#hsk,#when,#pov) span{grid-column:1/-1;font-size:17px}:is(#hsk,#when,#pov) button{min-height:50px;padding:0 4px;background:#7A1E18;color:#FFF0CC;border:3px solid #3A100C}:is(#hsk,#when,#pov) button[aria-pressed=true]{background:#F6CC6C;color:#4A160E;box-shadow:inset 0 -4px 0 #D9A440}
 #purse{position:absolute;right:12px;top:calc(72px + env(safe-area-inset-top));min-height:52px;padding:0 15px;display:flex;align-items:center;gap:9px;font-size:18px}:is([data-mode=talk],[data-mode=end],[data-mode=test],[data-mode=log],[data-mode=map],[data-mode=look],[data-mode=ride],[data-mode=view]) :is(#purse,#act),:is([data-mode=test],[data-mode=log],[data-mode=map],[data-mode=look]) :is(#eyes,#goal){display:none}#goal{max-width:calc(100% - 156px)!important}[data-mode=talk] #goal{max-width:calc(100% - 112px)!important}
 #map header{display:flex;justify-content:space-between;align-items:center}#map header span{font-weight:500;color:#FADEC8;font-size:14px}#pins{position:absolute;inset:0}#sheet{position:relative;justify-self:center;border:3px solid #3A100C;width:1220px;aspect-ratio:226/217}#scroll{overflow:auto;height:min(66dvh,620px);overscroll-behavior:contain;border:3px solid #3A100C;scrollbar-width:thin;scrollbar-color:#F6CC6C transparent}#scroll #sheet{border:0;justify-self:start}#pins i{position:absolute;width:10px;height:10px;margin:-5px;background:#4AA8F8;border:2px solid #3A100C;pointer-events:none}#key b.b{background:#4AA8F8;border-radius:0}#sheet canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
 #pins button{position:absolute;transform:translate(-50%,-50%);min-height:44px;padding:0;border:0;background:none;color:#4A160E;font-size:13px;white-space:nowrap}#pins button{background:linear-gradient(#FFF4E2,#FFF4E2) center/100% 28px no-repeat;padding:0 8px;box-shadow:none}#pins button:hover{background-image:linear-gradient(#F6CC6C,#F6CC6C)}
@@ -53,7 +53,7 @@ ruby{display:inline-ruby;white-space:nowrap}.w{display:inline-block}ruby{font:60
 :is([data-mode=third],[data-mode=first]) #goal b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 :is([data-mode=third],[data-mode=first]) #goal :is(.now,.pay){display:none}
 :is([data-mode=third],[data-mode=first]) #goal #far{flex:none;margin:0;white-space:nowrap}
-:is([data-mode=third],[data-mode=first]) #purse:not(.show){display:none}
+
 [data-fall] :is(#eyes,#goal){display:none!important}
 body:not([data-mode=third],[data-mode=first]) #eat{display:none}
 #end #eatit{width:100%;margin-bottom:10px}#boxrow:empty{display:none}
@@ -102,15 +102,15 @@ body{--top:env(safe-area-inset-top);--low:env(safe-area-inset-bottom)}
 .rnd:active{translate:0 2px}
 /* top: the goal line, the menu and the view */
 #more,#close{right:12px;top:calc(12px + var(--top));width:52px;height:52px}
-#eyes{right:12px;top:calc(72px + var(--top));width:52px;height:52px}#eyes:not([data-on="1"]) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-:is([data-mode=third],[data-mode=first]) #goal{max-width:calc(100% - 84px)!important;top:calc(12px + var(--top))}
-#purse{left:12px;right:auto;width:auto;top:calc(70px + var(--top));min-height:44px}#pop{top:calc(134px + var(--top))}
+#eyes{right:12px;top:calc(72px + var(--top));width:52px;height:52px}#eyes:not([data-on="1"]){display:none}
+:is([data-mode=third],[data-mode=first]) #goal{max-width:calc(100% - 136px)!important;top:calc(12px + var(--top))}
+#purse{right:12px;top:calc(12px + var(--top));min-height:52px;padding:0 10px;gap:7px}#pop{top:calc(134px + var(--top))}
 /* bottom: one block, 120 high. The square map on the left; next to it the big button, and under that a row that never moves */
 #way{position:absolute;left:12px;bottom:calc(12px + var(--low));width:120px;height:120px;padding:4px;background:#E8BE6E;border:3px solid #3A100C}#way canvas{width:100%;height:100%;border:3px solid #3A100C;image-rendering:pixelated}
 #act{left:140px;right:12px;bottom:calc(74px + var(--low));height:58px;padding:0 10px 3px;gap:12px;font-size:18px;line-height:1.1;text-align:left;text-wrap:balance}#act svg{flex:none}#act svg path{fill:#8E2620}#act[data-long="1"]{font-size:16px}
-#eat,#cell,#eyes[data-on="1"]{top:auto;bottom:calc(12px + var(--low));width:calc(50% - 80px);height:54px}#eat,#eyes[data-on="1"]{left:140px;right:auto}#cell{right:12px}
+#eat,#cell,#eyes[data-on="1"]{top:auto;bottom:calc(12px + var(--low));width:calc(50% - 111px);height:54px}#more{top:auto;bottom:calc(12px + var(--low));height:54px;width:54px}#eat,#eyes[data-on="1"]{left:140px;right:auto}#cell{right:74px}
 body:not(:has(#eat:not([hidden]),#eyes[data-on="1"])) #cell{width:auto;left:140px}
-#eyes[data-on="1"] svg{display:none}#eat img{width:34px;height:34px;image-rendering:pixelated}#cell i{position:absolute;right:-3px;top:-3px}
+:is(#eat,#eyes[data-on="1"]){width:calc(100% - 276px)!important}body:has(#eat:not([hidden]),#eyes[data-on="1"]) #cell{width:54px}body:has(#eat:not([hidden]),#eyes[data-on="1"]) #cell>span{display:none}#eyes[data-on="1"] svg{display:none}#eat{gap:3px;padding:0}#eat img{width:28px;height:28px;image-rendering:pixelated}#cell i{position:absolute;right:-3px;top:-3px}
 :is([data-mode=ride],[data-mode=view]) #eyes{left:12px!important;right:12px!important;width:auto!important;height:58px!important}
 #ringing{bottom:calc(144px + var(--low))}
 body:not([data-mode=third],[data-mode=first]) :is(#more,#way,#cell,#eat),[data-fall] :is(#more,#way,#cell,#eat,#act){display:none}

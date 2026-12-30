@@ -661,6 +661,12 @@
         P());
     }
     hud();
+    el("#pov").onclick = (P) => {
+      let v = P.target.closest("button")?.dataset.v;
+      if (!v || S.bike) return;
+      // the street comes back in this view when the menu is closed
+      ((S.last = v), v === "third" && (S.d = 3.4 * EYE.zoom), eyesLabel(), povShow());
+    };
     let z = () => {
       if (/ride|view/.test(S.mode)) return void (S.skip = 1);
       if (S.bike) return getOff();
