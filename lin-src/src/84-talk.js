@@ -64,7 +64,7 @@ var save = () => {
       ? note(
           cap(e.what || "your drink"),
           t,
-          i.drink ? (teaCost(i) > Q.money ? `${teaCost(i)} yuan, but you have ${Q.money}` : `${teaCost(i)} of your ${Q.money} yuan`) : `You have ${Q.money} yuan`,
+          i.drink ? shortOf(teaCost(i)) || `${teaCost(i)} of your ${Q.money} yuan` : `You have ${Q.money} yuan`,
         )
       : note(s && s.shop === "tea" ? s.todo : "Order what you like", "", `You have ${Q.money} yuan`);
   },

@@ -193,15 +193,28 @@ var openLog = () => {
     for (let b of document.querySelectorAll("#log li button")) b.setAttribute("aria-pressed", (b.dataset.go || b.dataset.id) === k);
     ((el("#going").textContent = k === "cr" && S.cr ? "Stop delivering" : STORY[k] && !Q.ph[k] ? "Start" : "Show me the way"), (el("#going").onclick = go));
   },
+  // nobody is put down inside a post or a wall: the nearest free ground instead
+  freeGround = (x, z) => {
+    let ok = (a, b) => [[0, 0], [0.25, 0], [-0.25, 0], [0, 0.25], [0, -0.25]].every(([c, d]) => walkable(a + c, b + d));
+    if (walkable(x, z)) return [x, z];
+    for (let r = 0.2; r < 5; r += 0.2)
+      for (let k = 0; k < 16; k++) {
+        let a = x + Math.sin((k * PI) / 8) * r,
+          b = z + Math.cos((k * PI) / 8) * r;
+        if (ok(a, b)) return [a, b];
+      }
+    return [x, z];
+  },
   land = (i, e, t, n = 0) => {
     getOff(1);
+    [i, e] = freeGround(i, e);
     S.boat = 0;
     ((S.home = null), Object.assign(S, { x: i, z: e, yaw: t + n, r: t + PI, d: 3.4 * EYE.zoom, told: 1, side: void 0 }), cut(), onward());
   },
   goTo = (i) => {
     let [e, t] = i.at();
     if (i.face !== void 0) return land(e, t, i.face);
-    let n = i.look ? Math.atan2(i.cam[0] - i.look[0], i.cam[2] - i.look[2]) : FOLK && folkOf(i.id).rotation.y;
+    let n = i.look ? Math.atan2(i.cam[0] - i.look[0], i.cam[2] - i.look[2]) : (folkOf(i.id)?.rotation.y || 0);
     for (let s of [1.15, 0.9, 1.4])
       for (let a of [0, 0.3, -0.3, 0.6, -0.6, 1, -1, 1.5, -1.5, 2.2, -2.2, PI]) {
         let r = n + a,

@@ -230,7 +230,7 @@ async function buyGoods(i, e) {
           ? h.todo
           : { b: "Buy something to eat", f: "Buy some fruit", h: "Buy a tanghulu", s: "Buy what you need", a: "Buy coffee or bread", bk: "Buy something sweet", fl: "Buy some flowers", pa: "Buy a book or a pen", xl: "Buy something warm", gi: "Buy a souvenir", cv: "Buy a drink or a snack" }[t],
       "",
-      n.item ? (cost(n) + more() > Q.money ? `${cost(n) + more()} yuan, but you have ${Q.money}` : `${cost(n)}${more() ? " + 2" : ""} of your ${Q.money} yuan`) : `You have ${Q.money} yuan`,
+      n.item ? shortOf(cost(n) + more()) || `${cost(n)}${more() ? " + 2" : ""} of your ${Q.money} yuan` : `You have ${Q.money} yuan`,
     );
   };
   lend(e.id);
@@ -273,7 +273,7 @@ async function buyClothes(i, e) {
     note(
       h ? cap(h) : l && l.shop === "cloth" ? l.todo : "Buy something to wear",
       "",
-      t.cloth ? (clothesCost(t) > Q.money ? `${clothesCost(t)} yuan, but you have ${Q.money}` : `${clothesCost(t)} of your ${Q.money} yuan`) : `You have ${Q.money} yuan`,
+      t.cloth ? shortOf(clothesCost(t)) || `${clothesCost(t)} of your ${Q.money} yuan` : `You have ${Q.money} yuan`,
     );
   };
   if ((n(), await speak(["y_hello"]), !i())) return;

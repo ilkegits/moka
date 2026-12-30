@@ -129,10 +129,12 @@ var CR_AT = [6.2, 19.9],
       for (let k of c.people || []) { let w = FOLK["cu_" + k].walk; (FOLK["cu_" + k].position.set(w.x, deck(w.x, w.z), w.z), (FOLK["cu_" + k].rotation.y = w.r = Math.atan2(S.x - w.x, S.z - w.z))); }
     }
   },
+  // shown where something costs more than you have
+  shortOf = (cost) => (cost > Q.money ? `${cost} yuan, but you have ${Q.money}. Earn more: Missions, Deliver food` : ""),
   crRow = () => {
     if (!Q.intro) return "";
     let on = !!S.cr;
-    return `<li class="on"><button data-go="cr"><span>Deliver food<small>${on ? `${S.cr.pot} yuan so far` : Q.crb > 1 ? `Your best: ${Q.crb} in a row` : "Listen to the order. Every one in a row pays more"}</small></span></button></li>`;
+    return `<li class="on"><button data-go="cr"><span>Deliver food<small>${on ? `${S.cr.pot} yuan so far` : Q.crb > 1 ? `Your best: ${Q.crb} in a row` : `Earns ${CR_PAY[0]} yuan or more. Free to start`}</small></span></button></li>`;
   };
 BIKES.push(LOAN);
 CONTACTS.cr = ["外卖", "Wàimài"];
