@@ -38,12 +38,14 @@ var angle = (i) => Math.atan2(Math.sin(i), Math.cos(i)),
   follow = (i, head) => {
     S.look_ = Math.max(0, (S.look_ || 0) - i);
     let off = head === null ? 0 : angle(head - PI - S.yaw),
-      by = 0;
+      by = roomTurn(i),
+      inside = by !== null;
     if (S.mode !== "third") return (S.turn = 0);
-    if (S.look_) ((ARM.side = null), (by = (S.turn = (S.turn || 0) * Math.exp(-i * 12)) * i));
+    if (inside); // the room camera has turned already
+    else if (S.look_) ((ARM.side = null), (by = (S.turn = (S.turn || 0) * Math.exp(-i * 12)) * i));
     else if (head === null) by = unblock(i);
     else by = swing(off, i);
-    S.yaw += by;
+    inside || (S.yaw += by);
     if (stick.id === null || stick.fx === void 0) return;
     // a finger that keeps still means straight on: the hidden stick turns along with the camera
     let x = stick.fx - stick.ox,
@@ -420,7 +422,8 @@ function draw(i) {
   let e = FOLK.lin;
   ((e.visible = !0), (HANDS.visible = !1), pose(i));
   let t,
-    n;
+    n,
+    inRoom = !1;
   /third|end|test|log|map|ride/.test(S.mode) && !S.face ? 0 : treesAway(null, 0, 1);
   if (
     (hr !== !!S.home &&
@@ -484,15 +487,18 @@ function draw(i) {
       p = end || S.home || (S.boat && !S.cab);
     t = end ? 42 : 52;
     g.y < 0 && (_ = Math.min(_, (d.y - 0.2) / -g.y));
-    if (!p) ((u = steady(d, S.yaw, u, _, dt)), (g = f(u)));
-    else S.d = Math.abs(_ - S.d) < 0.01 ? _ : S.d + (_ - S.d) * ease(18);
-    treesAway(S.home ? null : d.clone().addScaledVector(g, S.d), deck(S.x, S.z), dt);
+    if (!p && RC.k < 1) ((u = steady(d, S.yaw, u, _, dt)), (g = f(u)));
+    else if (p) S.d = Math.abs(_ - S.d) < 0.01 ? _ : S.d + (_ - S.d) * ease(18);
+    let q = { y: d.y, el: u, d: S.d, fov: t, size: Math.max(3.4 * S.zoom, 2.2) };
+    end || (q = roomView(dt, q));
+    ((d.y = q.y), (u = q.el), (g = f(u)), (t = q.fov));
+    treesAway(S.home ? null : d.clone().addScaledVector(g, q.d), deck(S.x, S.z), dt);
     if (
       ((t = fovFor(t)),
-      S.zoom > 1 && (t = Math.min(t, 62)),
-      S.d < 0.62 && (e.visible = !1),
+      S.zoom > 1 && !RC.k && (t = Math.min(t, 62)),
+      q.d < 0.62 && (e.visible = !1),
       Math.abs(u) > 1.5 ? cam.up.set(-Math.sin(S.yaw), 0, -Math.cos(S.yaw)) : cam.up.set(0, 1, 0),
-      cam.position.copy(d).addScaledVector(g, S.d),
+      cam.position.copy(d).addScaledVector(g, q.d),
       // he walks into the tunnel, the camera stays outside and watches
       S.into && cam.position.copy((S.into.cam ||= cam.position.clone())),
       cam.lookAt(d),
@@ -503,7 +509,8 @@ function draw(i) {
           w = v.parent === scene ? 0 : 1;
         v.visible = w || Math.hypot(y.x - cam.position.x, y.y + 0.15 - cam.position.y, y.z - cam.position.z) > 1.5;
       }
-    n = 2 * Math.tan((t * PI) / 360) * Math.max(3.4 * S.zoom, 2.2);
+    n = 2 * Math.tan((t * PI) / 360) * q.size;
+    inRoom = !end && RC.k > 0;
   }
   for (let h of walkers)
     h.g.visible =
@@ -518,7 +525,8 @@ function draw(i) {
       g = new THREE.Plane(v3(-u, 0, -f), S.x * u + S.z * f + h).applyMatrix4(cam.matrixWorldInverse);
     c.value.set(g.normal.x, g.normal.y, g.normal.z, g.constant);
   };
-  if ((S.home && S.mode !== "talk" && S.mode !== "first" && !S.face)) {
+  // the lens is in the room itself, so no wall has to be cut open
+  if ((S.home && !inRoom && S.mode !== "talk" && S.mode !== "first" && !S.face)) {
     let h = HOME[S.home],
       c = Math.sin(S.yaw),
       u = Math.cos(S.yaw),

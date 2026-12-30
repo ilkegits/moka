@@ -547,11 +547,11 @@
         let $ = x.size > 1 ? 0.5 : 1,
           le = S.mode === "first" ? -1.3 : S.mode === "view" ? -0.4 : -1.1;
         S.look_ = 0.8;
-        if (((S.yaw -= oe * 0.0085 * $), (S.el = clamp(S.el + me * 0.0072 * $, le, S.mode === "first" ? 1.3 : 1.54)), x.size > 1)) {
+        if (((S.yaw -= oe * 0.0085 * $), RC.room && S.mode === "third" ? roomFingers(me * $, 1) : (S.el = clamp(S.el + me * 0.0072 * $, le, S.mode === "first" ? 1.3 : 1.54)), x.size > 1)) {
           let [pe, Ee] = b(),
             ue = Math.hypot(pe[0] - Ee[0], pe[1] - Ee[1]),
             Ae = Math.atan2(pe[1] - Ee[1], pe[0] - Ee[0]);
-          (C && ue > 40 && (S.yaw += Math.atan2(Math.sin(Ae - E), Math.cos(Ae - E))), (E = Ae), C && S.mode === "third" && (S.zoom = clamp((S.zoom * C) / ue, 0.5, 5)), (C = ue));
+          (C && ue > 40 && (S.yaw += Math.atan2(Math.sin(Ae - E), Math.cos(Ae - E))), (E = Ae), C && S.mode === "third" && (RC.room ? roomFingers(0, C / ue) : (S.zoom = clamp((S.zoom * C) / ue, 0.5, 5))), (C = ue));
         }
         R();
       }));
@@ -565,7 +565,7 @@
     canvas.addEventListener(
       "wheel",
       (P) => {
-        (P.preventDefault(), (S.zoom = clamp(S.zoom * Math.exp(P.deltaY * 0.001), 0.5, 5)), R());
+        (P.preventDefault(), RC.room ? roomFingers(0, Math.exp(P.deltaY * 0.001)) : (S.zoom = clamp(S.zoom * Math.exp(P.deltaY * 0.001), 0.5, 5)), R());
       },
       { passive: !1 },
     );
@@ -768,7 +768,7 @@
         land: land,
         PLACES: PLACES,
         CUT: CUT,
-        view: { deck, arm: ARM, air: AIRMAP, freeWay, hiddenFrom, talkSide, tex: Vs, SCREEN, trains: () => [TRAIN, TRAIN2] },
+        view: { deck, arm: ARM, rc: RC, rooms: ROOMS, air: AIRMAP, freeWay, hiddenFrom, talkSide, tex: Vs, SCREEN, trains: () => [TRAIN, TRAIN2] },
         dress: dress,
         phone: { STORY, open: openPhone, dial, text, ring: ringUp, answer: answerIt, miss: missIt, due, shoot, at: AT, target: phTarget, go: phGo, clockText },
         heat: { start: startHeat, end: endHeat, sees, text: heatText, place: copPlace },

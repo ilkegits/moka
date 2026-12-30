@@ -216,7 +216,7 @@ var NAV = { c: 0.5, x0: -142, z0: -35, w: 460, h: 442, clr: null, dist: null, go
     let g = NAV.sign,
       n = NAV.next;
     if (!g) return;
-    g.visible = !!n && /third|first/.test(S.mode) && n.d < 60 && n.d > 2;
+    g.visible = !!n && /third|first/.test(S.mode) && n.d < 60 && n.d > 2 && !(RC.room && S.mode === "third"); // a street sign has no place in a room
     if (!g.visible) return;
     for (let k in g.m) g.m[k].visible = k === n.way;
     // from high up the corner can be above the picture: then the sign stands on the way there, as far as you can see
