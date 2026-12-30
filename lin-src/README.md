@@ -19,6 +19,7 @@ Rules from ilkem: no answer lists; talks start with a button; the microphone sta
 - Thin things (posts, bamboo, railings) are no obstacle and are only left out within 1.1 m of the lens. A tree in the way goes as a whole (`treesAway`).
 - Directions: no plain left/right triangles at the screen edges (ilkem, 29 December 2026). Only navigation arrows: the bent arrow in the goal line and the sign at the corner.
 - `version.txt`: the page asks for it when it opens and loads the newest version, because browsers keep the old page for ten minutes.
+- **What stops Lin has to be something you can see** (ilkem, 31 December 2026: "places which seem movable but can't"). `block` only what is drawn; where a street runs out into grass, put a hedge or a fence. `node tests/ground.mjs` compares the drawn town with `walkable` and names every open-looking edge that stops him; real exceptions (water, rails, ropes) are in its list.
 - The river tunnel: `intoTunnel` lets Lin walk into the dark while the camera stays outside, then he stands in front of the other mouth. `AIRMAP` has to reach over every street (South street, z 168, was once outside it).
 - Talks: `talkSide` picks the side to look from, as near to the player as possible, with nothing in front of the person. For that `AIRMAP.slim` keeps the posts, pillars, signs and trees that are no obstacle while walking. Spots with their own `cam` do not use it.
 - Cars are always whole (`CARMAT`). Only the one the camera is inside of is not drawn.

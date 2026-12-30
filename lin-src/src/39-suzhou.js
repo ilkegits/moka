@@ -479,7 +479,7 @@ function suzhouTown(i, tools, sh, my) {
       (cube(YEL, 5.6, 3, 8, x, 1.5, z), rep("su_yellow", 8, 2.5, 2, 1, x + 2.82, 1.75, z, W), rep("su_yellow", 5.6, 2.5, 2, 1, x, 1.75, z + 4.02), rep("su_yellow", 5.6, 2.5, 2, 1, x, 1.75, z - 4.02, PI), four("su_base", x, z, 2.83, 4.03, 0.55, 0.28, 2), pic("su_door", 3, 2.75, x + 2.86, 1.4, z, W), [-2.7, 2.7].forEach((q) => pic("su_square", 1.25, 1.05, x + 2.86, 1.75, z + q, W)), swept(x, z, 10.4, 8, 3, 2, 1, 5.6, W), solid(x - 2.8, x + 2.8, z - 4, z + 4, 0, 4.9), block(x - 3.2, x + 3.2, z - 4.4, z + 4.4));
       for (let s of [-1, 1]) lantern(x + 3.4, 2.5, z + s * 1.9, 0.24);
     }
-    (open(-57, -13, 42, 97), open(cx - 1, cx + 1, 40, 43), block(-46, -24, 58.2, 65.6));
+    (open(-57, -13, 42, 97), open(cx - 1, cx + 1, 40, 43), block(-46, -24, 65.2, 65.6), block(-46, -39.4, 64, 65.6), block(-30.6, -24, 64, 65.6));
     // (between the terraces of the pagoda and the hall there is a hedge, so nobody ends up in a gap)
     for (let x = -45; x < -24; x += 1.5) abs(x - cx) > 4.6 && (cube("#4E7A44", 1.5, 0.85, 0.9, x, 0.42, 64.6), cube("#6E9A50", 1.4, 0.1, 0.8, x, 0.88, 64.6));
   }
@@ -502,7 +502,7 @@ function suzhouTown(i, tools, sh, my) {
     open(cx - 1.1, cx + 1.1, 96, 99);
     // the avenue under the camphor trees
     open(cx - 4.7, cx + 4.7, 75.9, 97.1);
-    (lawn(13.2, 21.9, 78.6, 86, "en"), lawn(13.2, 21.9, 90, 97, "es"), lawn(32.1, 41.9, 78.6, 90.6, "wn"), lawn(32.1, 41.9, 94.6, 97, "ws"));
+    (lawn(13.2, 21.9, 78.6, 86, "ens"), lawn(13.2, 21.9, 90, 97, "ens"), lawn(32.1, 41.9, 78.6, 90.6, "wns"), lawn(32.1, 41.9, 94.6, 97, "wns"));
     (open(12, 23, 86.7, 89.3), open(31, 43.6, 91.2, 94), open(19.6, 34.4, 76.2, 78), lawn(13.2, 19.2, 76.5, 78.2, "e"), lawn(34.8, 41.9, 76.5, 78.2, "w"));
     for (let s of [-1, 1]) {
       for (let [x, z] of [[7.4, 82], [7.6, 95.6]]) tree(cx + s * x, z, GREEN, 0);
@@ -613,6 +613,17 @@ function suzhouTown(i, tools, sh, my) {
     }
     (willow(58.8, 64, 0.9), willow(56.4, 88.6, 1), willow(46.4, 56.2, 0.85), tree(47.4, 90.4, FALL), tree(57, 94.8, GREEN), smallTree(45, 45, 2), smallTree(58.4, 45, 4));
     (bench(52, 90, PI), bench(59, 79.4, -W), light(50, 95.4), light(58.8, 69.4, W), toro(44.4, 56), toro(55, 56.6, 0.8), flowers(48.6, 56.6, ["#E86A8A", "#F4F0EC"]));
+  }
+  // Where a street or a square runs out into the grass there is a hedge or a fence: nothing you cannot see may stop you
+  // (the platform would end over nothing; the strip of grass along Hanshan's wall is open)
+  {
+    let hedge = (x0, x1, z0, z1) => (cube("#4E7A44", x1 - x0, 0.85, z1 - z0, (x0 + x1) / 2, 0.42, (z0 + z1) / 2), cube("#6E9A50", x1 - x0 - 0.1, 0.1, z1 - z0 - 0.1, (x0 + x1) / 2, 0.88, (z0 + z1) / 2), block(x0 - 0.2, x1 + 0.2, z0 - 0.2, z1 + 0.2));
+    (hedge(60.2, 66.2, 33.4, 34.2), hedge(-116.7, -112.6, 68.4, 69.2), open(-61.5, -58.25, 40.6, 98.6), open(-94.2, -91.8, 66.8, 68.75));
+    for (let s of [-1, 1]) {
+      hedge(s < 0 ? -16.5 : 15.7, s < 0 ? -15.7 : 16.5, 21.4, 33.6);
+      for (let k = 0; k < 4; k++) cube("#5A7A6A", 0.1, 1.05, 0.1, s * 14.25, 0.52, 8.7 + k * 1.9);
+      for (let y of [0.45, 0.95]) cube("#5A7A6A", 0.06, 0.07, 5.8, s * 14.25, y, 11.55);
+    }
   }
   // fallen leaves on the walks
   for (let k = 0; k < 130; k++) add(i.leaf, flat(["#E08A3A", "#D8B84A", "#C8502E"][k % 3]), k % 2 ? -4.8 + rnd(k, 3, 2) * 9.6 : -46 + rnd(k, 3, 2) * 22, 0.03 + k * 1e-5, k % 2 ? 42 + rnd(k, 4, 7) * 55 : 42 + rnd(k, 4, 7) * 15, k, { rx: -W, nc: 1 });

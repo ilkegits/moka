@@ -205,5 +205,24 @@ function ringStreets(i, tools, sh, my) {
   };
   (mouth(-130.7, 53.4, 61, 52.3, 66.4), solid(-138, -130.8, 52.3, 66.4, 0, 3), cube("#6E8E4E", 5, 3, 14, -136, 1.5, 59.4));
   (mouth(-70, 161.2, 166.8, 159.9, 168.1), cube("#6E8E4E", 5, 3, 8.4, -75.5, 1.5, 164));
+  // ================ open to the very edge: whatever stops you has to be something you can see
+  {
+    // North road up to the temple wall, the shop fronts of the bazaar, doorsteps along the river, the way beside the station
+    (open(-56.4, 76.6, -28.95, -26.5), block(-6.8, 7.1, -30, -26.95), open(-97, -57.4, 14.05, 14.6), open(-92.8, -57.4, 21.2, 22), open(-29.8, -22.2, 39.2, 39.9), open(22.2, 31.6, 39.2, 39.9), open(36, 62.8, 116.3, 117.15), open(3.75, 4.6, 141.5, 154.2), open(-10, -4.9, 0.8, 2.3), open(-10, -4.9, -14.3, -13.1));
+    (open(-97.85, -96.9, 33.8, 53), open(-100.1, -96.9, 42.4, 53), open(-130.7, -99.5, 48.7, 53));
+    // the ends of the platform
+    for (let x of [-129.35, -100.65]) {
+      for (let k = 0; k < 5; k++) cube("#2E5E8E", 0.1, 1.05, 0.1, x, 0.52, 34 + k * 1.75);
+      for (let y of [0.45, 0.95]) cube("#2E5E8E", 0.06, 0.07, 7.1, x, y, 37.5);
+    }
+    // the park around the Pearl Tower: its feet, and the towers beside it
+    open(-29.8, 32, 116, 132.95);
+    for (let k = 0; k < 3; k++) { let a = (k * 2 * PI) / 3 + PI / 2; for (let [r, w] of [[8.3, 1.55], [7.2, 0.95]]) post(-13 + Math.cos(a) * r, 124 + Math.sin(a) * r, w); }
+    (post(-13, 124, 5.75), block(-15.6, -10.3, 117, 119.6), block(0.8, 5.95, 116.8, 120.5), block(6.45, 11.5, 116.9, 121.4), post(8.95, 124, 3.4), block(14.9, 20, 120.9, 125), block(21.5, 26.5, 118.5, 123.5));
+    // the gap between two houses east of it
+    (cube("#4E7A44", 0.8, 0.85, 5.2, 36.75, 0.42, 127.4), cube("#6E9A50", 0.7, 0.1, 5.1, 36.75, 0.88, 127.4));
+    // and the ends of the small park in the south
+    for (let x of [-10.25, 24.25]) (cube("#4E7A44", 0.8, 0.85, 3.4, x, 0.42, 175.9), cube("#6E9A50", 0.7, 0.1, 3.3, x, 0.88, 175.9));
+  }
   my.ring = { row, fill, light, zebra }; // for the market (39)
 }
