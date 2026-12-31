@@ -100,7 +100,8 @@ var COLUMNS = (x, a, b, p) => [...Array.from({ length: 16 }, (_, k) => [x - 14 +
       d > 0.6 && (S.yaw += clamp(angle(Math.atan2(dx, dz) - S.yaw), -3 * dt, 3 * dt));
       // right above him, or squeezed in, for a moment: another side
       let far = roomFar(r, S.yaw);
-      RC.low = far < RC_NEAR ? RC.low + dt * (far < 1.2 ? 4 : 1) : 0;
+      // once he stands, a lens that is only a bit near stays where it is: it moves by itself only when really on top of him
+      RC.low = far < (S.go > 0.05 ? RC_NEAR : 1.2) ? RC.low + dt * (far < 1.2 ? 4 : 1) : 0;
       if (RC.low > 0.25) {
         // only for a side that is really better, so it never fidgets in a corner
         let yaw = roomSide(r, S.yaw);

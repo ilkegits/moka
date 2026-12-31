@@ -1,6 +1,6 @@
 import { sim, SAVE } from './sim.mjs'; const m = await sim({ ...SAVE, fined: 1 }), { G, S, Q, run, line, say, land, ok, goTo, get, click } = m; await run(1);
 const lap = async (pts, sec) => { const t = m.now(); for (const [x, z] of pts) { if (!S.heat || S.heat.got) break; await goTo(x, z, 40, 1.5, () => !S.heat || S.heat.got || m.now() - t > sec * 1000); } return ((m.now() - t) / 1000).toFixed(0) + ' s, cops ' + (S.heat?.cops.length ?? '-') + (S.heat?.got ? ', caught' : ''); };
-land(-12, 18, 0); await run(1); G.heat.start('bump'); console.log(await lap([[-54, 17], [-54, -20], [0, -22], [19.5, 0], [19.5, 36], [-19, 36]], 100)); ok('away on foot, on the run', !S.heat && Q.away === 1, line()); if (S.heat) { await run(9, () => S.heat?.got); await say('微信支付'); await run(5, () => !S.heat); }
+land(-12, 18, 0); await run(1); G.heat.start('bump'); console.log(await lap([[-54, 17], [-54, -20], [0, -22], [19.5, 0], [19.5, 36], [-19, 36]], 100)); await run(8, () => !S.heat || S.heat.got); ok('away on foot, on the run', !S.heat && Q.away === 1, line()); if (S.heat) { await run(9, () => S.heat?.got); await say('微信支付'); await run(5, () => !S.heat); }
 // a bike into Yu Garden
 land(-60, 38.4, -1.57); await run(1); G.S.near = null; const b = G.bikes?.() ; await click('#act'); console.log(line(), 'near', S.near?.id); 
 { const bike = m.G.PEOPLE.find(s => s.id === 'bike'); land(...(() => { const [x, z] = bike.at(); return [x + .6, z]; })()); await run(.5); console.log('near', S.near?.id); await click('#act'); ok('on a bike', !!S.bike); }

@@ -49,6 +49,20 @@ var Ge = Math.PI,
   open = (i, e, t, n) => OPEN.push([i, e, t, n]),
   block = (i, e, t, n) => BLOCKS.push([i, e, t, n]),
   post = (i, e, t) => POSTS.push([i, e, t]),
+  // Against something round (a post, a person), along the wall is not enough: head-on, or wedged, he stood stuck.
+  // He goes round it instead, on the side he is steering to, else on the other.
+  roundPost = (f, g, d, clear) => {
+    let wide = S.mode === "first" ? 0.802 : 0.422,
+      q = POSTS.concat(others().map((t) => [t.x, t.z, wide])).find((n) => fi(S.x + f * d - n[0], S.z + g * d - n[1]) < n[2]);
+    if (!q) return;
+    let x = S.x - q[0], z = S.z - q[1], r = Math.max(fi(x, z), q[2] + 0.002), a = Math.atan2(z, x), way = x * g - z * f < 0 ? -1 : 1;
+    // once he goes round one side he stays with it, or a head-on push would jitter left and right
+    if ((S.T || 0) - S.roundAt < 0.4) way = S.roundWay;
+    for (let side of [way, -way]) {
+      let b = a + (side * d) / r, nx = q[0] + Math.cos(b) * r, nz = q[1] + Math.sin(b) * r;
+      if (clear(nx, nz)) return void ((S.x = nx), (S.z = nz), (S.roundWay = side), (S.roundAt = S.T || 0));
+    }
+  },
   walkable = (i, e) => {
     if (!OPEN.some((n) => i > n[0] && i < n[1] && e > n[2] && e < n[3])) return !1;
     for (let n of BLOCKS) if (i > n[0] && i < n[1] && e > n[2] && e < n[3]) return !1;

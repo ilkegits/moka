@@ -142,7 +142,7 @@ function step(i) {
       p = S.x,
       x = S.z;
     for (let I = 0; I < m; I++)
-      clear(S.x + f * d, S.z + g * d) ? ((S.x += f * d), (S.z += g * d)) : clear(S.x + f * d, S.z) ? (S.x += f * d) : clear(S.x, S.z + g * d) && (S.z += g * d);
+      clear(S.x + f * d, S.z + g * d) ? ((S.x += f * d), (S.z += g * d)) : clear(S.x + f * d, S.z) && Math.abs(f) > 0.2 ? (S.x += f * d) : clear(S.x, S.z + g * d) && Math.abs(g) > 0.2 ? (S.z += g * d) : roundPost(f, g, d, clear);
     let C = Math.hypot(S.x - p, S.z - x);
     ((S.mx = (S.x - p) / i), (S.mz = (S.z - x) / i));
     if (C > _ * 0.15) {
