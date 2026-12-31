@@ -24,7 +24,7 @@ var CONTACTS = {
     let folk = Object.entries(FOLK).map(([n, g]) => [n, g, g.visible]),
       ar = arrow.visible;
     Object.assign(S, { mode: "talk", cam: cam_, look, home: o.home || null, bow: null, seeLin: o.lin ? 1 : 0, face: 0, speak: null, sh: "" });
-    for (let [n, g] of folk) n !== "lin" && (g.visible = o.only ? o.only.includes(n) : g.position.x > 90 === !!o.home && Math.hypot(g.position.x - cam_[0], g.position.z - cam_[2]) < 45);
+    for (let [n, g] of folk) n !== "lin" && (g.visible = o.only ? o.only.includes(n) : inRooms(g.position.x, g.position.z) === !!o.home && Math.hypot(g.position.x - cam_[0], g.position.z - cam_[2]) < 45);
     arrow.visible = !1;
     o.lin && FOLK.lin.position.set(S.x, deck(S.x, S.z), S.z);
     let t = S.T || 0,
@@ -55,7 +55,7 @@ var CONTACTS = {
     if (x < -250) return "";
     let r = g.rotation.y + 0.22,
       e = (y < -0.05 ? y + 0.02 : y) + 1.17 * s,
-      home = x > 90 ? Object.keys(HOME).find((h) => Math.abs(HOME[h].x - x) < 9) : null;
+      home = inRooms(x, z) ? Object.keys(HOME).find((h) => Math.abs(HOME[h].x - x) < 9) : null;
     return (FACES[id] = shoot([x + Math.sin(r) * 1.38 * s, e + 0.1, z + Math.cos(r) * 1.38 * s], [x, e, z], { who: id, only: [id], home, px: 132, tall: 1 }));
   },
   faceImg = (id) => {

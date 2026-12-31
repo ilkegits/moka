@@ -2,7 +2,7 @@
 // one is the other one backwards, so every street has cars both ways. They stop at red lights, behind each other
 // and for people, never touch anybody, and nobody can walk through them.
 // Lanes (x or z of their middle): Bund 57.2 west and 59.75 east (the lane at 54.5 is for parking), Anfu Road 34.95 and 37.05,
-// the little west road -60.1 and -57.9, East avenue 72.5 and 74.5; Pudong: 136.95 / 139.05, -67.3 / -65.1, 65.1 / 67.3, 162.75 / 165.25.
+// the little west road -60.1 and -57.9, the big crossing 183.6 and 186 (both roads go on to it); Pudong: 136.95 / 139.05, -67.3 / -65.1, 65.1 / 67.3, 162.75 west, Century Avenue 192.8 east.
 var CARS = [],
   LIGHTS = [],
   CARGEO = {},
@@ -10,9 +10,9 @@ var CARS = [],
   LANE_STEP = 0.25,
   // [x, z, radius of the corner]. A null is the dark part of the tunnel, where nobody sees them
   ROUTE_POINTS = [
-    [[-135.2, 59.75], [74.5, 59.75, 3.2], [74.5, 34.95, 3], [-60.1, 34.95, 3.4], [-60.1, 57.2, 2.2], [-135.2, 57.2], null,
-      [-74.6, 165.25], [67.3, 165.25, 3.4], [67.3, 136.95, 3], [-67.3, 136.95, 3.2], [-67.3, 162.75, 2], [-74.6, 162.75], null],
-    [[-135.2, 59.75], [-57.9, 59.75, 3], [-57.9, 37.05, 1.7], [72.5, 37.05, 1.6], [72.5, 57.2, 1.9], [-135.2, 57.2], null,
+    [[-135.2, 59.75], [186, 59.75, 3.2], [186, 34.95, 3], [-60.1, 34.95, 3.4], [-60.1, 57.2, 2.2], [-135.2, 57.2], null,
+      [-74.6, 165.25], [-67.3, 165.25, 1.7], [-67.3, 192.8, 3], [67.3, 192.8, 3], [67.3, 136.95, 3], [-67.3, 136.95, 3.2], [-67.3, 162.75, 2], [-74.6, 162.75], null],
+    [[-135.2, 59.75], [-57.9, 59.75, 3], [-57.9, 37.05, 1.7], [183.6, 37.05, 1.6], [183.6, 57.2, 1.9], [-135.2, 57.2], null,
       [-74.6, 165.25], [-65.1, 165.25, 3], [-65.1, 139.05, 1.7], [65.1, 139.05, 1.7], [65.1, 162.75, 1.9], [-74.6, 162.75], null],
   ],
   // a light: where its white line is, which way the cars come (dx, dz), how far to the right its post stands, how long its arm is,
@@ -27,7 +27,10 @@ var CARS = [],
     [-23.6, 37.05, 1, 0, 1.4, 1.1, 9, 22, 22], [-15.6, 34.95, -1, 0, 1.4, 1.1, 9, 22, 22],
     [7.2, 59.75, 1, 0, 1.75, 0, 4, 18, 24], [10.8, 57.2, -1, 0, 4.1, 2.5, 4, 18, 24],
     [31.2, 139.05, 1, 0, 1.4, 0, 0, 13, 21], [36, 136.95, -1, 0, 1.4, 0, 0, 13, 21],
-    [-1.2, 165.25, 1, 0, 1.6, 0, 6, 19, 21], [2.4, 162.75, -1, 0, 1.6, 0, 6, 19, 21],
+    [5, 192.8, 1, 0, 3.8, 1.6, 6, 19, 21], [2.4, 162.75, -1, 0, 1.6, 0, 6, 19, 21],
+    // Anfu Road and Huaihai Road: at the lane between them, and at the big crossing
+    [113.2, 37.05, 1, 0, 3.4, 2.4, 0, 13, 22], [117.6, 34.95, -1, 0, 1.4, 1.1, 0, 13, 22], [113.2, 59.75, 1, 0, 1.75, 0, 9, 22, 22], [117.6, 57.2, -1, 0, 3.6, 2.4, 9, 22, 22],
+    [173.4, 59.75, 1, 0, 1.75, 0, 0, 14, 24], [177.8, 57.2, -1, 0, 3.6, 2.4, 0, 14, 24], [173.4, 37.05, 1, 0, 3.4, 2.4, 10, 24, 24], [177.8, 34.95, -1, 0, 1.4, 1.1, 10, 24, 24],
   ],
   // how much of the green is left; below 0 it is red, and for a moment before that yellow
   greenLeft = (l, t) => {

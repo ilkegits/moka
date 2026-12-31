@@ -136,7 +136,7 @@ function landmarks(i, tools, sh, my) {
         ridge > 0.4 && (cube(edge, ridge + 0.3, 0.26, 0.24, 0, y + h + 0.06, 0), cube(knob, 0.26, 0.5, 0.26, -ridge / 2 - 0.1, y + h + 0.2, 0), cube(knob, 0.26, 0.5, 0.26, ridge / 2 + 0.1, y + h + 0.2, 0));
       });
 
-  Object.assign(sh, { swept, lantern });
+  Object.assign(sh, { swept, lantern, skin, ring, shape, ledge, lid }); // also for the tall streets (38)
 
   // ================ the bazaar
   {
@@ -382,20 +382,20 @@ function landmarks(i, tools, sh, my) {
     (post2(70.7, -18, "sign_nj", 1.5, 0.5, 0), post2(76.2, 23.4, "nj_bund", 0.7, 1.05, 0), post2(76.4, 12.6, "nj_stop", 0.7, 0.7, 0), post2(71.1, 12.6, "sign_nj", 1.5, 0.5, 0));
   }
 
-  // ================ the brick house with the round nose
-  {
-    let C = [66.2, 43.6],
+  // ================ the brick house with the round nose, the Wukang Mansion: Anfu Road begins in front of it (38-huaihai calls this).
+  // Drawn with its nose to the north, then turned to the east; x, z: the middle of the nose
+  sh.wukang = (x, z) => on(x, z, -W, () => {
+    let C = [0, 0],
       R = 2.75,
-      west = [[63.45, 43.6], [62.7, 52]],
+      west = [[-2.75, 0], [-3.5, 18.4]],
       nose = [],
-      east = [[69.75, 52], [68.95, 43.6]];
+      east = [[3.55, 18.4], [2.75, 0]];
     for (let k = 0; k <= 16; k++) { let t = (-k / 16) * PI; nose.push([C[0] + cos(t) * R, C[1] + sin(t) * R]); }
     let all = [...west.slice(1), east[0], ...nose],
       F = 2.75,
       y1 = 6.4,
       top = y1 + 4 * F,
       each = (y0, y, id, per, fl, o) => { for (let l of [west, nose, east, [west[1], east[0]]]) skin(l, y0, y, id, per, fl, o); };
-    (ground("pave", 62.3, 70.2, 40, 52.2, 0.0205), open(61, 71, 39, 52.6));
     (each(0, 3.7, "wk_arch", 2.88, 1), each(3.7, y1, "wk_stone", 2.88, 1), each(y1, top, "wk_brick", 2.88, 4), each(top, top + 2.6, "wk_stone", 2.88, 1), each(top + 3, top + 3.9, "wk_plain", 2.88, 1));
     (ledge(all, y1 - 0.2, 0.3, 0.5, "#C8BEA8"), ledge(all, top - 0.1, 0.35, 0.6, "#C8BEA8"), ledge(all, top + 2.6, 0.45, 0.42, "#D6CCB6"), ledge(all, top + 3.9, 0.2, 0.12, "#D6CCB6"));
     // stone balusters around the second floor, an iron railing right under the roof
@@ -413,7 +413,7 @@ function landmarks(i, tools, sh, my) {
     let box = (x, z, r, y) => on(x, z, r, () => { cube("#C07A6E", 0.72, 0.52, 0.5, 0, y, 0.22); for (let k = -2; k < 3; k++) cube("#96584E", 0.64, 0.03, 0.52, 0, y + k * 0.09, 0.23, 0, { nc: 1 }); });
     for (let f = 0; f < 4; f++) {
       let y = y1 + f * F + 0.62;
-      for (let [a, b, r] of [[west[0], west[1], -W - 0.09], [east[1], east[0], W + 0.09]]) for (let k = 0; k <= 3; k++) { let t = min(0.97, max(0.03, k / 3)); box(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, r, y + 0.2); }
+      for (let [a, b, r] of [[west[0], west[1], -W - 0.09], [east[1], east[0], W + 0.09]]) for (let k = 0; k <= 6; k++) { let t = min(0.97, max(0.03, k / 6)); box(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, r, y + 0.2); }
       for (let t of [-PI / 3, (-2 * PI) / 3]) box(C[0] + cos(t) * R, C[1] + sin(t) * R, W - t, y + 0.2);
       // the balcony on the nose, some with flowers
       let b = [];
@@ -429,6 +429,6 @@ function landmarks(i, tools, sh, my) {
     // red New Year lanterns
     (cube("#D8282A", 0.5, 0.5, 0.08, C[0], y1 + 1.5, C[1] - R - 0.1, 0, { glow: 1 }).rotation.z = W / 2);
     (cube("#D8282A", 0.12, 0.7, 0.08, C[0], y1 + 0.85, C[1] - R - 0.1, 0, { glow: 1 }), [-1.5, 1.5].forEach((e) => lantern(C[0] + e, y1 + 1.2, C[1] - Math.sqrt((R + 0.6) ** 2 - e * e), 0.22)));
-    (solid(62.6, 69.85, 48, 52, 0, top + 4), solid(63.1, 69.3, 43.6, 48, 0, top + 4), solid(63.9, 68.5, 41.6, 43.6, 0, top + 4), solid(65, 67.4, 40.8, 41.6, 0, top + 4));
-  }
+    (solid(x - 23, x, z - 4, z + 4, 0, 30), solid(x, x + 2.4, z - 2.4, z + 2.4, 0, 30));
+  }).scale.setScalar(1.25);
 }

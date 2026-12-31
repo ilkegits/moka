@@ -1,7 +1,7 @@
 // The way to the next goal: a map of the ground in squares of 50 cm, the shortest walk to the goal from every
 // square at once (so it never has to be worked out again while you walk), the sign at the next corner,
 // and the line on the map panel.
-var NAV = { c: 0.5, x0: -142, z0: -35, w: 460, h: 920, clr: null, dist: null, goal: null, work: null, sign: null, next: null, aim: null, left: 0, wait: 0, html: "" },
+var NAV = { c: 0.5, x0: -142, z0: -35, w: 686, h: 920, clr: null, dist: null, goal: null, work: null, sign: null, next: null, aim: null, left: 0, wait: 0, html: "" },
   navCell = (x, z) => Math.floor((z - NAV.z0) / NAV.c) * NAV.w + Math.floor((x - NAV.x0) / NAV.c),
   navX = (i) => NAV.x0 + ((i % NAV.w) + 0.5) * NAV.c,
   navZ = (i) => NAV.z0 + (Math.floor(i / NAV.w) + 0.5) * NAV.c,

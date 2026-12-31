@@ -1,7 +1,7 @@
 // Between Shanghai and Suzhou: the train there and back, and what changes with the city: what is drawn, the map and the music.
 // Only one city is drawn at a time. Everything that belongs to Shanghai is on layer 1, Suzhou is on layer 2, and what is always
 // needed (you, the sky, the rooms, the arrow) stays on layer 0.
-var CITY = { now: null, maps: [], areas: [{ x0: -140, x1: 86, z0: -33, z1: 184 }, { x0: -137, x1: 79, z0: 223, z1: 420 }] },
+var CITY = { now: null, maps: [], areas: [{ x0: -140, x1: 201, z0: -33, z1: 219 }, { x0: -137, x1: 79, z0: 223, z1: 420 }] },
   cityMask = (su) => 1 | (su ? 4 : 2),
   cityLayers = () => {
     let keep = new Set(),
@@ -12,8 +12,20 @@ var CITY = { now: null, maps: [], areas: [{ x0: -140, x1: 86, z0: -33, z1: 184 }
       if (!m.isMesh || keep.has(m)) return;
       m.geometry.boundingBox || m.geometry.computeBoundingBox();
       m.geometry.boundingBox.getCenter(c).applyMatrix4(m.matrixWorld);
-      c.x > 90 || m.layers.set(c.z > SU.from ? 2 : 1);
+      inRooms(c.x, c.z) || m.layers.set(c.z > SU.from ? 2 : 1);
     });
+  },
+  // the rooms stand far in the east: they do not belong on the map
+  roomMeshes = () => {
+    let out = [], c = new THREE.Vector3();
+    scene.updateMatrixWorld(!0);
+    scene.traverse((m) => {
+      if (!m.isMesh) return;
+      m.geometry.boundingBox || m.geometry.computeBoundingBox();
+      m.geometry.boundingBox.getCenter(c).applyMatrix4(m.matrixWorld);
+      inRooms(c.x, c.z) && out.push(m);
+    });
+    return out;
   },
   // both maps are drawn once, when the game starts
   drawMaps = () => {
@@ -28,7 +40,7 @@ var CITY = { now: null, maps: [], areas: [{ x0: -140, x1: 86, z0: -33, z1: 184 }
   showCity = (k) => {
     let s = el("#map canvas"),
       c = CITY.maps[k];
-    (Object.assign(MAP, CITY.areas[k]), (s.width = c.width), (s.height = c.height), s.getContext("2d").drawImage(c, 0, 0), (MINI.was = ""), (mapWide = k ? 710 : 860));
+    (Object.assign(MAP, CITY.areas[k]), (el("#sheet").style.aspectRatio = c.width + "/" + c.height), (s.width = c.width), (s.height = c.height), s.getContext("2d").drawImage(c, 0, 0), (MINI.was = ""), (mapWide = k ? 710 : 1300));
   },
   stepCity = (dt, t) => {
     let su = inSu();

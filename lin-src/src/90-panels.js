@@ -262,7 +262,14 @@ var openLog = () => {
     ["Railway station", -115, 45, -115, 53, 0],
     ["North street", 48, -23, 48.5, -23, W2],
     ["Nanjing Road", 74, 0, 75, 17.4, 0],
-    ["Brick house", 66, 47, 64.4, 34.6, PI],
+    ["Wukang Mansion", 160, 47.6, 173, 45, -W2],
+    ["Huaihai Road", 104, 58, 107, 62.6, PI],
+    ["Shopping square", 119.5, 76, 119.5, 65, PI],
+    ["Anfu Road east", 128, 36, 130, 31.4, 0],
+    ["Old lanes", 156.2, 72, 156.2, 66, PI],
+    ["Century Avenue", 7, 191, 10.8, 199.6, 0],
+    ["Skyscrapers", -34, 198, -40, 200.4, 0],
+    ["Glass ball", 6, 209, 6, 203.6, PI],
     ["Bazaar", -77, 18, -62.6, 18.4, W2],
     ["East avenue", 74, 28, 73.5, 27, PI],
     ["West road", -54, 2, -53.8, 8, 0],
@@ -356,6 +363,7 @@ var openLog = () => {
   },
   // how wide the town is drawn on the map panel, from all of it at once (no names) to every name readable
   mapWide = 860,
+  mapGrow = () => (MAP.x1 - MAP.x0) / 226, // a bigger town gets a bigger sheet, so its names stay as readable
   // where the first zoom from the whole town goes: you, as parts of the map
   FOCUS = [0.5, 0.5],
   zoomMap = (f, at) => {
@@ -367,7 +375,7 @@ var openLog = () => {
       [x, y] = at ? [at[0] - r.left, at[1] - r.top] : [s.clientWidth / 2, s.clientHeight / 2],
       // with the whole town on the screen the buttons zoom in on you, not on the middle
       [u, v] = !at && old <= fit + 1 ? FOCUS : [(s.scrollLeft + x) / old, (s.scrollTop + y) / w.offsetHeight];
-    mapWide = clamp(mapWide * f, fit, 1700);
+    mapWide = clamp(mapWide * f, fit, 1700 * mapGrow());
     el("#pins").style.setProperty("--thin", (MAP.x1 - MAP.x0) / mapWide);
     w.style.width = mapWide + "px";
     ((s.scrollLeft = u * mapWide - x), (s.scrollTop = v * w.offsetHeight - y));
@@ -405,15 +413,17 @@ var openLog = () => {
       a = (MAP.x0 + MAP.x1) / 2,
       r = (MAP.z0 + MAP.z1) / 2,
       o = SUN.shadow.camera,
-      l = [o.left, o.right, o.top, o.bottom, o.far];
+      l = [o.left, o.right, o.top, o.bottom, o.far],
+      was = gl.getClearColor(new THREE.Color()),
+      wasA = gl.getClearAlpha();
     (n.position.set(a, 60, r), n.up.set(0, 0, -1), n.lookAt(a, 0, r), (n.layers.mask = cityMask(su)));
-    let h = [...Object.values(FOLK), ...walkers.map((c) => c.blob), CLOUDS, zd, arrow, HANDS, ...rings.flatMap((c) => c.m)].map((c) => [c, c.visible]);
+    let h = [...roomMeshes(), ...Object.values(FOLK), ...walkers.map((c) => c.blob), CLOUDS, zd, arrow, HANDS, ...rings.flatMap((c) => c.m)].map((c) => [c, c.visible]);
     (h.forEach((c) => {
       c[0].visible = !1;
     }),
-      Object.assign(o, { left: -150, right: 150, top: 150, bottom: -150, near: 0.5, far: 300 }),
+      Object.assign(o, { left: -200, right: 200, top: 200, bottom: -200, near: 0.5, far: 420 }),
       o.updateProjectionMatrix(),
-      SUN.position.set(a + 62, 135, r + 72),
+      SUN.position.set(a + 84, 183, r + 98),
       SUN.target.position.set(a, 0, r),
       SUN.target.updateMatrixWorld(),
       CUT.value.set(0, 0, 0, 1),
@@ -422,8 +432,11 @@ var openLog = () => {
       gl.setPixelRatio(1),
       gl.setSize(e * 10, t * 10, !1),
       gl.setRenderTarget(null),
+      // land without anything on it is green, not black
+      gl.setClearColor(new THREE.Color().setRGB(0.557, 0.627, 0.494, THREE.LinearSRGBColorSpace), 1),
       gl.clear(),
       gl.render(scene, n),
+      gl.setClearColor(was, wasA),
       (s.width = (e * 10) / 2),
       (s.height = (t * 10) / 2),
       s.getContext("2d").drawImage(canvas, 0, 0, s.width, s.height),

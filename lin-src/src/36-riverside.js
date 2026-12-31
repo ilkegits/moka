@@ -237,12 +237,7 @@ function riverside(i, tools, sh, my) {
       add(mn(r1 + 0.06, r1 + 0.06, 0.5, n), flat("#7E98AA", G), x, k * c, z, turn, { nc: 1 });
       return k * c;
     };
-    // seen from the river cafe, left to right: eight corners; a slab right behind; steps with a mast; a round green one
-    let h = glass("tw_a", 7, 6.4, 8, 54, 8, 199, PI / 8);
-    add(mn(5, 6.2, 2.4, 8), flat("#6E8696", G), 8, h + 1.2, 199, PI / 8, { nc: 1 });
-    (glass("tw_c", 7.4, 6.8, 4, 48, -29, 201, PI / 4), glass("tw_b", 6.2, 6.2, 4, 27, -52, 193, PI / 4), glass("tw_b", 4.4, 4.4, 4, 36, -52, 193, PI / 4), glass("tw_c", 6, 6, 14, 30, -70, 198));
-    for (let [r, y, q] of [[1.6, 38, 3], [0.4, 43, 9]]) add(mn(0.08, r, q, 4), flat("#7A8490", G), -52, y, 193, PI / 4, { nc: 1 });
-    // and east of the avenue, for the view from the plaza
+    // east of the avenue, for the view from the plaza; what stands behind South street is real now (38-lujiazui)
     (glass("tw_a", 4.6, 4.1, 8, 45, 83, 117, PI / 8), glass("tw_c", 4.6, 4.2, 4, 39, 83, 133, PI / 4));
   }
 }

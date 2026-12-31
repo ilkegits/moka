@@ -252,6 +252,9 @@
 骑车|ride a bike
 静安寺|Jing'an Temple
 南京路|Nanjing Road
+淮海路|Huaihai Road
+武康大楼|the Wukang Mansion
+陆家嘴|Lujiazui (the skyscraper district)
 停|stop
 停车|stop the car; park
 到了|here we are

@@ -4,7 +4,7 @@
 // Everything in here is written from z = 0 (the tracks) to z = 124 (the last houses); suzhou() moves it to its place at the end.
 var SU = {
     z: 230,
-    from: 215, // everything south of this is Suzhou
+    from: 220, // everything south of this is Suzhou
     bridges: [-63.5, 0, 63.5],
     b0: 102.4,
     b1: 114.6,

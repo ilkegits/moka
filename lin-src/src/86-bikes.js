@@ -120,7 +120,7 @@ async function viewTop() {
   [523, 659, 784, 1047].forEach((f, n) => ding(f, n * 0.16));
   S.skip = 0;
   // the rooms stand far away in the east, where nobody should see them from up here
-  let rooms = scene.children.filter((o) => o.visible && !o.isLight && new THREE.Box3().setFromObject(o).min.x > 90);
+  let rooms = scene.children.filter((o) => { let b = o.visible && !o.isLight && new THREE.Box3().setFromObject(o); return b && inRooms(b.min.x, b.max.z); });
   rooms.forEach((o) => (o.visible = !1));
   while (id === talkId && !S.skip) await wait(120);
   rooms.forEach((o) => (o.visible = !0));

@@ -432,12 +432,12 @@ function shanghai(i, { on: e, ground: t, house: n, face: s, roof: a, solid: r, b
     for (let Y of [-0.65, 0.65]) u(Ue(0.1, 0.44, 0.4), m("#5A5E66"), H + Y, 0.22, 65.1);
     o(H - 1.1, H + 1.1, 64.75, 65.5);
   }
-  r(-131, BRIDGE.x - 2.8, 65.75, 66, -1, 1.12), r(BRIDGE.x + 2.8, RIVER.x0, 65.75, 66, -1, 1.12), r(RIVER.x1, 38.6, 65.75, 66, -1, 1.12), r(41.4, 90, 65.75, 66, -1, 1.12);
+  r(-131, BRIDGE.x - 2.8, 65.75, 66, -1, 1.12), r(BRIDGE.x + 2.8, RIVER.x0, 65.75, 66, -1, 1.12), r(RIVER.x1, 38.6, 65.75, 66, -1, 1.12), r(41.4, 84.2, 65.75, 66, -1, 1.12);
   {
-    let H = new THREE.PlaneGeometry(280, 44, 1, 1),
+    let H = new THREE.PlaneGeometry(376, 44, 1, 1),
       Y = H.attributes.uv;
-    for (let ne = 0; ne < 4; ne++) Y.setXY(ne, Y.getX(ne) * 70, Y.getY(ne) * 11);
-    ((WATER = u(H, _("water", { keep: 1, ...v }), -30, -0.9, 88.2, 0, { rx: -_t / 2, nc: 1 })), (WATER.free = 1));
+    for (let ne = 0; ne < 4; ne++) Y.setXY(ne, Y.getX(ne) * 94, Y.getY(ne) * 11);
+    ((WATER = u(H, _("water", { keep: 1, ...v }), 18, -0.9, 88.2, 0, { rx: -_t / 2, nc: 1 })), (WATER.free = 1));
   }
   u(Ue(300, 1.6, 122), m("#8EA07E", v), -30, -0.805, 169.2, 0, { nc: 1 });
   let pe = 123,
@@ -451,9 +451,9 @@ function shanghai(i, { on: e, ground: t, house: n, face: s, roof: a, solid: r, b
     },
     ue = (H) => m(H, v),
     Ae = { nc: 1 };
-  for (let H = 0; H < 34; H++) {
-    let Y = -92 + H * 5.6 + L(H, 2, 1) * 2;
-    Ee(["tw_a", "tw_b", "tw_c"][H % 3], Y * 1.25, (3.4 + L(H, 1, 1) * 2.4) * 1.4, (7 + L(H, 3, 7) * 13) * 1.55, 5, 189 + L(H, 5, 5) * 14);
+  for (let H = 0; H < 30; H++) {
+    let Y = -70 + H * 5.6 + L(H, 2, 1) * 2;
+    Ee(["tw_a", "tw_b", "tw_c"][H % 3], Y * 1.25, (3.4 + L(H, 1, 1) * 2.4) * 1.4, (12 + L(H, 3, 7) * 16) * 1.55, 2, 219.2); // the far city, behind Lujiazui (38)
   }
   {
     for (let ge = 0; ge < 16; ge++) {

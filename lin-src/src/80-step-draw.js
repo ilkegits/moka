@@ -351,7 +351,7 @@ function stepTown(i) {
   { let on = close(-40, 0, 45); on && stepSmoke(t); for (let q of SMOKE) q.m.visible = on && v3().setFromMatrixPosition(q.m.matrixWorld).distanceTo(cam.position) > (S.d || 0) + 1; }
   for (let b of BIKES) b.g && (b.g.visible = b === S.bike ? S.mode !== "first" : close(b.x, b.z, 60));
   for (let w of walkers) w.kind && (w.g.visible = close(w.x, w.z, 60));
-  for (let n in FOLK) { let p = FOLK[n].position; n === "lin" || (p.x > 90 ? (FOLK[n].visible = !!S.home) : FOLK[n].visible = close(p.x, p.z, 60)); }
+  for (let n in FOLK) { let p = FOLK[n].position; n === "lin" || (inRooms(p.x, p.z) ? (FOLK[n].visible = !!S.home) : FOLK[n].visible = close(p.x, p.z, 60)); }
   if (S.guests && S.mode !== "talk") {
     let q = FOLK.qing;
     (q.position.set(S.guests[0], 0, S.guests[1]), (q.rotation.y = S.guests[2]), (S.guests = null), FOLK.bro.position.set(HOME.li.x + 1.15, -0.3, -0.95), (FOLK.bro.rotation.y = -0.75), pets());

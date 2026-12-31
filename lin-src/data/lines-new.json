@@ -15320,6 +15320,119 @@
 ],
 "en": "Nanjing Road is east of the alley."
 },
+"G_at_huaihai": {
+"who": "*",
+"zh": [
+[
+"淮海路",
+"huáihǎilù",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"外滩",
+"wàitān",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"东边。",
+"dōngbiān",
+0
+]
+],
+"en": "Huaihai Road is east of the Bund."
+},
+"G_at_wukang": {
+"who": "*",
+"zh": [
+[
+"武康大楼",
+"wǔkāngdàlóu",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"安福路",
+"ānfúlù",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"东边。",
+"dōngbiān",
+0
+]
+],
+"en": "The Wukang Mansion is at the east end of Anfu Road."
+},
+"G_at_lujiazui": {
+"who": "*",
+"zh": [
+[
+"陆家嘴",
+"lùjiāzuǐ",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"河",
+"hé",
+0
+],
+[
+"对面，",
+"duìmiàn",
+0
+],
+[
+"那里",
+"nàlǐ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"楼",
+"lóu",
+0
+],
+[
+"很",
+"hěn",
+0
+],
+[
+"高。",
+"gāo",
+0
+]
+],
+"en": "Lujiazui is across the river. The buildings there are very tall."
+},
 "B1_a": {
 "who": "Unknown caller",
 "zh": [
@@ -42504,5 +42617,38 @@
 ]
 ],
 "en": "Nanjing Road"
+},
+"w_p_p_huaihai": {
+"who": "Lin",
+"zh": [
+[
+"淮海路",
+"huáihǎilù",
+0
+]
+],
+"en": "Huaihai Road"
+},
+"w_p_p_wukang": {
+"who": "Lin",
+"zh": [
+[
+"武康大楼",
+"wǔkāngdàlóu",
+0
+]
+],
+"en": "the Wukang Mansion"
+},
+"w_p_p_lujiazui": {
+"who": "Lin",
+"zh": [
+[
+"陆家嘴",
+"lùjiāzuǐ",
+0
+]
+],
+"en": "Lujiazui, the skyscrapers"
 }
 }

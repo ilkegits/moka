@@ -4,7 +4,7 @@ var AIRMAP = {
     c: 0.25,
     x: -160,
     z: -70,
-    nx: 1040,
+    nx: 1448, // up to x 202
     ny: 64,
     nz: 1980, // up to 425, behind the last houses of Suzhou
     bits: null,
@@ -26,7 +26,7 @@ var AIRMAP = {
         let bits = (m.thin = size[1] < 1.1) || m.material.defines?.TREE !== void 0 ? slim : walls;
         let wide = bits === slim && size[1] >= 0.6 && m.material.defines?.TREE === void 0;
         box.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld);
-        if (box.min.x > 90 || box.max.y < 0.35) continue;
+        if (inRooms(box.min.x, box.min.z) || box.max.y < 0.35) continue;
         let P = m.geometry.attributes.position,
           I = m.geometry.index,
           n = I ? I.count : P.count;

@@ -559,7 +559,7 @@ var CLOUDS = new THREE.Group(),
       u.setAttribute("thin", new THREE.BufferAttribute(thin, 1));
       u.setIndex(o);
       let f = new THREE.Mesh(u, n[0].material.plain ? one.mats[+n[0].material.bright] : n[0].material);
-      ((f.castShadow = n[0].castShadow), (f.receiveShadow = n[0].receiveShadow), scene.add(f), u.computeBoundingBox(), (u.boundingBox.min.x > 90 ? INSIDE : OUTSIDE).push(f));
+      ((f.castShadow = n[0].castShadow), (f.receiveShadow = n[0].receiveShadow), scene.add(f), u.computeBoundingBox(), (inRooms(u.boundingBox.min.x, u.boundingBox.min.z) ? INSIDE : OUTSIDE).push(f));
     }
     TEXS.plain.needsUpdate = EM.plain.needsUpdate = !0;
     e.forEach((n) => n.removeFromParent());

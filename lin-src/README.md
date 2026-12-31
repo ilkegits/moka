@@ -83,7 +83,7 @@ Rules from ilkem: no answer lists; talks start with a button; the microphone sta
 - `89-avatar.js` is the screen (tabs Hair, Hat, Skin, Eyes) and the colours. Hats are drawn in `HA` and `HB` and changed to the colour picked. A new haircut or hat needs one shape in 88 and one name in `LOOK_SETS`. The twin (98) always has the player's hair and hat.
 
 ## Suzhou (ilkem, 30 December 2026: "just the outline of the city, and that's enough for now", temples first, no missions yet)
-- The city is in the same world, south of Shanghai: `SU.z` (230) further along z. `39-suzhou.js` writes everything from z = 0 (the tracks) to 124 (the last houses), and `suzhou()` moves the walls, open places and lamps to their real place. The world grids (41, 42, 44) reach to z 353, so stay north of that. x stays under 88: past 90 are the rooms.
+- The city is in the same world, south of Shanghai: `SU.z` (230) further along z. `39-suzhou.js` writes everything from z = 0 (the tracks) to 124 (the last houses), and `suzhou()` moves the walls, open places and lamps to their real place. The world grids (41, 42, 44) reach to z 353, so stay north of that. The rooms are at x past 90 and z below 22 (`inRooms`, 38-huaihai): streets may lie east of x 90 only when all of them stay south of z 24.
 - The plan: station and square, a street, then Hanshan Temple (west: gate on the canal, great hall on a terrace, five-storey pagoda, bell tower), the long walk in the middle, Xiyuan Temple (east: avenue, Hall of Heavenly Kings, great hall, garden with a pond), then the canal with three bridges and white houses. Everything is a loop; nothing just stops.
 - 45-pin.js (ilkem, 31 December 2026): a tap on the map never moves you. The map opens with the whole town and no names; they come when you zoom in (`zoomMap`, ilkem, 31 December 2026: "the names seem too cluttered"), and your home is a house picture that is always there. It drops a pin and a blue way leads there, like the waypoint in GTA; yellow stays for missions. The two towns are buttons in the map's top corner; a pin in the other town leads to the train first. Test: `node tests/pin.mjs`.
 - 46-spot.js: the game opens where you last left off (`Q.at`). Test: `node tests/spot.mjs street|home|suzhou|old`.
@@ -111,3 +111,11 @@ ilkem chose from pictures: walking = a mix of "Lin's phone" and "Round map", men
 - Menu: `bar(k)` shows the four tabs over `#log`, `#map`, `#set`; the look screen has only the cross. Every panel opens through its own function (`openLog`, `openMap`, `avatar`, `openSet`), and `onward` closes them all.
 - Missions: a tap chooses (`pick`), the big button does it. What you are doing now is chosen when it opens.
 - Small pictures: `itemPic` for things, `headPic` (88) for hair and hats. They are drawn without the game's own renderer.
+
+## Huaihai Road, the longer Anfu Road and the skyscraper streets (31 December 2026, after 11 photos)
+- `38-huaihai.js`: x 77 to 200, z 24 to 90. Anfu Road (13 m wide here) and Huaihai Road (the Bund goes on) meet at the big crossing in front of the Wukang Mansion, where Anfu Road begins. A lane at x 112 to 119 joins them halfway. South: mall, square with the lattice house, brick lane round to the square, building site.
+- The Wukang Mansion is `sh.wukang` in 37, drawn with its nose to the north and turned to the east, 1.25 times as big. It stood at x 66 before.
+- `38-lujiazui.js`: x -77 to 77, z 168 to 218. Century Avenue (z 184 to 198) joins both avenues of Pudong. Every tower stands on open ground with gaps to walk through. The city beyond is a thin row of boxes at z 219; Suzhou begins at `SU.from` 220.
+- `bigHouses` in 38-huaihai makes houses of any size with shops on each side (`big`, `shops`). Pictures: `python tex_huaihai.py`.
+- The grids (41, 42, 44) and `CITY.areas` reach to x 200. A wider town means wider grids and a longer start: measure it.
+- Cars: the outer round uses Century Avenue to the east, the inner one South street to the west. Both rounds go on to the big crossing.
