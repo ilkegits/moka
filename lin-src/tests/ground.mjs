@@ -1,7 +1,7 @@
 // Is there ground that looks open but stops Lin? Compares everything drawn (AIRMAP) with `walkable`, in cells of 25 cm,
 // and also finds things he could walk through at the places that were opened on 31 December 2026.
 import { sim, SAVE } from './sim.mjs'; const { G, run, ok, done } = await sim({ ...SAVE, when: 'day' }); await run(.3);
-const A = G.view.air, C = .25, X0 = -160, Z0 = -70, NX = 1040, NZ = 1700, N = NX * NZ, seen = new Uint8Array(N), walk = new Uint8Array(N), conn = new Uint8Array(N);
+const A = G.view.air, C = .25, X0 = -160, Z0 = -70, NX = 1040, NZ = A.nz, N = NX * NZ, seen = new Uint8Array(N), walk = new Uint8Array(N), conn = new Uint8Array(N);
 // (what he can see over and walk around, up to 3 m wide, is left out: the stone rings of the trees)
 // x0, x1, z0, z1, why he stops there although nothing stands in the way
 const FINE = [[-32, -28, 9, 15, 'crack between two houses'], [-49, -43, 64, 110, 'bridge railing'], [-79, -77, 34, 40, 'pond'], [-84, -83, 32, 36, 'pond'], [11, 17, 53, 56, 'taxi stand'], [68, 71, -21, 15, 'shop front'], [-130, -100, 33, 34, 'platform edge'], [36, 44, 69, 108, 'ferry piers'],

@@ -47,7 +47,7 @@ def cut(z):
     return out
 def py(w):
     s = strip(w)
-    if s in ('嗯', '考得'): return {'嗯': 'ǹg', '考得': 'kǎode'}[s]
+    if s in ('嗯', '考得', '画得'): return {'嗯': 'ǹg', '考得': 'kǎode', '画得': 'huàde'}[s]
     p = [x[0] for x in pinyin(s, style=Style.TONE)]
     return ''.join(("'" if i and x[:1] in 'aāáǎàoōóǒòeēéěè' else '') + x for i, x in enumerate(p) if x) if re.search('[一-鿿]', s) else s
 def line(who, z, en, key=None):
@@ -250,7 +250,24 @@ thatsme|那是……我？|That is... me?
 gotaway|跑掉了！|Got away!
 delivery|外卖|a delivery
 newhome|我的新家！|My new home!
-myscoot|我的新车！|My new scooter!'''.split('\n')]:
+myscoot|我的新车！|My new scooter!
+insuzhou|是的，我在苏州。|Yes, I'm in Suzhou.
+sendhim|我送他去学校。|I'll take him to school.
+onebun|一个包子。|One bun.
+twobun|两个包子。|Two buns.
+gethw|我们回家拿吧！|Let's go home and get it!
+toschool|我们去学校吧！|Let's go to school!
+momfriend|我是他妈妈的朋友。|I'm his mum's friend.
+hwhere|作业在这里。|The homework is here.
+nohw|他没有作业。|He doesn't have his homework.
+athome|作业在家里。|The homework is at home.
+heforgot|他忘了。|He forgot it.
+fourok|好，四点见！|OK, see you at four!
+pickup|我来接乐乐。|I'm here to pick up Lele.
+areulele|你是乐乐吗？|Are you Lele?
+wentwell|今天很好！|Today was good!
+cometomorrow|好，我明天来！|Yes, I'll come tomorrow!
+nottomorrow|明天我不能来。|I can't come tomorrow.'''.split('\n')]:
     out['w_' + k] = {'who': 'Lin', 'zh': [[z, ' '.join(filter(None, [py(w) for w in cut(z)])), 0]], 'en': e}
 for n, (z, e) in enumerate(rows('phrases.txt')): out[f'V_{n}'] = line('Lin', z, e.split('/')[0])
 for k, z, e in rows('parts.txt'): out['w_p_' + k] = {'who': 'Lin', 'zh': [[z, ' '.join(py(w) for w in cut(z)), 0]], 'en': e}

@@ -415,3 +415,36 @@
 屋顶|roof
 梯子|ladder
 一点儿|a little
+乐乐|Lele (a name)
+小虎|Xiaohu (a name)
+哥哥|older brother, big brother
+王老师|Teacher Wang
+作业|homework
+书包|schoolbag
+学校|school
+上学|to go to school
+放学|to finish school
+送|to take, to bring; to give
+接|to pick up
+怎么办|what now, what to do
+忘了|forgot
+忘记|to forget
+画|to draw; a drawing
+大人|grown-ups
+不用|not have to
+市场|market
+新鲜|fresh
+换了|swapped
+同学|classmate
+女孩|girl
+男孩|boy
+儿子|son
+四点见|see you at four
+明天见|see you tomorrow
+过了|past, over
+别忘了|don't forget
+回家吧|let's go home
+送给|to give (as a present)
+几个|how many
+打篮球|to play basketball
+画得|drawn (how it is drawn)

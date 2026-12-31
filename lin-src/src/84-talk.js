@@ -79,6 +79,7 @@ var save = () => {
     if (S.cr) return crGuide();
     if (S.wantTo) return wantGuide();
     if (ktOn()) return ktGuide();
+    if (scOn()) return scGuide();
     if (phOn()) return phGuide();
     if (Q.bx.on && bxLive()) return bxGuide();
     let i = !Q.fm && current(),
@@ -497,6 +498,7 @@ var save = () => {
     if (!i && S.cr) return crTarget();
     if (!i && S.wantTo) return wantSpot();
     if (!i && ktOn()) return ktTarget();
+    if (!i && scOn()) return scTarget();
     if (!i && phOn()) return phTarget();
     if (!i && Q.bx.on && bxLive()) return bxTarget();
     let job = i || S.pick || (!Q.fm && current());

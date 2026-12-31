@@ -812,3 +812,71 @@ KT_ask|你要借梯子吗？|Do you want to borrow the ladder?
 KT_care|好，小心一点儿！|All right, be careful!
 @Lin
 KT_got|拿到了！|Got it!
+# the school run, in Suzhou (96-school)
+@Yun
+SC_a|喂，小林！你在苏州，对吗？|Hello, Xiao Lin! You're in Suzhou, right?
+SC_b|帮帮我！我上班要迟到了，乐乐还没去学校！|Help me! I'll be late for work, and Lele isn't at school yet!
+SC_b2|你可以送他去学校吗？|Can you take him to school?
+SC_no|没关系，我自己送他。|That's all right, I'll take him myself.
+SC_c|太好了！来我家吧。过了桥，一直走，在右边。|Great! Come to my home. Over the bridge, straight on, then on the right.
+SC_d|小林，你来了！这是我儿子，乐乐。|Xiao Lin, you're here! This is my son, Lele.
+SC_e|学校不太远，在市场旁边。谢谢你！|The school isn't far, it's next to the market. Thank you!
+SC_busy|我在上班。乐乐怎么样？四点别忘了接他！|I'm at work. How is Lele? Don't forget to pick him up at four!
+SC_w|你们回来了！今天怎么样？|You're back! How was your day?
+SC_z3|乐乐，你没有忘记作业，对吗？|Lele, you didn't forget your homework, did you?
+SC_after|小林！你吃饭了吗？|Xiao Lin! Have you eaten?
+SC_after2|下次来我家吃饭吧！|Come and eat at our place next time!
+SC_s1|乐乐说你是最好的哥哥。谢谢你！|Lele says you are the best big brother. Thank you!
+SC_s2|乐乐说他很想你。有时间来吃饭吧！|Lele says he misses you. Come for dinner when you have time!
+@Lele
+SC_f|小林哥哥好！|Hello, big brother Lin!
+SC_g|我饿了。可以买一个包子吗？|I'm hungry. Can we buy a bun?
+SC_g2|好吧。可是我真的很饿。|All right. But I'm really hungry.
+SC_h|谢谢小林哥哥！真好吃！|Thank you, big brother Lin! So tasty!
+SC_y1|为什么天是蓝色的？|Why is the sky blue?
+SC_y2|为什么大人每天都很忙？|Why are grown-ups busy every day?
+SC_y3|为什么猫不用上学？|Why don't cats have to go to school?
+SC_y4|你喜欢上学吗？|Do you like going to school?
+SC_y5|为什么你走得这么快？|Why do you walk so fast?
+SC_i|怎么办？我忘了作业！作业在家里！|What now? I forgot my homework! It's at home!
+SC_j|我们回家拿，还是去学校？|Do we go home and get it, or go to school?
+SC_k|谢谢！可是你别看我的作业！|Thank you! But don't look at my homework!
+SC_k2|好。你跟老师说，好吗？|All right. You tell the teacher, OK?
+SC_l|别看！你不能看！|Don't look! You can't look!
+SC_s|小林哥哥，四点见！|Big brother Lin, see you at four!
+SC_v|小林哥哥！你找到我了！我们回家吧！|Big brother Lin! You found me! Let's go home!
+SC_z1|妈妈，看我的作业！这是我的家。|Mum, look at my homework! This is my family.
+SC_z2|这是妈妈，这是我，这是小林哥哥！|This is Mum, this is me, and this is big brother Lin!
+SC_z4|我不好意思。我怕小林哥哥看见。|I was shy. I was afraid big brother Lin would see it.
+SC_z5|小林哥哥，明天你也来吗？|Big brother Lin, will you come tomorrow too?
+SC_e1|太好了！明天见！|Great! See you tomorrow!
+SC_e2|没关系。这张画送给你！|That's all right. This drawing is for you!
+SC_hello|小林哥哥！我又画了一张画！|Big brother Lin! I made another drawing!
+@Teacher Wang
+SC_t0|你好！孩子们四点放学。|Hello! The children finish school at four.
+SC_m|早上好，乐乐！你好，我是王老师。你是谁？|Good morning, Lele! Hello, I'm Teacher Wang. Who are you?
+SC_n|乐乐，你的作业呢？|Lele, where is your homework?
+SC_o|谢谢。画得真好！|Thank you. What a good drawing!
+SC_p|没有作业？为什么？|No homework? Why?
+SC_q|没关系，明天给我吧。|That's all right, give it to me tomorrow.
+SC_r|请你四点来接他，好吗？|Please pick him up at four, all right?
+SC_t|你好！你来接谁？|Hello! Who are you picking up?
+SC_u|今天他和朋友换了书包。他的书包是蓝色的，不是红色的。|He swapped bags with his friend today. His bag is blue, not red.
+@Breakfast lady
+SC_fo|你好！要几个包子？|Hello! How many buns would you like?
+SC_fp|给你！小心，很热！|Here you are! Careful, they're hot!
+SC_fq|没有钱？没关系，送给你！|No money? That's all right, it's a present!
+@Vegetable man
+SC_ve|你好！今天的蔬菜很新鲜！|Hello! The vegetables are very fresh today!
+@Xiaohu
+SC_x1|我不是乐乐，我是小虎！我们换了书包！|I'm not Lele, I'm Xiaohu! We swapped our bags!
+@A boy
+SC_kh|你好！你找谁？|Hello! Who are you looking for?
+SC_x2|我不是乐乐。你看看书包！|I'm not Lele. Look at the bags!
+SC_kid1|我喜欢打篮球！|I like playing basketball!
+@Little girl
+SC_kh2|你好！你找谁？|Hello! Who are you looking for?
+SC_x3|我是女孩！乐乐是男孩！|I'm a girl! Lele is a boy!
+SC_kid2|我们在玩！|We're playing!
+@*
+SC_ok|好的，再见！|All right, goodbye!

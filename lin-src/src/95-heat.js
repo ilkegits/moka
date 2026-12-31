@@ -175,7 +175,8 @@ var COPS = ["cop0", "cop1", "cop2"],
       ((w.hurt = T + 4), (w.wait = Math.max(w.wait, 1.4)), (w.r = Math.atan2(-dx, -dz)), (S.v *= 0.3));
       (noise(0, 260, 0.6, 0.12), speakOne("BP_a", null, `BP_a.${w.kind}`), pop(ruby(LINES.BP_a.zh), `<small>${LINES.BP_a.en}</small>`));
       S.bumps = [...(S.bumps || []).filter((t) => T - t < 45), T];
-      if (S.bumps.length > 2) ((S.bumps = []), startHeat("bump"));
+      // but not on somebody who has a child or a friend with him
+      if (S.bumps.length > 2) ((S.bumps = []), S.mate || startHeat("bump"));
       break;
     }
   },

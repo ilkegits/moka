@@ -247,6 +247,9 @@
         // Pingjiang Road: along the water, over the bridge and round, the lane behind the houses; people at the tea tables and the railing
         [[-95.4, 272], [-95.4, 294]], [[-96, 270], [-96, 267], [-114.6, 267], [-114.6, 296], [-96, 296], [-96, 270]], [[-90, 297], [-90, 331], [-70, 331], [-90, 331]], [[-70, 296], [-90, 296]],
         [[-97.3, 279.4]], [[-109.2, 309]], [[-107.4, 315.6]], [[-96.6, 328.6]],
+        // behind the canal: the market street, the yard of the flats, the lanes; grandparents at the school gate and at the chess table
+        [[-48, 364.3], [48, 364.3]], [[48, 365], [-48, 365]], [[-46, 379.3], [-1, 379.3]], [[0, 350], [0, 404.6], [47, 404.6], [47, 349], [47, 404.6], [0, 404.6]], [[-48, 405.2], [47, 405.2]],
+        [[19.4, 363.4]], [[31.4, 364]], [[-17.9, 381.4]], [[-14.9, 381.4]],
       ],
       d = [
         [0.3, 1, 1],
@@ -339,6 +342,7 @@
         [30, 267.4, 1], [0.8, 300, 1], [-2.4, 290, 0], [20, 331.4, 0], [-20, 345.8, 1], [-49, 310, 3], [26.2, 320, 1], [31.4, 315, 1], [58.6, 299, 6], [1, 252, 1],
         [-33.6, 312.4, 0, PI], [28.4, 297.2, 0, PI], [52.8, 300.4, 0, 0.4], [-29.6, 332.6, 0, 0], [-31, 292.4, 0, PI],
         [-95.4, 280, 1], [-114.6, 280, 3], [-90, 310, 1], [-80, 296, 1], [-97.3, 279.4, 0, -PI / 2], [-109.2, 309, 0, -0.9], [-107.4, 315.6, 0, 1.4], [-96.6, 328.6, 0, -PI / 2],
+        [-30, 364.3, 1], [36, 365, 1], [-20, 379.3, 1], [0, 390, 1], [-10, 405.2, 1], [19.4, 363.4, 0, 0.6], [31.4, 364, 0, -0.5], [-17.9, 381.4, 0, PI / 2], [-14.9, 381.4, 0, -PI / 2],
       ],
       lanes = { 10: 2.9, 12: 2.7, 21: 1.25, 22: 1.1, 23: 1.05, 25: 0.4, 27: 1.05, 28: 1.25, 35: 0.3, 36: 0.3, 43: 1.1 }, // how far to the right of their line they keep
       riders = { 37: "yellow", 43: "blue", 21: "blue", 22: "yellow", 23: "blue", 27: "yellow", 28: "blue", 31: "yellow" };
@@ -389,8 +393,11 @@
         ((oe.head = le(me.head.geometry, W.head)), (oe.shut = le(me.shut.geometry, W.head)), (oe.body = le(l.body.geometry, W.body)), (oe.legs = le(l.legs.geometry, legTint(W.leg))), (oe.armR = le(l.armR.geometry, armTint(W.arm))), (oe.armL = le(l.armL.geometry, armTint(W.arm))));
         if (W.cap) {
         let q = (oe.head.geometry.computeBoundingBox(), oe.head.geometry.boundingBox),
-          cap = (w, y, d, z, c) => { for (let m of [oe.head, oe.shut]) add(new THREE.BoxGeometry(w, y, d), flat(c), (q.min.x + q.max.x) / 2, q.max.y + 0.01, (q.min.z + q.max.z) / 2 + z, 0, { to: m, nr: 1 }); };
-        (cap(q.max.x - q.min.x + 0.03, 0.13, q.max.z - q.min.z + 0.03, 0, W.cap), cap((q.max.x - q.min.x) * 0.8, 0.04, 0.16, (q.max.z - q.min.z) / 2 + 0.05, "#0E1424"));
+          cap = (w, y, d, z, c, up = 0.01) => { for (let m of [oe.head, oe.shut]) add(new THREE.BoxGeometry(w, y, d), flat(c), (q.min.x + q.max.x) / 2, q.max.y + up, (q.min.z + q.max.z) / 2 + z, 0, { to: m, nr: 1 }); };
+        let [cw, cd] = [q.max.x - q.min.x, q.max.z - q.min.z];
+        // a child's cap is round and sits down over the hair; a guard's is flat
+        if (W.brim) (cap(cw * 0.94, 0.12, cd * 0.94, 0, W.cap, -0.07), cap(cw * 0.8, 0.07, cd * 0.8, 0, W.cap, 0.02), cap(cw * 0.52, 0.05, cd * 0.52, 0, W.cap, 0.075), cap(cw * 0.62, 0.035, 0.17, cd / 2 + 0.03, W.brim, -0.11));
+        else (cap(q.max.x - q.min.x + 0.03, 0.13, q.max.z - q.min.z + 0.03, 0, W.cap), cap((q.max.x - q.min.x) * 0.8, 0.04, 0.16, (q.max.z - q.min.z) / 2 + 0.05, W.brim || "#0E1424"));
       }
       ((oe.shut.visible = !1), (ee.P = oe), (ee.ph = D * 0.9 + 1), ee.scale.setScalar(W.small || 1), ee.position.set(-300 - D * 3, 0, 0), scene.add(ee), (FOLK[P] = ee));
         r({}, ee, W, { id: P, path: [], stay: 1, lane: 0 });

@@ -3,7 +3,7 @@
 var TW = { IDLE: 0, PEEK: 1, WAIT: 2, BUN: 3, FLO: 4, BRIDGE: 5, RUN: 6, LI: 7, PARK: 8, END: 9 },
   TWIN_AT = { [TW.BRIDGE]: [-47.2, 86, 1.2], [TW.PARK]: [50.4, 39.4, -0.6] },
   // who belongs in the picture, however near the camera is
-  inScene = (id) => id?.startsWith("kt_") || id === "ye" || id === "tw" || (id === "opm" && S.opn) || (id === "cop0" && Q.ph.tw === TW.PARK && !S.heat),
+  inScene = (id) => id?.startsWith("kt_") || id?.startsWith("sc_") || id === "ye" || id === "tw" || (id === "opm" && S.opn) || (id === "cop0" && Q.ph.tw === TW.PARK && !S.heat),
   twTarget = (s) => (s === TW.PEEK ? spotOf("home") : s === TW.BUN ? spotOf("bun") : s === TW.FLO ? spotOf("flower") : s === TW.BRIDGE ? (helped(35) ? spotOf("tw") : null) : s === TW.LI ? spotOf(S.home === "li" ? "li" : "knock") : s === TW.PARK ? spotOf("tw") : null),
   TW_TEXT = [["Answer your phone", ""], ["Look into your home", "But don't go in"], ["Tomorrow it goes on", "Go to sleep, or do something else"], ["Go to the bun shop", "Everybody talks about you"], ["Ask at the flower shop", "Who wears your clothes?"], ["Go to the big bridge", "He said he would be there"], ["Run!", "They think you are him"], ["Ask Granny Li", "She knows something"], ["Find him in the park", "Before the guards do"]],
   twTalk = (id) => {

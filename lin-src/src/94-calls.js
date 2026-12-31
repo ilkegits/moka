@@ -39,7 +39,7 @@ var WN = { IDLE: 0, POND: 1, AGAIN: 2, STATION: 3, HOME: 4, END: 5 },
     note(t, "", sub);
   },
   // another mission is on now
-  phOff = () => ((Q.ph.on = ""), (S.clock = null), Q.kt && (Q.kt.on = 0)),
+  phOff = () => ((Q.ph.on = ""), (S.clock = null), Q.kt && (Q.kt.on = 0), scOff()),
   clockText = () => (S.clock.name === "Battery" ? `Battery ${Math.max(1, Math.ceil((S.clock.t / S.clock.of) * 15))}%` : `${Math.ceil(S.clock.t)} s`),
   spotOf = (id) => SPOTS.find((s) => s.id === id),
   // help comes late: after a lost try, or after a good while of looking
@@ -91,6 +91,7 @@ var WN = { IDLE: 0, POND: 1, AGAIN: 2, STATION: 3, HOME: 4, END: 5 },
   // what a contact says when you call in the middle of a story
   dialStory = (who) => {
     let P = Q.ph;
+    if (who === "sc_yun") return scCall;
     if (who === "xm" && P.wn < WN.HOME) return boyCall;
     if (who === "nana" && P.wn === WN.HOME && !P.told) return nanaCall;
     if (who === "hong" && P.ph < PX_.WALK) return P.ph === PX_.PLACE ? async (c) => (await tell(c, "W2_no")) && leave() : womanCall;

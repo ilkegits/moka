@@ -12,6 +12,7 @@ var CONTACTS = {
   metBy = (id) => {
     if (id === "xm") return Q.ph.wn >= 4;
     if (id === "hong") return Q.ph.ph >= 4;
+    if (id === "sc_yun") return Q.sc.s > 0;
     if (Q.ph.c[id] || Q.seen.includes(id)) return !0;
     for (let l = 1; l <= Math.min(Q.lv, 9); l++) if (LEVELS[l].steps.some((s, k) => (l < Q.lv || k < Q.st) && (s.at === id || (id === "li" && s.inside === "li")))) return !0;
     return !1;

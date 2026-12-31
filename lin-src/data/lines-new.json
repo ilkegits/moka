@@ -11172,13 +11172,8 @@
 0
 ],
 [
-"忘",
-"wàng",
-0
-],
-[
-"了！",
-"le",
+"忘了！",
+"wàngle",
 0
 ]
 ],
@@ -20742,13 +20737,8 @@
 0
 ],
 [
-"忘",
-"wàng",
-0
-],
-[
-"了！",
-"le",
+"忘了！",
+"wàngle",
 0
 ]
 ],
@@ -21326,13 +21316,8 @@
 0
 ],
 [
-"忘",
-"wàng",
-0
-],
-[
-"了！",
-"le",
+"忘了！",
+"wàngle",
 0
 ]
 ],
@@ -24891,6 +24876,2144 @@
 ]
 ],
 "en": "Got it!"
+},
+"SC_a": {
+"who": "Yun",
+"zh": [
+[
+"喂，",
+"wéi",
+0
+],
+[
+"小林！",
+"xiǎolín",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"苏州，",
+"sūzhōu",
+0
+],
+[
+"对",
+"duì",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Hello, Xiao Lin! You're in Suzhou, right?"
+},
+"SC_b": {
+"who": "Yun",
+"zh": [
+[
+"帮帮我！",
+"bāngbāngwǒ",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"上班",
+"shàngbān",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"迟到",
+"chídào",
+0
+],
+[
+"了，",
+"le",
+0
+],
+[
+"乐乐",
+"lèlè",
+0
+],
+[
+"还",
+"hái",
+0
+],
+[
+"没去",
+"méiqù",
+0
+],
+[
+"学校！",
+"xuéxiào",
+0
+]
+],
+"en": "Help me! I'll be late for work, and Lele isn't at school yet!"
+},
+"SC_b2": {
+"who": "Yun",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"可以",
+"kěyǐ",
+0
+],
+[
+"送",
+"sòng",
+0
+],
+[
+"他",
+"tā",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"学校",
+"xuéxiào",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Can you take him to school?"
+},
+"SC_no": {
+"who": "Yun",
+"zh": [
+[
+"没关系，",
+"méiguānxi",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"自己",
+"zìjǐ",
+0
+],
+[
+"送",
+"sòng",
+0
+],
+[
+"他。",
+"tā",
+0
+]
+],
+"en": "That's all right, I'll take him myself."
+},
+"SC_c": {
+"who": "Yun",
+"zh": [
+[
+"太好了！",
+"tàihǎole",
+0
+],
+[
+"来",
+"lái",
+0
+],
+[
+"我家",
+"wǒjiā",
+0
+],
+[
+"吧。",
+"ba",
+0
+],
+[
+"过了",
+"guòle",
+0
+],
+[
+"桥，",
+"qiáo",
+0
+],
+[
+"一直",
+"yìzhí",
+0
+],
+[
+"走，",
+"zǒu",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"右边。",
+"yòubiān",
+0
+]
+],
+"en": "Great! Come to my home. Over the bridge, straight on, then on the right."
+},
+"SC_d": {
+"who": "Yun",
+"zh": [
+[
+"小林，",
+"xiǎolín",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"来",
+"lái",
+0
+],
+[
+"了！",
+"le",
+0
+],
+[
+"这",
+"zhè",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"儿子，",
+"érzi",
+0
+],
+[
+"乐乐。",
+"lèlè",
+0
+]
+],
+"en": "Xiao Lin, you're here! This is my son, Lele."
+},
+"SC_e": {
+"who": "Yun",
+"zh": [
+[
+"学校",
+"xuéxiào",
+0
+],
+[
+"不",
+"bú",
+0
+],
+[
+"太",
+"tài",
+0
+],
+[
+"远，",
+"yuǎn",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"市场",
+"shìchǎng",
+0
+],
+[
+"旁边。",
+"pángbiān",
+0
+],
+[
+"谢谢",
+"xièxie",
+0
+],
+[
+"你！",
+"nǐ",
+0
+]
+],
+"en": "The school isn't far, it's next to the market. Thank you!"
+},
+"SC_busy": {
+"who": "Yun",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"上班。",
+"shàngbān",
+0
+],
+[
+"乐乐",
+"lèlè",
+0
+],
+[
+"怎么样？",
+"zěnmeyàng",
+0
+],
+[
+"四点",
+"sìdiǎn",
+0
+],
+[
+"别忘了",
+"biéwàngle",
+0
+],
+[
+"接",
+"jiē",
+0
+],
+[
+"他！",
+"tā",
+0
+]
+],
+"en": "I'm at work. How is Lele? Don't forget to pick him up at four!"
+},
+"SC_w": {
+"who": "Yun",
+"zh": [
+[
+"你们",
+"nǐmen",
+0
+],
+[
+"回来了！",
+"huíláile",
+0
+],
+[
+"今天",
+"jīntiān",
+0
+],
+[
+"怎么样？",
+"zěnmeyàng",
+0
+]
+],
+"en": "You're back! How was your day?"
+},
+"SC_z3": {
+"who": "Yun",
+"zh": [
+[
+"乐乐，",
+"lèlè",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"忘记",
+"wàngjì",
+0
+],
+[
+"作业，",
+"zuòyè",
+0
+],
+[
+"对",
+"duì",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Lele, you didn't forget your homework, did you?"
+},
+"SC_after": {
+"who": "Yun",
+"zh": [
+[
+"小林！",
+"xiǎolín",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"吃饭",
+"chīfàn",
+0
+],
+[
+"了",
+"le",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Xiao Lin! Have you eaten?"
+},
+"SC_after2": {
+"who": "Yun",
+"zh": [
+[
+"下次",
+"xiàcì",
+0
+],
+[
+"来",
+"lái",
+0
+],
+[
+"我家",
+"wǒjiā",
+0
+],
+[
+"吃饭",
+"chīfàn",
+0
+],
+[
+"吧！",
+"ba",
+0
+]
+],
+"en": "Come and eat at our place next time!"
+},
+"SC_s1": {
+"who": "Yun",
+"zh": [
+[
+"乐乐",
+"lèlè",
+0
+],
+[
+"说",
+"shuō",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"最好",
+"zuìhǎo",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"哥哥。",
+"gēgē",
+0
+],
+[
+"谢谢",
+"xièxie",
+0
+],
+[
+"你！",
+"nǐ",
+0
+]
+],
+"en": "Lele says you are the best big brother. Thank you!"
+},
+"SC_s2": {
+"who": "Yun",
+"zh": [
+[
+"乐乐",
+"lèlè",
+0
+],
+[
+"说",
+"shuō",
+0
+],
+[
+"他",
+"tā",
+0
+],
+[
+"很想",
+"hěnxiǎng",
+0
+],
+[
+"你。",
+"nǐ",
+0
+],
+[
+"有",
+"yǒu",
+0
+],
+[
+"时间",
+"shíjiān",
+0
+],
+[
+"来",
+"lái",
+0
+],
+[
+"吃饭",
+"chīfàn",
+0
+],
+[
+"吧！",
+"ba",
+0
+]
+],
+"en": "Lele says he misses you. Come for dinner when you have time!"
+},
+"SC_f": {
+"who": "Lele",
+"zh": [
+[
+"小林",
+"xiǎolín",
+0
+],
+[
+"哥哥",
+"gēgē",
+0
+],
+[
+"好！",
+"hǎo",
+0
+]
+],
+"en": "Hello, big brother Lin!"
+},
+"SC_g": {
+"who": "Lele",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"饿",
+"è",
+0
+],
+[
+"了。",
+"le",
+0
+],
+[
+"可以",
+"kěyǐ",
+0
+],
+[
+"买",
+"mǎi",
+0
+],
+[
+"一个",
+"yígè",
+0
+],
+[
+"包子",
+"bāozi",
+1
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "I'm hungry. Can we buy a bun?"
+},
+"SC_g2": {
+"who": "Lele",
+"zh": [
+[
+"好吧。",
+"hǎoba",
+0
+],
+[
+"可是",
+"kěshì",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"真的",
+"zhēnde",
+0
+],
+[
+"很",
+"hěn",
+0
+],
+[
+"饿。",
+"è",
+0
+]
+],
+"en": "All right. But I'm really hungry."
+},
+"SC_h": {
+"who": "Lele",
+"zh": [
+[
+"谢谢",
+"xièxie",
+0
+],
+[
+"小林",
+"xiǎolín",
+0
+],
+[
+"哥哥！",
+"gēgē",
+0
+],
+[
+"真",
+"zhēn",
+0
+],
+[
+"好吃！",
+"hǎochī",
+0
+]
+],
+"en": "Thank you, big brother Lin! So tasty!"
+},
+"SC_y1": {
+"who": "Lele",
+"zh": [
+[
+"为什么",
+"wèishénme",
+0
+],
+[
+"天",
+"tiān",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"蓝色",
+"lánsè",
+0
+],
+[
+"的？",
+"de",
+0
+]
+],
+"en": "Why is the sky blue?"
+},
+"SC_y2": {
+"who": "Lele",
+"zh": [
+[
+"为什么",
+"wèishénme",
+0
+],
+[
+"大人",
+"dàrén",
+0
+],
+[
+"每天",
+"měitiān",
+0
+],
+[
+"都",
+"dōu",
+0
+],
+[
+"很忙？",
+"hěnmáng",
+0
+]
+],
+"en": "Why are grown-ups busy every day?"
+},
+"SC_y3": {
+"who": "Lele",
+"zh": [
+[
+"为什么",
+"wèishénme",
+0
+],
+[
+"猫",
+"māo",
+1
+],
+[
+"不用",
+"búyòng",
+0
+],
+[
+"上学？",
+"shàngxué",
+0
+]
+],
+"en": "Why don't cats have to go to school?"
+},
+"SC_y4": {
+"who": "Lele",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"上学",
+"shàngxué",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Do you like going to school?"
+},
+"SC_y5": {
+"who": "Lele",
+"zh": [
+[
+"为什么",
+"wèishénme",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"走得",
+"zǒude",
+0
+],
+[
+"这么",
+"zhème",
+0
+],
+[
+"快？",
+"kuài",
+0
+]
+],
+"en": "Why do you walk so fast?"
+},
+"SC_i": {
+"who": "Lele",
+"zh": [
+[
+"怎么办？",
+"zěnmebàn",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"忘了",
+"wàngle",
+0
+],
+[
+"作业！",
+"zuòyè",
+0
+],
+[
+"作业",
+"zuòyè",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"家里！",
+"jiālǐ",
+0
+]
+],
+"en": "What now? I forgot my homework! It's at home!"
+},
+"SC_j": {
+"who": "Lele",
+"zh": [
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"回家",
+"huíjiā",
+0
+],
+[
+"拿，",
+"ná",
+0
+],
+[
+"还是",
+"háishì",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"学校？",
+"xuéxiào",
+0
+]
+],
+"en": "Do we go home and get it, or go to school?"
+},
+"SC_k": {
+"who": "Lele",
+"zh": [
+[
+"谢谢！",
+"xièxie",
+0
+],
+[
+"可是",
+"kěshì",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"别",
+"bié",
+0
+],
+[
+"看",
+"kàn",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"作业！",
+"zuòyè",
+0
+]
+],
+"en": "Thank you! But don't look at my homework!"
+},
+"SC_k2": {
+"who": "Lele",
+"zh": [
+[
+"好。",
+"hǎo",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"跟",
+"gēn",
+0
+],
+[
+"老师",
+"lǎoshī",
+0
+],
+[
+"说，",
+"shuō",
+0
+],
+[
+"好",
+"hǎo",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "All right. You tell the teacher, OK?"
+},
+"SC_l": {
+"who": "Lele",
+"zh": [
+[
+"别",
+"bié",
+0
+],
+[
+"看！",
+"kàn",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"不能",
+"bùnéng",
+0
+],
+[
+"看！",
+"kàn",
+0
+]
+],
+"en": "Don't look! You can't look!"
+},
+"SC_s": {
+"who": "Lele",
+"zh": [
+[
+"小林",
+"xiǎolín",
+0
+],
+[
+"哥哥，",
+"gēgē",
+0
+],
+[
+"四点见！",
+"sìdiǎnjiàn",
+0
+]
+],
+"en": "Big brother Lin, see you at four!"
+},
+"SC_v": {
+"who": "Lele",
+"zh": [
+[
+"小林",
+"xiǎolín",
+0
+],
+[
+"哥哥！",
+"gēgē",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"找到",
+"zhǎodào",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"了！",
+"le",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"回家吧！",
+"huíjiāba",
+0
+]
+],
+"en": "Big brother Lin! You found me! Let's go home!"
+},
+"SC_z1": {
+"who": "Lele",
+"zh": [
+[
+"妈妈，",
+"māma",
+0
+],
+[
+"看",
+"kàn",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"作业！",
+"zuòyè",
+0
+],
+[
+"这",
+"zhè",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"家。",
+"jiā",
+0
+]
+],
+"en": "Mum, look at my homework! This is my family."
+},
+"SC_z2": {
+"who": "Lele",
+"zh": [
+[
+"这",
+"zhè",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"妈妈，",
+"māma",
+0
+],
+[
+"这",
+"zhè",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"我，",
+"wǒ",
+0
+],
+[
+"这",
+"zhè",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"小林",
+"xiǎolín",
+0
+],
+[
+"哥哥！",
+"gēgē",
+0
+]
+],
+"en": "This is Mum, this is me, and this is big brother Lin!"
+},
+"SC_z4": {
+"who": "Lele",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"不好意思。",
+"bùhǎoyìsi",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"怕",
+"pà",
+0
+],
+[
+"小林",
+"xiǎolín",
+0
+],
+[
+"哥哥",
+"gēgē",
+0
+],
+[
+"看见。",
+"kànjiàn",
+0
+]
+],
+"en": "I was shy. I was afraid big brother Lin would see it."
+},
+"SC_z5": {
+"who": "Lele",
+"zh": [
+[
+"小林",
+"xiǎolín",
+0
+],
+[
+"哥哥，",
+"gēgē",
+0
+],
+[
+"明天",
+"míngtiān",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"也",
+"yě",
+0
+],
+[
+"来",
+"lái",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Big brother Lin, will you come tomorrow too?"
+},
+"SC_e1": {
+"who": "Lele",
+"zh": [
+[
+"太好了！",
+"tàihǎole",
+0
+],
+[
+"明天见！",
+"míngtiānjiàn",
+0
+]
+],
+"en": "Great! See you tomorrow!"
+},
+"SC_e2": {
+"who": "Lele",
+"zh": [
+[
+"没关系。",
+"méiguānxi",
+0
+],
+[
+"这张",
+"zhèzhāng",
+0
+],
+[
+"画",
+"huà",
+0
+],
+[
+"送给",
+"sònggěi",
+0
+],
+[
+"你！",
+"nǐ",
+0
+]
+],
+"en": "That's all right. This drawing is for you!"
+},
+"SC_hello": {
+"who": "Lele",
+"zh": [
+[
+"小林",
+"xiǎolín",
+0
+],
+[
+"哥哥！",
+"gēgē",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"又",
+"yòu",
+0
+],
+[
+"画",
+"huà",
+0
+],
+[
+"了",
+"le",
+0
+],
+[
+"一张",
+"yìzhāng",
+0
+],
+[
+"画！",
+"huà",
+0
+]
+],
+"en": "Big brother Lin! I made another drawing!"
+},
+"SC_t0": {
+"who": "Teacher Wang",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+],
+[
+"孩子们",
+"háizimen",
+0
+],
+[
+"四点",
+"sìdiǎn",
+0
+],
+[
+"放学。",
+"fàngxué",
+0
+]
+],
+"en": "Hello! The children finish school at four."
+},
+"SC_m": {
+"who": "Teacher Wang",
+"zh": [
+[
+"早上好，",
+"zǎoshanghǎo",
+0
+],
+[
+"乐乐！",
+"lèlè",
+0
+],
+[
+"你好，",
+"nǐhǎo",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"王老师。",
+"wánglǎoshī",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"谁？",
+"shéi",
+0
+]
+],
+"en": "Good morning, Lele! Hello, I'm Teacher Wang. Who are you?"
+},
+"SC_n": {
+"who": "Teacher Wang",
+"zh": [
+[
+"乐乐，",
+"lèlè",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"作业",
+"zuòyè",
+0
+],
+[
+"呢？",
+"ne",
+0
+]
+],
+"en": "Lele, where is your homework?"
+},
+"SC_o": {
+"who": "Teacher Wang",
+"zh": [
+[
+"谢谢。",
+"xièxie",
+0
+],
+[
+"画得",
+"huàde",
+0
+],
+[
+"真好！",
+"zhēnhǎo",
+0
+]
+],
+"en": "Thank you. What a good drawing!"
+},
+"SC_p": {
+"who": "Teacher Wang",
+"zh": [
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"作业？",
+"zuòyè",
+0
+],
+[
+"为什么？",
+"wèishénme",
+0
+]
+],
+"en": "No homework? Why?"
+},
+"SC_q": {
+"who": "Teacher Wang",
+"zh": [
+[
+"没关系，",
+"méiguānxi",
+0
+],
+[
+"明天",
+"míngtiān",
+0
+],
+[
+"给",
+"gěi",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"吧。",
+"ba",
+0
+]
+],
+"en": "That's all right, give it to me tomorrow."
+},
+"SC_r": {
+"who": "Teacher Wang",
+"zh": [
+[
+"请",
+"qǐng",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"四点",
+"sìdiǎn",
+0
+],
+[
+"来",
+"lái",
+0
+],
+[
+"接",
+"jiē",
+0
+],
+[
+"他，",
+"tā",
+0
+],
+[
+"好",
+"hǎo",
+0
+],
+[
+"吗？",
+"ma",
+0
+]
+],
+"en": "Please pick him up at four, all right?"
+},
+"SC_t": {
+"who": "Teacher Wang",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"来",
+"lái",
+0
+],
+[
+"接",
+"jiē",
+0
+],
+[
+"谁？",
+"shéi",
+0
+]
+],
+"en": "Hello! Who are you picking up?"
+},
+"SC_u": {
+"who": "Teacher Wang",
+"zh": [
+[
+"今天",
+"jīntiān",
+0
+],
+[
+"他",
+"tā",
+0
+],
+[
+"和",
+"hé",
+0
+],
+[
+"朋友",
+"péngyou",
+0
+],
+[
+"换了",
+"huànle",
+0
+],
+[
+"书包。",
+"shūbāo",
+0
+],
+[
+"他",
+"tā",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"书包",
+"shūbāo",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"蓝色",
+"lánsè",
+0
+],
+[
+"的，",
+"de",
+0
+],
+[
+"不是",
+"búshì",
+0
+],
+[
+"红色",
+"hóngsè",
+0
+],
+[
+"的。",
+"de",
+0
+]
+],
+"en": "He swapped bags with his friend today. His bag is blue, not red."
+},
+"SC_fo": {
+"who": "Breakfast lady",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"几个",
+"jǐgè",
+0
+],
+[
+"包子？",
+"bāozi",
+1
+]
+],
+"en": "Hello! How many buns would you like?"
+},
+"SC_fp": {
+"who": "Breakfast lady",
+"zh": [
+[
+"给",
+"gěi",
+0
+],
+[
+"你！",
+"nǐ",
+0
+],
+[
+"小心，",
+"xiǎoxīn",
+0
+],
+[
+"很",
+"hěn",
+0
+],
+[
+"热！",
+"rè",
+0
+]
+],
+"en": "Here you are! Careful, they're hot!"
+},
+"SC_fq": {
+"who": "Breakfast lady",
+"zh": [
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"钱？",
+"qián",
+0
+],
+[
+"没关系，",
+"méiguānxi",
+0
+],
+[
+"送给",
+"sònggěi",
+0
+],
+[
+"你！",
+"nǐ",
+0
+]
+],
+"en": "No money? That's all right, it's a present!"
+},
+"SC_ve": {
+"who": "Vegetable man",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+],
+[
+"今天",
+"jīntiān",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"蔬菜",
+"shūcài",
+0
+],
+[
+"很",
+"hěn",
+0
+],
+[
+"新鲜！",
+"xīnxiān",
+0
+]
+],
+"en": "Hello! The vegetables are very fresh today!"
+},
+"SC_x1": {
+"who": "Xiaohu",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"不是",
+"búshì",
+0
+],
+[
+"乐乐，",
+"lèlè",
+0
+],
+[
+"我",
+"wǒ",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"小虎！",
+"xiǎohǔ",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"换了",
+"huànle",
+0
+],
+[
+"书包！",
+"shūbāo",
+0
+]
+],
+"en": "I'm not Lele, I'm Xiaohu! We swapped our bags!"
+},
+"SC_kh": {
+"who": "A boy",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"找",
+"zhǎo",
+0
+],
+[
+"谁？",
+"shéi",
+0
+]
+],
+"en": "Hello! Who are you looking for?"
+},
+"SC_x2": {
+"who": "A boy",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"不是",
+"búshì",
+0
+],
+[
+"乐乐。",
+"lèlè",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"看看",
+"kànkan",
+0
+],
+[
+"书包！",
+"shūbāo",
+0
+]
+],
+"en": "I'm not Lele. Look at the bags!"
+},
+"SC_kid1": {
+"who": "A boy",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"打篮球！",
+"dǎlánqiú",
+0
+]
+],
+"en": "I like playing basketball!"
+},
+"SC_kh2": {
+"who": "Little girl",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+],
+[
+"你",
+"nǐ",
+0
+],
+[
+"找",
+"zhǎo",
+0
+],
+[
+"谁？",
+"shéi",
+0
+]
+],
+"en": "Hello! Who are you looking for?"
+},
+"SC_x3": {
+"who": "Little girl",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"女孩！",
+"nǚhái",
+0
+],
+[
+"乐乐",
+"lèlè",
+0
+],
+[
+"是",
+"shì",
+0
+],
+[
+"男孩！",
+"nánhái",
+0
+]
+],
+"en": "I'm a girl! Lele is a boy!"
+},
+"SC_kid2": {
+"who": "Little girl",
+"zh": [
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"玩！",
+"wán",
+0
+]
+],
+"en": "We're playing!"
+},
+"SC_ok": {
+"who": "*",
+"zh": [
+[
+"好的，",
+"hǎode",
+0
+],
+[
+"再见！",
+"zàijiàn",
+0
+]
+],
+"en": "All right, goodbye!"
 },
 "w_n_coat": {
 "who": "Lin",
@@ -36524,6 +38647,193 @@
 ]
 ],
 "en": "My new scooter!"
+},
+"w_insuzhou": {
+"who": "Lin",
+"zh": [
+[
+"是的，我在苏州。",
+"shì de wǒ zài sūzhōu",
+0
+]
+],
+"en": "Yes, I'm in Suzhou."
+},
+"w_sendhim": {
+"who": "Lin",
+"zh": [
+[
+"我送他去学校。",
+"wǒ sòng tā qù xuéxiào",
+0
+]
+],
+"en": "I'll take him to school."
+},
+"w_onebun": {
+"who": "Lin",
+"zh": [
+[
+"一个包子。",
+"yígè bāozi",
+0
+]
+],
+"en": "One bun."
+},
+"w_twobun": {
+"who": "Lin",
+"zh": [
+[
+"两个包子。",
+"liǎnggè bāozi",
+0
+]
+],
+"en": "Two buns."
+},
+"w_gethw": {
+"who": "Lin",
+"zh": [
+[
+"我们回家拿吧！",
+"wǒmen huíjiā ná ba",
+0
+]
+],
+"en": "Let's go home and get it!"
+},
+"w_toschool": {
+"who": "Lin",
+"zh": [
+[
+"我们去学校吧！",
+"wǒmen qù xuéxiào ba",
+0
+]
+],
+"en": "Let's go to school!"
+},
+"w_momfriend": {
+"who": "Lin",
+"zh": [
+[
+"我是他妈妈的朋友。",
+"wǒ shì tā māma de péngyou",
+0
+]
+],
+"en": "I'm his mum's friend."
+},
+"w_hwhere": {
+"who": "Lin",
+"zh": [
+[
+"作业在这里。",
+"zuòyè zài zhèlǐ",
+0
+]
+],
+"en": "The homework is here."
+},
+"w_nohw": {
+"who": "Lin",
+"zh": [
+[
+"他没有作业。",
+"tā méiyǒu zuòyè",
+0
+]
+],
+"en": "He doesn't have his homework."
+},
+"w_athome": {
+"who": "Lin",
+"zh": [
+[
+"作业在家里。",
+"zuòyè zài jiālǐ",
+0
+]
+],
+"en": "The homework is at home."
+},
+"w_heforgot": {
+"who": "Lin",
+"zh": [
+[
+"他忘了。",
+"tā wàngle",
+0
+]
+],
+"en": "He forgot it."
+},
+"w_fourok": {
+"who": "Lin",
+"zh": [
+[
+"好，四点见！",
+"hǎo sìdiǎnjiàn",
+0
+]
+],
+"en": "OK, see you at four!"
+},
+"w_pickup": {
+"who": "Lin",
+"zh": [
+[
+"我来接乐乐。",
+"wǒ lái jiē lèlè",
+0
+]
+],
+"en": "I'm here to pick up Lele."
+},
+"w_areulele": {
+"who": "Lin",
+"zh": [
+[
+"你是乐乐吗？",
+"nǐ shì lèlè ma",
+0
+]
+],
+"en": "Are you Lele?"
+},
+"w_wentwell": {
+"who": "Lin",
+"zh": [
+[
+"今天很好！",
+"jīntiān hěn hǎo",
+0
+]
+],
+"en": "Today was good!"
+},
+"w_cometomorrow": {
+"who": "Lin",
+"zh": [
+[
+"好，我明天来！",
+"hǎo wǒ míngtiān lái",
+0
+]
+],
+"en": "Yes, I'll come tomorrow!"
+},
+"w_nottomorrow": {
+"who": "Lin",
+"zh": [
+[
+"明天我不能来。",
+"míngtiān wǒ bùnéng lái",
+0
+]
+],
+"en": "I can't come tomorrow."
 },
 "V_0": {
 "who": "Lin",

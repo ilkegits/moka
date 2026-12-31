@@ -322,9 +322,9 @@ function suzhouTown(i, tools, sh, my) {
   // ================ the streets: along the station, down both sides, and the quays
   (ground("su_lane", -66.5, 66.5, 34, 40.8, 0.012), ground("su_lane", -66.5, -60.4, 40.8, 104, 0.012), ground("su_lane", 60.4, 66.5, 40.8, 104, 0.012), ground("su_lane", -60.4, 60.4, 98, 104, 0.0125), ground("su_lane", -66.5, 66.5, 113, 118, 0.012));
   (open(-66, 66, 34.6, 40.4), open(-66, -60.2, 35, 103), open(60.2, 66, 35, 103), open(-66, 66, 98.5, 103.1), open(-66, 66, 113.9, 117.5));
-  (row(W, -66.5, 40.8, 64.4, 6.4, 2), row(W, -66.5, 67.8, 91.6, 6.4, 23), row(-W, 66.5, 34, 104, 6.4, 7), row(PI, 118, -73, 73, 6.4, 4, 0.55), row(W, -66.5, 113, 118, 6.4, 3), row(-W, 66.5, 113, 118, 6.4, 6));
+  (row(W, -66.5, 40.8, 64.4, 6.4, 2), row(W, -66.5, 67.8, 91.6, 6.4, 23), row(-W, 66.5, 34, 104, 6.4, 7), row(PI, 118, -73, -50.4, 6.4, 4, 0.55), row(PI, 118, -44, -3.2, 6.4, 8, 0.55), row(PI, 118, 3.2, 44, 6.4, 9, 0.55), row(PI, 118, 50.4, 73, 6.4, 10, 0.55), row(W, -66.5, 113, 118, 6.4, 3), row(-W, 66.5, 113, 118, 6.4, 6));
   for (let s of [-1, 1]) for (let k = 0; k < (s > 0 ? 16 : 2); k++) far(s * (76.6 + (k & 1) * 2.4), 14 + k * 7, k % 4 === 1 ? FALL : GREEN, 1.15);
-  for (let k = 0; k < 26; k++) far(-78 + k * 6.2, 128 + (k & 1) * 2.6, k % 5 === 1 ? FALL : GREEN, 1.15);
+  for (let k = 0; k < 26; k++) Math.abs(-78 + k * 6.2) > 59 && far(-78 + k * 6.2, 128 + (k & 1) * 2.6, k % 5 === 1 ? FALL : GREEN, 1.15);
   for (let s of [-1, 1]) {
     for (let z of [46, 60, 74, 88]) (light(s * 61.3, z + 4, W), smallTree(s * 65.6, z, z));
     for (let x of [22, 34, 47]) light(s * x, 35.2);
@@ -614,10 +614,10 @@ function suzhouTown(i, tools, sh, my) {
     (willow(58.8, 64, 0.9), willow(56.4, 88.6, 1), willow(46.4, 56.2, 0.85), tree(47.4, 90.4, FALL), tree(57, 94.8, GREEN), smallTree(45, 45, 2), smallTree(58.4, 45, 4));
     (bench(52, 90, PI), bench(59, 79.4, -W), light(50, 95.4), light(58.8, 69.4, W), toro(44.4, 56), toro(55, 56.6, 0.8), flowers(48.6, 56.6, ["#E86A8A", "#F4F0EC"]));
   }
+  let hedge = (x0, x1, z0, z1) => (cube("#4E7A44", x1 - x0, 0.85, z1 - z0, (x0 + x1) / 2, 0.42, (z0 + z1) / 2), cube("#6E9A50", x1 - x0 - 0.1, 0.1, z1 - z0 - 0.1, (x0 + x1) / 2, 0.88, (z0 + z1) / 2), block(x0 - 0.2, x1 + 0.2, z0 - 0.2, z1 + 0.2));
   // Where a street or a square runs out into the grass there is a hedge or a fence: nothing you cannot see may stop you
   // (the platform would end over nothing; the strip of grass along Hanshan's wall is open)
   {
-    let hedge = (x0, x1, z0, z1) => (cube("#4E7A44", x1 - x0, 0.85, z1 - z0, (x0 + x1) / 2, 0.42, (z0 + z1) / 2), cube("#6E9A50", x1 - x0 - 0.1, 0.1, z1 - z0 - 0.1, (x0 + x1) / 2, 0.88, (z0 + z1) / 2), block(x0 - 0.2, x1 + 0.2, z0 - 0.2, z1 + 0.2));
     (hedge(60.2, 66.2, 33.4, 34.2), hedge(-116.7, -112.6, 68.4, 69.2), open(-61.5, -58.25, 40.6, 98.6), open(-94.2, -91.8, 66.8, 68.75));
     for (let s of [-1, 1]) {
       hedge(s < 0 ? -16.5 : 15.7, s < 0 ? -15.7 : 16.5, 21.4, 33.6);
@@ -629,5 +629,6 @@ function suzhouTown(i, tools, sh, my) {
   for (let k = 0; k < 130; k++) add(i.leaf, flat(["#E08A3A", "#D8B84A", "#C8502E"][k % 3]), k % 2 ? -4.8 + rnd(k, 3, 2) * 9.6 : -46 + rnd(k, 3, 2) * 22, 0.03 + k * 1e-5, k % 2 ? 42 + rnd(k, 4, 7) * 55 : 42 + rnd(k, 4, 7) * 15, k, { rx: -W, nc: 1 });
   // signs that show the way
   for (let [x, z, r, id, w] of [[-5.6, 39.2, 0, "sign_tohan", 1.4], [5.6, 39.2, 0, "sign_toxi", 1.4], [3.2, 100.4, 0, "sign_yunhe", 1.2], [-59.8, 41, 0, "sign_tohan", 1.4]]) (add(mn(0.045, 0.045, 2.7, 7), flat("#8E9298"), x, 1.35, z), post(x, z, 0.2), on(x, z, r, () => { for (let s of [0, PI]) pic(id, w, 0.38, 0, 2.45, s ? -0.05 : 0.05, s); cube("#F4F0EC", w + 0.04, 0.42, 0.08, 0, 2.45, 0); }));
+  schoolTown(i, tools, sh, my, { pic, rep, wall, tree, far, light, pot, row, FALL, GREEN, hedge });
   pingjiang(i, tools, sh, my, { pic, rep, slab, rail, wall, tree, far, willow, light, pot, pine, row, bark, FALL, GREEN });
 }

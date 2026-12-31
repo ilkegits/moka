@@ -8,7 +8,7 @@ var NIGHT = { nt: { value: 0 }, lm: { value: null }, lr: { value: new THREE.Vect
   EMIT = new Set(["#E8302A", "#F6C24A", "#F6A83A", "#FFE9C0", "#FFE6A0", "#F6D08A", "#F2D08A", "#FF4A3A", "#FFC83A", "#3AE88A", "#D8282A", "#8CD0E8", "#FFE0A0", "#FFF4D8", "#F08A3A", "#FFD070"]),
   BEAMS = [],
   // how many windows one picture holds, across and up: each one is lit or dark by itself
-  PANES = { ja_teal: [4, 3], ja_flat: [2, 1], bd_arch: [1, 1], bd_col: [1, 2], bd_deco: [2, 1], bd_red: [1, 1], bd_stone: [1, 1], nj_brick2: [2, 1], nj_brown: [3, 1], nj_cream: [1, 1], nj_glass: [4, 5], nj_hotel: [2, 2], nj_white: [2, 1], up_brick: [1, 1], up_cream: [1, 1], up_grey: [1, 1], win2: [1, 1], wk_brick: [1, 1], wk_stone: [1, 1], wk_arch: [1, 1], yu_win: [4, 1], sh_door: [1, 1], tw_a: [4, 6], tw_b: [4, 6], tw_c: [4, 6] },
+  PANES = { sc_flat: [2, 1], sc_bay: [1, 1], ja_teal: [4, 3], ja_flat: [2, 1], bd_arch: [1, 1], bd_col: [1, 2], bd_deco: [2, 1], bd_red: [1, 1], bd_stone: [1, 1], nj_brick2: [2, 1], nj_brown: [3, 1], nj_cream: [1, 1], nj_glass: [4, 5], nj_hotel: [2, 2], nj_white: [2, 1], up_brick: [1, 1], up_cream: [1, 1], up_grey: [1, 1], win2: [1, 1], wk_brick: [1, 1], wk_stone: [1, 1], wk_arch: [1, 1], yu_win: [4, 1], sh_door: [1, 1], tw_a: [4, 6], tw_b: [4, 6], tw_c: [4, 6] },
   nightPictures = () => {
     let c = document.createElement("canvas"),
       g = c.getContext("2d", { willReadFrequently: !0 });
@@ -129,7 +129,7 @@ var LAMPLIGHT = [];
 for (let x = -20; x <= 20; x += 5) LAMPLIGHT.push([x, 3.2, -26.6, 6.5, 1, 0.66, 0.36, 0.8]);
 // the town from above, 2 dots a metre; the fourth number of each dot is how high up its light hangs
 function lightMap() {
-  let x0 = -142, z0 = -36, w = 480, h = 780, k = 2,
+  let x0 = -142, z0 = -36, w = 480, h = 924, k = 2,
     acc = new Float32Array(w * h * 5),
     list = [...LAMPLIGHT],
     v = new THREE.Vector3(),

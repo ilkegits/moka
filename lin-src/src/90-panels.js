@@ -151,7 +151,7 @@ var openLog = () => {
     let s = L.steps[Q.st],
       left = L.tasks.find((t) => !taskDone(t)),
       first = s || left;
-    ((el("#boxrow").innerHTML = (first ? row(0, 1, first.t, s ? s.sub : "Any time in this level", "main") : "") + ktRow() + bxRow() + phRows()),
+    ((el("#boxrow").innerHTML = (first ? row(0, 1, first.t, s ? s.sub : "Any time in this level", "main") : "") + ktRow() + scRow() + bxRow() + phRows()),
       (el("#jobrow").innerHTML = crRow()),
       (el("#wants").innerHTML = wantRows()),
       (el("#wants").previousElementSibling && (el("#wants").previousElementSibling.hidden = !el("#wants").innerHTML)),
@@ -160,9 +160,10 @@ var openLog = () => {
         if (!g) return;
         if (/^(cr|want_)/.test(g)) return pick(g, () => wantGo(g));
         pick(g, () => {
-          S.wantTo = "";
+          ((S.wantTo = ""), scOff());
           if (g === "main") ((Q.fm = 1), (Q.bx.on = 0), phOff(), (S.pick = null), save(), onward());
           else if (g === "kite") ktGo();
+          else if (g === "school") scGo();
           else if (g === "box") ((Q.bx.rang = Q.bx.on = 1), phOff(), (S.pick = null), save(), onward());
           else phGo(g);
         });
@@ -184,7 +185,7 @@ var openLog = () => {
       bar("log"),
       mode("log"));
     // what you are doing now is marked; the big button takes you there
-    let now = S.cr ? "cr" : ktOn() ? "kite" : S.wantTo ? ({ cr: "cr", hsc: "want_scoot", hfl: "want_flat" }[S.wantTo] || "want_gold") : phOn() || (Q.bx.on && bxLive() ? "box" : S.pick || (!Q.fm && current()) || "main"),
+    let now = S.cr ? "cr" : ktOn() ? "kite" : scOn() ? "school" : S.wantTo ? ({ cr: "cr", hsc: "want_scoot", hfl: "want_flat" }[S.wantTo] || "want_gold") : phOn() || (Q.bx.on && bxLive() ? "box" : S.pick || (!Q.fm && current()) || "main"),
       all = [...document.querySelectorAll("#log li button")],
       b = all.find((q) => (q.dataset.go || q.dataset.id) === now) || all[0];
     (b?.click(), el("#tall").scrollTo?.(0, 0), b && b.offsetTop > 300 && b.scrollIntoView?.({ block: "center" }));
@@ -280,6 +281,8 @@ var openLog = () => {
     ["West garden", 52, 302, 52, 318.6, 0],
     ["Canal", 0, 338.5, 0, 345, 0],
     ["Pingjiang Road", -96, 281, -95.6, 268.6, PI],
+    ["School", 25, 390, 25, 364.6, PI],
+    ["Market street", -14, 361, -11, 364.6, 0],
     ["Teahouse", -113, 311, -97, 278.6, W2],
   ],
   MAP = {}, // the part of the world on the map, see CITY in 86-suzhou-train
@@ -292,7 +295,7 @@ var openLog = () => {
     let i = target();
     ((el("#pins").innerHTML =
       PLACES.map(([e, t, n], s) => (onMap(n) ? `<button data-i="${s}" style="${pin(t, n)}">${e}</button>` : "")).join("") +
-      SPOTS.filter((e) => !e.shop && !e.door && !e.inn && !/^(bike|ferry2?|passer|doudou|hail|phone\d|bx\d|redbox|xm|hong|oldpic|cr_pick|cu_\w+|tw|opm|secret)$/.test(e.id) && shown(e) && onMap(e.at()[1]))
+      SPOTS.filter((e) => !e.shop && !e.door && !e.inn && !/^(bike|ferry2?|passer|doudou|hail|phone\d|bx\d|redbox|xm|hong|sc_k\d|sc_food|sc_veg|oldpic|cr_pick|cu_\w+|tw|opm|secret)$/.test(e.id) && shown(e) && onMap(e.at()[1]))
         .map((e) => {
           let [t, n] = e.at();
           return `<u class="${e === i ? "next" : ""}" style="${pin(t, n)}"></u>`;

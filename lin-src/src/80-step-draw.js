@@ -204,6 +204,7 @@ function step(i) {
   stepHeat(i);
   stepCourier(i);
   stepKite(i);
+  stepSchool(i);
   stepHand(i);
   stepWants(i);
   stepTwin(i);
