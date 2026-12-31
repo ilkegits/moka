@@ -25,6 +25,8 @@ Rules from ilkem: no answer lists; talks start with a button; the microphone sta
 - **What stops Lin has to be something you can see** (ilkem, 31 December 2026: "places which seem movable but can't"). `block` only what is drawn; where a street runs out into grass, put a hedge or a fence. `node tests/ground.mjs` compares the drawn town with `walkable` and names every open-looking edge that stops him; real exceptions (water, rails, ropes) are in its list.
 - The river tunnel: `intoTunnel` lets Lin walk into the dark while the camera stays outside, then he stands in front of the other mouth. `AIRMAP` has to reach over every street (South street, z 168, was once outside it).
 - Talks: `talkSide` picks the side to look from, as near to the player as possible, with nothing in front of the person. For that `AIRMAP.slim` keeps the posts, pillars, signs and trees that are no obstacle while walking. Spots with their own `cam` do not use it.
+- **No two surfaces on one spot** (they flicker). `apart()` in 70, just before the town is merged, brings every upright picture 6 mm out of its wall and grows plain boxes by up to 1.4 cm, darker ones more. A new foot or trim in front of a picture has to stand at least 2 cm out.
+- A talk never looks at somebody past somebody else (`peopleInFront` in 42).
 - Cars are always whole (`CARMAT`). Only the one the camera is inside of is not drawn.
 - 43-splash.js: riding a bike over the open end of a ferry pier is a fall into the river, then back at the last dry place (`S.dry`).
 - While walking the goal line, the menu and the view button stand at the top. Level and money are in the Missions panel; the money shows for 4.5 s when it changes.

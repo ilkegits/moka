@@ -234,7 +234,7 @@ function riverside(i, tools, sh, my) {
         for (let e = 0; e < uv.count; e++) uv.setX(e, uv.getX(e) * Math.max(2, Math.round((a * 6) / 4)));
         add(g, mat(id, G), x, c * (q + 0.5), z, 0, { nc: 1 });
       }
-      add(mn(r1, r1, 0.5, n), flat("#7E98AA", G), x, k * c, z, turn, { nc: 1 });
+      add(mn(r1 + 0.06, r1 + 0.06, 0.5, n), flat("#7E98AA", G), x, k * c, z, turn, { nc: 1 });
       return k * c;
     };
     // seen from the river cafe, left to right: eight corners; a slab right behind; steps with a mast; a round green one

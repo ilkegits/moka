@@ -470,8 +470,29 @@ var CLOUDS = new THREE.Group(),
       },
     };
   },
+  // Two surfaces on exactly the same spot flicker (a house's grey foot under its door, for one). So every picture that
+  // stands upright comes a few millimetres out of its wall, and every plain box grows by a hair, the darker the more: trim
+  // is darker than the wall it lies on and wins.
+  apart = () => {
+    scene.updateMatrixWorld(!0);
+    let n = v3(0, 0, 0);
+    scene.traverse((m) => {
+      let g = m.geometry,
+        c = m.material?.plain;
+      if (m.isMesh && g.type === "PlaneGeometry" && m.material.map) {
+        n.set(0, 0, 1).applyQuaternion(m.getWorldQuaternion(new THREE.Quaternion()));
+        Math.abs(n.y) < 0.5 && m.position.add(v3(0, 0, 0.006).applyQuaternion(m.quaternion));
+      } else if (m.isMesh && g.type === "BoxGeometry" && c) {
+        let k = new THREE.Color(c).getHSL({}, THREE.SRGBColorSpace).l,
+          d = 0.014 * (1 - k),
+          { width: w, height: h, depth: z } = g.parameters;
+        m.scale.multiply(v3(1 + d / w, 1 + d / h, 1 + d / z));
+      }
+    });
+  },
   mergeAll = () => {
     let one = oneColour();
+    apart();
     scene.updateMatrixWorld(!0);
     let i = new Map(),
       all = [],

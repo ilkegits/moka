@@ -148,6 +148,14 @@ var AIRMAP = {
       }
     return bad / all;
   },
+  // somebody else standing between a camera there and the one at x, z (ilkem, 31 December 2026: Lele speaks behind his mum)
+  peopleInFront = (cx, cz, x, z) => {
+    let dx = cx - x, dz = cz - z, l = dx * dx + dz * dz;
+    return walkers.some((h) => {
+      let px = h.x - x, pz = h.z - z, t = (px * dx + pz * dz) / l;
+      return Math.hypot(px, pz) > 0.2 && t > 0.05 && t < 1.2 && Math.hypot(px - dx * t, pz - dz * t) < 0.62;
+    });
+  },
   // from which side to look at somebody in a talk: as near to `r` (where the player stands) as possible, with nothing in between
   talkSide = (x, y, z, r) => {
     let best = { cost: 1 / 0, a: r, d: 2.05 };
@@ -155,7 +163,7 @@ var AIRMAP = {
       for (let k = 0; k <= 9; k++)
         for (let h of k ? [k * 0.35, -k * 0.35] : [0]) {
           let a = r + h, cx = x + Math.sin(a) * d, cz = z + Math.cos(a) * d,
-            cost = hiddenFrom(cx, y + 1.42, cz, x, y, z) * 10 + (air(cx, y + 1.44, cz) ? 0 : 20) + (BIKES.some((b) => b !== S.bike && Math.hypot(b.x - cx, b.z - cz) < 0.95) ? 12 : 0) + Math.abs(h) * 0.25 + (d < 2 ? 0.4 : 0);
+            cost = hiddenFrom(cx, y + 1.42, cz, x, y, z) * 10 + (air(cx, y + 1.44, cz) ? 0 : 20) + (BIKES.some((b) => b !== S.bike && Math.hypot(b.x - cx, b.z - cz) < 0.95) ? 12 : 0) + (peopleInFront(cx, cz, x, z) ? 8 : 0) + Math.abs(h) * 0.25 + (d < 2 ? 0.4 : 0);
           cost < best.cost - 1e-6 && (best = { cost, a, d });
         }
     return best;
