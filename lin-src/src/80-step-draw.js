@@ -425,7 +425,7 @@ var SHAPE = {
     depthFunc: THREE.GreaterDepth,
     // measured as if he stood 0.9 m nearer: his own arms, or a railing next to him, are not "in between"
     vertexShader: "void main(){vec4 p=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;vec4 q=projectionMatrix*vec4(p.xy,min(p.z+.9,-.1),1.);gl_Position.z=q.z/q.w*gl_Position.w;}",
-    fragmentShader: "void main(){if(mod(floor(gl_FragCoord.x*.5)+floor(gl_FragCoord.y*.5),2.)<1.)discard;gl_FragColor=vec4(.96,.9,.78,1.);}",
+    fragmentShader: "void main(){if(mod(floor(gl_FragCoord.x)+floor(gl_FragCoord.y),2.)<1.)discard;gl_FragColor=vec4(.96,.9,.78,1.);}",
   }),
   draw() {
     if (S.mode !== "third" || S.home || S.into || S.cab || !FOLK.lin.visible) return;

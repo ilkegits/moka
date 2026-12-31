@@ -14,7 +14,7 @@ var fr = 0,
       s = Math.ceil(fr / n),
       a = Math.ceil(Ma / n);
     (s !== ys || a !== xa || n !== Vs.k.value) &&
-      ((ys = s), (xa = a), (Vs.k.value = n), SCREEN.setSize(ys * SS, xa * SS), SCREEN2.setSize(ys, xa), Vs.s.value.set(ys, xa), Vs.f.value.set(fr / (n * ys), Ma / (n * xa)));
+      ((ys = s), (xa = a), (Vs.k.value = n), SCREEN.setSize(ys, xa), SCREEN2.setSize(ys, xa), Vs.s.value.set(ys, xa), Vs.f.value.set(fr / (n * ys), Ma / (n * xa)));
   },
   AC,
   voiceNow,
