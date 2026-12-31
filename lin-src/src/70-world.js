@@ -23,7 +23,7 @@ var v3 = (i, e, t) => new THREE.Vector3(i, e, t),
         ((t.src = e), await t.decode());
         let n = new THREE.Texture(t);
         ((n.magFilter = THREE.NearestFilter),
-          (n.minFilter = /^ring/.test(i) ? THREE.NearestFilter : THREE.NearestMipmapLinearFilter),
+          (n.minFilter = /^ring/.test(i) ? THREE.NearestFilter : THREE.LinearMipmapLinearFilter),
           (n.anisotropy = 16),
           (n.colorSpace = THREE.NoColorSpace),
           (n.wrapS = n.wrapT = THREE.RepeatWrapping),
@@ -78,7 +78,7 @@ if(vD<0.||vN>.5&&distance(vW,cameraPosition)<nb)discard;
 for(int i=0;i<4;i++)if(gt[i].w>0.&&max(abs(vW.x-gt[i].x),abs(vW.z-gt[i].y))<gt[i].z+.6)discard;
 #endif
 #ifdef TRUNK
-if(vW.y>.07)for(int i=0;i<4;i++)if(vW.y<gt[i].w){float q=-gt[i].z,o=max(abs(vW.x-gt[i].x),abs(vW.z-gt[i].y));if(q<0.?o<.5:vW.y>.26&&o<mod(q,10.)&&fract(dot(floor(gl_FragCoord.xy),vec2(.5,.25)))*4.<floor(q/10.)-.5)discard;}
+if(vW.y>.07)for(int i=0;i<4;i++)if(vW.y<gt[i].w){float q=-gt[i].z,o=max(abs(vW.x-gt[i].x),abs(vW.z-gt[i].y));if(q<0.?o<.5:vW.y>.26&&o<mod(q,10.)&&fract(dot(floor(gl_FragCoord.xy*.5),vec2(.5,.25)))*4.<floor(q/10.)-.5)discard;}
 #endif`,
             )),
           i.t ||
@@ -540,7 +540,7 @@ var CLOUDS = new THREE.Group(),
       depthWrite: !1,
       vertexShader: "varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
       fragmentShader: `uniform float inn,nt;float hs(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.55);}varying vec3 d;float b4(vec2 p){vec2 q=mod(floor(p),4.);float x=q.x,y=q.y;vec2 a=mod(q,2.),b=floor(q/2.);float m1=a.x<.5?(a.y<.5?0.:3.):(a.y<.5?2.:1.);float m2=b.x<.5?(b.y<.5?0.:3.):(b.y<.5?2.:1.);return (m1*4.+m2+.5)/16.;}
-void main(){float y=normalize(d).y,v=clamp(1.-(y+.02)/.75,0.,.999)*4.,i=floor(v);if(v-i>b4(gl_FragCoord.xy))i+=1.;vec3 c=i<.5?vec3(90,166,230):i<1.5?vec3(126,186,236):i<2.5?vec3(162,206,242):i<3.5?vec3(198,224,246):vec3(226,238,248);
+void main(){float y=normalize(d).y,v=clamp(1.-(y+.02)/.75,0.,.999)*4.,i=floor(v);if(v-i>b4(gl_FragCoord.xy*.5))i+=1.;vec3 c=i<.5?vec3(90,166,230):i<1.5?vec3(126,186,236):i<2.5?vec3(162,206,242):i<3.5?vec3(198,224,246):vec3(226,238,248);
 if(nt>0.){vec3 e=i<.5?vec3(62,84,150):i<1.5?vec3(120,112,170):i<2.5?vec3(196,130,150):i<3.5?vec3(240,160,112):vec3(255,200,136);
 vec3 n=i<.5?vec3(13,16,42):i<1.5?vec3(20,24,60):i<2.5?vec3(32,34,80):i<3.5?vec3(52,46,98):vec3(88,64,110);
 vec3 q=normalize(d);vec2 g=vec2(atan(q.x,q.z)*46.,asin(q.y)*46.),f=fract(g)-.5;float h=hs(floor(g));
@@ -563,6 +563,10 @@ var FOLK = {},
     for (let h in r) l[h] = add(r[h], voxMat, 0, 0, 0, 0, { to: o, nr: a });
     return ((l.shut.visible = !1), o.position.set(e, s, t), (o.rotation.y = n), (o.P = l), (o.ph = Object.keys(FOLK).length * 0.7), scene.add(o), (FOLK[i] = o), o);
   },
+  // The town is drawn twice as fine as it is shown, and each dot is the middle of its four samples. With one sample a
+  // dot jumped from one colour to another at every small step, and the whole town seemed to crawl while walking
+  // (ilkem, 31 December 2026). The dots stay the same size. Dot patterns in a shader count in dots: gl_FragCoord / SS
+  SS = 2,
   SCREEN = new THREE.WebGLRenderTarget(16, 16, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }),
   SCREEN2 = new THREE.WebGLRenderTarget(16, 16, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
 SCREEN.depthTexture = new THREE.DepthTexture(16, 16, THREE.FloatType);
@@ -586,7 +590,7 @@ var eb = new THREE.ShaderMaterial({
     uniforms: Vs,
     vertexShader: Qw,
     fragmentShader:
-      "varying vec2 u;uniform sampler2D t,z;uniform vec2 s;float Z(vec2 q){float d=texture2D(z,q).r*2.-1.;return 40./(200.1-d*199.9);}void main(){vec4 c=texture2D(t,u);float d=Z(u),o=0.;if(c.a<.95&&d<14.)for(int i=0;i<4;i++){vec2 k=(i==0?vec2(1,0):i==1?vec2(-1,0):i==2?vec2(0,1):vec2(0,-1))/s;vec4 n=texture2D(t,u+k);if(abs(n.a-c.a)>.05&&Z(u+k)>d+.012)o=1.;}vec3 k=c.rgb;if(o>.5){float g=dot(k,vec3(.3,.59,.11));k=mix(vec3(g),k,1.25)*(g>.75?vec3(.60,.52,.48):vec3(.50,.40,.46));}gl_FragColor=vec4(max(k,0.),1.);}",
+      "varying vec2 u;uniform sampler2D t,z;uniform vec2 s;float Z(vec2 q){float d=texture2D(z,q).r*2.-1.;return 40./(200.1-d*199.9);}vec3 dot1(vec2 p){vec4 c=texture2D(t,p);float d=Z(p),o=0.;if(c.a<.95&&d<14.)for(int i=0;i<4;i++){vec2 k=(i==0?vec2(1,0):i==1?vec2(-1,0):i==2?vec2(0,1):vec2(0,-1))/s;vec4 n=texture2D(t,p+k);if(abs(n.a-c.a)>.05&&Z(p+k)>d+.012)o=1.;}vec3 k=c.rgb;if(o>.5){float g=dot(k,vec3(.3,.59,.11));k=mix(vec3(g),k,1.25)*(g>.75?vec3(.60,.52,.48):vec3(.50,.40,.46));}return max(k,0.);}void main(){vec2 h=.25/s;gl_FragColor=vec4((dot1(u-h)+dot1(u+h)+dot1(u+vec2(h.x,-h.y))+dot1(u+vec2(-h.x,h.y)))*.25,1.);}",
   }),
   tb = new THREE.ShaderMaterial({
     depthTest: !1,

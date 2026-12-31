@@ -573,10 +573,18 @@
           let [pe, Ee] = b(),
             ue = Math.hypot(pe[0] - Ee[0], pe[1] - Ee[1]),
             q = S.pinch;
-          // Two fingers slide: look. Only a real pinch zooms, and a little twist or uneven slide does nothing
-          C || (q = S.pinch = { from: ue, on: 0, x: 0, y: 0 });
+          // Two fingers slide: look. Twist: turn round. Only a real pinch zooms
+          let a = Math.atan2(Ee[1] - pe[1], Ee[0] - pe[0]);
+          C || (q = S.pinch = { from: ue, on: 0, x: 0, y: 0, a, turned: 0, twist: 0 });
+          let da = angle(a - q.a);
+          q.a = a;
           ((q.x += oe / 2), (q.y += me / 2));
-          !q.on && Math.abs(ue - q.from) > Math.max(26, Math.hypot(q.x, q.y) * 0.9) && ((q.on = 1), (C = ue));
+          q.turned += da;
+          // a twist: the fingers go round each other more than they slide together. The view turns with them, and more
+          // than they do, so a small turn of the hand is enough
+          !q.twist && Math.abs(q.turned) > 0.07 && (Math.abs(q.turned) * q.from) / 2 > Math.hypot(q.x, q.y) * 0.8 && Math.abs(q.turned) * q.from > Math.abs(ue - q.from) && (q.twist = 1);
+          q.twist && ue > 40 && (S.yaw += da * 1.7);
+          !q.on && !q.twist && Math.abs(ue - q.from) > Math.max(26, Math.hypot(q.x, q.y) * 0.9) && ((q.on = 1), (C = ue));
           q.on && S.mode === "third" && (RC.room ? roomFingers(0, C / ue) : (S.zoom = clamp((S.zoom * C) / ue, 0.5, 5)));
           C = ue;
         }
