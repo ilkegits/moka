@@ -341,7 +341,7 @@ async function scEnd(c) {
   if (!r) return;
   if (!(await tell(c, r === "yes" ? "SC_e1" : "SC_e2"))) return;
   ((Q.sc.end = r), scStep(SC.END), pay(SC_PAY), later("sc_yun", r === "yes" ? "SC_s1" : "SC_s2", 45));
-  bxCard(9, ["You brought Lele to school and home again", Q.sc.hw ? "You went back for his homework" : "You talked to his teacher", `You earned ${SC_PAY} yuan`], `<img class="old" src="${scDrawing()}" alt="A child's drawing: mum, Lele and Lin hand in hand in front of a house">He never forgot his homework.<b>He was shy, because you are in it.</b>`, "The school run");
+  bxCard(9, ["You brought Lele to school and home again", Q.sc.hw ? "You went back for his homework" : "You talked to his teacher", `You earned ${SC_PAY} yuan`], `<img class="old" style="filter:none" src="${scDrawing()}" alt="A child's drawing: mum, Lele and Lin hand in hand in front of a house">He never forgot his homework.<b>He was shy, because you are in it.</b>`, "The school run");
 }
 
 Q.sc ||= { s: 0, on: 0 };
