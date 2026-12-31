@@ -73,19 +73,49 @@ function suzhouTown(i, tools, sh, my) {
   // ---- the ground under everything; it stops at the canal
   for (let [x0, x1, z0, z1] of [[-150, -106, 12, 104], [-98.5, 89, 12, 104], [-150, 89, -60, 12], [-150, 89, 113, 175]]) ground("su_grass", x0, x1, z0, z1, -0.012);
   // ================ walls
-  let // the yellow wall with its grey foot and dark tiles
-    wall = (x0, x1, z0, z1, h = 2.7, white) => {
+  let // the walls are only noted here and drawn at the end (see WALLS), when every wall is known
+    WALLS = [],
+    wall = (x0, x1, z0, z1, h = 2.7, white) => WALLS.push({ x0, x1, z0, z1, h, white }),
+    // runs along x?
+    along = (A) => A.x1 - A.x0 > A.z1 - A.z0,
+    // a wall that ends against a wall across its end (a corner, or a wall meeting the side of another) runs on to that wall's outside
+    // face, so no bare stripe of body shows at the joint: [how far on at the lower end, how far on at the upper end]
+    cornerEnds = (A) => {
+      let hx = along(A),
+        c = hx ? (A.z0 + A.z1) / 2 : (A.x0 + A.x1) / 2,
+        a0 = hx ? A.x0 : A.z0,
+        a1 = hx ? A.x1 : A.z1,
+        out = [0, 0],
+        inside = (p, lo, hi) => p >= lo - 0.01 && p <= hi + 0.01;
+      for (let B of WALLS) {
+        if (B === A || along(B) === hx || B.x1 - B.x0 === B.z1 - B.z0) continue;
+        let b0 = hx ? B.x0 : B.z0,
+          b1 = hx ? B.x1 : B.z1;
+        if (!inside(c, hx ? B.z0 : B.x0, hx ? B.z1 : B.x1)) continue;
+        if (inside(a0, b0, b1) && a0 - b0 > 0.05 && a0 - b0 <= 0.6) out[0] = max(out[0], a0 - b0);
+        if (inside(a1, b0, b1) && b1 - a1 > 0.05 && b1 - a1 <= 0.6) out[1] = max(out[1], b1 - a1);
+      }
+      return out;
+    },
+    drawWall = ({ x0, x1, z0, z1, h, white }) => {
       let w = x1 - x0,
         d = z1 - z0,
         [cx, cz] = [(x0 + x1) / 2, (z0 + z1) / 2],
+        hx = w > d,
         l = max(w, d),
-        t = min(w, d);
+        t = min(w, d),
+        [e0, e1] = cornerEnds({ x0, x1, z0, z1 }),
+        tot = e0 + e1,
+        // the middle of the picture and foot moves towards the longer end
+        sh = (e1 - e0) / 2,
+        ox = hx ? sh : 0,
+        oz = hx ? 0 : sh;
       cube(white ? WHITE : YEL, w, h, d, cx, h / 2, cz);
       for (let s of [-1, 1]) {
-        let [x, z, r] = w > d ? [cx, cz + s * (t / 2 + 0.015), s > 0 ? 0 : PI] : [cx + s * (t / 2 + 0.015), cz, s * W];
-        (white || rep("su_yellow", l, h - 0.5, 2, 1, x, 0.5 + (h - 0.5) / 2, z, r), on(x, z, r, () => rep("su_base", l + 0.04, 0.55, 2, 1, 0, 0.275, 0.05)), on(x, z, r, () => cube("#7E8488", l + 0.04, 0.55, 0.05, 0, 0.27, 0.02)));
+        let [x, z, r] = hx ? [cx + ox, cz + s * (t / 2 + 0.015), s > 0 ? 0 : PI] : [cx + s * (t / 2 + 0.015), cz + oz, s * W];
+        (white || rep("su_yellow", l + tot, h - 0.5, 2, 1, x, 0.5 + (h - 0.5) / 2, z, r), on(x, z, r, () => rep("su_base", l + tot + 0.04, 0.55, 2, 1, 0, 0.275, 0.05)), on(x, z, r, () => cube("#7E8488", l + tot + 0.04, 0.55, 0.05, 0, 0.27, 0.02)));
       }
-      (cube("#33363C", w + (w > d ? 0 : 0.24), 0.2, d + (w > d ? 0.24 : 0), cx, h + 0.02, cz), eave(cx, h + 0.12, cz, l, w > d ? 0 : W, "tile", 0.5), solid(x0, x1, z0, z1, 0, h + 0.5));
+      (cube("#33363C", hx ? w + tot : w + 0.24, 0.2, hx ? d + 0.24 : d + tot, cx + ox, h + 0.02, cz + oz), eave(cx + ox, h + 0.12, cz + oz, l + tot, hx ? 0 : W, "tile", 0.5), solid(x0, x1, z0, z1, 0, h + 0.5));
     },
     // the three stone slabs: read from the right to the left, like the real ones
     slabs = (x, z, r, gap = 1.7) => on(x, z, r, () => ["su_si", "su_shan", "su_han"].forEach((id, k) => (cube("#B8B6AA", 0.98, 1.2, 0.06, (k - 1) * gap, 1.62, 0.04), pic(id, 0.92, 1.13, (k - 1) * gap, 1.62, 0.08, 0)))),
@@ -632,4 +662,6 @@ function suzhouTown(i, tools, sh, my) {
   for (let [x, z, r, id, w] of [[-5.6, 39.2, 0, "sign_tohan", 1.4], [5.6, 39.2, 0, "sign_toxi", 1.4], [3.2, 100.4, 0, "sign_yunhe", 1.2], [-59.8, 41, 0, "sign_tohan", 1.4]]) (add(mn(0.045, 0.045, 2.7, 7), flat("#8E9298"), x, 1.35, z), post(x, z, 0.2), on(x, z, r, () => { for (let s of [0, PI]) pic(id, w, 0.38, 0, 2.45, s ? -0.05 : 0.05, s); cube("#F4F0EC", w + 0.04, 0.42, 0.08, 0, 2.45, 0); }));
   schoolTown(i, tools, sh, my, { pic, rep, wall, tree, far, light, pot, row, FALL, GREEN, hedge });
   pingjiang(i, tools, sh, my, { pic, rep, slab, rail, wall, tree, far, willow, light, pot, pine, row, bark, FALL, GREEN });
+  // now every wall is known: draw them
+  WALLS.forEach(drawWall);
 }
