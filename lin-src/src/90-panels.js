@@ -288,6 +288,7 @@ var openLog = () => {
   MAP = {}, // the part of the world on the map, see CITY in 86-suzhou-train
   onMap = (z) => (z > SU.from) === (MAP.z0 > SU.from),
   pin = (i, e) => `left:${((i - MAP.x0) / (MAP.x1 - MAP.x0)) * 100}%;top:${((e - MAP.z0) / (MAP.z1 - MAP.z0)) * 100}%`,
+  HOUSE = `<svg viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path d="M5 1h2v1h1v1h1v1h1v1h1v2h-1v5H7V8H5v3H2V6H1V4h1V3h1V2h2z"/></svg>`,
   // the map of town `view`: names, people, you, the way and your pin. Gives back what the way covers
   drawPins = () => {
     let k = PIN.view,
@@ -296,7 +297,7 @@ var openLog = () => {
       mine = Q.pin && pinCity(Q.pin[1]),
       at = (p) => pin(...p);
     el("#pins").innerHTML =
-      PLACES.map(([e, t, n], s) => (onMap(n) ? `<button data-i="${s}" style="${pin(t, n)}">${e}</button>` : "")).join("") +
+      PLACES.map(([e, t, n], s) => (!onMap(n) ? "" : e === "My home" ? `<button class="home" data-i="${s}" style="${pin(t, n)}" aria-label="My home">${HOUSE}</button>` : `<button data-i="${s}" style="${pin(t, n)}">${e}</button>`)).join("") +
       SPOTS.filter((e) => !e.shop && !e.door && !e.inn && !/^(bike|ferry2?|passer|doudou|hail|phone\d|bx\d|redbox|xm|hong|sc_k\d|sc_food|sc_veg|oldpic|cr_pick|cu_\w+|tw|opm|secret)$/.test(e.id) && shown(e) && onMap(e.at()[1]))
         .map((e) => `<u class="${e === i ? "next" : ""}" style="${at(e.at())}"></u>`)
         .join("") +
@@ -341,40 +342,42 @@ var openLog = () => {
       (el("#map").hidden = !1),
       bar("map"),
       mode("map"));
-    let way = drawPins();
+    drawPins();
+    // it opens with the whole town on the screen
+    mapWide = 0;
     zoomMap(1, null);
-    // the map is bigger than the screen: start where you are (or at your pin, or in the middle)
+    // in the middle of where you are (or your pin), so that the first zoom goes there
     let [a, b] = PIN.view === +inSu() ? standsAt() : Q.pin && pinCity(Q.pin[1]) === PIN.view ? Q.pin : [(MAP.x0 + MAP.x1) / 2, (MAP.z0 + MAP.z1) / 2],
       s = el("#scroll"),
       w = el("#sheet");
     s.scrollLeft = ((a - MAP.x0) / (MAP.x1 - MAP.x0)) * w.offsetWidth - s.clientWidth / 2;
     s.scrollTop = ((b - MAP.z0) / (MAP.z1 - MAP.z0)) * w.offsetHeight - s.clientHeight / 2;
-    if (!way) return;
-    // so near or so far that the whole way is on the screen
-    let [k, q] = [(MAP.x1 - MAP.x0) / (way.x1 - way.x0 + 34), (MAP.z1 - MAP.z0) / (way.z1 - way.z0 + 34)];
-    zoomMap(Math.min(k * s.clientWidth, (q * s.clientHeight * (MAP.x1 - MAP.x0)) / (MAP.z1 - MAP.z0), 1100) / mapWide, null);
-    s.scrollLeft = (((way.x0 + way.x1) / 2 - MAP.x0) / (MAP.x1 - MAP.x0)) * w.offsetWidth - s.clientWidth / 2;
-    s.scrollTop = (((way.z0 + way.z1) / 2 - MAP.z0) / (MAP.z1 - MAP.z0)) * w.offsetHeight - s.clientHeight / 2;
+    FOCUS = [(a - MAP.x0) / (MAP.x1 - MAP.x0), (b - MAP.z0) / (MAP.z1 - MAP.z0)];
   },
-  // how wide the town is drawn on the map panel, from all of it at once to every name readable
+  // how wide the town is drawn on the map panel, from all of it at once (no names) to every name readable
   mapWide = 860,
+  // where the first zoom from the whole town goes: you, as parts of the map
+  FOCUS = [0.5, 0.5],
   zoomMap = (f, at) => {
     let s = el("#scroll"),
       w = el("#sheet"),
       r = s.getBoundingClientRect(),
       old = w.offsetWidth,
+      fit = Math.floor(Math.min(s.clientWidth, (s.clientHeight * (MAP.x1 - MAP.x0)) / (MAP.z1 - MAP.z0), 1000)),
       [x, y] = at ? [at[0] - r.left, at[1] - r.top] : [s.clientWidth / 2, s.clientHeight / 2],
-      u = (s.scrollLeft + x) / old,
-      v = (s.scrollTop + y) / w.offsetHeight;
-    mapWide = clamp(mapWide * f, Math.min(s.clientWidth, 1000), 1700);
+      // with the whole town on the screen the buttons zoom in on you, not on the middle
+      [u, v] = !at && old <= fit + 1 ? FOCUS : [(s.scrollLeft + x) / old, (s.scrollTop + y) / w.offsetHeight];
+    mapWide = clamp(mapWide * f, fit, 1700);
     el("#pins").style.setProperty("--thin", (MAP.x1 - MAP.x0) / mapWide);
     w.style.width = mapWide + "px";
     ((s.scrollLeft = u * mapWide - x), (s.scrollTop = v * w.offsetHeight - y));
     // names that would lie on top of each other: the first in the list stays
-    let kept = [];
-    for (let b of document.querySelectorAll("#pins button")) {
+    // none at all until you zoom in; your home is a picture and always there
+    let kept = [],
+      far = mapWide < fit * 1.7;
+    for (let b of [...document.querySelectorAll("#pins button")].sort((a, b) => (b.className === "home") - (a.className === "home"))) {
       let [cx, cy, hw] = [(parseFloat(b.style.left) / 100) * mapWide, (parseFloat(b.style.top) / 100) * w.offsetHeight, b.offsetWidth / 2],
-        no = kept.some((k) => Math.abs(k[0] - cx) < k[2] + hw + 2 && Math.abs(k[1] - cy) < 30);
+        no = b.className !== "home" && (far || kept.some((k) => Math.abs(k[0] - cx) < k[2] + hw + 10 && Math.abs(k[1] - cy) < 40));
       b.style.visibility = no ? "hidden" : "";
       no || kept.push([cx, cy, hw]);
     }
@@ -384,7 +387,7 @@ var openLog = () => {
       [out, near] = el("#mz").children,
       far = 0,
       two = (e) => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-    ((out.onclick = () => zoomMap(1 / 1.35)), (near.onclick = () => zoomMap(1.35)));
+    ((out.onclick = () => zoomMap(1 / 2)), (near.onclick = () => zoomMap(2)));
     s.addEventListener("touchstart", (e) => { far = e.touches.length === 2 ? two(e) : 0; }, { passive: !0 });
     s.addEventListener("touchmove", (e) => {
       if (e.touches.length !== 2 || !far) return;
