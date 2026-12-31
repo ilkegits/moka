@@ -499,7 +499,8 @@ function suzhouTown(i, tools, sh, my) {
     }
     (cube(STONE, 2.9, 0.4, 0.4, cx, 3.1, 97.7), cube(STONE, 2.9, 0.3, 0.4, cx, 4.45, 97.7), swept(cx, 97.7, 4.9, 2.3, 4.6, 0.95, 0.8, 2.6), solid(cx - 1.5, cx + 1.5, 97.4, 98, 2.8, 5.4));
     for (let [z, r] of [[97.95, 0], [97.45, PI]]) (cube("#2A1A12", 2.5, 0.92, 0.06, cx, 3.8, z), pic("sign_su_xi", 2.38, 0.8, cx, 3.8, z + (r ? -0.06 : 0.06), r));
-    open(cx - 1.1, cx + 1.1, 96, 99);
+    // all three ways through: the pillars stop him by themselves (post)
+    open(cx - 4.4, cx + 4.4, 96.9, 99);
     // the avenue under the camphor trees
     open(cx - 4.7, cx + 4.7, 75.9, 97.1);
     (lawn(13.2, 21.9, 78.6, 86, "ens"), lawn(13.2, 21.9, 90, 97, "ens"), lawn(32.1, 41.9, 78.6, 90.6, "wns"), lawn(32.1, 41.9, 94.6, 97, "wns"));
