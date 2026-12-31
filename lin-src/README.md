@@ -131,3 +131,9 @@ ilkem chose from pictures: walking = a mix of "Lin's phone" and "Round map", men
 - `38-square.js`: the two ends of Nanjing Road. `peoplesSquare` (x 40 to 90, z -68 to -19): fountain, museum, metro entrance, domed store on the corner, clock tower house, and the park with its matchmaking corner. `oldBanks` (x 30 to 56, z 45 to 52): custom house with the clock, pale bank. `waterfront` (x 37 to 62, z 118 to 126): four towers across the river, seen from the Bund.
 - The map and the grids reach north to z -71 (44, 86-suzhou-train).
 - Pictures: `python tex_square.py`. Test: `tests/square.mjs`.
+
+## Madang Road, the glass arcade and the cafe lane (31 December 2026, after 6 photos of the French Concession)
+- `38-madang.js`: x 97 to 196, z 81 to 163, south of the shopping square. Two ways in from the square (x 132 to 136, x 154 to 158). Madang Road (z 100 to 112, no cars), the arcade (x 138 to 146), the cafe lane (z 134 to 146), a lane in the west and the corner street in the east: all of it is loops.
+- Pictures: `python tex_madang.py`. Signs are plain words, never a brand from the photos.
+- The traffic policeman is the last walker in 99 (`TRAFFICMAN` in 20): keep him last, or change `kind` there. New walkers go before him, and `LATER` grows with them.
+- `arch` and `gable` make stone arches and gabled fronts of any size; `planter`, `terrace`, `lantern4` and `wire` are for streets like these.
