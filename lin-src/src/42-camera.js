@@ -10,14 +10,14 @@ var AIRMAP = {
     bits: null,
     // posts, pillars, signs and trees: no obstacle for the camera while walking, but they must not hide who you talk to
     slim: null,
-    // what is slim but wide enough to cover him (an incense burner, a column, a stall): the lens stops in front of it
-    mid: null,
+    // what stands free and is small (a burner, a stone lantern, a column, a bench): it never moves the camera, it fades when it covers him
+    props: [],
     // what is thin (posts, railings, branches, lanterns) is no obstacle, it is only not drawn right in front of the lens; crowns of trees go away as a whole
     fill(meshes) {
       let { c, x: X, z: Z, nx, ny, nz } = this,
         walls = (this.bits = new Uint32Array(Math.ceil((nx * ny * nz) / 32))),
         slim = (this.slim = new Uint32Array(walls.length)),
-        mid = (this.mid = new Uint32Array(walls.length)),
+        mid = new Uint32Array(walls.length),
         [a, b, d] = [v3(), v3(), v3()],
         box = new THREE.Box3();
       for (let m of meshes) {
@@ -60,6 +60,47 @@ var AIRMAP = {
           }
         }
       }
+      this.props = [];
+      (this.loose(walls, slim), this.loose(mid, null));
+    },
+    // finds everything small that stands free. What was in `bits` as a wall goes to `to`
+    loose(bits, to) {
+      let { c, nx, nz } = this,
+        n = nx * nz,
+        seen = new Uint8Array(n),
+        most = 2.3 / c,
+        used = (k) => bits[2 * k] | bits[2 * k + 1];
+      for (let s = 0; s < n; s++) {
+        if (seen[s] || !used(s)) continue;
+        let list = [s],
+          [a, b, d, e] = [nx, 0, nz, 0],
+          top = 0;
+        seen[s] = 1;
+        for (let i = 0; i < list.length; i++) {
+          let k = list[i],
+            x = k % nx,
+            z = (k - x) / nx,
+            hi = bits[2 * k + 1],
+            h = hi ? 63 - Math.clz32(hi) : 31 - Math.clz32(bits[2 * k]);
+          ((a = Math.min(a, x)), (b = Math.max(b, x)), (d = Math.min(d, z)), (e = Math.max(e, z)), (top = Math.max(top, h)));
+          for (let q = -1; q < 2; q++)
+            for (let p = -1; p < 2; p++) {
+              let X = x + p,
+                Z = z + q,
+                w = Z * nx + X;
+              if (X < 0 || Z < 0 || X >= nx || Z >= nz || seen[w] || !used(w)) continue;
+              ((seen[w] = 1), list.push(w));
+            }
+        }
+        if (b - a >= most || e - d >= most) continue;
+        if (to) for (let k of list) for (let j of [2 * k, 2 * k + 1]) ((to[j] |= bits[j]), (bits[j] = 0));
+        let x = this.x + ((a + b + 1) / 2) * c,
+          z = this.z + ((d + e + 1) / 2) * c,
+          w = (Math.max(b - a, e - d) + 1) * c * 0.5,
+          h = (top + 1) * c + 0.1,
+          same = this.props.find((q) => Math.hypot(q.x - x, q.z - z) < 0.6);
+        same ? ((same.w = Math.max(same.w, w)), (same.h = Math.max(same.h, h))) : this.props.push({ x, z, w, h, t: 0, f: 0 });
+      }
     },
     full(x, y, z, bits = this.bits) {
       let { c, nx, ny, nz } = this,
@@ -72,7 +113,7 @@ var AIRMAP = {
     },
   },
   // how far the camera can go from the player before it touches something: a bundle of lines that opens up towards the lens
-  freeWay = (from, yaw, el, far, wide = 0.24, mid = !1) => {
+  freeWay = (from, yaw, el, far, wide = 0.24) => {
     let dx = Math.sin(yaw) * Math.cos(el),
       dy = Math.sin(el),
       dz = Math.cos(yaw) * Math.cos(el),
@@ -85,7 +126,6 @@ var AIRMAP = {
       let w = Math.min(wide, t * 0.16);
       for (let [p, q] of [[0, 0], [w, 0], [-w, 0], [0, w], [0, -w]])
         if (AIRMAP.full(from.x + dx * t + rx * p + ux * q, from.y + dy * t + uy * q, from.z + dz * t + rz * p + uz * q)) return Math.max(0.25, t - 0.3);
-      if (mid && t > 0.5 && [0, 0.2, -0.2].every((p) => AIRMAP.full(from.x + dx * t + rx * p, from.y + dy * t, from.z + dz * t + rz * p, AIRMAP.mid))) return Math.max(0.25, t - 0.3);
     }
     return far;
   },
@@ -136,7 +176,20 @@ var AIRMAP = {
     ((ROOM.far += ((q ? Math.min(1, q[0] / full) : 1) - ROOM.far) * e), (ROOM.el += ((q ? clamp(S.el, q[1], q[2]) - S.el : 0) - ROOM.el) * e));
     Math.abs(ROOM.far - 1) < 1e-3 && !q && ((ROOM.far = 1), Math.abs(ROOM.el) < 1e-3 && (ROOM.el = 0));
   },
-  ARM = { x: 0, z: 0, up: 0, tilt: 0, aim: 0, tv: 0, in: 0, high: 0.6, ask: 0, wait: 0, far: 0, from: null },
+  ARM = { x: 0, z: 0, up: 0, tilt: 0, aim: 0, tv: 0, in: 0, high: 0, hall: 0.5, hand: 0, tip: 0, ask: 0, wait: 0, far: 0, from: null },
+  // Lower than this the lens does not go: it would drag over the ground and behind benches. Who wants to look higher
+  // still can: the lens stays there and only turns up (`ARM.tip`)
+  LOWEST = -0.04,
+  // Two fingers up and down, on the street and in a hall. What they see goes along exactly with them, and from then on
+  // the camera changes no angle by itself, until he walks on (ilkem, 31 December 2026: "more liberty in looking around")
+  lookFingers = (by) => {
+    let k = ARM.in,
+      was = S.el * (1 - k) + ARM.hall * k,
+      off = ARM.tilt + ARM.high * k,
+      to = clamp(was + by, Math.min(was, -0.72 - off), Math.max(was, 1.54 - off)) - was;
+    k > 0.5 ? (ARM.hall += to / k) : (S.el += to / (1 - k));
+    ARM.hand = 0.6;
+  },
   // with a shoulder against a wall the camera looks at a point a little away from that wall, otherwise it starts inside it
   offWall = (from, dt) => {
     let x = 0,
@@ -215,22 +268,26 @@ var AIRMAP = {
       // on the way to the Buddha it stays in the open door a little longer: from there all of him is in the picture
       late = hall && !hall.both ? 1.2 * clamp(1.7 - Math.abs(S.x - (hall.x0 + hall.x1) / 2), 0, 1) * clamp(Math.cos(yaw) * 3 - 1.6, 0, 1) : 0,
       deep = hall ? clamp(Math.min(hall.z1 - S.z, hall.both ? S.z - hall.z0 : 99) - 2.5 - late, 0, 1) : 0,
-      high = 0.6,
+      high = 0,
       pull = 0,
       room = 9;
     if (hall) {
       // always inside the hall: the less room there is on that side, the steeper
       let [s, c] = [Math.sin(yaw), Math.cos(yaw)];
       room = Math.min(Math.abs((s > 0 ? hall.x1 : hall.x0) - S.x) / (Math.abs(s) + 1e-6), Math.abs((c > 0 ? hall.z1 : hall.z0) - S.z) / (Math.abs(c) + 1e-6)) - 0.4;
-      high = Math.max(high, Math.acos(clamp(room / 5, 0.36, 1)));
+      high = Math.max(0, Math.acos(clamp(room / 4.4, 0.4, 1)) - Math.max(ARM.hall, 0));
       // it comes in through the door while he walks on, not in one jump
       pull = clamp((room - 1.3 - late) / 1.2, 0, 1);
     }
-    ((ARM.in = fresh ? deep : ARM.in + (deep - ARM.in) * (1 - Math.exp(-dt * 4))), (ARM.high = fresh ? high : ARM.high + (high - ARM.high) * (1 - Math.exp(-dt * 4))));
-    ((el += Math.max(0, ARM.high - el) * ARM.in), (from.y += 0.45 * ARM.in), (far = Math.max(far, 5.1) * 1.25 * ARM.in + far * (1 - ARM.in)));
+    // the hand of the player goes first, until he has walked on for a moment
+    if (S.look_) ARM.hand = 0.6;
+    else if (S.go) ARM.hand = Math.max(0, ARM.hand - dt);
+    let mine = ARM.hand > 0 && !fresh;
+    ((ARM.in = fresh ? deep : ARM.in + (deep - ARM.in) * (1 - Math.exp(-dt * 4))), mine || (ARM.high = fresh ? high : ARM.high + (high - ARM.high) * (1 - Math.exp(-dt * 4))));
+    ((el += (ARM.hall + ARM.high - el) * ARM.in), (ARM.tip = Math.max(0, LOWEST - el - ARM.tilt)), (el = Math.max(el, LOWEST - ARM.tilt)), (from.y += 0.45 * ARM.in), (far = Math.max(far, 5.1) * 1.25 * ARM.in + far * (1 - ARM.in)));
     far -= Math.max(0, far - room / Math.cos(el)) * pull;
     let enough = Math.min(far, hall ? 3 : 2.8);
-    if ((ARM.ask -= dt) <= 0) {
+    if (!mine && (ARM.ask -= dt) <= 0) {
       ARM.ask = 0.1;
       // also from where he will be in a moment
       let soon = { x: from.x + (S.mx || 0) * 0.3, y: from.y, z: from.z + (S.mz || 0) * 0.3 };
@@ -241,7 +298,7 @@ var AIRMAP = {
         for (let q of k ? [k * 0.1, -k * 0.1] : [0]) {
           if (el + q > 1.25 || el + q < Math.min(el, 0.06)) continue;
           // the angle it has now is a little cheaper, so it does not go to and fro
-          let r = Math.min(freeWay(from, yaw, el + q, enough, 0.24, !0), S.go ? freeWay(soon, yaw, el + q, enough, 0.24, !0) : 9),
+          let r = Math.min(freeWay(from, yaw, el + q, enough), S.go ? freeWay(soon, yaw, el + q, enough) : 9),
             cost = enough - r + Math.max(0, 1.7 - r) * 2 + Math.abs(q) * 0.9 + Math.abs(q - ARM.aim) * 0.25;
           cost < best - 1e-6 && ((best = cost), (aim = q), (room = r));
         }
@@ -252,14 +309,15 @@ var AIRMAP = {
     }
     // the angle follows softly: it speeds up and slows down, and never faster than 1.4 rad a second,
     // only quicker when the lens would otherwise sit on his head
-    if (fresh) ((ARM.tilt = ARM.aim), (ARM.tv = 0));
+    if (mine) ARM.tv = 0;
+    else if (fresh) ((ARM.tilt = ARM.aim), (ARM.tv = 0));
     else ((ARM.tv = clamp(ARM.tv + ((ARM.aim - ARM.tilt) * (S.d < 1.7 ? 90 : 25) - ARM.tv * (S.d < 1.7 ? 19 : 10)) * dt, S.d < 1.7 ? -3.5 : -1.4, S.d < 1.7 ? 3.5 : 1.4)), (ARM.tilt += ARM.tv * dt));
     let e = el + ARM.tilt,
-      free = freeWay(from, yaw, e, far, 0.24, !0),
+      free = freeWay(from, yaw, e, far),
       goal = free;
     // it sees a wall coming: where he will be in a moment, and where the view turns to
     if (S.go)
-      for (let t of [0.12, 0.25, 0.4]) goal = Math.min(goal, Math.max(1.2, freeWay({ x: from.x + (S.mx || 0) * t, y: from.y, z: from.z + (S.mz || 0) * t }, yaw + (S.turn || 0) * t, e, far, 0.24, !0)));
+      for (let t of [0.12, 0.25, 0.4]) goal = Math.min(goal, Math.max(1.2, freeWay({ x: from.x + (S.mx || 0) * t, y: from.y, z: from.z + (S.mz || 0) * t }, yaw + (S.turn || 0) * t, e, far)));
     if (RC.room && !fresh) goal = S.d;
     if (fresh) S.d = free;
     else if (goal < S.d) ((ARM.wait = 0.25), (S.d += (goal - S.d) * (1 - Math.exp(-dt * 9))));

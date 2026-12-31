@@ -28,6 +28,17 @@ var // does the line from a to b go through the box? gives the place where it en
       q.w = to && [1.5, 0.8, 0.2].some((h) => through(q.c, { x: S.x, y: y + h, z: S.z }, to, 0.3) >= 0 || through(q.t, { x: S.x, y: y + h, z: S.z }, to, 0.15) >= 0) ? 0.3 : q.w - dt;
       q.w > 0 && gone.push([Math.hypot(x - S.x, z - S.z), x, z, (q.c[1] - q.c[0]) / 2, q.t[3]]);
     }
+    // what is small and stands free fades too, instead of pushing the lens away
+    for (let q of AIRMAP.props) {
+      if (!to) { q.f = 0; continue; }
+      let far = Math.hypot(q.x - S.x, q.z - S.z);
+      if (far > 12) { q.f = 0; continue; }
+      let box = [q.x - q.w, q.x + q.w, 0, q.h, q.z - q.w, q.z + q.w];
+      q.t = [1.5, 0.8, 0.2].some((h) => through(box, { x: S.x, y: y + h, z: S.z }, to, 0.2) >= 0) ? 0.35 : q.t - dt;
+      q.f = clamp(q.f + (q.t > 0 ? dt : -dt) * 5, 0, 1);
+      let k = Math.round(q.f * 4);
+      k && gone.push([far, q.x, q.z, -(q.w + 0.12 + 10 * k), q.h + 0.4]);
+    }
     // the columns of a station fade the same way, only the one that is in between
     for (let r of ROOMS)
       if (r.columns && S.x > r.x0 - 12 && S.x < r.x1 + 12 && S.z > r.z0 - 12 && S.z < r.z1 + 12)
@@ -47,7 +58,8 @@ var angle = (i) => Math.atan2(Math.sin(i), Math.cos(i)),
   // The camera belongs behind the back. While he walks it swings there at an even pace, however he turned;
   // while he stands it stays where it is, so his face can be looked at. Two fingers win for a moment.
   follow = (i, head) => {
-    S.look_ = Math.max(0, (S.look_ || 0) - i);
+    // as long as two fingers are on the glass nothing else turns the camera
+    S.look_ = S.hands?.size > 1 ? 0.8 : Math.max(0, (S.look_ || 0) - i);
     let off = head === null ? 0 : angle(head - PI - S.yaw),
       by = roomTurn(i),
       inside = by !== null;
@@ -511,7 +523,8 @@ function draw(i) {
       _ = full,
       p = end || S.home || (S.boat && !S.cab);
     t = end ? 42 : 52;
-    g.y < 0 && (_ = Math.min(_, (d.y - 0.2) / -g.y));
+    // on the street and in the halls the lens never goes that low (LOWEST)
+    g.y < 0 && (p || RC.k > 0) && (_ = Math.min(_, (d.y - 0.2) / -g.y));
     if (!p && RC.k < 1) ((u = steady(d, S.yaw, u, _, dt)), (g = f(u)), (t += 9 * ARM.in));
     else if (p) S.d = Math.abs(_ - S.d) < 0.01 ? _ : S.d + (_ - S.d) * ease(18);
     let q = { y: d.y, el: u, d: S.d, fov: t, size: Math.max(3.4 * S.zoom, 2.2) };
@@ -529,6 +542,7 @@ function draw(i) {
       // he walks into the tunnel, the camera stays outside and watches
       S.into && cam.position.copy((S.into.cam ||= cam.position.clone())),
       cam.lookAt(d),
+      !p && RC.k < 1 && cam.rotateX((ARM.tip + (S.mode === "third" ? 0.12 * ARM.in * (1 - clamp(ARM.tip * 4, 0, 1)) : 0)) * (1 - RC.k)),
       !S.home)
     )
       for (let v of LAMPS) {

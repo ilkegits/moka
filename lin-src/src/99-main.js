@@ -562,11 +562,16 @@
         let $ = x.size > 1 ? 0.5 : 1,
           le = S.mode === "first" ? -1.3 : S.mode === "view" ? -0.4 : -1.1;
         S.look_ = 0.8;
-        if (((S.yaw -= oe * 0.0085 * $), RC.room && S.mode === "third" ? roomFingers(me * $, 1) : (S.el = clamp(S.el + me * 0.0072 * $, le, S.mode === "first" ? 1.3 : 1.54)), x.size > 1)) {
+        if (((S.yaw -= oe * 0.0085 * $), S.mode === "third" && RC.room ? roomFingers(me * $, 1) : S.mode === "third" && !S.boat && !S.home ? lookFingers(me * 0.0072 * $) : (S.el = clamp(S.el + me * 0.0072 * $, le, S.mode === "first" ? 1.3 : 1.54)), x.size > 1)) {
           let [pe, Ee] = b(),
             ue = Math.hypot(pe[0] - Ee[0], pe[1] - Ee[1]),
-            Ae = Math.atan2(pe[1] - Ee[1], pe[0] - Ee[0]);
-          (C && ue > 40 && (S.yaw += Math.atan2(Math.sin(Ae - E), Math.cos(Ae - E))), (E = Ae), C && S.mode === "third" && (RC.room ? roomFingers(0, C / ue) : (S.zoom = clamp((S.zoom * C) / ue, 0.5, 5))), (C = ue));
+            q = S.pinch;
+          // Two fingers slide: look. Only a real pinch zooms, and a little twist or uneven slide does nothing
+          C || (q = S.pinch = { from: ue, on: 0, x: 0, y: 0 });
+          ((q.x += oe / 2), (q.y += me / 2));
+          !q.on && Math.abs(ue - q.from) > Math.max(26, Math.hypot(q.x, q.y) * 0.9) && ((q.on = 1), (C = ue));
+          q.on && S.mode === "third" && (RC.room ? roomFingers(0, C / ue) : (S.zoom = clamp((S.zoom * C) / ue, 0.5, 5)));
+          C = ue;
         }
         R();
       }));
@@ -792,7 +797,7 @@
         land: land,
         PLACES: PLACES,
         CUT: CUT,
-        view: { deck, arm: ARM, rc: RC, rooms: ROOMS, gone: TREEGONE, air: AIRMAP, freeWay, hiddenFrom, talkSide, tex: Vs, SCREEN, trains: () => [TRAIN, TRAIN2, SU.train] },
+        view: { deck, arm: ARM, rc: RC, rooms: ROOMS, gone: TREEGONE, air: AIRMAP, freeWay, lookFingers, hiddenFrom, talkSide, tex: Vs, SCREEN, trains: () => [TRAIN, TRAIN2, SU.train] },
         dress: dress,
         phone: { STORY, open: openPhone, dial, text, ring: ringUp, answer: answerIt, miss: missIt, due, shoot, at: AT, target: phTarget, go: phGo, clockText },
         heat: { start: startHeat, end: endHeat, sees, text: heatText, place: copPlace },
