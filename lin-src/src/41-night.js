@@ -40,7 +40,7 @@ var NIGHT = { nt: { value: 0 }, lm: { value: null }, lr: { value: new THREE.Vect
           else if (pane && (tower ? l > 0.3 : b - r > 12 && l < 0.86)) { let m = 0.72 + 0.4 * l; put(255 * m, 204 * m, 126 * m, 0); }
         }
       let t = new THREE.DataTexture(o, w, h);
-      ((t.wrapS = t.wrapT = THREE.RepeatWrapping), (t.magFilter = THREE.NearestFilter), (t.minFilter = THREE.NearestMipmapLinearFilter), (t.generateMipmaps = !0), (t.colorSpace = THREE.NoColorSpace), (t.needsUpdate = !0), (EM[id] = t));
+      ((t.wrapS = t.wrapT = THREE.RepeatWrapping), (t.magFilter = pane ? THREE.LinearFilter : THREE.NearestFilter), (t.minFilter = pane ? THREE.LinearMipmapLinearFilter : THREE.NearestMipmapLinearFilter), (t.generateMipmaps = !0), (t.colorSpace = THREE.NoColorSpace), (t.needsUpdate = !0), (EM[id] = t));
     }
   },
   // the lines every material of the game gets (see shader in 70). own: the plain colour, col: with its daytime light
@@ -78,7 +78,12 @@ c=own;
 if(own.r>.99&&own.g>.94&&own.g<.97&&own.b>.8&&own.b<.83)c=own;
 #endif
 #ifdef EMAP
-vec4 e=texture2D(em,vMapUv);vec2 w=floor(vMapUv*gd.xy);
+#ifdef WALL
+vec4 e=textureGrad(em,tp,tx,ty);
+#else
+vec4 e=texture2D(em,vMapUv);
+#endif
+vec2 w=floor(vMapUv*gd.xy);
 float h=fract(sin(dot(w,vec2(12.99,78.23)))*43758.55),j=fract(h*57.3);
 c=max(c,e.rgb*max(e.a,step(h,gd.z))*mix(vec3(1.),j<.3?vec3(.86,.98,1.3):vec3(1.,.9,.76),(1.-e.a)*.8));
 #endif

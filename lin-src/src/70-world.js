@@ -22,8 +22,8 @@ var v3 = (i, e, t) => new THREE.Vector3(i, e, t),
         let t = new Image();
         ((t.src = e), await t.decode());
         let n = new THREE.Texture(t);
-        ((n.magFilter = THREE.NearestFilter),
-          (n.minFilter = /^ring/.test(i) ? THREE.NearestFilter : THREE.NearestMipmapLinearFilter),
+        ((n.magFilter = PANES[i] ? THREE.LinearFilter : THREE.NearestFilter),
+          (n.minFilter = /^ring/.test(i) ? THREE.NearestFilter : PANES[i] ? THREE.LinearMipmapLinearFilter : THREE.NearestMipmapLinearFilter),
           (n.anisotropy = 16),
           (n.colorSpace = THREE.NoColorSpace),
           (n.wrapS = n.wrapT = THREE.RepeatWrapping),
@@ -42,7 +42,7 @@ var v3 = (i, e, t) => new THREE.Vector3(i, e, t),
   shader = (i = {}) => {
     let e = new THREE.MeshLambertMaterial({ map: i.t ? TEXS[i.t] : null, vertexColors: !i.t, side: i.two ? THREE.DoubleSide : THREE.FrontSide, alphaTest: i.cut ? 0.5 : 0 });
     return (
-      (e.defines = { [i.t ? "FLAT" : "VOX"]: "", ...(i.glow ? { GLOW: "" } : {}), ...(i.dith ? { DITH: "" } : {}), ...(i.keep || i.tree ? {} : { CUTS: "" }), ...(i.keep || i.tree || i.who ? {} : { TRUNK: "" }), ...(i.who ? { WHO: "" } : {}), ...(i.lamp ? { LAMP: "" } : {}), ...(i.top ? { TOP: "" } : {}), ...(i.tree ? { TREE: "" } : {}), ...(i.t === "water" ? { SEA: "" } : {}), ...(EM[i.t] ? { EMAP: "" } : {}), ...(i.t === "view_city" ? { INVIEW: "" } : {}) }),
+      (e.defines = { [i.t ? "FLAT" : "VOX"]: "", ...(i.glow ? { GLOW: "" } : {}), ...(i.dith ? { DITH: "" } : {}), ...(i.keep || i.tree ? {} : { CUTS: "" }), ...(i.keep || i.tree || i.who ? {} : { TRUNK: "" }), ...(i.who ? { WHO: "" } : {}), ...(i.lamp ? { LAMP: "" } : {}), ...(i.top ? { TOP: "" } : {}), ...(i.tree ? { TREE: "" } : {}), ...(i.t === "water" ? { SEA: "" } : {}), ...(PANES[i.t] ? { WALL: "" } : {}), ...(EM[i.t] ? { EMAP: "" } : {}), ...(i.t === "view_city" ? { INVIEW: "" } : {}) }),
       (e.night = { id: i.t, lamp: i.lamp }),
       (e.onBeforeCompile = (t) => {
         ((t.uniforms.cut = CUT),
@@ -99,6 +99,18 @@ vK=kind;`,
 varying float vK;`,
             ))),
           (t.fragmentShader = t.fragmentShader
+            .replace(
+              "#include <map_fragment>",
+              // walls with windows have finer lines than the dots of the screen, and those jumped from dot to dot while walking.
+              // A dot inside a colour keeps it pure, only the dot right on an edge takes its share of both (.7, .6: tested, higher is softer)
+              `#ifdef WALL
+vec2 ts=vec2(textureSize(map,0)),tp=vMapUv*ts-.5,tx=dFdx(vMapUv),ty=dFdy(vMapUv),tw=clamp((abs(tx)+abs(ty))*ts*.7,.001,1.);
+tp=(floor(tp)+.5+clamp((fract(tp)-.5)/tw+.5,0.,1.))/ts;tx*=.6;ty*=.6;
+diffuseColor*=textureGrad(map,tp,tx,ty);
+#else
+#include <map_fragment>
+#endif`,
+            )
             .replace(
               "#include <color_fragment>",
               `#include <color_fragment>
