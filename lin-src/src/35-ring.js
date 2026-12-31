@@ -112,31 +112,30 @@ function ringStreets(i, tools, sh, my) {
     (cube("#D9A233", c - a, 0.22, 1.3, (a + c) / 2, 4.5, -30), solid(a, c, -30.6, -29.4, 0, 4.6));
   }
   // North street and the square, to the east and to the west
-  (ground("cobble", 23, 70.2, -26.9, -19, 0.012), ground("cobble", 23, 70.2, 14, 22, 0.012), ground("cobble", -57, -23, -26.9, -19, 0.012), ground("cobble", -97.6, -23, 14, 22, 0.012));
+  (ground("cobble", 23, 82, -26.9, -19, 0.012), ground("cobble", 23, 70.2, 14, 22, 0.012), ground("cobble", -57, -23, -26.9, -19, 0.012), ground("cobble", -97.6, -23, 14, 22, 0.012));
   (open(22, 71, -26.9, -19.4), open(22, 71, 14.4, 21.5), open(-56.4, -22, -26.9, -19.4), open(-97.2, -22, 14.4, 21.5));
   // the corner houses of the old town look into the new streets as well
   for (let [r, z, l] of [[PI, -19, "wd"], [0, 14, "dw"], [PI, 22, "wv"]]) (face(r, z, -29.2, -23.3, l), face(r, r === PI && z < 0 ? -19.6 : z, 23.3, 29.2, l));
 
-  // East avenue
-  (street(1, -27, -19, 70, 77, [[-26.9, -19, 0]]), street(1, 14, 52, 70, 77, [[14, 22, 0], [32, 40, 0], [31.6, 43.4, 1]]), ground("asphalt", 71.6, 75.4, 51.9, 53.6, 0.0235), open(70.4, 76.6, -26.9, 53));
-  (ground("pave", 62.3, 70.2, 32, 33.9, 0.02), ground("pave", 62.3, 70.2, 38.1, 40, 0.02), ground("asphalt", 62.3, 71.7, 33.9, 38.1, 0.0165), open(61, 71, 32.45, 39.55));
-  for (let z of [33.95, 38.05]) cube("#C8C2B6", 7.8, 0.07, 0.14, 66.2, 0.035, z);
+  // the east end of North street; from here Nanjing Road (38-nanjing) goes south to the Bund.
+  // (nth decides what the next houses look like: it goes on as if the old avenue still stood here)
+  (row(-W, 82.1, -29.3, -19.2, 6.4, 0.6), (nth += 2));
+  (ground("asphalt", 62.3, 77.2, 33.9, 38.1, 0.0165), ground("pave", 62.3, 66, 32, 33.9, 0.02), ground("pave", 62.3, 70, 38.1, 40, 0.02), open(61, 71, 32.45, 39.55));
+  for (let [z, x] of [[33.95, 66], [38.05, 70]]) cube("#C8C2B6", x - 62.3, 0.07, 0.14, (62.3 + x) / 2, 0.035, z);
   open(64, 76.6, 52.4, 65.6);
-  (row(-W, 77.1, -29.3, -19.2, 6.4, 0.6), row(-W, 77.1, 14.2, 31.6, 6.4, 0.6)); // Nanjing Road (37) lies between; further south the new streets begin (38-huaihai)
   // the block between North street and the square, with a lane through it
   (ground("cobble", 46, 51, -19.4, 14.4, 0.0125), open(46.4, 50.6, -20, 15));
-  for (let [a, c] of [[30, 46], [51, 63.2]]) (row(PI, -19, a, c, 6), row(0, 14, a, c, 6));
-  (row(W, 46, -12.8, 7.8, 6), row(-W, 51, -12.8, 7.8, 6));
+  for (let [a, c] of [[30, 46], [51, 57]]) (row(PI, -19, a, c, 6), row(0, 14, a, c, 6), a > 50 && (nth += 2));
+  (row(W, 46, -12.8, 7.8, 6), row(-W, 51, -12.8, -4.6, 6), row(-W, 51, 0.8, 7.8, 6), nth++); // between those two the snack alley leads to Nanjing Road
   (face(W, 46, -18.6, -13.4, "wv"), face(W, 46, 8.4, 13.6, "vw"), face(-W, 51, -18.6, -13.4, "vw"), face(-W, 51, 8.4, 13.6, "wv"));
-  (fill(30, 39.8, -12.8, 7.8), fill(57.2, 63.2, -4.8, 7.8));
+  fill(30, 39.8, -12.8, 7.8);
   // between the square and Anfu Road
-  (row(PI, 22, 30, 69.9, 5.8), face(W, 69.9, 22.4, 27.4, "vdv"), tall(0, 32, 62.6, 69.9, 3.9, 2, 1));
-  for (let [x, z] of [[27, -25.9], [38, -25.9], [55, -25.9], [66, -25.9], [33, 15.2], [43, 21], [56, 15.2], [65, 21], [71, 27], [75.9, 30], [71, 47]]) smallTree(x, z, x);
-  for (let [x, z] of [[75.9, 18], [71, 43], [75.9, 42], [34, -20], [60, -20], [38, 14.9], [60, 21]]) light(x, z);
+  (row(PI, 22, 30, 57, 5.8), (nth += 3));
+  for (let [x, z] of [[27, -25.9], [38, -25.9], [55, -25.9], [66, -25.9], [33, 15.2], [43, 21], [56, 15.2], [65, 21]]) smallTree(x, z, x);
+  for (let [x, z] of [[34, -20], [60, -20], [38, 14.9], [60, 21]]) light(x, z);
   (bench(48.5, -26, 0), bench(31, 21, PI), bench(61, 15.1, 0), scooter(53.5, 15.3, "#C8504A"), scooter(41, -20.2, "#4A8A9A"), scooter(46.9, 2, "#E8DCC4"));
-  (lanterns(46, 51, -8), lanterns(46, 51, 4), car(74.4, 25.6, "#C8504A", 1), car(72.5, 21.6, "#3A5A8A", 1), car(31, 54.4, "#8E9AA8"), car(-34, 54.4, "#C8504A"), car(-76, 54.4, "#E8DCC4"));
-  (zebra(1, 15.4, 70, 77), zebra(1, -20.4, 70, 77), zebra(1, 30.6, 70, 77), zebra(1, 50.4, 70, 77), zebra(0, 68.4, 53.4 - 1.6, 61 + 1.6));
-  (pole(69.4, 31.2, W, "sign_east", 1.15), pole(69.3, 15, 0, "sign_square", 1.7), pole(69.3, -20, 0, "sign_north", 1.15), pole(76.2, 51.4, 0, "sign_bund", 1.15));
+  (lanterns(46, 51, -8), lanterns(46, 51, 4), car(31, 54.4, "#8E9AA8"), car(-34, 54.4, "#C8504A"), car(-76, 54.4, "#E8DCC4"));
+  (pole(65.2, 15.2, 0, "sign_square", 1.7), pole(65.2, -20, 0, "sign_north", 1.15));
 
   // West road, from North street to the quiet street by the garden
   (ground("cobble", -57, -50.9, -26.9, 32.4, 0.0125), open(-56.4, -51.3, -26.9, 33.5));
@@ -204,7 +203,7 @@ function ringStreets(i, tools, sh, my) {
   // ================ open to the very edge: whatever stops you has to be something you can see
   {
     // North road up to the temple wall, the shop fronts of the bazaar, doorsteps along the river, the way beside the station
-    (open(-56.4, 76.6, -28.95, -26.5), block(-6.8, 7.1, -30, -26.95), open(-97, -57.4, 14.05, 14.6), open(-92.8, -57.4, 21.2, 22), open(-29.8, -22.2, 39.2, 39.9), open(22.2, 31.6, 39.2, 39.9), open(36, 62.8, 116.3, 117.15), open(3.75, 4.6, 141.5, 154.2), open(-10, -4.9, 0.8, 2.3), open(-10, -4.9, -14.3, -13.1));
+    (open(-56.4, 81.6, -28.95, -26.5), block(-6.8, 7.1, -30, -26.95), open(-97, -57.4, 14.05, 14.6), open(-92.8, -57.4, 21.2, 22), open(-29.8, -22.2, 39.2, 39.9), open(22.2, 31.6, 39.2, 39.9), open(36, 62.8, 116.3, 117.15), open(3.75, 4.6, 141.5, 154.2), open(-10, -4.9, 0.8, 2.3), open(-10, -4.9, -14.3, -13.1));
     (open(-97.85, -96.9, 33.8, 53), open(-100.1, -96.9, 42.4, 53), open(-130.7, -99.5, 48.7, 53));
     // the ends of the platform
     for (let x of [-129.35, -100.65]) {

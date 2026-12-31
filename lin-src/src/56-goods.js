@@ -11,6 +11,7 @@ var { T: Pw, put: et } = table(),
     xl: { xlb: 12, tang2: 8, teac: 3 },
     gi: { card: 4, tower: 18, fan: 9 },
     cv: { latte: 10, onig: 6, oj: 7 },
+    sq: { squid: 8, sjb: 10, teac: 3 },
   };
 et("meat", "肉包子 肉包 肉的 猪肉包子 牛肉包子 猪肉的");
 et("veg", "菜包子 菜包 菜的 素的 素包子 蔬菜包子 青菜包子");
@@ -47,6 +48,8 @@ et("xlb", "小笼包 小笼 小笼汤包 汤包");
 et("tang2", "汤圆 汤元");
 et("teac", "热茶 绿茶 红茶 喝茶 杯茶");
 et("teac", "茶", 1);
+et("squid", "烤鱿鱼 鱿鱼 鱿鱼串 烤鱿鱼串 烤串 烤鱼");
+et("sjb", "生煎包 生煎 煎包 生煎包子");
 et("onig", "饭团 日式饭团");
 et("oj", "橙汁 果汁 橘子汁");
 et("card", "明信片 名信片");
@@ -81,7 +84,7 @@ et("yes", "要 好 好的 对 可以 行 是 是的 嗯 好啊", 1);
 et("no", "不 没有 不要", 1);
 et("none", "奶茶 抹茶 果茶 可乐 啤酒 面条 饺子 米饭 芒果 梨 桃子 菠萝 柠檬 馒头 炒饭 花 礼物 甜甜圈");
 et("x", "我要 我想要 我想吃 我想买 我想 我 来 给我 请 请给我 买 吃 喝 的 了 吧 啊 呢 和 还 再 你们 你 有 吗 就 一下 想要 要买 麻烦 这个 那个 点 大 小", 1);
-var readGoods = reader(Pw, /^(meat|veg|haw|berry|grape|candy|tegg|dairy|egg|noodle|chips|latte|bread|cake|croi|tart|pine|bigcake|rose|sunf|tulip|note|map_|xlb|tang2|teac|onig|oj|card|fan|soy|apple|banana|orange|melon|n2|n3|scan|cash)$/),
+var readGoods = reader(Pw, /^(meat|veg|haw|berry|grape|candy|tegg|dairy|egg|noodle|chips|latte|bread|cake|croi|tart|pine|bigcake|rose|sunf|tulip|note|map_|xlb|tang2|teac|squid|sjb|onig|oj|card|fan|soy|apple|banana|orange|melon|n2|n3|scan|cash)$/),
   freshGoods = (i, e) => ({ shop: i, money: e, item: null, n: 1, phase: "want", miss: 0 }),
   cost = (i) => STOCK[i.shop][i.item] * i.n;
 function trade(i, { acts: e }) {
@@ -159,6 +162,8 @@ var GOODS_EN = {
     card: "postcard",
     tower: "little tower",
     fan: "fan",
+    squid: "grilled squid skewer",
+    sjb: "portion of pan-fried buns",
     onig: "rice ball",
     oj: "bottle of orange juice",
     doc: "file",

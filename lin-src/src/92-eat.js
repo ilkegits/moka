@@ -1,6 +1,6 @@
 // Eating and drinking what you carry. The button shows only when something in the bag is really yours to finish:
 // what a mission still needs is never offered.
-var FOOD = /^(meat|veg|tegg|soy|apple|banana|orange|melon|haw|berry|grape|water|dairy|chips|latte|bread|cake|croi|tart|pine|bigcake|xlb|tang2|teac|onig|oj|dump)$/,
+var FOOD = /^(meat|veg|tegg|soy|apple|banana|orange|melon|haw|berry|grape|water|dairy|chips|latte|bread|cake|croi|tart|pine|bigcake|xlb|tang2|teac|squid|sjb|onig|oj|dump)$/,
   SIP = /^(soy|water|dairy|latte|teac|oj)$/,
   drinks = (b) => !!b.drink || SIP.test(b.item),
   // everything the missions still ask for, from the small jobs and from the rest of this level

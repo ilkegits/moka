@@ -1,5 +1,5 @@
 // Three places after photos from Shanghai: the bazaar behind Yu Garden with its curled roofs and red lanterns,
-// Nanjing Road (the part of East avenue without cars), and the round-nosed brick house where Anfu Road meets the avenue.
+// the towers far behind Nanjing Road, and the round-nosed brick house where Anfu Road meets the avenue.
 // what stands upstairs in the bazaar: tables as [x, floor, z], and the silk from x to x
 var UP_TABLES = [[-90.6, 3.3, 24.5], [-86.6, 3.3, 24.5], [-79, 3.3, 24.6], [-76.2, 3.3, 24.6], [-73.4, 3.3, 24.6], [-78, 6.1, 24.6], [-74.4, 6.1, 24.6]],
   UP_SILK = [-68.6, -59],
@@ -136,7 +136,7 @@ function landmarks(i, tools, sh, my) {
         ridge > 0.4 && (cube(edge, ridge + 0.3, 0.26, 0.24, 0, y + h + 0.06, 0), cube(knob, 0.26, 0.5, 0.26, -ridge / 2 - 0.1, y + h + 0.2, 0), cube(knob, 0.26, 0.5, 0.26, ridge / 2 + 0.1, y + h + 0.2, 0));
       });
 
-  Object.assign(sh, { swept, lantern, skin, ring, shape, ledge, lid }); // also for the tall streets (38)
+  Object.assign(sh, { swept, lantern, skin, ring, shape, ledge, lid, grow }); // also for the tall streets (38)
 
   // ================ the bazaar
   {
@@ -264,94 +264,8 @@ function landmarks(i, tools, sh, my) {
     }
   }
 
-  // ================ Nanjing Road: no cars between North street and the square
+  // ================ Nanjing Road is in 38-nanjing. What one sees of the city behind it:
   {
-    let Z0 = -19,
-      Z1 = 14,
-      X0 = 70,
-      X1 = 77,
-      A = 63.4,
-      B = 83.6;
-    ground("nj_walk", X0 - 0.1, X1 + 0.1, Z0, Z1, 0.0215);
-    // --- north-west: brown brick with tall ribs, a big round corner that climbs in steps, and a screen
-    {
-      let p = shape(A, 70, Z0, -5, [0, 0, 3.4, 0]),
-        r = ring(p),
-        H = 13.4;
-      (skin(r, 0, 4, "nj_stone", 3, 1), skin(r, 4, 12.4, "nj_brown", 3, 3), ledge(p, 3.9, 0.3, 0.16, "#C8B498"), ledge(p, 12.4, 0.35, 0.05, "#7A5240"), solid(A, 70, Z0 + 1, -5, 0, H), solid(A, 68.9, Z0, -5, 0, H), block(69.4, 70, -17.6, -5));
-      // the steps over the corner
-      let nose = [];
-      for (let k = 0; k <= 10; k++) { let t = (-k / 10) * W; nose.push([66.6 + cos(t) * 3.45, -15.6 + sin(t) * 3.45]); }
-      for (let k = 0; k < 10; k++) { let e = 5 - abs(k - 4.5), m = [(nose[k][0] + nose[k + 1][0]) / 2, (nose[k][1] + nose[k + 1][1]) / 2]; cube(k % 2 ? "#8A5C46" : "#7A5040", 0.62, 9 + e * 0.55, 0.5, m[0], 4 + (9 + e * 0.55) / 2, m[1], (k + 0.5) / 10 * W + W).translateZ(-0.1); }
-      let q = [66.6 + 3.75 * cos(W / 2), -15.6 - 3.75 * sin(W / 2)];
-      (cube("#1E2026", 3, 5, 0.2, q[0], 8, q[1], PI * 0.75), pic("nj_ad1", 2.8, 4.8, q[0] + 0.09, 8, q[1] - 0.09, PI * 0.75));
-      (cube("#1E2026", 0.5, 4.4, 1, 70.3, 7.4, -7), pic("nj_v1", 0.9, 4.2, 70.3, 7.4, -7.52, PI), pic("nj_v1", 0.9, 4.2, 70.3, 7.4, -6.48, 0));
-      // the tower behind it
-      let t = shape(57.6, 63.2, -13, -5.6, [0, 0, 0, 0]);
-      (skin(ring(t), 3, 23.6, "nj_brick2", 2.8, 7), lid(t, 23.6, "#8A5C46"));
-      for (let x of [58.2, 62.6]) for (let z of [-12.4, -8.6]) cube("#A87058", 0.6, 4, 0.6, x, 25.6, z);
-      (cube("#A87058", 5, 0.6, 4.4, 60.4, 27.8, -10.5), cube("#4A6A80", 3.8, 2.4, 3.2, 60.4, 24.8, -10.5));
-    }
-    // --- south-west: pale stone with a slender tower and a long needle
-    {
-      let p = shape(A, 70, 0.6, Z1, [0, 2.6, 0, 0]);
-      (skin(ring(p), 0, 4, "nj_stone", 3, 1), skin(ring(p), 4, 10, "nj_white", 3, 2), ledge(p, 3.9, 0.28, 0.2, "#EDE6D6"), ledge(p, 10, 0.5, 0.3, "#EDE6D6"), solid(A, 70, 0.6, 12.6, 0, 10.8), solid(A, 68.8, 0.6, Z1, 0, 10.8), block(69.4, 70, 0.6, 12.4));
-      let x = 67.4,
-        z = 11.4,
-        c = "#DDD2BE",
-        e = "#C4B8A2",
-        y = 10.5;
-      for (let [r, h] of [[2, 2.6], [1.6, 2.6]]) {
-        (add(mn(r * 0.62, r * 0.62, h, 8), flat("#5A5A62"), x, y + h / 2, z), add(mn(r + 0.18, r + 0.18, 0.3, 8), flat(c), x, y + 0.15, z), add(mn(r + 0.2, r + 0.1, 0.3, 8), flat(c), x, y + h, z));
-        for (let k = 0; k < 8; k++) cube(c, 0.36, h, 0.36, x + sin(k * PI / 4) * r * 0.86, y + h / 2, z + cos(k * PI / 4) * r * 0.86, k * PI / 4);
-        y += h + 0.1;
-      }
-      (add(mn(0.35, 1.3, 1.6, 8), flat(c), x, y + 0.8, z), add(mn(0.14, 0.4, 0.9, 8), flat(e), x, y + 2, z), add(mn(0.03, 0.1, 6, 6), flat("#6E6A64"), x, y + 5.2, z), solid(x - 1.8, x + 1.8, z - 1.8, z + 1.8, 10.5, 18));
-      for (let k = 0; k < 8; k++) cube("#6E6A64", 0.3, 0.05, 0.05, x, y + 3 + k * 0.5, z);
-      // the flag on its roof, and a row of lanterns over the doors
-      (cube("#8A7A5A", 0.06, 2.4, 0.06, 69.4, 11.8, 2), cube("#DE2910", 0.05, 0.75, 1.1, 69.4, 12.6, 2.6));
-      for (let k = 0; k < 8; k++) lantern(70.35, 3.3, 2 + k * 1.2, 0.24);
-      (cube("#1E2026", 0.5, 3.8, 0.9, 70.3, 6.8, 1.4), pic("nj_v2", 0.8, 3.6, 70.3, 6.8, 0.92, PI), pic("nj_v2", 0.8, 3.6, 70.3, 6.8, 1.88, 0));
-    }
-    // --- between those two a low glass house
-    (cube("#3A4048", 6.2, 7.4, 5.6, 66.4, 3.7, -2.2), solid(A, 69.6, -5, 0.6, 0, 7.6), skin([[69.62, 0.5], [69.62, -4.9]], 0, 3.6, "nj_glass", 2.7, 1, G), skin([[69.62, 0.5], [69.62, -4.9]], 3.6, 7.2, "nj_glass", 2.7, 1, G));
-    for (let k = 0; k < 6; k++) add(new THREE.IcosahedronGeometry(0.5, 0), flat(["#4E7A3C", "#5E8E44"][k % 2]), 69, 7.6, -4.4 + k * 0.9);
-    // --- north-east: a big pale house with posters all along
-    {
-      let p = shape(X1, B, Z0, -4, [0, 0, 0, 1.6]);
-      (skin(ring(p), 0, 4.2, "nj_stone", 3, 1), skin(ring(p), 4.2, 12.6, "nj_cream", 3, 2), ledge(p, 4.1, 0.3, 0.22, "#EDE4D2"), ledge(p, 11.4, 0.25, 0.14, "#EDE4D2"), ledge(p, 12.6, 0.6, 0.34, "#DDD2BC"), solid(X1, B, Z0, -4, 0, 13.4));
-      ["nj_ad2", "nj_ad3", "nj_ad1"].forEach((id, k) => (cube("#2A2226", 0.16, 5.4, 2.7, X1 - 0.06, 7.7, -15 + k * 3.8), pic(id, 2.5, 5.2, X1 - 0.16, 7.7, -15 + k * 3.8, -W)));
-      (cube("#F4F0EA", 0.5, 4, 1, 76.3, 2, -4.9), pic("nj_v3", 0.9, 3.7, 76.3, 2.05, -5.42, PI), pic("nj_v3", 0.9, 3.7, 76.3, 2.05, -4.38, 0), block(75.9, 76.7, -5.5, -4.3));
-    }
-    // --- south-east: the white one with the clock tower and its columns
-    {
-      let p = shape(X1, B, -3.8, Z1, [2.8, 0, 0, 0]),
-        c = "#EDEAE4",
-        e = "#D6D2CA",
-        x = 80,
-        z = 10.6,
-        y = 13.1;
-      (skin(ring(p), 0, 4, "nj_stone", 3, 1), skin(ring(p), 4, 13, "nj_white", 3, 3), ledge(p, 3.9, 0.28, 0.2, c), ledge(p, 9.9, 0.2, 0.12, c), ledge(p, 13, 0.5, 0.36, c), solid(X1, B, -3.8, 12.4, 0, 13.6), solid(78.4, B, -3.8, Z1, 0, 13.6), block(X1, 77.6, -3.8, 12.2));
-      // balconies
-      for (let k = 0; k < 4; k++) (cube("#3A3640", 0.06, 0.6, 2, X1 - 0.5, 4.5, -2.2 + k * 3), cube(e, 0.6, 0.12, 2.1, X1 - 0.25, 4.2, -2.2 + k * 3));
-      // the screen round the corner
-      let s = [];
-      for (let k = 0; k <= 8; k++) { let t = PI - (k / 8) * W; s.push([79.8 + cos(t) * 3.05, 11.2 + sin(t) * 3.05]); }
-      (skin([[76.75, 7.6], ...s, [82.8, 14.25]], 10, 12.9, "nj_clockad", 9.5, 1, G), skin([[76.7, 7.6], ...grow(s, 0.05), [82.8, 14.3]], 9.85, 10, "bz_under", 3, 0.2, G));
-      let block4 = (w, h, col, win) => {
-        (cube(c, w, h, w, x, y + h / 2, z), cube(c, w + 0.5, 0.28, w + 0.5, x, y + h, z), cube(e, w + 0.3, 0.2, w + 0.3, x, y + 0.1, z));
-        for (let a of [-1, 1]) for (let b of [-1, 1]) for (let q of [0, 0.5]) (cube(e, 0.24, h - 0.3, 0.24, x + a * (w / 2 + 0.06), y + h / 2, z + b * (w / 2 - q)), cube(e, 0.24, h - 0.3, 0.24, x + a * (w / 2 - q), y + h / 2, z + b * (w / 2 + 0.06)));
-        win && [0, W, PI, -W].forEach((r) => (cube("#4A4E58", 0.8, h * 0.55, 0.06, x + sin(r) * (w / 2 + 0.02), y + h * 0.48, z + cos(r) * (w / 2 + 0.02), r), add(mn(0.4, 0.4, 0.06, 12), flat("#4A4E58"), x + sin(r) * (w / 2 + 0.02), y + h * 0.75, z + cos(r) * (w / 2 + 0.02), r, { rx: W, nc: 1 })));
-        y += h + 0.15;
-      };
-      block4(4.2, 2.2);
-      [0, W, PI, -W].forEach((r) => pic("bd_clock", 1.7, 1.7, x + sin(r) * 2.24, y - 1.3, z + cos(r) * 2.24, r));
-      (block4(3.3, 3.2, 1, 1), block4(2.6, 2.8, 1, 1));
-      (add(mn(1.2, 1.3, 0.3, 12), flat(c), x, y + 0.15, z), add(mn(0.36, 0.36, 2.4, 8), flat("#8E8A88"), x, y + 1.4, z));
-      for (let k = 0; k < 8; k++) add(mn(0.13, 0.15, 2.3, 8), flat(c), x + sin(k * PI / 4) * 0.95, y + 1.45, z + cos(k * PI / 4) * 0.95);
-      (add(mn(1.3, 1.2, 0.3, 14), flat(c), x, y + 2.75, z), add(new THREE.SphereGeometry(1.1, 14, 8, 0, PI * 2, 0, W), flat("#C8C6C2"), x, y + 2.9, z), add(mn(0.24, 0.4, 0.6, 8), flat(c), x, y + 4.1, z), add(mn(0.06, 0.12, 4.4, 6), flat("#8E8A88"), x, y + 6.4, z), cube("#8E8A88", 1.1, 0.08, 0.08, x, y + 8, z), cube("#8E8A88", 0.08, 0.08, 1.1, x, y + 8, z));
-      solid(x - 2.2, x + 2.2, z - 2.2, z + 2.2, 13, 26);
-    }
     // --- far behind the palace wall: the hotel with the flying saucer on top, a round-domed tower, a blue one with one shoulder
     {
       let x = 71.6,
@@ -367,19 +281,6 @@ function landmarks(i, tools, sh, my) {
       let w = 0;
       for (let [h, a] of [[34, 9], [3, 8], [3, 7], [3, 6], [12, 5]]) { let q = shape(48, 48 + a, -58, -50, [0, 0, 0, 0]); (skin(ring(q), w, w + h, "tw_a", 3, h / 3, G), lid(q, w + h, "#A8C0D0"), (w += h)); }
     }
-    // --- on the street: lamps with flat tops and red knots, black bollards, trees, camellias, signs, people's benches
-    for (let [x, z] of [[71, -14.6], [76, -9.4], [71, -3], [76, 2.4], [71, 8.6]]) {
-      (add(mn(0.06, 0.09, 4.3, 8), flat("#4A505C"), x, 2.15, z), add(mn(0.5, 0.2, 0.22, 12), flat("#4A505C"), x, 4.36, z), add(mn(0.4, 0.4, 0.05, 12), flat("#FFF4D8", G), x, 4.5, z, 0, { nc: 1 }), add(mn(0.34, 0.3, 0.05, 12), flat("#FFF4D8", G), x, 4.23, z, 0, { nc: 1 }), post(x, z, 0.28), cube("#4A505C", 0.05, 0.05, 1.3, x, 3.5, z));
-      for (let e of [-1, 1]) (cube("#D8282A", 0.09, 0.42, 0.42, x, 3.05, z + e * 0.6, 0, { glow: 1 }).rotation.x = W / 2, cube("#D8282A", 0.07, 0.62, 0.12, x, 2.55, z + e * 0.6, 0, { glow: 1 }), cube("#F6C24A", 0.11, 0.12, 0.12, x, 3.05, z + e * 0.6, 0, { glow: 1 }));
-    }
-    for (let z of [Z0 + 0.4, Z1 - 0.4]) for (let x of [70.7, 72, 73.5, 75, 76.3]) (cube("#26262C", 0.2, 0.8, 0.2, x, 0.4, z), cube("#E8E4DA", 0.22, 0.1, 0.22, x, 0.62, z), post(x, z, 0.2));
-    for (let [x, z] of [[73.5, -13], [73.5, 6.4]]) (cube("#8E8A84", 1.8, 0.5, 1.8, x, 0.25, z), cube("#A8A49C", 1.95, 0.08, 1.95, x, 0.52, z), smallTree(x, z, x + z), block(x - 1.1, x + 1.1, z - 1.1, z + 1.1));
-    for (let z of [-6.4, 0.6]) {
-      (cube("#B8B4AC", 1.2, 0.5, 3.2, 73.5, 0.25, z), cube("#2E4A2E", 1, 0.1, 3, 73.5, 0.53, z), block(72.7, 74.3, z - 1.8, z + 1.8));
-      for (let k = 0; k < 12; k++) (add(new THREE.IcosahedronGeometry(0.34, 1), flat(["#3E6A3A", "#4E7A3C", "#5E8E44"][k % 3]), 73.5 + (k % 2 ? 0.25 : -0.25), 0.78, z - 1.35 + k * 0.245), k % 2 && cube(k % 4 === 1 ? "#E8305A" : "#F06A8A", 0.16, 0.14, 0.16, 73.5 + (k % 4 === 1 ? 0.42 : -0.42), 1, z - 1.35 + k * 0.245, k));
-    }
-    let post2 = (x, z, id, w, h, r) => (cube("#5A5E66", 0.08, 3, 0.08, x, 1.5, z), post(x, z, 0.2), on(x, z, r, () => { for (let s of [0, PI]) pic(id, w, h, 0, 2.6, s ? -0.07 : 0.07, s); cube("#E8E4DA", w + 0.05, h + 0.05, 0.08, 0, 2.6, 0); }));
-    (post2(70.7, -18, "sign_nj", 1.5, 0.5, 0), post2(76.2, 23.4, "nj_bund", 0.7, 1.05, 0), post2(76.4, 12.6, "nj_stop", 0.7, 0.7, 0), post2(71.1, 12.6, "sign_nj", 1.5, 0.5, 0));
   }
 
   // ================ the brick house with the round nose, the Wukang Mansion: Anfu Road begins in front of it (38-huaihai calls this).

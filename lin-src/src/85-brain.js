@@ -29,6 +29,7 @@ var NPC = {
     paper: { n: "Bookseller", k: "granny", only: "pa_only", sells: "notebook pen book map" },
     xlb: { n: "Dumpling chef", k: "man", only: "xl_only", sells: "xlb tangyuan hottea" },
     snack: { n: "Snack seller", c: "xlb", k: "man", only: "xl_only", sells: "xlb tangyuan hottea" },
+    squid: { n: "Squid seller", k: "man", only: "sq_only", sells: "squid panbun hottea" },
     gift: { n: "Gift seller", k: "woman", only: "gi_only", sells: "postcard minitower fan gift" },
     boss: { n: "Manager", k: "man" },
     lan: { n: "Xiaolan", k: "girl" },

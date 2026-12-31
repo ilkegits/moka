@@ -113,3 +113,5 @@ beef|牛肉|beef|份|hot
 lamb|羊肉|lamb;mutton|份|hot
 train|火车|train|辆|
 file|文件|file;document|份|
+squid|烤鱿鱼|grilled squid;squid|串|squid
+panbun|生煎包|pan-fried bun;shengjianbao|份|squid

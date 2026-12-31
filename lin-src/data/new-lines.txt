@@ -48,6 +48,7 @@ G_go_bake|你可以去面包房买。|You can buy it at the bakery.
 G_go_flower|你可以去花店买。|You can buy it at the flower shop.
 G_go_paper|你可以去文具书店买。|You can buy it at the book and paper shop.
 G_go_xlb|你可以去豫园门口买。|You can buy it at the gate of Yu Garden.
+G_go_squid|你可以去南京路买。|You can buy it on Nanjing Road.
 G_go_gift|东方明珠旁边有。|They have it next to the Pearl Tower.
 G_at_tea|奶茶店在小巷里。|The tea shop is in the alley.
 G_at_bun|包子铺在小巷的南边。|The bun shop is at the south end of the alley.
@@ -221,6 +222,10 @@ pa_only|我们只有书、本子、笔和地图。|We only have books, notebooks
 C_xlb_name|我叫大龙！|I'm Dalong, "big dragon"!
 C_xlb_like|我喜欢做小笼包，每天做一千个！|I like making soup dumplings, a thousand a day!
 xl_only|我们只有小笼包、汤圆和热茶。|We only have soup dumplings, sweet rice balls and hot tea.
+@Squid seller
+C_squid_name|我叫阿强！|I'm Aqiang!
+C_squid_like|我喜欢南京路的晚上，很漂亮！|I like Nanjing Road at night, it's beautiful!
+sq_only|我们有烤鱿鱼、生煎包和热茶。|We have grilled squid, pan-fried buns and hot tea.
 @Gift seller
 C_gift_name|我叫小云。|I'm Xiaoyun.
 C_gift_like|我喜欢明信片。我有五百张！|I like postcards. I have five hundred!

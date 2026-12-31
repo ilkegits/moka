@@ -228,7 +228,7 @@ async function buyGoods(i, e) {
           ? nowStep().t
           : h && h.shop === e.id
           ? h.todo
-          : { b: "Buy something to eat", f: "Buy some fruit", h: "Buy a tanghulu", s: "Buy what you need", a: "Buy coffee or bread", bk: "Buy something sweet", fl: "Buy some flowers", pa: "Buy a book or a pen", xl: "Buy something warm", gi: "Buy a souvenir", cv: "Buy a drink or a snack" }[t],
+          : { b: "Buy something to eat", f: "Buy some fruit", h: "Buy a tanghulu", s: "Buy what you need", a: "Buy coffee or bread", bk: "Buy something sweet", fl: "Buy some flowers", pa: "Buy a book or a pen", xl: "Buy something warm", gi: "Buy a souvenir", sq: "Buy grilled squid or buns", cv: "Buy a drink or a snack" }[t],
       "",
       n.item ? shortOf(cost(n) + more()) || `${cost(n)}${more() ? " + 2" : ""} of your ${Q.money} yuan` : `You have ${Q.money} yuan`,
     );
@@ -261,7 +261,7 @@ async function buyGoods(i, e) {
   (r ? ((r.n += n.n), Q.bag.push(...Q.bag.splice(Q.bag.indexOf(r), 1))) : Q.bag.push({ item: n.item, n: n.n }), trimBag(), save(), await carry());
   (e.id === "cafe" && did("cafe"), e.id === "gift" && did("gift"));
   let o = Q.active.find((l) => roundOf(l).want && fits(roundOf(l).want, Q.bag[Q.bag.length - 1]));
-  bought(`You bought ${tellGoods(n)}`, o ? roundOf(o).bring + "." : "", { a: "l_yum", b: "l_yum", f: "l_fresh", h: "l_fresh", bk: "l_yum", xl: "l_yum", cv: "l_yum", fl: "l_nice", gi: "l_nice" }[t], "Buy more");
+  bought(`You bought ${tellGoods(n)}`, o ? roundOf(o).bring + "." : "", { a: "l_yum", b: "l_yum", f: "l_fresh", h: "l_fresh", bk: "l_yum", xl: "l_yum", cv: "l_yum", sq: "l_yum", fl: "l_nice", gi: "l_nice" }[t], "Buy more");
 }
 async function buyClothes(i, e) {
   let t = freshClothes(Q.money);

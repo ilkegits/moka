@@ -152,6 +152,11 @@ var save = () => {
       ["How many", "q1份 q2份 q1碗 one"],
       ["Say", "want price menu scan cash byew"],
     ],
+    squid: [
+      ["Food", "squid sjb teac"],
+      ["How many", "q1串 q2串 q1份 q1杯"],
+      ["Say", "want price menu scan cash byew"],
+    ],
     gift: [
       ["Souvenirs", "card tower fan"],
       ["How many", "q1张 single q1把"],

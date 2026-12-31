@@ -1257,6 +1257,37 @@
 ],
 "en": "You can buy it at the gate of Yu Garden."
 },
+"G_go_squid": {
+"who": "*",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"可以",
+"kěyǐ",
+0
+],
+[
+"去",
+"qù",
+0
+],
+[
+"南京路",
+"nánjīnglù",
+0
+],
+[
+"买。",
+"mǎi",
+0
+]
+],
+"en": "You can buy it on Nanjing Road."
+},
 "G_go_gift": {
 "who": "*",
 "zh": [
@@ -5956,6 +5987,99 @@
 ]
 ],
 "en": "We only have soup dumplings, sweet rice balls and hot tea."
+},
+"C_squid_name": {
+"who": "Squid seller",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"叫",
+"jiào",
+0
+],
+[
+"阿强！",
+"āqiáng",
+0
+]
+],
+"en": "I'm Aqiang!"
+},
+"C_squid_like": {
+"who": "Squid seller",
+"zh": [
+[
+"我",
+"wǒ",
+0
+],
+[
+"喜欢",
+"xǐhuan",
+0
+],
+[
+"南京路",
+"nánjīnglù",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"晚上，",
+"wǎnshang",
+0
+],
+[
+"很漂亮！",
+"hěnpiàoliang",
+0
+]
+],
+"en": "I like Nanjing Road at night, it's beautiful!"
+},
+"sq_only": {
+"who": "Squid seller",
+"zh": [
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"有",
+"yǒu",
+0
+],
+[
+"烤鱿鱼、",
+"kǎoyóuyú",
+1
+],
+[
+"生煎包",
+"shēngjiānbāo",
+1
+],
+[
+"和",
+"hé",
+0
+],
+[
+"热茶。",
+"rèchá",
+0
+]
+],
+"en": "We have grilled squid, pan-fried buns and hot tea."
 },
 "C_gift_name": {
 "who": "Gift seller",
@@ -31346,6 +31470,80 @@
 ],
 "en": "Sorry, we have no file."
 },
+"w_n_squid": {
+"who": "Lin",
+"zh": [
+[
+"烤鱿鱼",
+"kǎoyóuyú",
+0
+]
+],
+"en": "grilled squid"
+},
+"N_squid": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"烤鱿鱼。",
+"kǎoyóuyú",
+1
+]
+],
+"en": "Sorry, we have no grilled squid."
+},
+"w_n_panbun": {
+"who": "Lin",
+"zh": [
+[
+"生煎包",
+"shēngjiānbāo",
+0
+]
+],
+"en": "pan-fried bun"
+},
+"N_panbun": {
+"who": "*",
+"zh": [
+[
+"不好意思，",
+"bùhǎoyìsi",
+0
+],
+[
+"我们",
+"wǒmen",
+0
+],
+[
+"没有",
+"méiyǒu",
+0
+],
+[
+"生煎包。",
+"shēngjiānbāo",
+1
+]
+],
+"en": "Sorry, we have no pan-fried bun."
+},
 "w_q1个": {
 "who": "Lin",
 "zh": [
@@ -36319,6 +36517,791 @@
 ]
 ],
 "en": "orange juice"
+},
+"sq_hello": {
+"who": "Squid seller",
+"zh": [
+[
+"烤鱿鱼！",
+"kǎoyóuyú",
+1
+],
+[
+"刚",
+"gāng",
+0
+],
+[
+"烤",
+"kǎo",
+0
+],
+[
+"好的！",
+"hǎode",
+0
+]
+],
+"en": "Grilled squid! Fresh off the grill!"
+},
+"sq_ask": {
+"who": "Squid seller",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"想",
+"xiǎng",
+0
+],
+[
+"吃",
+"chī",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "What would you like to eat?"
+},
+"sq_which": {
+"who": "Squid seller",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"想",
+"xiǎng",
+0
+],
+[
+"吃",
+"chī",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "What would you like to eat?"
+},
+"sq_hello~1": {
+"who": "Squid seller",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+]
+],
+"en": "Hello!"
+},
+"sq_ask~1": {
+"who": "Squid seller",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "What do you want?"
+},
+"sq_which~1": {
+"who": "Squid seller",
+"zh": [
+[
+"你",
+"nǐ",
+0
+],
+[
+"要",
+"yào",
+0
+],
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "What do you want?"
+},
+"sq_list": {
+"who": "Squid seller",
+"zh": [
+[
+"有",
+"yǒu",
+0
+],
+[
+"烤鱿鱼、",
+"kǎoyóuyú",
+1
+],
+[
+"生煎包",
+"shēngjiānbāo",
+1
+],
+[
+"和",
+"hé",
+0
+],
+[
+"热茶。",
+"rèchá",
+0
+]
+],
+"en": "We have grilled squid skewers, portions of pan-fried buns and cups of hot tea."
+},
+"sq_how": {
+"who": "Squid seller",
+"zh": [
+[
+"扫码",
+"sǎomǎ",
+0
+],
+[
+"还是",
+"háishì",
+0
+],
+[
+"现金？",
+"xiànjīn",
+0
+]
+],
+"en": "Scan or cash?"
+},
+"sq_how~1": {
+"who": "Squid seller",
+"zh": [
+[
+"手机？",
+"shǒujī",
+1
+],
+[
+"现金？",
+"xiànjīn",
+0
+]
+],
+"en": "Phone? Cash?"
+},
+"sq_here": {
+"who": "Squid seller",
+"zh": [
+[
+"好的，",
+"hǎode",
+0
+],
+[
+"拿",
+"ná",
+0
+],
+[
+"好！",
+"hǎo",
+0
+]
+],
+"en": "Okay, here you go!"
+},
+"sq_here~1": {
+"who": "Squid seller",
+"zh": [
+[
+"好的，",
+"hǎode",
+0
+],
+[
+"给",
+"gěi",
+0
+],
+[
+"你！",
+"nǐ",
+0
+]
+],
+"en": "Okay, here you go!"
+},
+"sq_poor": {
+"who": "Squid seller",
+"zh": [
+[
+"钱",
+"qián",
+0
+],
+[
+"不够。",
+"búgòu",
+0
+]
+],
+"en": "That's not enough money."
+},
+"sq_poor~1": {
+"who": "Squid seller",
+"zh": [
+[
+"钱",
+"qián",
+0
+],
+[
+"太少",
+"tàishǎo",
+0
+],
+[
+"了。",
+"le",
+0
+]
+],
+"en": "Not enough money."
+},
+"sq_bye": {
+"who": "Squid seller",
+"zh": [
+[
+"好的，",
+"hǎode",
+0
+],
+[
+"慢走！",
+"mànzǒu",
+0
+]
+],
+"en": "Okay, take care!"
+},
+"sq_bye~1": {
+"who": "Squid seller",
+"zh": [
+[
+"再见！",
+"zàijiàn",
+0
+]
+],
+"en": "Goodbye!"
+},
+"sq_huh": {
+"who": "Squid seller",
+"zh": [
+[
+"什么？",
+"shénme",
+0
+],
+[
+"再说",
+"zàishuō",
+0
+],
+[
+"一遍。",
+"yíbiàn",
+0
+]
+],
+"en": "What was that?"
+},
+"sq_huh~1": {
+"who": "Squid seller",
+"zh": [
+[
+"什么？",
+"shénme",
+0
+]
+],
+"en": "What?"
+},
+"sq_none": {
+"who": "Squid seller",
+"zh": [
+[
+"这个",
+"zhège",
+0
+],
+[
+"没有。",
+"méiyǒu",
+0
+]
+],
+"en": "We don't have that."
+},
+"sq_many": {
+"who": "Squid seller",
+"zh": [
+[
+"太多",
+"tàiduō",
+0
+],
+[
+"了！",
+"le",
+0
+],
+[
+"最多",
+"zuìduō",
+0
+],
+[
+"三个。",
+"sāngè",
+0
+]
+],
+"en": "That's too many! Three at most."
+},
+"sq_many~1": {
+"who": "Squid seller",
+"zh": [
+[
+"太多",
+"tàiduō",
+0
+],
+[
+"了！",
+"le",
+0
+],
+[
+"一、",
+"yī",
+0
+],
+[
+"二、",
+"èr",
+0
+],
+[
+"三？",
+"sān",
+0
+]
+],
+"en": "That's too many! One, two or three?"
+},
+"sq_hi": {
+"who": "Squid seller",
+"zh": [
+[
+"你好！",
+"nǐhǎo",
+0
+]
+],
+"en": "Hello!"
+},
+"sq_p_squid": {
+"who": "Squid seller",
+"zh": [
+[
+"烤鱿鱼",
+"kǎoyóuyú",
+1
+],
+[
+"八块",
+"bākuài",
+0
+],
+[
+"一串。",
+"yīchuàn",
+0
+]
+],
+"en": "Grilled squid skewer: 8 yuan each."
+},
+"sq_squid_1": {
+"who": "Squid seller",
+"zh": [
+[
+"好的，",
+"hǎode",
+0
+],
+[
+"一串",
+"yīchuàn",
+0
+],
+[
+"烤鱿鱼。",
+"kǎoyóuyú",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"八块。",
+"bākuài",
+0
+]
+],
+"en": "Okay, one grilled squid skewer. That's 8 yuan."
+},
+"sq_squid_2": {
+"who": "Squid seller",
+"zh": [
+[
+"好的，",
+"hǎode",
+0
+],
+[
+"两串",
+"liǎngchuàn",
+0
+],
+[
+"烤鱿鱼。",
+"kǎoyóuyú",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"十六块。",
+"shíliùkuài",
+0
+]
+],
+"en": "Okay, two grilled squid skewers. That's 16 yuan."
+},
+"sq_squid_3": {
+"who": "Squid seller",
+"zh": [
+[
+"好的，",
+"hǎode",
+0
+],
+[
+"三串",
+"sānchuàn",
+0
+],
+[
+"烤鱿鱼。",
+"kǎoyóuyú",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"二十四块。",
+"èrshísìkuài",
+0
+]
+],
+"en": "Okay, three grilled squid skewers. That's 24 yuan."
+},
+"w_squid": {
+"who": "Lin",
+"zh": [
+[
+"烤鱿鱼",
+"kǎoyóuyú",
+0
+]
+],
+"en": "grilled squid skewer"
+},
+"sq_p_sjb": {
+"who": "Squid seller",
+"zh": [
+[
+"生煎包",
+"shēngjiānbāo",
+1
+],
+[
+"十块",
+"shíkuài",
+0
+],
+[
+"一份。",
+"yīfèn",
+0
+]
+],
+"en": "Portion of pan-fried buns: 10 yuan each."
+},
+"sq_sjb_1": {
+"who": "Squid seller",
+"zh": [
+[
+"好的，",
+"hǎode",
+0
+],
+[
+"一份",
+"yīfèn",
+0
+],
+[
+"生煎包。",
+"shēngjiānbāo",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"十块。",
+"shíkuài",
+0
+]
+],
+"en": "Okay, one portion of pan-fried buns. That's 10 yuan."
+},
+"sq_sjb_2": {
+"who": "Squid seller",
+"zh": [
+[
+"好的，",
+"hǎode",
+0
+],
+[
+"两份",
+"liǎngfèn",
+0
+],
+[
+"生煎包。",
+"shēngjiānbāo",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"二十块。",
+"èrshíkuài",
+0
+]
+],
+"en": "Okay, two portions of pan-fried buns. That's 20 yuan."
+},
+"sq_sjb_3": {
+"who": "Squid seller",
+"zh": [
+[
+"好的，",
+"hǎode",
+0
+],
+[
+"三份",
+"sānfèn",
+0
+],
+[
+"生煎包。",
+"shēngjiānbāo",
+1
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"三十块。",
+"sānshíkuài",
+0
+]
+],
+"en": "Okay, three portions of pan-fried buns. That's 30 yuan."
+},
+"w_sjb": {
+"who": "Lin",
+"zh": [
+[
+"生煎包",
+"shēngjiānbāo",
+0
+]
+],
+"en": "pan-fried buns"
+},
+"sq_p_teac": {
+"who": "Squid seller",
+"zh": [
+[
+"热茶",
+"rèchá",
+0
+],
+[
+"三块",
+"sānkuài",
+0
+],
+[
+"一杯。",
+"yìbēi",
+0
+]
+],
+"en": "Cup of hot tea: 3 yuan each."
+},
+"sq_teac_1": {
+"who": "Squid seller",
+"zh": [
+[
+"好的，",
+"hǎode",
+0
+],
+[
+"一杯",
+"yìbēi",
+0
+],
+[
+"热茶。",
+"rèchá",
+0
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"三块。",
+"sānkuài",
+0
+]
+],
+"en": "Okay, one cup of hot tea. That's 3 yuan."
+},
+"sq_teac_2": {
+"who": "Squid seller",
+"zh": [
+[
+"好的，",
+"hǎode",
+0
+],
+[
+"两杯",
+"liǎngbēi",
+0
+],
+[
+"热茶。",
+"rèchá",
+0
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"六块。",
+"liùkuài",
+0
+]
+],
+"en": "Okay, two cups of hot tea. That's 6 yuan."
+},
+"sq_teac_3": {
+"who": "Squid seller",
+"zh": [
+[
+"好的，",
+"hǎode",
+0
+],
+[
+"三杯",
+"sānbēi",
+0
+],
+[
+"热茶。",
+"rèchá",
+0
+],
+[
+"一共",
+"yígòng",
+0
+],
+[
+"九块。",
+"jiǔkuài",
+0
+]
+],
+"en": "Okay, three cups of hot tea. That's 9 yuan."
 },
 "gi_hello": {
 "who": "Gift seller",

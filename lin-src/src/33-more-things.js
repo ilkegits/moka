@@ -29,6 +29,20 @@
       for (let k = 0; k < 6; k++) { let a = k < 5 ? k * 1.257 : 0, c = k < 5 ? 5 : 0, q = hypot(x - sin(a) * c, h * 1.1, z - cos(a) * c); if (q < 3) return h < -1 && hypot(x - sin(a) * c, z - cos(a) * c) < 1 ? "#D8C4A0" : "#FBF4E6"; } return 0; },
     tang2: (x, y, z) => { let r = hypot(x, z), h = 3 - y; return h < 0 || h > 8 ? 0 : h < 6 ? (r < 3 + h * 0.5 ? (h === 4 && floor(atan2(x, z) * 3) & 1 ? "#3A72B4" : "#F8F6F0") : 0) : [[0, 0], [2.6, 1], [-2, 2], [0, -3]].some(([a, b]) => hypot(x - a, (h - 6) * 1.2, z - b) < 2) ? "#FBF4E6" : 0; },
     teac: (x, y, z) => { let r = hypot(x, z), h = 3 - y; return h < 0 || h > 6 ? 0 : r < 2 + h * 0.4 ? (h > 5 && r < 3.4 ? "#A8883A" : h === 3 ? "#3E8A6A" : "#F4F0E6") : 0; },
+    // grilled squid on a stick, curled up and red
+    squid: (x, y, z) => {
+      if (hypot(x, z) < 0.9 && y > -19 && y < 4) return y < -16 || y > -3 ? "#D8B070" : "#C8452A";
+      if (y < -17 || y > -3) return 0;
+      let a = x - 2.2 * sin(y * 0.85), r = hypot(a, z * 1.3);
+      return r < 2.9 - (y > -6 ? 0.8 : 0) ? ((floor(x * 3 + y * 5 + z * 7) + 210) % 11 < 2 ? "#F6E0A0" : a > 1 ? "#A8321E" : a < -1 ? "#E8784A" : "#D05432") : 0;
+    },
+    // four pan-fried buns with golden bottoms in a paper box
+    sjb: (x, y, z) => {
+      if (y > 3 || y < -6) return 0;
+      if (y > 1) return abs(x) < 8 && abs(z) < 7 ? "#F4EFE2" : 0;
+      for (let [a, b] of [[-3.6, -3], [3.6, -3], [-3.6, 3], [3.6, 3]]) { let q = hypot(x - a, (y - 0) * 0.95, z - b); if (q < 3.6) return y > -1 ? "#C8883A" : y < -3 && (x * 3 + z * 5 + 90) % 7 < 2 ? (x & 1 ? "#4E8A44" : "#3A2A1E") : "#FBF4E6"; }
+      return y > -1 && abs(x) < 8.6 && abs(z) < 7.6 && (abs(x) > 7.4 || abs(z) > 6.4) ? "#F4EFE2" : 0;
+    },
     onig: (x, y, z) => { let h = 3 - y; return h < 0 || h > 11 || abs(z) > 2.6 ? 0 : abs(x) < 6.4 - h * 0.48 ? (h < 5 && abs(x) < 2.8 ? "#26322A" : (x * 3 + h * 5 + z + 90) % 7 < 1 ? "#E8E4D8" : "#FBFAF4") : 0; },
     oj: (x, y, z) => { let n = 3 - y, r = hypot(x, z); return n < 0 || n > 17 ? 0 : n > 14 ? (r < 2.1 ? "#3E8A54" : 0) : n > 12 ? (r < 1.8 ? "#F6A83A" : 0) : r < 3.7 ? (n > 4 && n < 9 && z > 0 && hypot(x, n - 6.5) < 2.3 ? "#FFF4E2" : "#F08A24") : 0; },
     doc: boxed(7, 10, 1, (x, y, z) => (z > 0 ? (y < 3 && abs(x) < 5 ? "#F4F0EC" : x < -4 ? "#285286" : y > 4 && y < 9 && y & 1 && x < 5 ? "#C8DCF0" : "#3A72B4") : z === 0 ? "#F4EFE2" : "#3A72B4")),
@@ -60,6 +74,8 @@
     huo: person0("clerk", "girl", LADY, { ...apron("#C8323A", "#9A2228", "#5A1418"), "#E8485A": "#F6D266" }),
     cvs: person0("clerk", "lin", { brow: "#2A2020", smile: 1 }, { ...apron("#3E9A72", "#2E7A5A", "#1E5A42"), "#F7F3EC": "#2E8A62" }),
     snack: person0("clerk", "crop", { brow: "#2A2024", smile: 1 }, apron("#D8762E", "#B05A1E", "#6E3412")),
+    squid: person0("clerk", "crop", { brow: "#2A2024", smile: 1 }, { ...apron("#C8321E", "#9A2416", "#5A140C"), "#F7F3EC": "#26262C" }),
+    snap: person0("uncle", "uncle", { brow: "#2A2024" }, { ...robe("#2A2A34", "#20202A", "#14141C"), "#A8A4A0": "#F4F0EC", "#8A8682": "#E4E0DA" }), // at the photo corner: a long dark gown
     gu1: person0("uncle", "uncle", { brow: "#2A2024" }, robe("#8A6A3E", "#6E5430", "#523E22")),
     gu2: person0("lin", "clerk", LADY, { ...jacket("#9A5A8A", "#74406A", 1), "#D8404A": "#F4F0EC" }),
     driver: person0("lin", "uncle", { brow: "#2A2024" }, jacket("#3E5E8A", "#2C466A")),

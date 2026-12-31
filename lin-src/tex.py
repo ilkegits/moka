@@ -150,7 +150,7 @@ def nanjing():
     im, d = pic(160, 160, '#B4A49E')
     for y in range(0, 160, 20):
         for x in range(0, 160, 40): d.rectangle((x + (y // 20 % 2) * 20, y, x + (y // 20 % 2) * 20 + 39, y + 19), fill=shade(rgb('#B8A49C'), R.choice((.94, 1, 1.05))), outline=rgb('#9C8C88'))
-    d.rectangle((70, 0, 89, 160), fill=rgb('#A87468')); grain(im); im.save(T('nj_walk'))
+    d.rectangle((70, 0, 89, 160), fill=rgb('#A87468')); grain(im); pass  # nj_walk: not used any more, only drawn so that the others stay the same
     # ground floor: a big shop window between stone piers
     im, d = pic(240, 320, '#C8B89C')
     for y in range(0, 320, 32): d.line((0, y, 240, y), fill=rgb('#AC9C82'), width=2)
@@ -166,11 +166,11 @@ def nanjing():
         x -= 4; d.rectangle((x, 0, x + 36, 224), fill=rgb('#3E342E')); d.rectangle((x + 4, 24, x + 32, 150), fill=rgb('#5E7482')); d.rectangle((x + 17, 24, x + 19, 150), fill=rgb('#2E2826')); d.line((x + 4, 80, x + 32, 80), fill=rgb('#2E2826'), width=3); d.rectangle((x + 4, 100, x + 32, 150), fill=rgb('#F2D29A' if x > 100 else '#4E6472'))
         for y in range(160, 216, 14): d.line((x + 4, y, x + 18, y + 10), fill=rgb('#6E6258'), width=2); d.line((x + 32, y, x + 18, y + 10), fill=rgb('#6E6258'), width=2)
     for x in (0, 78, 158, 232): d.rectangle((x, 0, x + 7, 224), fill=rgb('#A87058'))
-    im.save(T('nj_brown'))
+    pass  # nj_brown: not used any more, only drawn so that the others stay the same
     im, d = pic(224, 236, '#A06C56')
     for y in range(0, 236, 10): d.line((0, y, 224, y), fill=rgb('#94604C'))
     for x in (18, 122): d.rectangle((x, 50, x + 84, 176), fill=rgb('#5E5048')); d.rectangle((x + 5, 55, x + 79, 171), fill=rgb('#A8CCD4')); d.line((x + 42, 55, x + 42, 171), fill=rgb('#5E5048'), width=4); d.rectangle((x + 5, 55, x + 79, 90), fill=rgb('#C8E0E4'))
-    im.save(T('nj_brick2'))
+    pass  # nj_brick2: not used any more, only drawn so that the others stay the same
     # white: tall windows with frames, a small balcony
     im, d = pic(240, 240, '#E6E2D8')
     for y in range(0, 240, 30): d.line((0, y, 240, y), fill=rgb('#D8D2C6'))
@@ -188,7 +188,7 @@ def nanjing():
     im, d = pic(216, 288, '#2E343C')
     for x in range(0, 216, 54):
         for y in range(0, 288, 72): d.rectangle((x + 3, y + 3, x + 50, y + 68), fill=rgb(R.choice(('#6E94A8', '#84A8B8', '#F2D29A', '#5E8094')))); d.line((x + 8, y + 56, x + 40, y + 10), fill=rgb('#A8C8D4'), width=3)
-    im.save(T('nj_glass'))
+    pass  # nj_glass: not used any more, only drawn so that the others stay the same
     im, d = pic(48, 60, '#DCE0E4')
     for x in (6, 27): d.rectangle((x, 16, x + 14, 44), fill=rgb('#9AAAB8')); d.line((x, 30, x + 14, 30), fill=rgb('#DCE0E4'))
     d.line((0, 58, 48, 58), fill=rgb('#C4CCD4'), width=2); im.save(T('nj_hotel'))
@@ -212,7 +212,7 @@ def nanjing():
             import math; a = k * math.pi / 6; d.ellipse((cx + math.sin(a) * 56 - 4, 116 - math.cos(a) * 56 - 4, cx + math.sin(a) * 56 + 4, 116 - math.cos(a) * 56 + 4), fill=rgb('#F4F0E8'))
         d.line((cx, 116, cx - 26, 92), fill=rgb('#F4F0E8'), width=7); d.line((cx, 116, cx + 38, 86), fill=rgb('#F4F0E8'), width=5)
     put(im, '手表', 150, 116, 84, '#F08A4A'); put(im, '手表', 610, 116, 84, '#F08A4A'); im.save(T('nj_clockad'))
-    for name, s, bg, c in (('nj_v1', '百货大楼', '#22262E', '#F4F0E8'), ('nj_v2', '食品商店', '#A81E2A', '#F6E0A0'), ('nj_v3', '衣服鞋子', '#F6F2EA', '#26262C')):
+    for name, s, bg, c in (('nj_v2', '食品商店', '#A81E2A', '#F6E0A0'), ('nj_v3', '衣服鞋子', '#F6F2EA', '#26262C')):
         im, d = pic(72, 300, bg); d.rectangle((3, 3, 68, 296), outline=rgb(c), width=2); put(im, s, 36, 22, 46, c, 68); im.save(T(name))
     im, d = pic(180, 60, '#1E5AA0'); d.rectangle((3, 3, 176, 56), outline=rgb('#F4F0E8'), width=2); put(im, '南京路', 90, 30, 38, '#FFFFFF'); im.save(T('sign_nj'))
     im, d = pic(80, 120, '#1E5AA0'); d.rectangle((3, 3, 76, 116), outline=rgb('#F4F0E8'), width=2); put(im, '外滩', 40, 32, 30, '#FFFFFF'); d.polygon([(40, 58), (60, 82), (46, 82), (46, 106), (34, 106), (34, 82), (20, 82)], fill=rgb('#FFFFFF')); im.save(T('nj_bund'))

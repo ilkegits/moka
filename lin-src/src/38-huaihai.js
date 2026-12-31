@@ -79,11 +79,11 @@ function huaihai(i, tools, sh, my) {
   cube("#9A948A", 118, 1.6, 26, 143, -0.83, 78); // land where the river ends
   // Anfu Road, 13 metres wide here: the street, a bay for bikes and cars on its south side, wide pavements with plane trees
   (ground("asphalt", X, 193.4, 33.9, 40.2, 0.0145), ground("pave", 83.4, 193.4, 29.8, 33.9, 0.02), ground("pave", X, 83.4, 31.6, 33.9, 0.02), ground("pave", X, 172, 40.2, 43.4, 0.02));
-  (cube("#C8C2B6", 100.6, 0.07, 0.14, 133.8, 0.035, 33.95), cube("#C8C2B6", 95, 0.07, 0.14, 124.5, 0.035, 40.15));
-  for (let x = 79; x < 178; x += 2.4) cube("#E8E4D8", 1.1, 0.004, 0.09, x, 0.021, 36, 0, { nc: 1 });
+  (cube("#C8C2B6", 102.1, 0.07, 0.14, 133.05, 0.035, 33.95), cube("#C8C2B6", 90, 0.07, 0.14, 127, 0.035, 40.15), cube("#C8C2B6", 0.14, 0.07, 2.1, 82, 0.035, 39.15));
+  for (let x = 84; x < 178; x += 2.4) cube("#E8E4D8", 1.1, 0.004, 0.09, x, 0.021, 36, 0, { nc: 1 });
   for (let x = 85; x < 168; x += 0.9) cube("#E8E4D8", 0.45, 0.004, 0.08, x, 0.021, 38.2, 0, { nc: 1 });
   // Huaihai Road goes on where the Bund ends
-  (ground("asphalt", 84, 193.4, 53.9, 61, 0.0142), ground("pave", X, 172, 51.8, 53.9, 0.0232), ground("plaza", 84, 193.4, 61, 64.8, 0.02));
+  (ground("asphalt", 84, 193.4, 53.9, 61, 0.0142), ground("pave", 82, 172, 51.8, 53.9, 0.0232), ground("plaza", 84, 193.4, 61, 64.8, 0.02));
   (cube("#C8C2B6", 88, 0.07, 0.14, 128, 0.035, 53.95), cube("#C8C2B6", 109, 0.07, 0.14, 138.5, 0.035, 60.95));
   for (let x = 86; x < 178; x += 2.4) cube("#E8E4D8", 1.1, 0.004, 0.09, x, 0.021, 58.45, 0, { nc: 1 });
   // the big crossing: asphalt from one road to the other, a point of pavement in front of the house, a pavement on the far side
@@ -93,13 +93,13 @@ function huaihai(i, tools, sh, my) {
   // the lane between both roads, with tram rails that nobody uses any more
   (ground("cobble", 112, 119, 43.2, 52, 0.0205), zebra(0, 115.4, 32, 41.9), zebra(0, 115.4, 52, 62.8));
   for (let x of [114.4, 115.9]) cube("#6E727A", 0.09, 0.012, 8.8, x, 0.026, 47.6, 0, { nc: 1 });
-  (open(76, 84, 32.4, 39.55), open(83.9, 192.6, 30.3, 43.1), open(83.9, 192.6, 40, 42.95), open(76, 83.9, 52.4, 65.6), open(83.9, 192.6, 52.4, 64.1), open(76.5, 192.6, 39.3, 53), open(62.2, 70.6, 39.3, 44.4));
+  (open(76, 84, 32.4, 39.55), open(83.9, 192.6, 30.3, 43.1), open(83.9, 192.6, 40, 42.95), open(76, 83.9, 52.4, 65.6), open(83.9, 192.6, 52.4, 64.1), open(81, 192.6, 39.3, 53), open(62.2, 70.6, 39.3, 44.4));
   // the houses between both roads, with their round corners
-  for (let p of [sh.shape(77.2, 112, 43.4, 51.8, [0, 2.6, 2.6, 0]), [[119, 43.4], [142.8, 43.4], [142.8, 51.8], [119, 51.8]], [[143, 43.2], [167.2, 44], [168.9, 45], [169.8, 46.4], [170, 47.6], [169.8, 48.8], [168.9, 50.2], [167.2, 51.2], [143, 52]]]) underHouse(p);
+  for (let p of [sh.shape(82, 112, 43.4, 51.8, [0, 2.6, 2.6, 0]), [[119, 43.4], [142.8, 43.4], [142.8, 51.8], [119, 51.8]], [[143, 43.2], [167.2, 44], [168.9, 45], [169.8, 46.4], [170, 47.6], [169.8, 48.8], [168.9, 50.2], [167.2, 51.2], [143, 52]]]) underHouse(p);
 
   // ================ Anfu Road: the north side, low houses behind wide pavements
   const N0 = 24.4, N1 = 29.8;
-  big(83.7, 92, N0, N1, { ...CREAM, n: 2, s: {}, w: 0 });
+  big(82, 92, N0, N1, { ...CREAM, n: 2, s: {}, w: { list: ["sh_nmed"] } });
   big(92.2, 100.4, N0, N1, { ...BRICK, n: 1, s: { list: ["sh_hcafe", "sh_books"] } });
   big(100.6, 113, N0, N1, { ...ROSE, n: 3, s: { list: ["sh_hcake", "sh_flower", "sh_hcoat"] } });
   // a villa behind a garden wall, as half of the road has them
@@ -120,11 +120,9 @@ function huaihai(i, tools, sh, my) {
   big(155.2, 167, N0, N1, { ...WHITE, n: 2, s: { list: ["sh_hglass", "sh_hcafe", "sh_photo"] } });
   big(167.2, 179, N0, N1, { ...ROSE, n: 3, s: { list: ["sh_tearoom", "sh_perfume"] } });
   big(179.2, E + 0.4, N0, N1, { ...CREAM, n: 4, s: { list: ["sh_hcoat", "sh_flower", "sh_books"] } });
-  // on the corner of the old town
-  solid(77.1, 83.5, 28, 31.6, 0, 6);
 
   // ================ the block between both roads: every house has a front on each side
-  big(77.2, 88, 43.4, 51.8, { ...BRICK, n: 3, s: {}, n_: {}, w: { list: ["sh_hcafe", "sh_hcake"] } });
+  big(82, 88, 43.4, 51.8, { ...BRICK, n: 3, s: {}, n_: {}, w: { list: ["sh_hcafe", "sh_hcake"] } });
   big(88.2, 99.6, 43.4, 51.8, { ...WHITE, n: 4, s: { list: ["sh_hshoe", "sh_hcoat"] }, n_: {} });
   big(99.8, 112, 43.4, 51.8, { ...ROSE, n: 5, r: [0, 2.6, 2.6, 0], s: { list: ["sh_htoy", "sh_hglass"] }, n_: { list: ["sh_hcafe", "sh_dress"] }, e: { list: ["sh_flower"], wide: 3 } });
   big(119, 131, 43.4, 51.8, { ...GREY, n: 2, r: [0, 0, 0, 0], s: { list: ["sh_hbag", "sh_hshoe", "sh_perfume"] }, n_: { list: ["sh_books", "sh_hcake", "sh_vinyl"] }, w: { list: ["sh_tearoom", "sh_hcafe"] } });
@@ -210,5 +208,5 @@ function huaihai(i, tools, sh, my) {
   for (let [x, z, c] of [[84.9, 41.4, "#C8504A"], [120.6, 31.2, "#E8DCC4"], [152.6, 31, "#4A8A9A"], [163, 53, "#C8504A"]]) scooter(x, z, c);
   for (let [x, z, r] of [[106.6, 31, 0], [146.4, 31, 0], [172, 31, 0], [173.4, 43.8, W], [190.8, 46, -W], [110, 62.6, PI], [129.4, 62.6, PI]]) bench(x, z, r);
   for (let [x, z] of [[101, 53], [186.4, 31.4], [175.6, 50.8], [191.6, 36], [191.6, 57.4], [112, 78], [127, 78]]) flowers(x, z, ["#E86A8A", "#F6D266", "#F4F0EC"]);
-  (pole(119.6, 42, 0, "sign_anfu", 1.5), pole(171.6, 41.4, 0, "sign_anfu", 1.5), pole(78.2, 41.2, 0, "sign_anfu", 1.5), pole(111.4, 53, 0, "sign_huaihai", 1.3), pole(171.6, 53.2, 0, "sign_huaihai", 1.3), pole(85.4, 62.2, 0, "sign_huaihai", 1.3), pole(152.8, 62, 0, "sign_huaihai", 1.3));
+  (pole(119.6, 42, 0, "sign_anfu", 1.5), pole(171.6, 41.4, 0, "sign_anfu", 1.5), pole(83.2, 41.2, 0, "sign_anfu", 1.5), pole(111.4, 53, 0, "sign_huaihai", 1.3), pole(171.6, 53.2, 0, "sign_huaihai", 1.3), pole(85.4, 62.2, 0, "sign_huaihai", 1.3), pole(152.8, 62, 0, "sign_huaihai", 1.3));
 }
