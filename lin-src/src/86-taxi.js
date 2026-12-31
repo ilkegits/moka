@@ -5,7 +5,7 @@ var TAXI = { car: null, who: "driver", phase: "", t: 0, stand: null },
   // where the driver knows the way to: the word people say (85) and the name on the map
   CABTO = {
     tea: "Tea shop", bun: "Buns", fruit: "Fruit", cloth: "Clothes", super: "Supermarket", cafe: "Cafe", bake: "Bakery", flower: "Flowers", paper: "Books", yu: "Yu Garden", bund: "The Bund", pier: "Ferry",
-    pearl: "Pearl Tower", temple: "Temple", palace: "Palace", anfu: "Anfu Road", park: "Park", station: "Railway station", hot: "Hot pot", office: "Office", bridge: "Bridge", cv: "Shop", jingan: "Jing'an Temple", nanjing: "Nanjing Road", huaihai: "Huaihai Road", wukang: "Wukang Mansion", lujiazui: "Skyscrapers", people: "People's Square",
+    pearl: "Pearl Tower", temple: "Temple", palace: "Palace", anfu: "Anfu Road", park: "Park", station: "Railway station", hot: "Hot pot", office: "Office", bridge: "Waibaidu Bridge", cv: "Shop", jingan: "Jing'an Temple", nanjing: "Nanjing Road", huaihai: "Huaihai Road", wukang: "Wukang Mansion", lujiazui: "Skyscrapers", people: "People's Square",
   },
   roundOfWay = (c) => c.way.length * LANE_STEP,
   // metres along the way from where the car is to s
@@ -122,7 +122,7 @@ async function taxiRide(to) {
   let far = job.dist[navCell(S.x, S.z)],
     c = TAXI.car,
     cars = CARS.filter((q) => q.taxi),
-    from = TAXI.car ? null : [STANDAT[0] + 4, 57.2];
+    from = TAXI.car ? null : [STANDAT[0] + 4, STANDAT[1] + 2.8];
   if (!c) {
     // the one that waits: a taxi of the street takes its place, and the parked one is gone meanwhile
     c = cars.find((q) => !q.hide && Math.hypot(q.x - S.x, q.z - S.z) > 40) || cars[0];
@@ -131,7 +131,7 @@ async function taxiRide(to) {
   }
   let [stop] = kerbFor(c, job);
   // one metre in the middle of a street is 20 in this measure
-  TAXI.fee = far > 1e8 || far > 5200 ? 18 : far > 2200 ? 12 : 8;
+  TAXI.fee = far > 1e8 || far > 7600 ? 18 : far > 3600 ? 12 : 8;
   (closeMic(), hush(), menuOpen(!1), helper.open(0), (el("#box").hidden = el("#talk").hidden = !0));
   FOLK.cabby.position.set(-300, 0, 0);
   ((TAXI.phase = "ride"), (c.halt = null), (c.v = Math.max(c.v, 3)));
@@ -186,7 +186,7 @@ async function payTaxi(i) {
 NPC.driver = NPC.cabby = { n: "Taxi driver", k: "man", c: "cab" };
 SPOTS.push(
   { id: "driver", say: "Talk to the taxi driver", r: 1.4, at: () => whereIs("driver") },
-  { id: "cab", say: "Take the taxi", extra: 1, r: 1.5, at: () => [STANDAT[0] - 0.8, 52.95], act: () => { (Object.assign(TAXI, { who: "driver", phase: "stand", fee: 0 }), meet(CABBY)); } },
+  { id: "cab", say: "Take the taxi", extra: 1, r: 1.5, at: () => [STANDAT[0] - 0.8, STANDAT[1] - 1.45], act: () => { (Object.assign(TAXI, { who: "driver", phase: "stand", fee: 0 }), meet(CABBY)); } },
   { id: "hail", say: "Stop the taxi", r: 9, when: () => !!nearTaxi(), at: () => { let c = nearTaxi(); return c ? [c.x, c.z] : [0, -999]; }, act: hailTaxi },
 );
 

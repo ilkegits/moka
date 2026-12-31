@@ -3,7 +3,7 @@
 var GOLD = ["#F2BE34", "#C08A1E"],
   SELL = {
     scoot: { t: "The fastest scooter", who: "hsc", l: "HS_", p: [600, 520, 450, 380, 320], tiles: "h300 h400", at: [-6.4, 21.1, PI], row: "Faster than every bike", own: "It stands where you left it" },
-    flat: { t: "The flat above the Bund", who: "hfl", l: "HF_", p: [1500, 1350, 1200, 1050, 900], tiles: "h900 h1000", at: [-7.5, 53, 0.35], row: "The whole river in your window", own: "Your door is on the Bund" },
+    flat: { t: "The flat above the Bund", who: "hfl", l: "HF_", p: [1500, 1350, 1200, 1050, 900], tiles: "h900 h1000", at: [165.5, -35, 0.35], row: "The whole river in your window", own: "Your door is on the Bund" },
     gold: { t: "The golden shirt", who: "ye", l: "HJ_", p: [200, 170, 140, 120, 100], tiles: "h100", row: "Only one in all of Shanghai", own: "In your clothes at home" },
   },
   ownsIt = (id) => (id === "scoot" ? !!Q.scoot : id === "flat" ? !!Q.flat : Q.own.some((o) => o.color === "gold")),
@@ -42,7 +42,7 @@ var GOLD = ["#F2BE34", "#C08A1E"],
   wantGuide = () => note(WANT_T[S.wantTo], "", S.wantTo === "bazaar" ? "Two people whisper there at night" : ""),
   dark = () => NIGHT.nt.value > 0.55,
   // ---- the word of the day: two people whisper it far away from the door
-  WHISPER = [-76.5, 18],
+  WHISPER = [94.5, -33],
   SECRET = [-22, -10.2, -PI / 2],
   // two doors you can see from the street: the flat on the Bund, and the one without a name with its small red lamp
   wantDoors = () => [

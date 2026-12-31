@@ -84,7 +84,7 @@
     guide: person0("lin", "girl", LADY, { ...jacket("#B8607C", "#8E3A5A", 1), "#E8485A": "#B8607C" }),
   });
 }
-HOME.temple = { x: 205, w: 8.6, d: 11, h: 5.2, door: [-10.05, -6, -Math.PI / 2] };
+HOME.temple = { x: 805, w: 8.6, d: 11, h: 5.2, door: [-10.05, -6, -Math.PI / 2] };
 function buildTemple(i) {
   let { add, plane, mat, flat, M, vox, lamp } = i,
     { PI, sin, cos, hypot, floor } = Math,

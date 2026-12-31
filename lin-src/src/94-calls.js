@@ -3,13 +3,17 @@
 // wn: a boy calls the wrong number. ph: somebody sends photos of you (goes on from the end of the red box). kai: flowers against the clock.
 var WN = { IDLE: 0, POND: 1, AGAIN: 2, STATION: 3, HOME: 4, END: 5 },
   PX_ = { IDLE: 0, PLACE: 1, CALL: 2, BRIDGE: 3, WALK: 4, END: 5 },
-  AT = { station: [-118, 38.4], bridge: [-45, 87], pic: [-42.6, 2.2], nana: [18.9, 2.7], door: [-22.05, 3.4], flower: [42.6, 33.1], yu: [-79.5, 37.3] },
+  AT = { station: [268, -260.6], bridge: [248, -31], pic: [62.4, -325.05], nana: [18.9, 2.7], door: [-22.05, 3.4], flower: [-7.9, -363.1], yu: [91.5, -13.7] },
   gone = (a) => Math.hypot(S.x - a[0], S.z - a[1]),
   secs = (...way) => {
     // enough for somebody who runs and looks around, a little more after every try
     let d = 0,
       p = [S.x, S.z];
-    for (let q of way) ((d += Math.hypot(q[0] - p[0], q[1] - p[1])), (p = q));
+    for (let q of way) {
+      // through the streets, not as the crow flies
+      let job = navStart(...q), line = (navRun(job), navPath(job, ...p)) || [];
+      ((d += Math.max(Math.hypot(q[0] - p[0], q[1] - p[1]), line.reduce((n, a, k) => n + (k ? Math.hypot(a[0] - line[k - 1][0], a[1] - line[k - 1][1]) : 0), 0))), (p = q));
+    }
     return Math.round(d / 3.3 + 25 + (Q.ph.slow || 0) * 20);
   },
   clockOn = (t, name) => (S.clock = { t, of: t, name }),
@@ -50,8 +54,8 @@ var WN = { IDLE: 0, POND: 1, AGAIN: 2, STATION: 3, HOME: 4, END: 5 },
     if (waits(id, s)) return null;
     if (id === "tw") return S.home && s !== TW.LI ? null : twTarget(s);
     if (S.home && !(id === "ph" && s === PX_.WALK)) return null;
-    if (!S.home && S.z > 90 && !(id === "ph" && s === PX_.BRIDGE)) return S.bike || Math.abs(S.x - BRIDGE.x) < Math.abs(S.x - PIER.x) ? bridgeEnd(1) : spotOf("ferry2");
-    if (id === "wn") return s === WN.POND ? (helped(70) ? { id: "pond", at: () => [-75.5, 41] } : null) : s === WN.STATION ? (helped(60) ? spotOf("xm") : null) : s === WN.HOME ? spotOf("nana") : null;
+    if (!S.home && inPudong()) return spotOf("ferry2");
+    if (id === "wn") return s === WN.POND ? (helped(70) ? { id: "pond", at: () => [95.5, -10] } : null) : s === WN.STATION ? (helped(60) ? spotOf("xm") : null) : s === WN.HOME ? spotOf("nana") : null;
     if (id === "ph") return s === PX_.PLACE ? (helped(90) ? spotOf("oldpic") : null) : s === PX_.BRIDGE ? (helped(40) ? spotOf("hong") : null) : s === PX_.WALK ? (S.mate?.wait ? spotOf("hong") : S.home === "li" ? spotOf("li") : spotOf("knock")) : null;
     return bringable({ item: "sunf", n: 1 }) ? spotOf("kai") : spotOf("flower");
   },
@@ -127,7 +131,7 @@ async function boyCall(c) {
     if (!(await tell(c, "W1_d", ...(S.clock ? [] : ["W1_e"])))) return;
     if (S.clock) return leave();
     phStep("wn", WN.POND);
-    clockOn(secs([-72, 42]), "Battery");
+    clockOn(secs([99, -9]), "Battery");
     return bxOut();
   }
   if (s === WN.AGAIN) {
@@ -190,7 +194,7 @@ function watched() {
   }
   // from behind, a moment ago
   text("hong", "W2_a", from ? shoot(from, [S.x, y + 0.85, S.z], { lin: 1, tall: 1.15 }) : null);
-  text("hong", "W2_b", shoot([-37.6, 1.75, 8.6], [-40.6, 1.35, 1.6], { tall: 1.15 }));
+  text("hong", "W2_b", shoot([67.4, 1.75, -318.65], [64.4, 1.35, -325.65], { tall: 1.15 }));
   (phStep("ph", PX_.PLACE), guide());
   pop("A photo of you", "<small>Somebody took it just now. Look at your phone</small>");
 }
@@ -220,7 +224,7 @@ async function womanCall(c) {
   if (!(await tell(c, "W2_h"))) return;
   if (S.clock) return leave();
   phStep("ph", PX_.BRIDGE);
-  clockOn(secs([-46, 64], AT.bridge), "Her train");
+  clockOn(secs([225, -30], AT.bridge), "Her train");
   bxOut();
 }
 async function bridgeTalk(i, spot) {
@@ -377,7 +381,7 @@ var // somebody comes with you: at your side, a little behind, so that you both 
       far = (id) => putActor(id, id === "xm" ? -321 : -324, 0),
       hongHome = P.ph >= PX_.END && (P.phe === "home" || (P.phe === "call" && P.day !== Q.day));
     P.wn === WN.STATION ? putActor("xm", ...AT.station, 0.5) : P.wn === WN.END ? putActor("xm", ...AT.nana, 1.1) : P.wn !== WN.HOME && far("xm");
-    P.ph === PX_.BRIDGE ? putActor("hong", ...AT.bridge, -PI / 2) : hongHome ? putActor("hong", HOME.li.x - 1.35, -0.35, 0.9) : P.ph !== PX_.WALK && far("hong");
+    P.ph === PX_.BRIDGE ? putActor("hong", ...AT.bridge, 0) : hongHome ? putActor("hong", HOME.li.x - 1.35, -0.35, 0.9) : P.ph !== PX_.WALK && far("hong");
     let who = P.wn === WN.HOME && P.on !== "ph" ? "xm" : P.ph === PX_.WALK ? "hong" : "";
     S.mate = who ? { id: who, trail: [], walked: 0, wait: 0 } : null;
     // the one who has to wait because the other story is on
@@ -414,7 +418,7 @@ var // somebody comes with you: at your side, a little behind, so that you both 
     if (S.ring || T < (S.nextRing ?? (S.nextRing = T + 14)) || S.boat || S.home || S.race || S.heat || S.cr || S.opn) return;
     let d = due();
     if (d) return ringUp(...d);
-    if (id || Q.bx.on || Q.news || !Q.intro || (bxLive() && !Q.bx.rang) || S.z > 60 || S.bike || S.near) return;
+    if (id || Q.bx.on || Q.news || !Q.intro || (bxLive() && !Q.bx.rang) || inPudong() || S.bike || S.near) return;
     let next = Object.values(STORY).find((m) => m.open() && (!m.night || dark()) && Q.ph[Object.keys(STORY).find((k) => STORY[k] === m)] === 0);
     next && ((S.nextRing = T + 60), next.start());
   };

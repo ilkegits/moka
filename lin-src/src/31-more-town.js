@@ -343,6 +343,7 @@ function moreTown(i, tools, sh) {
   (cube("#3E2A52", 5, 0.7, 3.4, 3.2, 3.35, 118.2), solid(0.7, 5.7, 116.6, 120, 0, 3.8));
 
   let my = { cube, B, bigTree, smallTree, bench, pole, flowers, stall, goods, board, rack, scooter };
+  Object.assign(BUILT, { tools, sh, my });
   (farSide(i, tools, sh, my), ringStreets(i, tools, sh, my), riverside(i, tools, sh, my), landmarks(i, tools, sh, my), garden(i, tools, sh, my), market(i, tools, sh, my), jingan(i, tools, sh, my), suzhou(i, tools, sh, my), huaihai(i, tools, sh, my), nanjing(i, tools, sh, my), peoplesSquare(i, tools, sh, my), oldBanks(i, tools, sh, my), waterfront(i, tools, sh, my), lujiazui(i, tools, sh, my), trafficTown(i, tools, my), taxiStand(i, my), ruleSigns(i, my));
 
   // ---- the shared bikes

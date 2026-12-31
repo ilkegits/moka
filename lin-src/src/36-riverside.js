@@ -2,7 +2,7 @@
 // and a plaza on the Pudong side with a pine in a round bed, terraces and a round shopping house. Plus the Pearl Tower itself.
 var RIVER = { x0: -21, x1: -5, z1: 77.4, bar: [-10.4, 69.3] }, // the cafe deck; bar: where you order
   FLAG = null,
-  atRiver = () => !S.home && S.z > 66 && S.z < 78 && S.x > RIVER.x0 && S.x < RIVER.x1;
+  atRiver = () => !S.home && S.z > RIVER.z0 && S.z < RIVER.z1 + 0.6 && S.x > RIVER.x0 && S.x < RIVER.x1;
 function riverside(i, tools, sh, my) {
   let { on, ground, solid, block, post, open } = tools,
     { add, plane, mat, flat, lamp } = i,

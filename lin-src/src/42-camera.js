@@ -2,11 +2,28 @@
 // so it knows when a wall, a roof or an eave is behind Lin and the lens stops in front of it (`steady`).
 var AIRMAP = {
     c: 0.25,
-    x: -160,
-    z: -70,
-    nx: 1448, // up to x 202
+    x: -184,
+    z: -456,
+    nx: 2080, // up to x 336
     ny: 64,
-    nz: 1980, // up to 425, behind the last houses of Suzhou
+    nz: 3524, // up to 425, behind the last houses of Suzhou
+    // kept in pages of 32 x 32 columns, made when something stands there: most of the ground has nothing on it
+    page(bits, i, k) {
+      return (bits[(k >> 5) * 65 + (i >> 5)] ||= new Uint32Array(2048));
+    },
+    word(bits, i, k, hi) {
+      let p = bits[(k >> 5) * 65 + (i >> 5)];
+      return p ? p[((k & 31) * 32 + (i & 31)) * 2 + hi] : 0;
+    },
+    // a whole house, as a box
+    boxes(bits, list) {
+      let { c, x: X, z: Z, nx, ny, nz } = this;
+      for (let [x0, x1, z0, z1, h] of list) {
+        let n = Math.min(ny, Math.ceil(h / c)), lo = n > 31 ? ~1 : ((1 << n) - 1) & ~1, hi = n > 63 ? ~0 : n > 32 ? (1 << (n - 32)) - 1 : 0;
+        for (let k = Math.max(0, Math.floor((z0 - Z) / c)); k <= Math.min(nz - 1, Math.floor((z1 - Z) / c - 1e-6)); k++)
+          for (let i = Math.max(0, Math.floor((x0 - X) / c)); i <= Math.min(nx - 1, Math.floor((x1 - X) / c - 1e-6)); i++) { let p = this.page(bits, i, k), q = ((k & 31) * 32 + (i & 31)) * 2; ((p[q] |= lo), (p[q + 1] |= hi)); }
+      }
+    },
     bits: null,
     // posts, pillars, signs and trees: no obstacle for the camera while walking, but they must not hide who you talk to
     slim: null,
@@ -15,12 +32,13 @@ var AIRMAP = {
     // what is thin (posts, railings, branches, lanterns) is no obstacle, it is only not drawn right in front of the lens; crowns of trees go away as a whole
     fill(meshes) {
       let { c, x: X, z: Z, nx, ny, nz } = this,
-        walls = (this.bits = new Uint32Array(Math.ceil((nx * ny * nz) / 32))),
-        slim = (this.slim = new Uint32Array(walls.length)),
-        mid = new Uint32Array(walls.length),
+        walls = (this.bits = []),
+        slim = (this.slim = []),
+        mid = [],
         [a, b, d] = [v3(), v3(), v3()],
         box = new THREE.Box3();
       for (let m of meshes) {
+        if (m.noAir) continue;
         m.geometry.boundingBox || m.geometry.computeBoundingBox();
         let size = m.geometry.boundingBox.getSize(d).multiply(m.scale).toArray().map(Math.abs).sort((p, q) => q - p);
         let bits = (m.thin = size[1] < 1.1) || m.material.defines?.TREE !== void 0 ? slim : walls;
@@ -53,15 +71,15 @@ var AIRMAP = {
               let x = Math.floor((x0 + ex * j - X) / c),
                 z = Math.floor((z0 + ez * j - Z) / c);
               if (x < 0 || z < 0 || x >= nx || z >= nz) continue;
-              let q = (z * nx + x) * ny + y;
-              bits[q >>> 5] |= 1 << (q & 31);
-              wide && (mid[q >>> 5] |= 1 << (q & 31));
+              let q = ((z & 31) * 32 + (x & 31)) * 2 + (y >> 5);
+              this.page(bits, x, z)[q] |= 1 << (y & 31);
+              wide && (this.page(mid, x, z)[q] |= 1 << (y & 31));
             }
           }
         }
       }
       this.props = [];
-      (this.loose(walls, slim), this.loose(mid, null));
+      (this.loose(walls, slim), this.loose(mid, null), this.boxes(walls, HOUSEAIR));
     },
     // finds everything small that stands free. What was in `bits` as a wall goes to `to`
     loose(bits, to) {
@@ -69,9 +87,10 @@ var AIRMAP = {
         n = nx * nz,
         seen = new Uint8Array(n),
         most = 2.3 / c,
-        used = (k) => bits[2 * k] | bits[2 * k + 1];
-      for (let s = 0; s < n; s++) {
-        if (seen[s] || !used(s)) continue;
+        used = (k) => { let i = k % nx, z = (k - i) / nx; return this.word(bits, i, z, 0) | this.word(bits, i, z, 1); },
+        starts = Object.keys(bits).flatMap((g) => { let px = g % 65, pz = (g - px) / 65, l = []; for (let q = 0; q < 1024; q++) if (bits[g][2 * q] | bits[g][2 * q + 1]) l.push((pz * 32 + (q >> 5)) * nx + px * 32 + (q & 31)); return l; });
+      for (let s of starts) {
+        if (seen[s]) continue;
         let list = [s],
           [a, b, d, e] = [nx, 0, nz, 0],
           top = 0;
@@ -80,8 +99,8 @@ var AIRMAP = {
           let k = list[i],
             x = k % nx,
             z = (k - x) / nx,
-            hi = bits[2 * k + 1],
-            h = hi ? 63 - Math.clz32(hi) : 31 - Math.clz32(bits[2 * k]);
+            hi = this.word(bits, x, z, 1),
+            h = hi ? 63 - Math.clz32(hi) : 31 - Math.clz32(this.word(bits, x, z, 0));
           ((a = Math.min(a, x)), (b = Math.max(b, x)), (d = Math.min(d, z)), (e = Math.max(e, z)), (top = Math.max(top, h)));
           for (let q = -1; q < 2; q++)
             for (let p = -1; p < 2; p++) {
@@ -93,7 +112,7 @@ var AIRMAP = {
             }
         }
         if (b - a >= most || e - d >= most) continue;
-        if (to) for (let k of list) for (let j of [2 * k, 2 * k + 1]) ((to[j] |= bits[j]), (bits[j] = 0));
+        if (to) for (let k of list) { let i = k % nx, w = (k - i) / nx, q = ((w & 31) * 32 + (i & 31)) * 2, f = this.page(bits, i, w), t = this.page(to, i, w); for (let j of [q, q + 1]) ((t[j] |= f[j]), (f[j] = 0)); }
         let x = this.x + ((a + b + 1) / 2) * c,
           z = this.z + ((d + e + 1) / 2) * c,
           w = (Math.max(b - a, e - d) + 1) * c * 0.5,
@@ -108,8 +127,7 @@ var AIRMAP = {
         j = Math.floor(y / c),
         k = Math.floor((z - this.z) / c);
       if (i < 0 || j < 1 || k < 0 || i >= nx || j >= ny || k >= nz) return !1;
-      let q = (k * nx + i) * ny + j;
-      return !!((bits[q >>> 5] >>> (q & 31)) & 1);
+      return !!((this.word(bits, i, k, j >> 5) >>> (j & 31)) & 1);
     },
   },
   // how far the camera can go from the player before it touches something: a bundle of lines that opens up towards the lens

@@ -3,9 +3,9 @@ var SPLASH = { drops: [], rings: [] },
   SEA = -0.9,
   // is the bike going over the open end of a pier right now?
   overEdge = () => {
-    if (!S.bike || S.v < 2.2 || Math.abs(S.x - PIER.x) > 4 || !/third|first/.test(S.mode)) return 0;
+    if (!S.bike || S.v < 2.2 || Math.min(Math.abs(S.x - PIER.x), Math.abs(S.x - PIER.X)) > 4 || !/third|first/.test(S.mode)) return 0;
     let c = Math.cos(S.r);
-    return S.z > 69.35 && S.z < 70 && c > 0.45 ? 1 : S.z > 103.4 && S.z < 104.2 && c < -0.45 ? -1 : 0;
+    return S.z > PIER.a - 4.55 && S.z < PIER.a - 3.9 && c > 0.45 ? 1 : S.z > PIER.b + 2 && S.z < PIER.b + 2.8 && c < -0.45 ? -1 : 0;
   },
   splashAt = (x, z, big = 1) => {
     if (!SPLASH.drops.length) {
@@ -40,16 +40,17 @@ var SPLASH = { drops: [], rings: [] },
     }
     if (S.wet > 0) ((S.wet -= dt), Math.random() < dt * 9 && drip(S.x, S.z));
     // the last dry place, a few metres from the water
-    let near = Math.abs(S.x - PIER.x) < 6 && S.z > 65 && S.z < 108.6;
+    let near = Math.min(Math.abs(S.x - PIER.x), Math.abs(S.x - PIER.X)) < 6 && S.z > PIER.a - 8.9 && S.z < PIER.b + 7.2;
     if (S.bike && !near && !S.boat) S.dry = [S.x, S.z, S.r, S.yaw];
   };
 async function fallIn(dir) {
   let id = ++talkId,
     b = S.bike,
-    back = S.dry || [PIER.x, dir > 0 ? 64.5 : 109.6, dir > 0 ? 0 : PI, S.yaw],
+    pier = dir > 0 ? PIER.x : PIER.X,
+    back = S.dry || [pier, dir > 0 ? PIER.a - 9.4 : PIER.b + 8.2, dir > 0 ? 0 : PI, S.yaw],
     x0 = S.x, z0 = S.z, r = S.r,
     // the gangway to the boat is in the middle
-    side = Math.abs(x0 - PIER.x) < 1.1 ? (x0 < PIER.x ? -1 : 1) * (1.15 - Math.abs(x0 - PIER.x)) : 0,
+    side = Math.abs(x0 - pier) < 1.1 ? (x0 < pier ? -1 : 1) * (1.15 - Math.abs(x0 - pier)) : 0,
     el0 = S.el, t = 0, hit = 0, up = 0;
   ((S.bike = null), Object.assign(S, { v: 0, go: 0, trail: [], boat: 1, skip: 0, near: null }));
   S.last === "first" && ((S.last = "third"), Object.assign(S, EYE), (S.d = 3.4 * EYE.zoom));

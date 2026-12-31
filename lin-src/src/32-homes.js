@@ -1,14 +1,14 @@
 var Wn = Math.PI,
   Kc = (i, e, t) => new THREE.BoxGeometry(i, e, t),
-  HOME = { lin: { x: 140, w: 5.6, d: 5, door: [-0.36, 21.1, Wn] }, li: { x: 170, w: 5.2, d: 5, door: [-22.05, 3.4, Wn / 2] } },
-  SHELF = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => [140.55 + (i % 4) * 0.42, i < 4 ? 1.35 : 0.93, -2.28]),
+  HOME = { lin: { x: 740, w: 5.6, d: 5, door: [-0.36, 21.1, Wn] }, li: { x: 770, w: 5.2, d: 5, door: [-22.05, 3.4, Wn / 2] } },
+  SHELF = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => [740.55 + (i % 4) * 0.42, i < 4 ? 1.35 : 0.93, -2.28]),
   LOOSE = {};
 function buildHomes(i) {
   let { add: e, plane: t, mat: n, flat: s, M: a, vox: r, lamp: o } = i,
     l = { glow: 1 },
     h = (d, p, x, C, E, I, v, y = 0) => e(Kc(p, x, C), s(d, l), E, I, v, y, { nc: 1 }),
-    c = new THREE.PlaneGeometry(140, 60);
-  (s("#2A1A1E"), e(c, n("#2A1A1E", { ...l, keep: 1 }), 175, 0.004, 0, 0, { rx: -Wn / 2, nc: 1, nr: 1 }));
+    c = new THREE.PlaneGeometry(340, 60);
+  (s("#2A1A1E"), e(c, n("#2A1A1E", { ...l, keep: 1 }), 850, 0.004, 0, 0, { rx: -Wn / 2, nc: 1, nr: 1 }));
   let u = ({ x: d, w: p, d: x }, C, E) => {
       e(t("woodfloor", p, x), n("woodfloor", { ...l, keep: 1 }), d, 0.02, 0, 0, { rx: -Wn / 2, nc: 1 });
       let I = 2.75,

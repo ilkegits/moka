@@ -754,8 +754,8 @@ var room = (i, e, t, n) => {
     if (Q.env && Q.env.day === Q.day) return;
     let i = [];
     for (let e = 0; i.length < 5 && e < 9e3; e++) {
-      let t = -60 + Math.random() * 120,
-        n = -26 + Math.random() * 91,
+      let t = -42 + Math.random() * 155,
+        n = -48 + Math.random() * 84,
         s = Math.max(4, 22 - e / 100);
       Math.hypot(t - S.x, n - S.z) > 6 &&
         i.every((a) => Math.hypot(a[0] - t, a[1] - n) > s) &&

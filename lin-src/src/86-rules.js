@@ -2,13 +2,13 @@
 // In a shop somebody just tells you, and the bike waits outside.
 var NOBIKE = [
     // [x0, x1, z0, z1], where the guard stands and looks, where the sign stands
-    { id: "yu", box: [-92.8, -64.2, 26.4, 50], guard: [-62.9, 33.75, 1.571], sign: [-61.7, 40.2, 1.571] },
-    { id: "jingan", box: [-50.4, -34, -19, 13], guard: [-37.6, 15.1, 0], sign: [-43.6, 15.3, 0] },
+    { id: "yu", box: [78.2, 106.8, -24.6, -1], guard: [108.1, -17.25, 1.571], sign: [109.3, -10.8, 1.571] },
+    { id: "jingan", box: [54.6, 71, -346.25, -314.25], guard: [67.4, -312.15, 0], sign: [61.4, -311.95, 0] },
     { id: "temple", box: [-15.3, -9.7, -14.3, 2.3], guard: [-17.2, -8.1, -1.571], sign: [-17, -3.9, -1.571] },
-    { id: "station", box: [-129, -101, 33.7, 41.2], guard: [-111.4, 42.3, 0], sign: [-119.4, 42.2, 0] },
+    { id: "station", box: [257, 285, -265.3, -257.8], guard: [274.6, -256.7, 0], sign: [266.6, -256.8, 0] },
     { id: "cloth", shop: "seller", box: [22.9, 27.1, -11.6, -6.4] },
     { id: "super", shop: "cashier", box: [22.9, 27.9, 1.4, 8.6] },
-    { id: "river", shop: "barista", box: [-19, -7, 66.9, 72] },
+    { id: "river", shop: "barista", box: [154, 166, -21.1, -16] },
   ],
   inBox = (b, x, z, m = 0) => x > b[0] - m && x < b[1] + m && z > b[2] - m && z < b[3] + m,
   // the red box (91) has a race and a chase: nobody stops you there, and no taxi helps

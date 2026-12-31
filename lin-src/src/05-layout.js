@@ -1,0 +1,157 @@
+// Where every place of Shanghai stands (ilkem, 31 December 2026: each on its real spot, not next to each other).
+// The builders (10, 30 to 39) still write each place where it was first made: that is the "old" ground, and new things there are
+// written in old coordinates too. After building, moveTown() carries every piece to its spot on the real map (one scale, 1:14,
+// turned: right is north, up is west). Lin's home streets stay where they are. New ordinary streets are in 40-streets.
+// While the game runs everything is in new coordinates: T turns an old point into a new one, OLD does the opposite.
+var PIECES = [
+    // name, old ground x0 x1 z0 z1, where its middle goes, quarter turns
+    ["home", -29, 50.5, -33, 26, 10.75, -3.5, 0],
+    ["people", 28, 90, -70, -28, 132.5, -139, 0],
+    ["anfu", -28, 62, 26, 44, -6, -337.5, 1],
+    ["nanjing", 50.5, 90, -28, 51, 171.25, -76.5, 0],
+    ["bund", -28, 50.5, 51, 80, 184.25, -22.5, 0],
+    ["banks", -17, 17, 44, 51, 208, -40.5, 0],
+    ["jingan", -53, -29, -21, 15.5, 64, -330, 0],
+    ["yu", -98, -52, 12, 56, 96, -17, 0],
+    ["station", -136, -98, 24, 56, 269, -259, 0],
+    ["hunan", 82, 143, 24, 51.5, -35, -385, 1],
+    ["wukang", 143, 193.4, 24, 66, -92.8, -381, 0],
+    ["huaihai", 82, 160, 51.5, 81, 1, -201, 0],
+    ["french", 97, 196, 81, 163, 40.5, -80, 0],
+    ["bridge", -50, -42, 62, 112, 248, -30, 1],
+    ["tunnel", -140, -125, 49, 68, 137.5, -29.5, 0],
+    ["tunnel2", -80, -66, 157, 171, 139, 78, 0],
+    ["pudong", -66, 71, 101.4, 218, 214.5, 73.7, 0],
+    ["market", -117, -66, 107, 157, 172, 170, 0],
+  ].map(([id, x0, x1, z0, z1, X, Z, q]) => ({ id, x0, x1, z0, z1, X, Z, q, cx: (x0 + x1) / 2, cz: (z0 + z1) / 2, r: (q * Math.PI) / 2, w: q & 1 ? z1 - z0 : x1 - x0, d: q & 1 ? x1 - x0 : z1 - z0 })),
+  pieceOf = (x, z) => PIECES.find((p) => x >= p.x0 && x <= p.x1 && z >= p.z0 && z <= p.z1),
+  piece = (id) => PIECES.find((p) => p.id === id),
+  turnBy = (q, x, z) => (q === 1 ? [z, -x] : q === 2 ? [-x, -z] : q === 3 ? [-z, x] : [x, z]),
+  // an old point in new coordinates; what belongs to no piece (Suzhou, people who wait far outside) stays
+  T = (x, z, p = pieceOf(x, z)) => {
+    if (typeof p === "string") p = piece(p);
+    if (!p) return [x, z];
+    let [a, b] = turnBy(p.q, x - p.cx, z - p.cz);
+    return [p.X + a, p.Z + b];
+  },
+  // how much a direction turns with its piece
+  TR = (x, z, r = 0, p = pieceOf(x, z)) => r + ((typeof p === "string" ? piece(p) : p)?.r || 0),
+  OLD = (x, z) => {
+    let p = PIECES.find((p) => Math.abs(x - p.X) <= p.w / 2 && Math.abs(z - p.Z) <= p.d / 2);
+    if (!p) return [1e4, 1e4, null];
+    let [a, b] = turnBy((4 - p.q) % 4, x - p.X, z - p.Z);
+    return [p.cx + a, p.cz + b, p];
+  },
+  inPiece = (id, x = S.x, z = S.z) => OLD(x, z)[2]?.id === id;
+
+// cuts a mesh at the edge of a piece (all of it is triangles): what is outside is gone
+function cutMesh(m, p) {
+  let g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry,
+    names = Object.keys(g.attributes),
+    w = new THREE.Vector3(),
+    size = names.map((n) => g.attributes[n].itemSize),
+    out = names.map(() => []),
+    edges = [(q) => q.x - p.x0, (q) => p.x1 - q.x, (q) => q.z - p.z0, (q) => p.z1 - q.z];
+  for (let i = 0; i < g.attributes.position.count; i += 3) {
+    let poly = [0, 1, 2].map((k) => {
+      let q = { a: names.map((n, j) => Array.from({ length: size[j] }, (_, c) => g.attributes[n].getComponent(i + k, c))) };
+      w.fromBufferAttribute(g.attributes.position, i + k).applyMatrix4(m.matrixWorld);
+      return ((q.x = w.x), (q.z = w.z), q);
+    });
+    for (let e of edges) {
+      let next = [];
+      poly.forEach((a, k) => {
+        let b = poly[(k + 1) % poly.length], da = e(a), db = e(b);
+        if (da >= 0) next.push(a);
+        if (da * db < 0) {
+          let t = da / (da - db), mix = (u, v) => u + (v - u) * t;
+          next.push({ x: mix(a.x, b.x), z: mix(a.z, b.z), a: a.a.map((l, j) => l.map((v, c) => (names[j] === "kind" ? v : mix(v, b.a[j][c])))) });
+        }
+      });
+      poly = next;
+      if (poly.length < 3) break;
+    }
+    for (let k = 2; k < poly.length; k++) for (let q of [poly[0], poly[k - 1], poly[k]]) q.a.forEach((l, j) => out[j].push(...l));
+  }
+  if (!out[0].length) return null;
+  let n = new THREE.BufferGeometry();
+  names.forEach((name, j) => n.setAttribute(name, new THREE.Float32BufferAttribute(out[j], size[j])));
+  let c = new THREE.Mesh(n, m.material);
+  return ((c.castShadow = m.castShadow), (c.receiveShadow = m.receiveShadow), m.matrixWorld.decompose(c.position, c.quaternion, c.scale), (c.visible = m.visible), c);
+}
+
+// carries everything that was built to its new spot. Lists of walls and lights go with it
+function moveTown() {
+  let box = new THREE.Box3(),
+    b = new THREE.Box3(),
+    turn = new THREE.Quaternion(),
+    up = v3(0, 1, 0),
+    move = (o, p) => {
+      let [x, z] = T(o.position.x, o.position.z, p);
+      (o.position.set(x, o.position.y, z), o.quaternion.premultiply(turn.setFromAxisAngle(up, p.r)), (o.settled = 1));
+    },
+    pieces = (q) => PIECES.filter((p) => q.min.x < p.x1 - 0.02 && q.max.x > p.x0 + 0.02 && q.min.z < p.z1 - 0.02 && q.max.z > p.z0 + 0.02),
+    inside = (q, p, e = 0.35) => q.min.x > p.x0 - e && q.max.x < p.x1 + e && q.min.z > p.z0 - e && q.max.z < p.z1 + e,
+    copies = (o, all) => {
+      if (!o.free) for (let p of all.slice(1)) { let n = o.clone(); (move(n, p), fresh.push(n)); }
+      move(o, all[0]);
+    },
+    gone = [], fresh = [];
+  scene.updateMatrixWorld(!0);
+  let put = (o) => {
+    if (o.isLight || o.settled) return;
+    box.setFromObject(o);
+    if (box.isEmpty() || box.min.z > SU.from - 6) return;
+    let c = box.getCenter(v3()),
+      list = pieces(box),
+      homes = list.filter((p) => inside(box, p));
+    // where two places were cut out of the same ground, both get the thing
+    if (homes.length) return copies(o, homes);
+    // small things go where their middle is; a thing that moves by itself (free) is never cut
+    let size = box.getSize(v3());
+    if (o.free || (o.isMesh && Math.max(size.x, size.z) < 3.2)) {
+      let all = PIECES.filter((p) => c.x >= p.x0 && c.x <= p.x1 && c.z >= p.z0 && c.z <= p.z1);
+      return all.length ? copies(o, all) : o.free ? 0 : gone.push(o);
+    }
+    if (!list.length) return gone.push(o);
+    if (!o.isMesh) {
+      for (let k of [...o.children]) (scene.attach(k), k.updateMatrixWorld(!0), put(k));
+      return o.children.length || gone.push(o);
+    }
+    gone.push(o);
+    for (let p of list) { let n = cutMesh(o, p); n && (move(n, p), fresh.push(n)); }
+  };
+  [...scene.children].forEach(put);
+  gone.forEach((o) => o.removeFromParent());
+  fresh.forEach((o) => scene.add(o));
+  // walls. at: where x0 x1 z0 z1 stand in each entry
+  let rects = (list, [a, c, d, e], far = (s) => s[d] > SU.from - 6) => {
+    let all = [...list];
+    list.length = 0;
+    for (let s of all) {
+      if (far(s)) { list.push(s); continue; }
+      let ps = PIECES.filter((p) => s[a] < p.x1 - 0.02 && s[c] > p.x0 + 0.02 && s[d] < p.z1 - 0.02 && s[e] > p.z0 + 0.02);
+      ps.forEach((p, k) => {
+        let n = k ? s.slice() : s,
+          v = s.was || (s.was = [s[a], s[c], s[d], s[e]]),
+          [x, z] = T(Math.max(v[0], p.x0), Math.max(v[2], p.z0), p),
+          [X, Z] = T(Math.min(v[1], p.x1), Math.min(v[3], p.z1), p);
+        if (k && TREES.has(s)) return;
+        ((n[a] = Math.min(x, X)), (n[c] = Math.max(x, X)), (n[d] = Math.min(z, Z)), (n[e] = Math.max(z, Z)), p.q & 1 && list === ROOFS && (n[6] = n[6] ? 0 : 1), list.push(n));
+      });
+    }
+  };
+  (rects(SOLIDS, [0, 1, 4, 5]), rects(ROOFS, [0, 1, 2, 3]), rects(OPEN, [0, 1, 2, 3]), rects(BLOCKS, [0, 1, 2, 3]), rects(ROADS, [0, 1, 2, 3]));
+  let points = (list, a, c) => {
+    let all = [...list];
+    list.length = 0;
+    for (let s of all) {
+      if (s[c] >= SU.from - 6) { list.push(s); continue; }
+      let [x, z] = [s[a], s[c]];
+      PIECES.filter((p) => x >= p.x0 && x <= p.x1 && z >= p.z0 && z <= p.z1).forEach((p, k) => { let n = k ? s.slice() : s; ([n[a], n[c]] = T(x, z, p)), list.push(n); });
+    }
+  };
+  (points(POSTS, 0, 1), points(LAMPLIGHT, 0, 2));
+  moveTables();
+  scene.updateMatrixWorld(!0);
+}

@@ -436,7 +436,11 @@ function buildAll() {
     buildRooms(l),
     (BELL = l.bell),
     buildPhones(l),
+    moveTown(),
+    newStreets(l),
+    nearIndex(),
     streetLamps(l),
+    nearIndex(),
     lightMap(),
     mergeAll());
   for (let [w, L, b, R, k] of [

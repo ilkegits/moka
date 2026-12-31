@@ -387,6 +387,7 @@ var save = () => {
   stand = (i, e = 1.02) =>
     e > 0 ? { x: e, z: i, r: -PI / 2 + 0.28, yaw: -PI / 2 + 0.34, d: 2.75, off: 0 } : { x: e, z: i, r: PI / 2 - 0.28, yaw: PI / 2 - 0.34, d: 2.75, off: 0 },
   at = (i, e) => () => [i, e],
+  CAFE = T(-9, 32, "anfu"),
   SPOTS = [
     { id: "tea", say: "Order a drink", shop: 1, r: 1.25, at: at(1.5, -1.2), cam: [1.42, 1.44, -1.28], look: [3.5, 0.86, -1.2], stand: stand(-1.35) },
     {
@@ -458,11 +459,12 @@ var save = () => {
       shop: 1,
       r: 1.3,
       // two cafes, one barista: Anfu Road, and the one on the river while you are there
-      mid: () => (atRiver() ? RIVER.bar : [-9, 32]),
-      at() { let [x, z] = this.mid(); return [x, z + 1.1]; },
-      get cam() { let [x, z] = this.mid(); return [x + 0.07, 1.44, z + 1.12]; },
-      get look() { let [x, z] = this.mid(); return [x, 0.86, z - 1]; },
-      get stand() { let [x, z] = this.mid(); return { x: x + 0.1, z: z + 1.5, r: 0.28, yaw: 0.34, d: 2.75, off: 0 }; },
+      // the counter on Anfu Road looks east, the one on the river south
+      mid: (a, b) => (atRiver() ? [RIVER.bar[0] + a, RIVER.bar[1] + b] : [CAFE[0] + b, CAFE[1] - a]),
+      at() { return this.mid(0, 1.1); },
+      get cam() { let [x, z] = this.mid(0.07, 1.12); return [x, 1.44, z]; },
+      get look() { let [x, z] = this.mid(0, -1); return [x, 0.86, z]; },
+      get stand() { let [x, z] = this.mid(0.1, 1.5), r = atRiver() ? 0 : PI / 2; return { x, z, r: r + 0.28, yaw: r + 0.34, d: 2.75, off: 0 }; },
     },
     { id: "photo", say: "Talk to the tourist", extra: 1, r: 1.5, at: () => whereIs("tourist"), cam: [1.1, 1.2, -18.6], look: [1.75, 1.62, -21] },
     { id: "wish", say: "Make a wish", extra: 1, r: 1.5, at: () => whereIs("novice") },
@@ -490,7 +492,9 @@ var save = () => {
   folkOf = (i) =>
     FOLK[{ lost: "traveller", uncle: "uncle", girl: "girl", monk: "monk", kai: "kai", nana: "nana", qing: "qing", zhou: "zhou", photo: "tourist", wish: "novice", chen: "chen", mei: "mei", tower: "guide", abbot: "abbot", boss: "boss", lan: "lan", rail: "rail", dali: "dali", huo: "huo", driver: "driver", cabby: TAXI.who, guard: "guard" }[i] || i],
   // where the yellow arrow points
-  bridgeEnd = (side) => ({ id: "bridge", at: () => [BRIDGE.x, side < 0 ? 67.4 : 106.8] }),
+  bridgeEnd = (side) => ({ id: "bridge", at: () => [side < 0 ? BRIDGE.a + 1.5 : BRIDGE.b - 1.5, BRIDGE.z] }),
+  // on the other side of the Huangpu
+  inPudong = (x = S.x, z = S.z) => x > 120 && z > 8 && z < SU.from,
   // everything you can be asked to do is in Shanghai: from Suzhou the arrow points to the train
   target = (i) => {
     let t = goalOf(i);
@@ -517,15 +521,10 @@ var save = () => {
     // rooms are reached through their doors
     let room = { abbot: "temple", boss: "office", lan: "office", huo: "hot" }[at];
     if (room && S.home !== room) at = { temple: "temple", office: "officed", hot: "hotd" }[room];
-    // across the river there is a ferry in the east and a bridge in the west
-    let far = /^(chen|tower|gift|officed|cv)$/.test(at),
-      over = S.z > BRIDGE.a && deck(S.x, S.z) > 0;
-    if (at === "bridge") return bridgeEnd(S.z > 87 ? 1 : -1);
-    if (at && !S.home && !over && at !== "ferry" && at !== "ticket" && S.z > 90 !== far && at !== "job" && at !== "env" && at !== "bike") {
-      let walk = S.bike || Math.abs(S.x - BRIDGE.x) < Math.abs(S.x - PIER.x);
-      if (walk) return { ...bridgeEnd(far ? -1 : 1), to: SPOTS.find((p) => p.id === at) };
-      at = far ? (Q.ticket ? "ferry" : "ticket") : "ferry2";
-    }
+    // the river is crossed on the ferry (or in a taxi)
+    let far = /^(chen|tower|gift|officed|cv)$/.test(at);
+    if (at === "bridge") return bridgeEnd(S.x > (BRIDGE.a + BRIDGE.b) / 2 ? -1 : 1);
+    if (at && !S.home && at !== "ferry" && at !== "ticket" && inPudong() !== far && at !== "job" && at !== "env" && at !== "bike") at = far ? (Q.ticket ? "ferry" : "ticket") : "ferry2";
     if (at === "job") at = nextGiver() || GIVERS.find((g) => isActive(g));
     if (at === "env") return { id: "env", at: () => envNear() || [S.x, S.z], rest: !envNear() };
     return at && SPOTS.find((p) => p.id === at);

@@ -4,7 +4,7 @@ var PIN = { view: 0 },
   TOWNS = ["Shanghai", "Suzhou"],
   pinCity = (z) => +(z > SU.from),
   // where you come out of the train in a town: the way to a pin in the other one starts here
-  STATIONS = () => [[-114, 35.4], [0, SU.z + 10.4]],
+  STATIONS = () => [[272, -263.6], [0, SU.z + 10.4]],
   standsAt = () => (S.home ? HOME[S.home].door : [S.x, S.z]),
   // what the blue way leads to now: the pin, or first the train (or the boat) that brings you nearer
   pinGoal = () => {

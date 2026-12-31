@@ -2,7 +2,7 @@
 // and meets it at the big crossing in front of that house. South of Huaihai Road: the mall, the square with the golden lattice house,
 // the grey brick lane and a building site. x 84 to 200, z 24 to 90.
 // The rooms (homes, office, hot pot) lie in the same x, but further north:
-var inRooms = (x, z) => x > 90 && z < 22,
+var inRooms = (x, z) => x > 600,
   // closes the ground under a shape [[x, z], ...] with its round corners, in slices of half a metre: he walks right along the wall
   underHouse = (pts, m = 0.3) => {
     let z0 = Math.min(...pts.map((p) => p[1])), z1 = Math.max(...pts.map((p) => p[1]));

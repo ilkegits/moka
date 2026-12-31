@@ -341,14 +341,15 @@ function pose(i) {
 // the small lives: carp, Doudou when he is lost, Kai on his way to Yu Garden
 function stepTown(i) {
   let t = S.T || 0;
-  if (S.x < -55 && !S.home) for (let k of KOI) {
+  if (!S.home) for (let k of KOI) {
+      if ((k.x - S.x) ** 2 + (k.z - S.z) ** 2 > 2500) continue;
       let a = t * k.v * 0.5 + k.p;
       (k.g.position.set(k.x + Math.cos(a) * k.r * 1.5, 0.055, k.z + Math.sin(a) * k.r), (k.g.rotation.y = -a));
     }
   // what is too far away to be seen well does not have to be drawn
   let all = S.mode === "view" || S.mode === "map",
     close = (x, z, r) => all || (!S.home && (x - S.x) ** 2 + (z - S.z) ** 2 < r * r);
-  { let on = close(-40, 0, 45); on && stepSmoke(t); for (let q of SMOKE) q.m.visible = on && v3().setFromMatrixPosition(q.m.matrixWorld).distanceTo(cam.position) > (S.d || 0) + 1; }
+  { let on = close(64, -326, 45); on && stepSmoke(t); for (let q of SMOKE) q.m.visible = on && v3().setFromMatrixPosition(q.m.matrixWorld).distanceTo(cam.position) > (S.d || 0) + 1; }
   for (let b of BIKES) b.g && (b.g.visible = b === S.bike ? S.mode !== "first" : close(b.x, b.z, 60));
   for (let w of walkers) w.kind && (w.g.visible = close(w.x, w.z, 60));
   for (let n in FOLK) { let p = FOLK[n].position; n === "lin" || (inRooms(p.x, p.z) ? (FOLK[n].visible = !!S.home) : FOLK[n].visible = close(p.x, p.z, 60)); }
@@ -357,13 +358,13 @@ function stepTown(i) {
     (q.position.set(S.guests[0], 0, S.guests[1]), (q.rotation.y = S.guests[2]), (S.guests = null), FOLK.bro.position.set(HOME.li.x + 1.15, -0.3, -0.95), (FOLK.bro.rotation.y = -0.75), pets());
   }
   // the flag on the river cafe, and its barista: the same one as on Anfu Road, always in the cafe where you are
-  if (FLAG && Math.floor(t * 8) !== S.wind && S.z > 40) {
+  if (FLAG && Math.floor(t * 8) !== S.wind && close(FLAG.position.x, FLAG.position.z, 60)) {
     S.wind = Math.floor(t * 8);
     let p = FLAG.geometry.attributes.position;
     for (let k = 0; k < p.count; k++) { let u = 1 + p.getX(k); p.setZ(k, Math.sin(S.wind * 0.55 - u * 2.6) * 0.13 * u); }
     p.needsUpdate = !0;
   }
-  if (S.mode !== "talk" && S.bar !== atRiver()) { S.bar = atRiver(); let [x, z] = S.bar ? RIVER.bar : [-9, 32]; ((FOLK.barista.position.x = x + 0.22), (FOLK.barista.position.z = z - 1.4)); }
+  if (S.mode !== "talk" && S.bar !== atRiver()) { S.bar = atRiver(); let [x, z] = spotOf("cafe").mid(0.22, -1.4); ((FOLK.barista.position.x = x), (FOLK.barista.position.z = z), (FOLK.barista.rotation.y = S.bar ? 0 : PI / 2)); }
   // two trains take turns, once a minute. Track 1: Beijing, stands 30 s. Track 2: Suzhou, then Hangzhou, stands while track 1 is empty.
   // The boards count the minutes to the moment a train stops, so they are always true: 1 or 2 (0 means it stands there now)
   if (TRAIN) {
@@ -376,30 +377,30 @@ function stepTown(i) {
       su = n % 2 ? 2 : 1,
       now = `${here}${n % 2}${u < 30}${u > 54 || u < 8}`,
       x = one > -62 && one ? one : two;
-    if (!S.rails) ((TRAIN.position.x = -114 + one), (S.railed = u > 29.5 && u < 59.9));
-    if (S.rails !== 2) TRAIN2.position.x = -114 + two;
+    if (!S.rails) ((TRAIN.position.x = 272 + one), (S.railed = u > 29.5 && u < 59.9));
+    if (S.rails !== 2) TRAIN2.position.x = 272 + two;
     S.rails !== 2 && now !== S.board && ((S.board = now), setBoards([here && su === 2 ? 0 : su, here && su === 1 ? 0 : 3 - su, u < 30 ? 0 : 1], (u >= 40 && u < 56 ? su === 2 : su === 1) ? "to_su" : "to_hang"));
-    !S.rails && x && x > -40 && Math.abs(S.x + 114) < 40 && Math.floor(t * 6) !== S.clack && ((S.clack = Math.floor(t * 6)), noise(0, 180, 0.05, 0.09));
+    !S.rails && x && x > -40 && Math.hypot(S.x - 272, S.z - -268.1) < 45 && Math.floor(t * 6) !== S.clack && ((S.clack = Math.floor(t * 6)), noise(0, 180, 0.05, 0.09));
   }
   if (S.home === "hot") for (let q of STEAM) { let u = (Math.floor(t * 8) / 8 * 0.4 + q.k * 0.25) % 1; q.m.position.set(q.x + Math.sin(u * 7 + q.k) * 0.1, 1 + u * 0.9, q.z + Math.cos(u * 5 + q.k * 2) * 0.06); q.m.scale.setScalar(0.5 + u); }
   // once over the bridge, from one side to the other
-  if (Math.abs(S.x - BRIDGE.x) < 4) {
-    let side = S.z < 67 ? 1 : S.z > 107 ? 2 : 0;
+  if (Math.abs(S.z - BRIDGE.z) < 4 && S.x > BRIDGE.a - 9 && S.x < BRIDGE.b + 9) {
+    let side = S.x < BRIDGE.a + 1.2 ? 1 : S.x > BRIDGE.b - 1.2 ? 2 : 0;
     side && (S.bank && S.bank !== side && S.over && did("bridge"), (S.bank = side), (S.over = 0));
     side || (S.over = 1);
-  } else if (S.z > 70 && S.z < 106) S.over = 0;
+  } else S.over = 0;
   // Dali waits on the platform, then sits in the restaurant
   let dali = Q.lv === 9 ? (Q.st === 1 || Q.st === 2 ? 1 : Q.st === 3 ? 2 : 0) : Q.lv > 9 ? 3 : 0;
   if (S.dali !== dali && S.mode !== "talk") {
     S.dali = dali;
-    let [x, y, z, r] = [[-300, 0, 0, 0], [-108.4, 0, 38, 0.3], [HOME.hot.x, -0.28, -3.3, 0], [-126, 0, 63.4, PI]][dali];
+    let [x, y, z, r] = [[-300, 0, 0, 0], [277.6, 0, -261, 0.3], [HOME.hot.x, -0.28, -3.3, 0], [266, 0, -244.6, 0]][dali];
     (FOLK.dali.position.set(x, y, z), (FOLK.dali.rotation.y = r), (S.sh = ""));
   }
   let k = FOLK.kai,
     want = Q.ph.kai === 1 ? 2 : Q.lv === 4 && Q.st > 1 ? (Q.st > 5 ? 2 : 1) : 0;
   if (S.kai !== want && S.mode !== "talk") {
     S.kai = want;
-    let [x, z, r] = [[25.2, -7.1, -1.9], [-68.6, 38.9, 1.9], [-79.5, 37.3, 2.6]][want];
+    let [x, z, r] = [[25.2, -7.1, -1.9], [102.4, -12.1, 1.9], [91.5, -13.7, 2.6]][want];
     (k.position.set(x, 0, z), (k.rotation.y = r), (S.sh = ""));
   }
 }

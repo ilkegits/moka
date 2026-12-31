@@ -2,7 +2,7 @@
 // S.cr: { stage: "pick" | "drop", from, to, col, t, of, row: how many in a row, pot, first }
 var CR_AT = [6.2, 19.9],
   CR_SHOPS = ["bun", "fruit", "bake", "flower", "tea", "cafe"],
-  CR_TO = { park: [47.9, 38.8], yu: [-61.6, 37.4], bund: [-1, 63.6], station: [-115, 53], jingan: [-40.35, 18.6], palace: [0, -21.5], nanjing: [75, 17.4], pier: [40, 63.6] },
+  CR_TO = { park: [-2.2, -368.4], yu: [109.4, -13.6], bund: [172, -24.4], station: [271, -246], jingan: [62, -309], palace: [0, -21.5], nanjing: [176, -70.6], pier: [213, -24.4] },
   CR_COLS = ["blue", "green", "white", "black", "red"],
   CR_PAY = [8, 10, 14, 18, 24, 30, 38, 46],
   crPay = (n) => CR_PAY[Math.min(n, CR_PAY.length - 1)],

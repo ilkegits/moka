@@ -53,7 +53,7 @@ uniform sampler2D em;uniform vec3 gd;
 `,
   NIGHTBODY = `
 #ifndef INVIEW
-if(nt>0.&&(vW.x<90.||vW.z>22.)){
+if(nt>0.&&vW.x<600.){
 #else
 if(nt>0.){
 #endif
@@ -136,7 +136,7 @@ var LAMPLIGHT = [];
 for (let x = -20; x <= 20; x += 5) LAMPLIGHT.push([x, 3.2, -26.6, 6.5, 1, 0.66, 0.36, 0.8]);
 // the town from above, 2 dots a metre; the fourth number of each dot is how high up its light hangs
 function lightMap() {
-  let x0 = -142, z0 = -36, w = 688, h = 924, k = 2,
+  let x0 = -182, z0 = -454, w = 1030, h = 1758, k = 2,
     acc = new Float32Array(w * h * 5),
     list = [...LAMPLIGHT],
     v = new THREE.Vector3(),

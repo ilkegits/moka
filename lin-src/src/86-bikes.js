@@ -64,8 +64,9 @@ async function ferry(dir) {
     T = 15,
     from = dir > 0 ? PIER.a : PIER.b,
     to = dir > 0 ? PIER.b : PIER.a;
-  (getOff(1), Object.assign(S, { home: null, x: PIER.x + 0.4, z: from, r: dir > 0 ? 0 : PI, yaw: dir > 0 ? PI - 0.62 : 0.3, el: 0.16, zoom: 1.35, v: 0, lie: 0.17, trail: [], boat: 1 }));
-  FERRY.position.z = from;
+  let [x0, x1] = dir > 0 ? [PIER.x, PIER.X] : [PIER.X, PIER.x];
+  (getOff(1), Object.assign(S, { home: null, x: x0 + 0.4, z: from, r: dir > 0 ? 0 : PI, yaw: dir > 0 ? PI - 0.62 : 0.3, el: 0.16, zoom: 1.35, v: 0, lie: 0.17, trail: [], boat: 1 }));
+  FERRY.position.set(x0, FERRY.position.y, from);
   cut();
   mode("ride");
   eyesLabel();
@@ -82,17 +83,20 @@ async function ferry(dir) {
       t += dt / T;
       if (S.skip || t >= 1 || id !== talkId) return (S.sail = null), done();
       let k = t * t * (3 - 2 * t);
-      FERRY.position.z = from + (to - from) * k;
+      // out into the river first, then along it, then in
+      let u = clamp((k - 0.12) / 0.76, 0, 1);
+      u = u * u * (3 - 2 * u);
+      (FERRY.position.set(x0 + (x1 - x0) * u, FERRY.position.y, from + (to - from) * k), (S.x = FERRY.position.x + 0.4));
       FERRY.rotation.z = Math.sin(t * 21) * 0.012;
       S.z = FERRY.position.z;
       wavesSound(dt);
     };
   });
   if (id !== talkId) return;
-  FERRY.position.z = to;
+  FERRY.position.set(x1, FERRY.position.y, to);
   FERRY.rotation.z = 0;
   ((S.boat = 0), (S.lie = 0));
-  land(PIER.x, dir > 0 ? 105.4 : 68, dir > 0 ? PI : 0);
+  land(x1, dir > 0 ? PIER.b + 5.5 : PIER.a - 5.9, dir > 0 ? PI : 0);
   eyesLabel();
   dir > 0 && did("ferry");
   speakOne(dir > 0 ? "ferry_end" : "ferry_back", "Voice");
@@ -124,7 +128,7 @@ async function viewTop() {
   rooms.forEach((o) => (o.visible = !1));
   while (id === talkId && !S.skip) await wait(120);
   rooms.forEach((o) => (o.visible = !0));
-  if (id === talkId) (land(-13, 114.6, 0), eyesLabel());
+  if (id === talkId) (land(199, 28.6, 0), eyesLabel());
 }
 async function ticketLady(i) {
   note("Take the ferry", "One ticket is 2 yuan", `You have ${Q.money} yuan`);
@@ -221,7 +225,7 @@ async function trainRide() {
     return onward();
   }
   let id = ++talkId;
-  (getOff(1), Object.assign(S, { x: -114, z: 30.9, r: -PI / 2, yaw: 1.05, el: 0.2, zoom: 2.4, d: 3.4 * 2.4, v: 0, lie: 0.3, trail: [], boat: 1, rails: 1, skip: 0 }));
+  (getOff(1), Object.assign(S, { x: 272, z: -268.1, r: -PI / 2, yaw: 1.05, el: 0.2, zoom: 2.4, d: 3.4 * 2.4, v: 0, lie: 0.3, trail: [], boat: 1, rails: 1, skip: 0 }));
   (cut(), mode("ride"), eyesLabel(), (Q.train = 0), save());
   note("On the train to Beijing");
   (hornSound(), speakOne("train_go", "Voice"));
@@ -231,7 +235,7 @@ async function trainRide() {
       t += dt;
       if (S.skip || t > 8 || id !== talkId) return (S.sail = null), done();
       let k = Math.max(0, t - 2.4) ** 2 * 1.15;
-      ((TRAIN.position.x = -114 - k), (S.x = -114 - k));
+      ((TRAIN.position.x = 272 - k), (S.x = 272 - k));
       Math.floor(t * 7) !== S.clack && ((S.clack = Math.floor(t * 7)), t > 2.4 && noise(0, 180, 0.07, 0.09));
     };
   });
@@ -241,8 +245,8 @@ async function trainRide() {
 }
 SPOTS.push(
   { id: "bike", say: "Unlock a bike", extra: 1, bike: 1, r: 1.05, at: () => { let b = nearestBike(); return b ? [b.x, b.z] : [0, -99]; }, act: getOn },
-  { id: "ferry", say: "Board the ferry", extra: 1, r: 1.6, at: () => [PIER.x, 69], act: () => ferry(1) },
-  { id: "ferry2", say: "Go back by ferry", extra: 1, r: 1.6, at: () => [PIER.x, 104.6], act: () => ferry(-1) },
-  { id: "ticket", say: "Buy a ferry ticket", extra: 1, r: 1.35, at: () => [43.4, 61.3], cam: [43.3, 1.44, 61.55], look: [43.4, 0.92, 63.6], talk: ticketLady },
+  { id: "ferry", say: "Board the ferry", extra: 1, r: 1.6, at: () => [PIER.x, PIER.a - 4.9], act: () => ferry(1) },
+  { id: "ferry2", say: "Go back by ferry", extra: 1, r: 1.6, at: () => [PIER.X, PIER.b + 4.7], act: () => ferry(-1) },
+  { id: "ticket", say: "Buy a ferry ticket", extra: 1, r: 1.35, at: () => [216.4, -26.7], cam: [216.3, 1.44, -26.45], look: [216.4, 0.92, -24.4], talk: ticketLady },
   { id: "tower", say: "Go up the tower", extra: 1, r: 1.7, at: () => whereIs("guide"), talk: towerGuide },
 );

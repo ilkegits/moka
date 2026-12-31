@@ -1,7 +1,7 @@
 // "Don't go home tonight": a story that stops at the worst moment. And the first minute of the game.
 // Q.ph.tw is the step, Q.ph.twe how it ended.
 var TW = { IDLE: 0, PEEK: 1, WAIT: 2, BUN: 3, FLO: 4, BRIDGE: 5, RUN: 6, LI: 7, PARK: 8, END: 9 },
-  TWIN_AT = { [TW.BRIDGE]: [-47.2, 86, 1.2], [TW.PARK]: [50.4, 39.4, -0.6] },
+  TWIN_AT = { [TW.BRIDGE]: [247, -28.8, 2.77], [TW.PARK]: [-1.6, -370.9, 0.97] },
   // who belongs in the picture, however near the camera is
   inScene = (id) => id?.startsWith("kt_") || id?.startsWith("sc_") || id === "ye" || id === "tw" || (id === "opm" && S.opn) || (id === "cop0" && Q.ph.tw === TW.PARK && !S.heat),
   twTarget = (s) => (s === TW.PEEK ? spotOf("home") : s === TW.BUN ? spotOf("bun") : s === TW.FLO ? spotOf("flower") : s === TW.BRIDGE ? (helped(35) ? spotOf("tw") : null) : s === TW.LI ? spotOf(S.home === "li" ? "li" : "knock") : s === TW.PARK ? spotOf("tw") : null),

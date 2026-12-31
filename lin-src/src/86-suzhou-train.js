@@ -1,7 +1,7 @@
 // Between Shanghai and Suzhou: the train there and back, and what changes with the city: what is drawn, the map and the music.
 // Only one city is drawn at a time. Everything that belongs to Shanghai is on layer 1, Suzhou is on layer 2, and what is always
 // needed (you, the sky, the rooms, the arrow) stays on layer 0.
-var CITY = { now: null, maps: [], areas: [{ x0: -140, x1: 201, z0: -70, z1: 219 }, { x0: -137, x1: 79, z0: 223, z1: 420 }] },
+var CITY = { now: null, maps: [], areas: [{ x0: -168, x1: 316, z0: -450, z1: 210 }, { x0: -137, x1: 79, z0: 223, z1: 420 }] },
   cityMask = (su) => 1 | (su ? 4 : 2),
   cityLayers = () => {
     let keep = new Set(),
@@ -40,7 +40,7 @@ var CITY = { now: null, maps: [], areas: [{ x0: -140, x1: 201, z0: -70, z1: 219 
   showCity = (k) => {
     let s = el("#map canvas"),
       c = CITY.maps[k];
-    (Object.assign(MAP, CITY.areas[k]), (el("#sheet").style.aspectRatio = c.width + "/" + c.height), (s.width = c.width), (s.height = c.height), s.getContext("2d").drawImage(c, 0, 0), (MINI.was = ""), (mapWide = k ? 710 : 1300));
+    (Object.assign(MAP, CITY.areas[k]), (el("#sheet").style.aspectRatio = c.width + "/" + c.height), (s.width = c.width), (s.height = c.height), s.getContext("2d").drawImage(c, 0, 0), (MINI.was = ""), (mapWide = k ? 710 : 1840));
   },
   stepCity = (dt, t) => {
     let su = inSu();
@@ -65,7 +65,7 @@ async function cityRide(way) {
   if (noMap() || S.mate) return pop("Not now", "<small>Finish what you are doing first.</small>"), onward();
   let id = ++talkId,
     [out, into] = way > 0 ? [TRAIN2, SU.train] : [SU.train, TRAIN2],
-    [ox, oz, ix, iz] = way > 0 ? [-114, 26.6, 0, SU.z + 5] : [0, SU.z + 5, -114, 26.6],
+    [ox, oz, ix, iz] = way > 0 ? [272, -272.4, 0, SU.z + 5] : [0, SU.z + 5, 272, -272.4],
     from = way > 0 ? 30 : 20, // how far away it comes into view; the camera has to stay out of the hills
     go = -way, // it leaves Shanghai to the west and Suzhou to the east
     sit = (x, z) => ((S.x = x), (S.z = z)),
@@ -81,7 +81,7 @@ async function cityRide(way) {
       });
     };
   (getOff(1), Object.assign(S, { x: ox, z: oz, r: go * (PI / 2), yaw: 1.17, el: 0.12, zoom: 3.5, d: 3.4 * 3.5, v: 0, lie: 0.3, trail: [], boat: 1, rails: 2, skip: 0 }));
-  ((TRAIN.position.x = -176), (out.position.x = ox), way > 0 && ((Q.su = 0), save(), TRAIN2.plates.forEach((m) => (m.material = SU.plate))));
+  ((TRAIN.position.x = 210), (out.position.x = ox), way > 0 && ((Q.su = 0), save(), TRAIN2.plates.forEach((m) => (m.material = SU.plate))));
   (cut(), mode("ride"), eyesLabel(), note(way > 0 ? "On the train to Suzhou" : "On the train to Shanghai"));
   (loadSong(way > 0 ? 1 : 0), hornSound(), speakOne(way > 0 ? "train_su" : "train_sh", "Voice"));
   await leg(6.4, (t) => {
@@ -99,7 +99,7 @@ async function cityRide(way) {
   Object.assign(S, { boat: 0, lie: 0, rails: 0, board: "", skip: 0 });
   SU.train.position.x = 0;
   if (id !== talkId) return;
-  way > 0 ? land(3, SU.z + 10.4, PI) : land(-114, 35.4, PI / 2); // along the platform: the train would stand between him and the camera
+  way > 0 ? land(3, SU.z + 10.4, PI) : land(272, -263.6, PI / 2); // along the platform: the train would stand between him and the camera
   (eyesLabel(), pop(way > 0 ? "Suzhou" : "Shanghai", way > 0 ? "<small>Two old temples are waiting for you</small>" : "<small>You are back at the railway station</small>"), speakOne(way > 0 ? "su_here" : "sh_here", "Voice"));
 }
 SPOTS.push({ id: "trainback", say: "Go back to Shanghai", extra: 1, r: 1.7, when: () => inSu(), at: () => [0, SU.z + 9.4], act: () => cityRide(-1) });

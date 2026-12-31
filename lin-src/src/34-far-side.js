@@ -7,22 +7,22 @@ var BRIDGE = { x: -46, w: 2.6, a: 65.9, b: 108.3, h: 2.3 },
   setBoards = () => {},
   STEAM = [],
   // how high the ground is; the bridge goes up and down, and there are steps in Jing'an Temple (39)
-  deck = (x, z) => (S.ky != null && Math.abs(x - S.x) < 0.02 && Math.abs(z - S.z) < 0.02 ? S.ky : z > SU.from ? suHill(x, z) : Math.abs(x - BRIDGE.x) < 3.4 && z > BRIDGE.a && z < BRIDGE.b ? BRIDGE.h * Math.sin((Math.PI * (z - BRIDGE.a)) / (BRIDGE.b - BRIDGE.a)) : hill(x, z)),
+  deck = (x, z) => (S.ky != null && Math.abs(x - S.x) < 0.02 && Math.abs(z - S.z) < 0.02 ? S.ky : z > SU.from ? suHill(x, z) : Math.abs(z - BRIDGE.z) < 3.4 && x > BRIDGE.a && x < BRIDGE.b ? BRIDGE.h * Math.sin((Math.PI * (x - BRIDGE.a)) / (BRIDGE.b - BRIDGE.a)) : hill(x, z)),
   // the boats turn around before they come to the bridge
   sailBoats = (dt) => {
     for (let b of BOATS) {
       let p = b.position;
       p.x += b.v * dt;
-      if ((p.x < -28 && b.v < 0) || (p.x > 92 && b.v > 0)) b.v *= -1;
+      if ((p.x < 135 && b.v < 0) || (p.x > 284 && b.v > 0)) b.v *= -1;
       let want = b.v > 0 ? 0 : Math.PI;
       Math.abs(want - b.rotation.y) > 0.01 && (b.rotation.y += Math.sign(want - b.rotation.y) * Math.min(Math.abs(want - b.rotation.y), dt * 0.35));
     }
   };
 Object.assign(HOME, {
-  office: { x: 235, w: 11, d: 8.4, h: 3.1, door: [9, 116.2], out: 0 },
-  hot: { x: 265, w: 9.4, d: 8.6, h: 3, door: [-88.3, 53.4], out: Math.PI },
-  roof: { x: 310, w: 9, d: 7, h: 3, door: [-6, 52.65], out: 0 },
-  ye: { x: 340, w: 6.4, d: 6, h: 2.7, door: [-22, -10.2], out: Math.PI / 2 },
+  office: { x: 835, w: 11, d: 8.4, h: 3.1, door: [9, 116.2], out: 0 },
+  hot: { x: 865, w: 9.4, d: 8.6, h: 3, door: [-88.3, 53.4], out: Math.PI },
+  roof: { x: 910, w: 9, d: 7, h: 3, door: [-6, 52.65], out: 0 },
+  ye: { x: 940, w: 6.4, d: 6, h: 2.7, door: [-22, -10.2], out: Math.PI / 2 },
 });
 function farSide(i, tools, sh, my) {
   let { on, ground, house, face, solid, block, post, open } = tools,

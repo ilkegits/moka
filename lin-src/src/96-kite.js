@@ -5,12 +5,12 @@
 var KT_Y = [0, 3.3, 6.1, 10.89],
   KT_SIZE = 0.66,
   // where he can walk on the first and second floor: west, east, north (the railing), south (the back wall)
-  KT_FLOOR = [null, [-92.6, -57.6, 22.05, 25.3], [-81.6, -70.8, 22.05, 25.3]],
+  KT_FLOOR = [null, [78.4, 113.4, -28.95, -25.7], [89.4, 100.2, -28.95, -25.7]],
   // the three roofs: middle, width and depth with the eaves, height of the eaves, half the ridge (see swept in 37)
-  KT_ROOFS = [[-87.7, 12.1, 6, 4], [-76.2, 13.1, 8.8, 4.5], [-63.6, 14.3, 6, 5.1]].map(([x, w, y, r]) => ({ x, w: w / 2, y, r })),
-  KT_RZ = 23.75,
-  KT_GIRL = [-76, 17.4],
-  KT_MAN = [-59, 15.7],
+  KT_ROOFS = [[83.3, 12.1, 6, 4], [94.8, 13.1, 8.8, 4.5], [107.4, 14.3, 6, 5.1]].map(([x, w, y, r]) => ({ x, w: w / 2, y, r })),
+  KT_RZ = -27.25,
+  KT_GIRL = [95, -33.6],
+  KT_MAN = [112, -35.3],
   KT_REWARD = 40,
   // how high this roof is at x, z, or -1 beside it
   ktRoofAt = (R, x, z) => {
@@ -28,9 +28,9 @@ var KT_Y = [0, 3.3, 6.1, 10.89],
   ktGround = (x, z, y) => Math.max(0, ...KT_ROOFS.map((R) => ktRoofAt(R, x, z)).filter((h) => h <= y + 0.5)),
   // the three ladders: the floor below, and the way up as [x, y, z], over the railing
   KT_LADDERS = [
-    { from: 0, say: "Climb up", way: [[-66.2, 0, 20.9], [-66.2, 4.2, 21.5], [-66.2, 4.25, 21.95], [-66.2, 3.3, 22.4]], rail: [[-66.2, 0, 21.05], [-66.2, 4.5, 21.66]] },
-    { from: 1, say: "Climb up", way: [[-80.5, 3.3, 22.4], [-80.5, 4.25, 21.95], [-80.5, 4.25, 21.45], [-80.5, 7, 21.45], [-80.5, 7.05, 21.95], [-80.5, 6.1, 22.4]], rail: [[-80.5, 3.35, 21.6], [-80.5, 7.3, 21.6]] },
-    { from: 2, say: "Climb onto the roof", way: [[-72, 6.1, 22.4], [-72, 7.05, 21.95], [-72, 7.05, 21.4], [-72, 8.95, 20.85], [-72, 9.1, 21.4], [-72, 9.52, 22.3]], rail: [[-72, 6.2, 21.62], [-72, 9.5, 20.8]] },
+    { from: 0, say: "Climb up", way: [[104.8, 0, -30.1], [104.8, 4.2, -29.5], [104.8, 4.25, -29.05], [104.8, 3.3, -28.6]], rail: [[104.8, 0, -29.95], [104.8, 4.5, -29.34]] },
+    { from: 1, say: "Climb up", way: [[90.5, 3.3, -28.6], [90.5, 4.25, -29.05], [90.5, 4.25, -29.55], [90.5, 7, -29.55], [90.5, 7.05, -29.05], [90.5, 6.1, -28.6]], rail: [[90.5, 3.35, -29.4], [90.5, 7.3, -29.4]] },
+    { from: 2, say: "Climb onto the roof", way: [[99, 6.1, -28.6], [99, 7.05, -29.05], [99, 7.05, -29.6], [99, 8.95, -30.15], [99, 9.1, -29.6], [99, 9.52, -28.7]], rail: [[99, 6.2, -29.38], [99, 9.5, -30.2]] },
   ],
   ktOn = () => !!(Q.kt && Q.kt.on && Q.kt.s < 3),
   ktStep = (s) => {
@@ -82,10 +82,10 @@ var KT_Y = [0, 3.3, 6.1, 10.89],
   // on a floor he stays behind the railing and walks round the tables; on a roof he can go anywhere, over the edge too
   ktClear = (x, z) => {
     // the upper floor of the tea house stands between the two lower roofs
-    if (S.up === 3) return !(S.ky < 8.3 && x > -82.4 && x < -70 && z > 21.6 && z < 25.9);
+    if (S.up === 3) return !(S.ky < 8.3 && x > 88.6 && x < 101 && z > -29.4 && z < -25.1);
     let f = KT_FLOOR[S.up];
     if (x < f[0] || x > f[1] || z < f[2] || z > f[3]) return !1;
-    if (S.up === 1 && ((Math.min(Math.abs(x + 82.2), Math.abs(x + 70.2)) < 0.6 && z > 24.25) || (x > UP_SILK[0] - 0.4 && x < UP_SILK[1] + 0.2 && z > 24.85))) return !1;
+    if (S.up === 1 && ((Math.min(Math.abs(x - 88.8), Math.abs(x - 100.8)) < 0.6 && z > -26.75) || (x > UP_SILK[0] - 0.4 && x < UP_SILK[1] + 0.2 && z > -26.15))) return !1;
     return UP_TABLES.every(([a, y, b]) => y !== KT_Y[S.up] || Math.abs(x - a) > 1.12 || Math.abs(z - b) > 0.6);
   },
   // his feet on the tiles; past the eaves he falls, onto a lower roof or into the street
@@ -109,7 +109,7 @@ var KT_Y = [0, 3.3, 6.1, 10.89],
     let { x, z } = S;
     ktDown();
     // behind the houses is no way out: back in front of them
-    walkable(x, z) && z < 22 ? 0 : (([S.x, S.z] = freeGround(clamp(x, -92, -58), 20.4)), (S.yaw = PI), cut());
+    walkable(x, z) && z < -29 ? 0 : (([S.x, S.z] = freeGround(clamp(x, 79, 113), -30.6)), (S.yaw = PI), cut());
     (guide(), setTimeout(() => pop("Ouch!", "<small>You fell off the roof. Stay away from the edge</small>"), 60));
   },
   // back on the street, whatever he was doing
@@ -176,7 +176,7 @@ var KT_Y = [0, 3.3, 6.1, 10.89],
       d = kite.position.clone().sub(a);
     (string.position.copy(a).addScaledVector(d, 0.5), string.scale.set(1, d.length(), 1), string.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()));
   },
-  KT_STUCK = [-80.3, 11.3, 23.75],
+  KT_STUCK = [90.7, 11.3, -27.25],
   stepKite = (dt) => {
     ktWalk(dt);
     let G_ = ktThings(),
@@ -245,7 +245,7 @@ var KT_Y = [0, 3.3, 6.1, 10.89],
         look2: KT_STUCK,
         do: (k) => fly(high.map((v, i) => v + (KT_STUCK[i] - v) * k + (i === 1 ? Math.sin(k * PI) * 2.2 : 0)), null, 0.6 * (1 - k)),
       },
-      { sec: 2.6, cam: [KT_STUCK[0] + 2.6, 12.6, 20], cam2: [KT_STUCK[0] + 1.5, 12, 21.4], look: KT_STUCK, do: () => fly(KT_STUCK, null, 0.04) },
+      { sec: 2.6, cam: [KT_STUCK[0] + 2.6, 12.6, -31], cam2: [KT_STUCK[0] + 1.5, 12, -29.6], look: KT_STUCK, do: () => fly(KT_STUCK, null, 0.04) },
       { sec: 3.2, line: "KT_roof", who: "kt_girl", start: () => face("kt_girl", gx + 0.9, gz - 2), cam: [gx + 0.9, 1.15, gz - 2.1], cam2: [gx + 0.5, 1.05, gz - 1.35], look: [gx, 0.85, gz], do: () => fly(KT_STUCK, null, 0.02) },
       { sec: 3.2, line: "KT_clue", who: "kt_girl", start: () => face("kt_man", KT_MAN[0] - 2, KT_MAN[1] + 3), cam: [KT_MAN[0] - 2.4, 1.8, KT_MAN[1] + 3.4], cam2: [KT_MAN[0] - 1.3, 1.5, KT_MAN[1] + 2.4], look: [KT_MAN[0] + 0.45, 1.1, KT_MAN[1]] },
     ]);
@@ -254,11 +254,11 @@ var KT_Y = [0, 3.3, 6.1, 10.89],
   ktAfter = () => {
     let [gx, gz] = KT_GIRL,
       x = KT_STUCK[0] + 0.7,
-      held = [x + 0.55, KT_Y[3] + 1.1, 23.6],
+      held = [x + 0.55, KT_Y[3] + 1.1, -27.4],
       home = [gx + 0.75, 0, gz + 0.1],
       hand = [gx - 0.2, 0.75, gz];
     return ktFilm([
-      { sec: 3.4, line: "KT_got", who: "lin", start: () => (Object.assign(S, { x, z: 23.75, ky: KT_Y[3], r: PI * 0.85 }), ktKite(held, null, 0)), cam: [x + 3, 12, 19.6], cam2: [x + 1, 12.4, 20], look: [x + 0.35, 11.7, 23.75], do: () => ktKite(held, null, 0.03) },
+      { sec: 3.4, line: "KT_got", who: "lin", start: () => (Object.assign(S, { x, z: -27.25, ky: KT_Y[3], r: PI * 0.85 }), ktKite(held, null, 0)), cam: [x + 3, 12, -31.4], cam2: [x + 1, 12.4, -31], look: [x + 0.35, 11.7, -27.25], do: () => ktKite(held, null, 0.03) },
       {
         sec: 3.6,
         line: "KT_back",
@@ -314,7 +314,7 @@ BX_LOOKS.kt_man = { hair: "uncle", body: jacket("#6E7A5A", "#535E42"), head: {},
 SPOTS.push(
   { id: "kt_girl", say: "Talk to the girl", extra: 1, r: 1.6, when: () => Q.kt.s === 0 && ktCan(), at: () => KT_GIRL, talk: (i) => ktGirlTalk(i, spotOf("kt_girl")) },
   { id: "kt_man", say: "Borrow the ladder", extra: 1, r: 1.6, when: () => Q.kt.s === 1 && ktCan(), at: () => KT_MAN, talk: (i) => ktManTalk(i, spotOf("kt_man")) },
-  { id: "kt_take", say: "Take the kite", extra: 1, up: 3, high: KT_Y[3], r: 1.4, when: () => Q.kt.s === 2 && !S.climb && !S.fall, at: () => [KT_STUCK[0] + 0.2, 23.75], act: ktTake },
+  { id: "kt_take", say: "Take the kite", extra: 1, up: 3, high: KT_Y[3], r: 1.4, when: () => Q.kt.s === 2 && !S.climb && !S.fall, at: () => [KT_STUCK[0] + 0.2, -27.25], act: ktTake },
   ...KT_LADDERS.flatMap((l, k) => {
     let low = [l.way[0][0], l.way[0][2]],
       top = [l.way[l.way.length - 1][0], l.way[l.way.length - 1][2]];

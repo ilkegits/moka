@@ -8,10 +8,26 @@ var Ge = Math.PI,
   },
   ROOFS = [],
   TREES = new Set(),
+  // The town is big: once it stands, every question about a spot only looks at what lies near it (squares of 8 m).
+  // `near(list, x, z)` gives what can touch x, z. Nothing is added to the lists after the town is built.
+  NEAR = new Map(),
+  nearIndex = () => {
+    let put = (list, a, b, c, d, e = 0.5) => {
+      let m = new Map();
+      list.forEach((r) => {
+        let [x0, x1, z0, z1] = b === undefined ? [r[0] - r[2], r[0] + r[2], r[1] - r[2], r[1] + r[2]] : [r[a], r[b], r[c], r[d]];
+        for (let i = Math.floor((x0 - e) / 8); i <= Math.floor((x1 + e) / 8); i++) for (let k = Math.floor((z0 - e) / 8); k <= Math.floor((z1 + e) / 8); k++) { let q = i * 4096 + k; m.has(q) ? m.get(q).push(r) : m.set(q, [r]); }
+      });
+      NEAR.set(list, m);
+    };
+    (put(SOLIDS, 0, 1, 4, 5), put(ROOFS, 0, 1, 2, 3), put(OPEN, 0, 1, 2, 3), put(BLOCKS, 0, 1, 2, 3), put(POSTS));
+  },
+  NONE = [],
+  near = (list, x, z) => { let m = NEAR.get(list); return m ? m.get(Math.floor(x / 8) * 4096 + Math.floor(z / 8)) || NONE : list; },
   clearAir = (i, e, t, n = 0.16) => {
     if (e < 0.12) return !1;
-    for (let s of SOLIDS) if (!TREES.has(s) && i > s[0] - n && i < s[1] + n && e > s[2] - n && e < s[3] + n && t > s[4] - n && t < s[5] + n) return !1;
-    for (let s of ROOFS)
+    for (let s of near(SOLIDS, i, t)) if (!TREES.has(s) && i > s[0] - n && i < s[1] + n && e > s[2] - n && e < s[3] + n && t > s[4] - n && t < s[5] + n) return !1;
+    for (let s of near(ROOFS, i, t))
       if (
         i > s[0] &&
         i < s[1] &&
@@ -29,7 +45,7 @@ var Ge = Math.PI,
   },
   air = (i, e, t) => {
     if (e < 0.1) return !1;
-    for (let n of SOLIDS) if (i > n[0] && i < n[1] && e > n[2] && e < n[3] && t > n[4] && t < n[5]) return !1;
+    for (let n of near(SOLIDS, i, t)) if (i > n[0] && i < n[1] && e > n[2] && e < n[3] && t > n[4] && t < n[5]) return !1;
     return !0;
   },
   OPEN = [
@@ -53,7 +69,7 @@ var Ge = Math.PI,
   // He goes round it instead, on the side he is steering to, else on the other.
   roundPost = (f, g, d, clear) => {
     let wide = S.mode === "first" ? 0.802 : 0.422,
-      q = POSTS.concat(others().map((t) => [t.x, t.z, wide])).find((n) => fi(S.x + f * d - n[0], S.z + g * d - n[1]) < n[2]);
+      q = near(POSTS, S.x, S.z).concat(others().map((t) => [t.x, t.z, wide])).find((n) => fi(S.x + f * d - n[0], S.z + g * d - n[1]) < n[2]);
     if (!q) return;
     let x = S.x - q[0], z = S.z - q[1], r = Math.max(fi(x, z), q[2] + 0.002), a = Math.atan2(z, x), way = x * g - z * f < 0 ? -1 : 1;
     // once he goes round one side he stays with it, or a head-on push would jitter left and right
@@ -64,9 +80,9 @@ var Ge = Math.PI,
     }
   },
   walkable = (i, e) => {
-    if (!OPEN.some((n) => i > n[0] && i < n[1] && e > n[2] && e < n[3])) return !1;
-    for (let n of BLOCKS) if (i > n[0] && i < n[1] && e > n[2] && e < n[3]) return !1;
-    for (let n of POSTS) if (fi(i - n[0], e - n[1]) < n[2]) return !1;
+    if (!near(OPEN, i, e).some((n) => i > n[0] && i < n[1] && e > n[2] && e < n[3])) return !1;
+    for (let n of near(BLOCKS, i, e)) if (i > n[0] && i < n[1] && e > n[2] && e < n[3]) return !1;
+    for (let n of near(POSTS, i, e)) if (fi(i - n[0], e - n[1]) < n[2]) return !1;
     return !0;
   };
 function buildTown(i) {
