@@ -53,7 +53,7 @@ var save = () => {
     (Zl++, stopVoice(), hideMeaning());
   },
   note = (i, e, t) => {
-    el("#goal").innerHTML = `<b>${i}</b>${e ? `<span class="now">${e}</span>` : ""}${t ? `<span class="pay">${t}</span>` : ""}<span id="far">${S.far || ""}</span>`;
+    el("#goal").innerHTML = `<b>${i}</b>${e ? `<span class="now">${e}</span>` : ""}${t ? `<span class="pay">${t}</span>` : ""}<span id="far" class="${S.blue ? "pin" : ""}">${S.far || ""}</span>`;
   },
   noteTea = (i) => {
     let e = tellTea(i),

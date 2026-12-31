@@ -288,41 +288,67 @@ var openLog = () => {
   MAP = {}, // the part of the world on the map, see CITY in 86-suzhou-train
   onMap = (z) => (z > SU.from) === (MAP.z0 > SU.from),
   pin = (i, e) => `left:${((i - MAP.x0) / (MAP.x1 - MAP.x0)) * 100}%;top:${((e - MAP.z0) / (MAP.z1 - MAP.z0)) * 100}%`,
-  openMap = () => {
-    // no jumping across town while the clock runs
-    if (noMap()) return pop("No time for the map", "<small>Run!</small>");
-    (stopVoice(), (S.face = 0));
-    let i = target();
-    ((el("#pins").innerHTML =
+  // the map of town `view`: names, people, you, the way and your pin. Gives back what the way covers
+  drawPins = () => {
+    let k = PIN.view,
+      here = k === +inSu(),
+      i = target(),
+      mine = Q.pin && pinCity(Q.pin[1]),
+      at = (p) => pin(...p);
+    el("#pins").innerHTML =
       PLACES.map(([e, t, n], s) => (onMap(n) ? `<button data-i="${s}" style="${pin(t, n)}">${e}</button>` : "")).join("") +
       SPOTS.filter((e) => !e.shop && !e.door && !e.inn && !/^(bike|ferry2?|passer|doudou|hail|phone\d|bx\d|redbox|xm|hong|sc_k\d|sc_food|sc_veg|oldpic|cr_pick|cu_\w+|tw|opm|secret)$/.test(e.id) && shown(e) && onMap(e.at()[1]))
-        .map((e) => {
-          let [t, n] = e.at();
-          return `<u class="${e === i ? "next" : ""}" style="${pin(t, n)}"></u>`;
-        })
+        .map((e) => `<u class="${e === i ? "next" : ""}" style="${at(e.at())}"></u>`)
         .join("") +
       BIKES.filter((b, k) => k % 3 === 0 && b !== S.bike && onMap(b.z)).map((b) => `<i style="${pin(b.x, b.z)}"></i>`).join("") +
-      (i && (i.shop || i.door || !SPOTS.includes(i) || /^(bike|ferry2?|doudou)$/.test(i.id)) ? `<u class="next" style="${pin(...i.at())}"></u>` : "") +
-      `<s style="${pin(...(S.home ? HOME[S.home].door : [S.x, S.z]))};--r:${Math.round(((PI - S.r) * 180) / PI)}deg"></s>`),
-      (el("#pins").onclick = (e) => {
+      (i && (i.shop || i.door || !SPOTS.includes(i) || /^(bike|ferry2?|doudou)$/.test(i.id)) && onMap(i.at()[1]) ? `<u class="next" style="${at(i.at())}"></u>` : "") +
+      (here ? `<s style="${at(standsAt())};--r:${Math.round(((PI - S.r) * 180) / PI)}deg"></s>` : "") +
+      (mine === k ? `<em style="${at(Q.pin)}"></em>` : "");
+    for (let t of document.querySelectorAll("#towns button")) t.setAttribute("aria-pressed", +t.dataset.k === k);
+    // the way on this map: to your pin if there is one, else to the mission
+    let way = null;
+    if (!Q.pin) way = here ? navMap(i) : null;
+    else if (here) way = navMap(pinGoal());
+    else if (mine === k) way = navMap({ pin: 1, at: () => Q.pin }, STATIONS()[k]);
+    el("#mapsay").textContent = !Q.pin
+      ? "Tap the map to drop a pin"
+      : mine !== +inSu()
+        ? `Your pin is in ${TOWNS[mine]}. The blue way ${here ? "takes you to the train" : "starts at the station"}`
+        : here && way
+          ? `${way.long} m to your pin. Tap the pin to remove it`
+          : `Your pin is in ${TOWNS[mine]}`;
+    return way;
+  },
+  tapMap = (e) => {
+    if (e.target.closest("em")) return (pinSet(null), drawPins(), zoomMap(1, null));
+    let t = e.target.closest("button"),
+      r = el("#pins").getBoundingClientRect(),
+      [x, z] = t ? placeOf(PLACES[+t.dataset.i]) : [MAP.x0 + ((e.clientX - r.left) / r.width) * (MAP.x1 - MAP.x0), MAP.z0 + ((e.clientY - r.top) / r.height) * (MAP.z1 - MAP.z0)],
+      p = pinSpot(x, z);
+    p && (pinSet(p), ding(988), drawPins(), zoomMap(1, null));
+  },
+  openMap = (town) => {
+    // the clock is running: no time to read a map
+    if (noMap()) return pop("No time for the map", "<small>Run!</small>");
+    (stopVoice(), (S.face = 0));
+    PIN.view = typeof town === "number" ? town : +inSu();
+    showCity(PIN.view);
+    ((el("#pins").onclick = tapMap),
+      (el("#towns").onclick = (e) => {
         let t = e.target.closest("button");
-        if (!t) return;
-        let n = PLACES[+t.dataset.i];
-        getOff(1);
-        typeof n[3] == "string" ? goTo(SPOTS.find((s) => s.id === n[3])) : land(n[3], n[4], n[5]);
+        t && openMap(+t.dataset.k);
       }),
       (el("#map").hidden = !1),
       bar("map"),
-      mode("map"),
-      zoomMap(1, null));
-    let way = navMap(i);
-    // the map is bigger than the screen: start where you are
-    let [a, b] = S.home ? HOME[S.home].door : [S.x, S.z],
+      mode("map"));
+    let way = drawPins();
+    zoomMap(1, null);
+    // the map is bigger than the screen: start where you are (or at your pin, or in the middle)
+    let [a, b] = PIN.view === +inSu() ? standsAt() : Q.pin && pinCity(Q.pin[1]) === PIN.view ? Q.pin : [(MAP.x0 + MAP.x1) / 2, (MAP.z0 + MAP.z1) / 2],
       s = el("#scroll"),
       w = el("#sheet");
     s.scrollLeft = ((a - MAP.x0) / (MAP.x1 - MAP.x0)) * w.offsetWidth - s.clientWidth / 2;
     s.scrollTop = ((b - MAP.z0) / (MAP.z1 - MAP.z0)) * w.offsetHeight - s.clientHeight / 2;
-    el("#map header > span").textContent = way ? `${way.long} m to go. Tap a place to go there` : "Tap a place to go there";
     if (!way) return;
     // so near or so far that the whole way is on the screen
     let [k, q] = [(MAP.x1 - MAP.x0) / (way.x1 - way.x0 + 34), (MAP.z1 - MAP.z0) / (way.z1 - way.z0 + 34)];

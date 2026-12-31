@@ -637,7 +637,9 @@
       }),
       document.addEventListener("visibilitychange", () => {
         AC && (document.hidden ? AC.suspend() : AC.resume());
+        document.hidden && keepSpot();
       }),
+      addEventListener("pagehide", keepSpot),
       (el("#leave").onclick = leave),
       (el("#shut2").onclick = onward),
       (el("#more").onclick = openLog),
@@ -808,6 +810,7 @@
         walkable: walkable,
         clear: clear,
         map: openMap,
+        pin: { tap: tapMap, goal: pinGoal, spot: pinSpot, set: pinSet, MAP },
         go: goTo,
         land: land,
         PLACES: PLACES,
@@ -830,7 +833,7 @@
       ((AC = new (window.AudioContext || window.webkitAudioContext)()), loadSong(Q.su2 ? 1 : 0));
     } catch {}
     sellersHere();
-    (Q.intro ? (Q.su2 && land(0, SU.z + 23, PI), Q.news && welcome()) : opening(), el("#engb").onclick = () => helper.open(el("#eng").hidden), el("#speak2").onclick = helper.hear, el("#go2").onclick = helper.go, (el("#ask2").onkeydown = (P) => { P.stopPropagation(); P.key === "Enter" && helper.go(); }), eyesLabel(), document.body.classList.add("ready"), (window.READY = 1));
+    (Q.intro ? (backToSpot(), Q.news && welcome()) : opening(), el("#engb").onclick = () => helper.open(el("#eng").hidden), el("#speak2").onclick = helper.hear, el("#go2").onclick = helper.go, (el("#ask2").onkeydown = (P) => { P.stopPropagation(); P.key === "Enter" && helper.go(); }), eyesLabel(), document.body.classList.add("ready"), (window.READY = 1));
     let j = performance.now();
     window.F = [];
     let B = 0;

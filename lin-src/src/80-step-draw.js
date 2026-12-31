@@ -177,21 +177,25 @@ function step(i) {
     h !== S.near && ((S.near = h), actLabel(h));
   }
   !S.told && S.dist > 1.6 && ((S.told = 1), guide());
-  let l = target();
+  stepPin();
+  stepSpot(i);
+  let l = target(),
+    own = pinGoal(),
+    far = "";
   if (((arrow.visible = a && !!l && !l.rest && !!l.inn === !!S.home), l)) {
     let [h, c] = l.at();
     S.at = [h, (l.id === "doudou" ? 1.1 : 2) + (l.high || deck(h, c)), c];
-    let u = Math.round(Math.hypot(S.x - h, S.z - c)),
-      f = arrow.visible && !S.home && S.told && u > 3 ? NAV.html || `${u} m` : "";
-    S.race && (f = `${Math.ceil(S.race.t)} s`);
-    S.clock && (f = clockText());
-    S.cr && (f = `${Math.ceil(S.cr.t)} s`);
-    f !== S.far && ((S.far = f), (el("#far").innerHTML = f));
-  } else {
-    let f = S.heat ? heatText() : S.cr ? `${Math.ceil(S.cr.t)} s` : S.race ? `${Math.ceil(S.race.t)} s` : S.clock ? clockText() : "";
-    f !== S.far && ((S.far = f), (el("#far").innerHTML = f));
-  }
-  stepNav(i, arrow.visible && !S.up && !S.climb ? l : null);
+    let u = Math.round(Math.hypot(S.x - h, S.z - c));
+    far = arrow.visible && !S.home && S.told && u > 3 ? (!own && NAV.html) || `${u} m` : "";
+    S.race && (far = `${Math.ceil(S.race.t)} s`);
+    S.clock && (far = clockText());
+    S.cr && (far = `${Math.ceil(S.cr.t)} s`);
+  } else far = S.heat ? heatText() : S.cr ? `${Math.ceil(S.cr.t)} s` : S.race ? `${Math.ceil(S.race.t)} s` : S.clock ? clockText() : "";
+  // with a pin, the line at the top is the blue way to it
+  let blue = !!own && !S.home && S.told;
+  blue && (far = NAV.html || `${Math.round(Math.hypot(S.x - own.at()[0], S.z - own.at()[1]))} m`);
+  (far !== S.far || blue !== S.blue) && ((S.far = far), (S.blue = blue), (el("#far").innerHTML = far), el("#far").classList.toggle("pin", blue));
+  stepNav(i, S.up || S.climb ? null : own || (arrow.visible ? l : null));
   drawMini(i);
   S.told && (ib.t += i);
   for (let h of walkers)

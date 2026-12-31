@@ -1,0 +1,10 @@
+// node tests/spot.mjs [street|home|suzhou|old] : the game opens where you last left off
+import { sim, SAVE } from './sim.mjs';
+const way = process.argv[2] || 'street';
+const AT = { street: [0, 0.5, 1.2, 0.7, ''], home: [140.5, 0.4, 3, 0.2, 'lin'], suzhou: [0, 240, 0.5, 2, ''], old: null }[way];
+const { G, S, Q, run, land, ok, done } = await sim({ ...SAVE, ...(AT ? { at: AT } : {}), su2: way === 'suzhou' || way === 'old' ? 1 : 0 });
+await run(1);
+if (AT) { ok('same spot', Math.hypot(S.x - AT[0], S.z - AT[1]) < 0.6, `${S.x.toFixed(2)} ${S.z.toFixed(2)}`); way === 'home' || ok('same way of looking', Math.abs(S.yaw - AT[3]) < 0.05, S.yaw.toFixed(2)); ok('same home', (S.home || '') === AT[4], S.home); ok('on your feet', /third|first/.test(S.mode), S.mode); }
+else ok('an old game starts at the station as before', S.z > 215, S.z.toFixed(1));
+if (way === 'street') { land(0, -6, 0); await run(2); ok('the new spot is saved', Math.abs(JSON.parse(globalThis.localStorage.getItem('lin-game-2')).at[1] + 6) < 1, JSON.stringify(Q.at)); }
+done();

@@ -63,11 +63,13 @@ var PICS = {},
     if (!/third|first/.test(S.mode) || (MINI.wait -= dt) > 0) return;
     MINI.wait = 0.05;
     let c = el("#way canvas"),
-      town = el("#map canvas"),
+      k0 = +!!CITY.now, // the town you are in, whichever one the map panel shows
+      town = CITY.maps[k0],
+      area = CITY.areas[k0],
       [x, z] = S.home ? HOME[S.home].door : [S.x, S.z],
       way = (!S.home && NAV.path) || null,
       was = [x.toFixed(2), z.toFixed(2), S.yaw.toFixed(2), S.r.toFixed(2), way && way.length + "," + way[way.length - 1]].join();
-    if (was === MINI.was || !town.width) return;
+    if (was === MINI.was || !town?.width) return;
     MINI.was = was;
     let g = c.getContext("2d"),
       [w, h] = [c.width, c.height],
@@ -76,16 +78,22 @@ var PICS = {},
       [co, si] = [Math.cos(S.yaw), Math.sin(S.yaw)],
       on = ([a, b]) => { let [u, v] = [(a - x) * k, (b - z) * k]; return [mx + u * co - v * si, my + u * si + v * co]; };
     (g.setTransform(1, 0, 0, 1, 0, 0), (g.fillStyle = "#8C8A92"), g.fillRect(0, 0, w, h));
-    (g.translate(mx, my), g.rotate(S.yaw), g.scale(k, k), g.drawImage(town, MAP.x0 - x, MAP.z0 - z, MAP.x1 - MAP.x0, MAP.z1 - MAP.z0), g.setTransform(1, 0, 0, 1, 0, 0));
+    (g.translate(mx, my), g.rotate(S.yaw), g.scale(k, k), g.drawImage(town, area.x0 - x, area.z0 - z, area.x1 - area.x0, area.z1 - area.z0), g.setTransform(1, 0, 0, 1, 0, 0));
+    // the goal, or the edge of the screen on its side
+    let mark = (at, col) => {
+      let [a, b] = at.map((q, n) => Math.round(clamp(q, 8, [w, h][n] - 8)));
+      ((g.fillStyle = "#3A100C"), g.fillRect(a - 7, b - 7, 14, 14), (g.fillStyle = col), g.fillRect(a - 4, b - 4, 8, 8));
+    };
     if (way) {
-      let p = way.map((q, n) => on(n ? q : [x, z]));
+      let col = NAV.pin ? "#3C8CFF" : "#FFD23C",
+        p = way.map((q, n) => on(n ? q : [x, z]));
       ((g.lineJoin = g.lineCap = "round"), g.beginPath());
       p.forEach((q, n) => (n ? g.lineTo(...q) : g.moveTo(...q)));
-      ((g.strokeStyle = "#3A100C"), (g.lineWidth = 8), g.stroke(), (g.strokeStyle = "#FFD23C"), (g.lineWidth = 4), g.stroke());
-      // the goal, or the edge of the screen on its side
-      let [a, b] = p[p.length - 1].map((q, n) => Math.round(clamp(q, 8, [w, h][n] - 8)));
-      ((g.fillStyle = "#3A100C"), g.fillRect(a - 7, b - 7, 14, 14), (g.fillStyle = "#FFD23C"), g.fillRect(a - 4, b - 4, 8, 8));
+      ((g.strokeStyle = "#3A100C"), (g.lineWidth = 8), g.stroke(), (g.strokeStyle = col), (g.lineWidth = 4), g.stroke());
+      mark(p[p.length - 1], col);
     }
+    // with a pin, the mission keeps its yellow square
+    NAV.pin && arrow.visible && !S.home && mark(on([S.at[0], S.at[2]]), "#FFD23C");
     // you
     (g.translate(mx, my), g.rotate(PI - S.r + S.yaw));
     for (let [f, m] of [["#3A100C", 1.45], ["#4AA8F8", 1]]) {

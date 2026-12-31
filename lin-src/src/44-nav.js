@@ -153,18 +153,18 @@ var NAV = { c: 0.5, x0: -142, z0: -35, w: 460, h: 920, clr: null, dist: null, go
     return turn < 0 ? null : { x: s[turn][0], z: s[turn][1], way: bend[turn] > 0 ? "left" : "right", d: turn, h: dir(s[Math.max(0, turn - 6)], s[turn]) };
   },
   NAVWORD = { left: "Left", right: "Right", up: "Straight on", back: "Turn around" },
-  // the big yellow sign: three arrows, one of them is shown
+  // the big sign, yellow for a mission and blue for your own pin: three arrows, one of them is shown
   navSign = () => {
     let g = new THREE.Group(),
       up = (x, y) => (y < 9 ? Math.abs(x) <= y : Math.abs(x) < 3 && y < 19),
       left = (x, y) => (x < -1 ? Math.abs(y - 7) <= x + 9 && x > -10 : x < 6 && Math.abs(y - 7) < 3) || (x > 0 && x < 6 && y > 4 && y < 19),
-      make = (on) =>
+      make = (on, [side, face, top, edge]) =>
         add(
           vox(
             (x, y, z) => {
               if (Math.abs(z) > 1) return 0;
-              if (on(x, y)) return Math.abs(z) < 1 ? "#E8B850" : on(x, y - 1) ? "#F6D266" : "#FCE9A0";
-              for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) if (on(x + a, y + b)) return "#4A160E";
+              if (on(x, y)) return Math.abs(z) < 1 ? side : on(x, y - 1) ? face : top;
+              for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) if (on(x + a, y + b)) return edge;
               return 0;
             },
             [-12, 12],
@@ -177,13 +177,15 @@ var NAV = { c: 0.5, x0: -142, z0: -35, w: 460, h: 920, clr: null, dist: null, go
           0, 0, 0, 0,
           { nc: 1, nr: 1, to: g },
         );
-    g.m = { up: make(up), left: make(left), right: make((x, y) => left(-x, y)) };
+    let three = (c) => ({ up: make(up, c), left: make(left, c), right: make((x, y) => left(-x, y), c) });
+    ((g.m = three(["#E8B850", "#F6D266", "#FCE9A0", "#4A160E"])), (g.b = three(["#2468D8", "#3C8CFF", "#A8D2FF", "#0E2250"])));
     ((g.visible = !1), scene.add(g), (NAV.sign = g));
   },
   navIcon = (way) =>
     `<svg class="turn" viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true"${way === "right" ? ' style="scale:-1 1"' : ""}><path d="${way === "back" ? "M3 0h5v1h1v1h1v9H7V4H5v3h2v1H6v1H5v1H3V9H2V8H1V7h1V2h1z" : way === "up" ? "M5 0h1v1h1v1h1v1h1v1h1v1H7v6H4V5H1V4h1V3h1V2h1V1h1z" : "M4 0v3h6v8H7V6H4v3H3V8H2V7H1V6H0V4h1V3h1V2h1V1h1z"}"/></svg>`,
-  // called in every step while you walk. l: where the yellow arrow is
+  // called in every step while you walk. l: where the way has to lead (your pin, or where the yellow arrow is)
   stepNav = (dt, l) => {
+    NAV.pin = !!l?.pin;
     let on = /third|first/.test(S.mode) && l && !l.rest && !S.home && !S.boat && S.told,
       goal = l && (l.to || l);
     if (!on) return ((NAV.next = NAV.aim = NAV.path = null), (NAV.html = ""));
@@ -218,7 +220,7 @@ var NAV = { c: 0.5, x0: -142, z0: -35, w: 460, h: 920, clr: null, dist: null, go
     if (!g) return;
     g.visible = !!n && /third|first/.test(S.mode) && n.d < 60 && n.d > 2 && !(RC.room && S.mode === "third"); // a street sign has no place in a room
     if (!g.visible) return;
-    for (let k in g.m) g.m[k].visible = k === n.way;
+    for (let k in g.m) ((g.m[k].visible = !NAV.pin && k === n.way), (g.b[k].visible = NAV.pin && k === n.way));
     // from high up the corner can be above the picture: then the sign stands on the way there, as far as you can see
     let high = S.mode === "first" ? 2 : 2 - clamp(S.el - 0.4, 0, 1) * 1.6,
       far = 1,
@@ -233,9 +235,8 @@ var NAV = { c: 0.5, x0: -142, z0: -35, w: 460, h: 920, clr: null, dist: null, go
     g.rotation.set(-clamp(S.mode === "first" ? 0 : S.el, 0, 1.4) * 0.85, n.h + PI, 0, "YXZ");
   },
   // the line on the map panel, new every time the map opens. Gives back the corners of what it covers
-  navMap = (l) => {
-    let from = S.home ? HOME[S.home].door : [S.x, S.z],
-      goal = l && !l.rest && !l.inn && (l.to || l);
+  navMap = (l, from = standsAt()) => {
+    let goal = l && !l.rest && !l.inn && (l.to || l);
     if (!goal) return null;
     let [x, z] = goal.at(),
       g = NAV.goal;
@@ -245,6 +246,6 @@ var NAV = { c: 0.5, x0: -142, z0: -35, w: 460, h: 920, clr: null, dist: null, go
     let W = MAP.x1 - MAP.x0,
       H = MAP.z1 - MAP.z0,
       d = "M" + p.map(([a, b]) => `${(a - MAP.x0).toFixed(1)} ${(b - MAP.z0).toFixed(1)}`).join("L");
-    el("#pins").insertAdjacentHTML("afterbegin", `<svg id="route" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path class="edge" pathLength="1" d="${d}"/><path pathLength="1" d="${d}"/></svg>`);
+    el("#pins").insertAdjacentHTML("afterbegin", `<svg id="route" class="${l.pin ? "pin" : ""}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path class="edge" pathLength="1" d="${d}"/><path pathLength="1" d="${d}"/></svg>`);
     return { x0: Math.min(...p.map((q) => q[0])), x1: Math.max(...p.map((q) => q[0])), z0: Math.min(...p.map((q) => q[1])), z1: Math.max(...p.map((q) => q[1])), long: Math.round(navLength(p)) };
   };
