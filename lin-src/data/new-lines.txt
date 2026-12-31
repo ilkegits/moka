@@ -489,6 +489,7 @@ C_guard_tell|里面很漂亮。请走路进去！|It's beautiful inside. Please 
 SH_bike|不好意思，店里不能骑车！|Sorry, you can't ride a bike in the shop!
 G_at_jingan|静安寺在小巷的西边，很近。|Jing'an Temple is west of the alley, very near.
 G_at_nanjing|南京路在小巷的东边。|Nanjing Road is east of the alley.
+G_at_people|人民广场在南京路的北边。|People's Square is at the north end of Nanjing Road.
 G_at_huaihai|淮海路在外滩的东边。|Huaihai Road is east of the Bund.
 G_at_wukang|武康大楼在安福路的东边。|The Wukang Mansion is at the east end of Anfu Road.
 G_at_lujiazui|陆家嘴在河对面，那里的楼很高。|Lujiazui is across the river. The buildings there are very tall.

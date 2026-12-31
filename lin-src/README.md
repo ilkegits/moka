@@ -126,3 +126,8 @@ ilkem chose from pictures: walking = a mix of "Lin's phone" and "Round map", men
 - Nothing may stand in the car lanes of Anfu Road and the Bund; both crossings have traffic lights (`LIGHT_PLAN`) and are kept free of street lamps (`MOUTHS_FREE`).
 - Coloured light on the ground at night: `shine(x, z, colour, how far, how strong)`. Glowing plain colours have to be in `EMIT` (41), walls in floodlight match `flood` there.
 - Pictures: `python tex_nanjing.py`. `font/zw.woff2` holds the few characters that the main font lacks. Test: `tests/nanjing.mjs`.
+
+## People's Square and the old banks (31 December 2026, after 9 photos by day)
+- `38-square.js`: the two ends of Nanjing Road. `peoplesSquare` (x 40 to 90, z -68 to -19): fountain, museum, metro entrance, domed store on the corner, clock tower house, and the park with its matchmaking corner. `oldBanks` (x 30 to 56, z 45 to 52): custom house with the clock, pale bank. `waterfront` (x 37 to 62, z 118 to 126): four towers across the river, seen from the Bund.
+- The map and the grids reach north to z -71 (44, 86-suzhou-train).
+- Pictures: `python tex_square.py`. Test: `tests/square.mjs`.

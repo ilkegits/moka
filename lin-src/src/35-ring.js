@@ -107,7 +107,7 @@ function ringStreets(i, tools, sh, my) {
 
   // ================ the old side: from the palace to the Bund
   // the red palace wall goes on along the whole North street
-  for (let [a, c] of [[-64, -30], [30, 84]]) {
+  for (let [a, c] of [[-64, -30], [30, 46.4], [50.8, 56.8]]) { // then the park gate and People's Square (38-square)
     for (let x = a; x < c - 0.1; x += (c - a) / 4) add(i.box("redwall", (c - a) / 4, 4.4, 1), mat("redwall"), x + (c - a) / 8, 2.2, -30);
     (cube("#D9A233", c - a, 0.22, 1.3, (a + c) / 2, 4.5, -30), solid(a, c, -30.6, -29.4, 0, 4.6));
   }
@@ -119,7 +119,7 @@ function ringStreets(i, tools, sh, my) {
 
   // the east end of North street; from here Nanjing Road (38-nanjing) goes south to the Bund.
   // (nth decides what the next houses look like: it goes on as if the old avenue still stood here)
-  (row(-W, 82.1, -29.3, -19.2, 6.4, 0.6), (nth += 2));
+  nth += 3; // the store on the corner is in 38-square
   (ground("asphalt", 62.3, 77.2, 33.9, 38.1, 0.0165), ground("pave", 62.3, 66, 32, 33.9, 0.02), ground("pave", 62.3, 70, 38.1, 40, 0.02), open(61, 71, 32.45, 39.55));
   for (let [z, x] of [[33.95, 66], [38.05, 70]]) cube("#C8C2B6", x - 62.3, 0.07, 0.14, (62.3 + x) / 2, 0.035, z);
   open(64, 76.6, 52.4, 65.6);
@@ -133,7 +133,7 @@ function ringStreets(i, tools, sh, my) {
   (row(PI, 22, 30, 57, 5.8), (nth += 3));
   for (let [x, z] of [[27, -25.9], [38, -25.9], [55, -25.9], [66, -25.9], [33, 15.2], [43, 21], [56, 15.2], [65, 21]]) smallTree(x, z, x);
   for (let [x, z] of [[34, -20], [60, -20], [38, 14.9], [60, 21]]) light(x, z);
-  (bench(48.5, -26, 0), bench(31, 21, PI), bench(61, 15.1, 0), scooter(53.5, 15.3, "#C8504A"), scooter(41, -20.2, "#4A8A9A"), scooter(46.9, 2, "#E8DCC4"));
+  (bench(44.2, -26, 0), bench(31, 21, PI), bench(61, 15.1, 0), scooter(53.5, 15.3, "#C8504A"), scooter(41, -20.2, "#4A8A9A"), scooter(46.9, 2, "#E8DCC4"));
   (lanterns(46, 51, -8), lanterns(46, 51, 4), car(31, 54.4, "#8E9AA8"), car(-34, 54.4, "#C8504A"), car(-76, 54.4, "#E8DCC4"));
   (pole(65.2, 15.2, 0, "sign_square", 1.7), pole(65.2, -20, 0, "sign_north", 1.15));
 

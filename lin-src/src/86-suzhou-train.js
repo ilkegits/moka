@@ -1,7 +1,7 @@
 // Between Shanghai and Suzhou: the train there and back, and what changes with the city: what is drawn, the map and the music.
 // Only one city is drawn at a time. Everything that belongs to Shanghai is on layer 1, Suzhou is on layer 2, and what is always
 // needed (you, the sky, the rooms, the arrow) stays on layer 0.
-var CITY = { now: null, maps: [], areas: [{ x0: -140, x1: 201, z0: -33, z1: 219 }, { x0: -137, x1: 79, z0: 223, z1: 420 }] },
+var CITY = { now: null, maps: [], areas: [{ x0: -140, x1: 201, z0: -70, z1: 219 }, { x0: -137, x1: 79, z0: 223, z1: 420 }] },
   cityMask = (su) => 1 | (su ? 4 : 2),
   cityLayers = () => {
     let keep = new Set(),

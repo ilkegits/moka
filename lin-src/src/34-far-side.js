@@ -97,11 +97,7 @@ function farSide(i, tools, sh, my) {
   // west block, between the river and the street
   let x;
   // (the west block is the plaza in 36)
-  // east block
-  x = 37;
-  for (let [w, h, l] of [[6.6, 3, "wdv"], [6.2, 3.2, "vew"], [7, 2.9, "wdvw"], [4.6, 3.1, "vd"]]) {
-    (house(x, x + w, 118.2, 124.4, h), face(PI, 118.2, x + 0.3, x + w - 0.3, l), (x += w + 0.2));
-  }
+  // (the east block at the water: four towers, 38-square)
   let hollow = (x0, x1, z, r, s, n) => b(x0, x1, z, r, 3.9, { ...s, gh: 3.06, g: [], up: up(s.side, n), sides: [-1, 1], roof: 1.2, hollow: 1 });
   (hollow(37.2, 42.8, S0, 0, cream, 2),
     b(43, 51, S0, 0, 7.6, { ...grey, gh: 3, g: [["", 0.4], ["sh_cosm", 4], ["sh_door", 2]], up: up("up_grey", 3), sides: [-1, 1] }),

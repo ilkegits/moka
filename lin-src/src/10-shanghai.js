@@ -356,7 +356,7 @@ function shanghai(i, { on: e, ground: t, house: n, face: s, roof: a, solid: r, b
       Y = me - 1.45,
       ne = 3.5;
     (u(Ue(3.1, 1.8, 3), m("#BAAE94"), ne, H + 0.9, Y), u(Ue(3.4, 0.22, 3.3), m("#DAD0B8"), ne, H + 1.8, Y), u(Ue(2.7, 2.6, 2.7), m("#C4B99E"), ne, H + 3.1, Y));
-    for (let ie of [0, _t / 2, -_t / 2]) E(ne, 0, Y, ie, () => u(f("bd_clock", 2.1, 2.1, { fit: 1 }), _("bd_clock"), 0, H + 3.1, 1.37));
+    for (let ie of [0, _t / 2, -_t / 2]) E(ne, 0, Y, ie, () => [-0.6, 0, 0.6].forEach((q) => u(Ue(0.36, 1.5, 0.08), m("#4A5A66"), q, H + 3.1, 1.36)) /* the big clock is on the custom house (38-square) */);
     (u(Ue(3.1, 0.24, 3.1), m("#DAD0B8"), ne, H + 4.5, Y), u(Ue(1.9, 1.1, 1.9), m("#BAAE94"), ne, H + 5.1, Y));
     for (let ie of [-0.5, 0, 0.5]) u(Ue(0.28, 0.8, 0.06), m("#4A5A66"), ne + ie, H + 5.1, Y + 0.95);
     (u(new THREE.ConeGeometry(1.25, 1.2, 4), m("#8E826C"), ne, H + 6.25, Y, _t / 4), le(ne, H + 6.6, Y), r(1.9, 5.1, Y - 1.5, Y + 1.5, H, H + 7));
@@ -402,7 +402,7 @@ function shanghai(i, { on: e, ground: t, house: n, face: s, roof: a, solid: r, b
       [62.8, H > 0 ? 7 : 9, 3, "bd_stone"],
       [72, 10, 2, "bd_deco"],
     ]) {
-      if (H > 0 && Y > 70) continue; // East avenue comes out here
+      if (H > 0 && (Y > 70 || Y < 50)) continue; // Nanjing Road comes out there; the two tall banks are in 38-square
       let ge = H > 0 ? Y : -Y - ne;
       b(ge, ge + ne, me, 0, H < 0 && Y > 60 ? 1.45 : $, { ...ee, side: xe, gh: 4, g: [["bd_arch", ne]], up: Array.from({ length: ie }, () => [xe, 3.4]), sides: Y > 55 && Y < 70 ? [-H, H] : Y === 45 ? [-H, H] : [-H] });
     }

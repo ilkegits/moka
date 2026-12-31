@@ -15444,6 +15444,37 @@
 ],
 "en": "Nanjing Road is east of the alley."
 },
+"G_at_people": {
+"who": "*",
+"zh": [
+[
+"人民广场",
+"rénmínguǎngchǎng",
+0
+],
+[
+"在",
+"zài",
+0
+],
+[
+"南京路",
+"nánjīnglù",
+0
+],
+[
+"的",
+"de",
+0
+],
+[
+"北边。",
+"běibiān",
+0
+]
+],
+"en": "People's Square is at the north end of Nanjing Road."
+},
 "G_at_huaihai": {
 "who": "*",
 "zh": [
@@ -43600,6 +43631,17 @@
 ]
 ],
 "en": "Nanjing Road"
+},
+"w_p_p_people": {
+"who": "Lin",
+"zh": [
+[
+"人民广场",
+"rénmínguǎngchǎng",
+0
+]
+],
+"en": "People's Square"
 },
 "w_p_p_huaihai": {
 "who": "Lin",

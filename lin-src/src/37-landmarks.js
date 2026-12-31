@@ -266,20 +266,17 @@ function landmarks(i, tools, sh, my) {
 
   // ================ Nanjing Road is in 38-nanjing. What one sees of the city behind it:
   {
-    // --- far behind the palace wall: the hotel with the flying saucer on top, a round-domed tower, a blue one with one shoulder
+    // --- far behind the palace wall: the hotel with the flying saucer on top, a blue one with one shoulder; in front of them lies People's Square (38-square)
     {
       let x = 71.6,
-        z = -66,
+        z = -80,
         p = [];
       for (let k = 0; k < 8; k++) { let t = -(k + 0.5) * PI / 4; p.push([x + cos(t) * 6.2, z + sin(t) * 6.2]); }
       (skin(ring(p), 0, 27, "nj_hotel", 2.4, 9, G), lid(p, 27, "#D8DCE0"), add(mn(3.2, 3.6, 2.4, 12), flat("#D8DCE0", G), x, 28, z), add(mn(7, 3.4, 2, 24), flat("#C4CCD4", G), x, 30, z), add(mn(7.3, 7.3, 0.5, 24), flat("#EDF0F2", G), x, 31.2, z), add(mn(5, 7, 0.9, 24), flat("#D8DCE0", G), x, 31.9, z));
       let d = add(new THREE.SphereGeometry(4.6, 20, 8, 0, PI * 2, 0, W), flat("#9AB4BE", G), x, 32.3, z);
       ((d.scale.y = 0.72), add(mn(0.04, 0.3, 5, 6), flat("#C4CCD4", G), x, 37.6, z));
-      (add(mn(3, 3, 13, 14), flat("#D8C8AE", G), 63.4, 6.5, -48), add(mn(3.3, 3.3, 0.5, 14), flat("#EDE4D2", G), 63.4, 13, -48));
-      for (let k = 0; k < 8; k++) add(mn(0.22, 0.22, 2.6, 6), flat("#EDE4D2", G), 63.4 + sin(k * PI / 4) * 2, 14.5, -48 + cos(k * PI / 4) * 2);
-      (add(mn(2.5, 2.5, 0.4, 14), flat("#EDE4D2", G), 63.4, 16, -48), add(new THREE.SphereGeometry(2.2, 14, 7, 0, PI * 2, 0, W), flat("#8E9A9E", G), 63.4, 16.2, -48), add(mn(0.03, 0.08, 3, 6), flat("#8E8A88", G), 63.4, 19.6, -48));
       let w = 0;
-      for (let [h, a] of [[34, 9], [3, 8], [3, 7], [3, 6], [12, 5]]) { let q = shape(48, 48 + a, -58, -50, [0, 0, 0, 0]); (skin(ring(q), w, w + h, "tw_a", 3, h / 3, G), lid(q, w + h, "#A8C0D0"), (w += h)); }
+      for (let [h, a] of [[34, 9], [3, 8], [3, 7], [3, 6], [12, 5]]) { let q = shape(57.6, 57.6 + a, -86, -78, [0, 0, 0, 0]); (skin(ring(q), w, w + h, "tw_a", 3, h / 3, G), lid(q, w + h, "#A8C0D0"), (w += h)); }
     }
   }
 

@@ -5,7 +5,7 @@ var TAXI = { car: null, who: "driver", phase: "", t: 0, stand: null },
   // where the driver knows the way to: the word people say (85) and the name on the map
   CABTO = {
     tea: "Tea shop", bun: "Buns", fruit: "Fruit", cloth: "Clothes", super: "Supermarket", cafe: "Cafe", bake: "Bakery", flower: "Flowers", paper: "Books", yu: "Yu Garden", bund: "The Bund", pier: "Ferry",
-    pearl: "Pearl Tower", temple: "Temple", palace: "Palace", anfu: "Anfu Road", park: "Park", station: "Railway station", hot: "Hot pot", office: "Office", bridge: "Bridge", cv: "Shop", jingan: "Jing'an Temple", nanjing: "Nanjing Road", huaihai: "Huaihai Road", wukang: "Wukang Mansion", lujiazui: "Skyscrapers",
+    pearl: "Pearl Tower", temple: "Temple", palace: "Palace", anfu: "Anfu Road", park: "Park", station: "Railway station", hot: "Hot pot", office: "Office", bridge: "Bridge", cv: "Shop", jingan: "Jing'an Temple", nanjing: "Nanjing Road", huaihai: "Huaihai Road", wukang: "Wukang Mansion", lujiazui: "Skyscrapers", people: "People's Square",
   },
   roundOfWay = (c) => c.way.length * LANE_STEP,
   // metres along the way from where the car is to s
@@ -65,14 +65,14 @@ var TAXI = { car: null, who: "driver", phase: "", t: 0, stand: null },
   };
 async function taxiTalk(i) {
   note("Take a taxi", "Say where you want to go", Q.free ? "This ride is free" : `You have ${Q.money} yuan`);
-  menu([["Places", "p_p_bund p_p_yu p_p_pearl p_p_station p_p_jingan p_p_nanjing p_p_huaihai p_p_wukang p_p_lujiazui p_p_temple p_p_palace p_p_anfu p_p_park p_p_office p_p_hot"], ["Say", "p_goto hi thanksw byew"]], "Places");
+  menu([["Places", "p_p_bund p_p_yu p_p_pearl p_p_station p_p_jingan p_p_nanjing p_p_people p_p_huaihai p_p_wukang p_p_lujiazui p_p_temple p_p_palace p_p_anfu p_p_park p_p_office p_p_hot"], ["Say", "p_goto hi thanksw byew"]], "Places");
   let say = ["TX_hi"];
   if (Q.debt) {
     let c = { i, who: "cabby" };
     if (!(await ask(c, ["TX_owe", "TX_double"], "sorryw scan cash okw", (z, a, t) => (paysNow(z) || t.has("yes") ? "ok" : ""), "TX_double"))) return;
     if (Q.money < 20) return (el("#talk").hidden = !0), await speak(["TX_no"]), i() && leave();
     ((Q.money -= 20), (Q.debt = 0), save(), ding(988));
-    menu([["Places", "p_p_bund p_p_yu p_p_pearl p_p_station p_p_jingan p_p_nanjing p_p_huaihai p_p_wukang p_p_lujiazui p_p_temple p_p_palace p_p_anfu p_p_park p_p_office p_p_hot"], ["Say", "p_goto hi thanksw byew"]], "Places");
+    menu([["Places", "p_p_bund p_p_yu p_p_pearl p_p_station p_p_jingan p_p_nanjing p_p_people p_p_huaihai p_p_wukang p_p_lujiazui p_p_temple p_p_palace p_p_anfu p_p_park p_p_office p_p_hot"], ["Say", "p_goto hi thanksw byew"]], "Places");
     say = ["TX_where"];
   }
   for (;;) {
