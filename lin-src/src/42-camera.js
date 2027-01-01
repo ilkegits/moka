@@ -186,11 +186,66 @@ var AIRMAP = {
         }
     return best;
   },
+  // Far view (ilkem, 1 January 2027: in a temple hall or a room he could hardly zoom out: "i want that liberty to
+  // manually do it from any angle and even greater"). A pinch out where a wall or roof stops the lens: it goes on, from
+  // whatever side he likes, and what stands between is taken away down to the knee, like the front of a doll's house.
+  // It ends when he pinches in again as far as fits, or walks away from the place
+  WIDE = { on: 0 },
+  // is a wall, a roof or the room itself what keeps the lens from going further?
+  stopped = () => {
+    let r = RC.room;
+    return r ? roomFar(r, S.yaw) < RC.far * (r.big || 1) - 0.2 || RC.far >= 8.9 : !S.home && (ROOM.far < 0.97 || (!(S.up === 1 || S.up === 2) && ARM.short));
+  },
+  startWide = () => {
+    // from where the lens is now, so nothing jumps
+    let up = RC.k > 0.5,
+      over = up ? RC.y - deck(S.x, S.z) - 1.16 : 0,
+      d = up ? Math.hypot(RC.d, over) : S.d,
+      el = up ? Math.atan2(over, RC.d) : (ARM.el ?? camEl());
+    Object.assign(WIDE, { on: 1, zoom: S.zoom, el: S.el, x: S.x, z: S.z, px: S.x, pz: S.z, home: S.home, fits: 0, near: 99 });
+    Object.assign(S, { zoom: clamp(d / 3.4, 0.5, 5), el: clamp(el, 0.02, 1.4), d });
+    Object.assign(RC, { room: null, k: 0, x: null, side: null });
+    Object.assign(ROOM, { far: 1, el: 0 });
+    ((ARM.side = null), HIDE.all());
+  },
+  // `pinched`: he came back in himself, so the distance stays as he left it
+  endWide = (pinched) => {
+    WIDE.on = 0;
+    pinched ? S.home && (S.el = WIDE.el) : ((S.zoom = WIDE.zoom), (S.el = WIDE.el));
+    ((RC.far = clamp(3.4 * S.zoom, 2.4, 9)), (RC.lx = S.x), (RC.lz = S.z), (ARM.from = null));
+  },
+  // every pinch and turn of the wheel behind him
+  zoomBy = (k) => {
+    if (!WIDE.on && k > 1 && !S.boat && !S.cab && stopped()) startWide();
+    if (!WIDE.on) return RC.room ? roomFingers(0, k) : void (S.zoom = clamp(S.zoom * k, 0.5, 5));
+    S.zoom = clamp(S.zoom * k, 0.5, 5);
+    k < 1 && 3.4 * S.zoom <= Math.max(WIDE.fits, 2.6) && endWide(1); // in a small room "what fits" is closer than anyone pinches
+  },
+  // what is taken away this picture
+  wideCut = (dt) => {
+    if (WIDE.on && (S.mode === "first" || S.boat || S.cab || S.home !== WIDE.home || Math.hypot(S.x - WIDE.x, S.z - WIDE.z) > 30 || Math.hypot(S.x - WIDE.px, S.z - WIDE.pz) > 3)) endWide(); // 3 m in one picture: he was put somewhere else
+    ((WIDE.px = S.x), (WIDE.pz = S.z));
+    if (!WIDE.on || S.mode !== "third") return void (CUTBY.value.x = 0);
+    let floor = deck(S.x, S.z) + (S.lie || 0),
+      el = S.el,
+      free = S.home ? roomRay(roomOf(S.home), S.yaw) : freeWay({ x: S.x, y: floor + 1.16, z: S.z }, S.yaw, el, 18),
+      near = free >= Math.min(S.d, 18) - 0.1 ? 99 : Math.max(0.6, free * Math.cos(el) - 0.1),
+      roof = 1e4;
+    WIDE.fits = free;
+    // homes have their own cut (`draw`)
+    if (S.home) return void (CUTBY.value.x = 0);
+    for (let y = floor + 2; roof > 999 && y < AIRMAP.ny * AIRMAP.c; y += 0.25)
+      [[0, 0], [0.6, 0], [-0.6, 0], [0, 0.6], [0, -0.6]].some(([a, b]) => AIRMAP.full(S.x + a, y, S.z + b)) && (roof = Math.max(floor + 2.3, y - 0.35));
+    // away at once, back calmly
+    WIDE.near = near < WIDE.near ? near : Math.min(near, WIDE.near > 18 ? 99 : WIDE.near + 8 * dt);
+    CUTAT.value.set(S.x, S.z, Math.sin(S.yaw), Math.cos(S.yaw));
+    CUTBY.value.set(Math.max(10, S.d * 0.7), floor + 0.45, WIDE.near, roof);
+  },
   // Narrow places: the lens never stands further away or steeper than there is room for, however far the player has zoomed out
   // (ilkem, 30 December 2026: too many walls between him and the camera in the bazaar). Coming out, his own view is back.
   // [furthest, flattest, steepest]
   narrow = () =>
-    S.home || S.boat ? null
+    S.home || S.boat || WIDE.on ? null
     : S.up === 3 ? [5.4, 0.46, 0.9]
     : S.up ? [3.7, 0.08, 0.24]
     : null,
@@ -276,6 +331,12 @@ var AIRMAP = {
   // and stops in front of the first wall or roof on it: in at once, out again calmly. Where that leaves too little room the
   // angle helps: steeper in front of a wall, flatter under a low roof. With room again the player's own view is back.
   steady = (from, yaw, el, far, dt) => {
+    // far view: distance and angle are only his (`wideCut` takes away what is in between)
+    if (WIDE.on) {
+      ((ARM.from = { x: from.x, y: from.y, z: from.z }), (ARM.far = far), Object.assign(ARM, { in: 0, tilt: 0, high: 0, tip: 0, tv: 0, side: null, el }));
+      S.d += (far - S.d) * (1 - Math.exp(-dt * 12));
+      return el;
+    }
     // upstairs behind the railing nothing between the lens and Lin is drawn anyway (cam.near in draw)
     if (S.up === 1 || S.up === 2) return ((ARM.from = { x: from.x, y: from.y, z: from.z }), (ARM.far = S.d = far), (ARM.tilt = 0), el);
     let was = ARM.from,
@@ -311,6 +372,7 @@ var AIRMAP = {
     let mine = ARM.hand > 0 && !fresh;
     ((ARM.in = fresh ? deep : ARM.in + (deep - ARM.in) * (1 - Math.exp(-dt * 4))), mine || (ARM.high = fresh ? high : ARM.high + (high - ARM.high) * (1 - Math.exp(-dt * 4))));
     ((el += (ARM.hall + ARM.high - el) * ARM.in), (ARM.tip = Math.max(0, LOWEST - el - ARM.tilt)), (el = Math.max(el, LOWEST - ARM.tilt)), (from.y += 0.45 * ARM.in), (far = Math.max(far, 5.1) * 1.25 * ARM.in + far * (1 - ARM.in)));
+    let most = far;
     far -= Math.max(0, far - room / Math.cos(el)) * pull;
     let enough = Math.min(far, hall ? 3 : 2.8);
     if (!mine && (ARM.ask -= dt) <= 0) {
@@ -357,6 +419,7 @@ var AIRMAP = {
     else if ((ARM.wait -= dt) <= 0) S.d += Math.min(3.2 * dt, (goal - S.d) * (1 - Math.exp(-dt * 2.5)));
     // never in or behind a wall, not even for one picture. On the way into a room `roomView` sees to that
     RC.room || RC.k || held ? 0 : (S.d = Math.min(S.d, free));
+    ((ARM.short = free < most - 0.3), (ARM.el = e));
     return e;
   },
   // the nearest side with room for the lens

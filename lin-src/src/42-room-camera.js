@@ -32,7 +32,7 @@ var COLUMNS = (x, a, b, p) => [...Array.from({ length: 16 }, (_, k) => [x - 14 +
     return sightRoom(S.yaw, far) < far * 0.85;
   },
   roomHere = () => {
-    if (S.cab || S.boat) return null;
+    if (S.cab || S.boat || WIDE.on) return null;
     if (S.home) return roomOf(S.home);
     // in: a step past the door. out: a step outside it, so standing in the door never makes it go back and forth
     let within = (r, m) => S.x > r.x0 + m && S.x < r.x1 - m && S.z > r.z0 + m && S.z < r.z1 - m;

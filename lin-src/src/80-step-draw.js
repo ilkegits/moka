@@ -510,6 +510,7 @@ function draw(i) {
       full = end ? S.stand.d * S.zoom : 3.4 * S.zoom,
       d = v3(S.x, (S.lie || 0) + deck(S.x, S.z) + (end ? 0.86 : 1.16), S.z);
     S.drawn = i;
+    if (!end) (wideCut(dt), (full = 3.4 * S.zoom));
     if (!end) (stepNarrow(full, dt), (full *= ROOM.far));
     if (S.cab) e.visible = !1; // sits in the taxi
     let u = end ? 0.02 : camEl(),
@@ -545,6 +546,7 @@ function draw(i) {
     n = 2 * Math.tan((t * PI) / 360) * q.size;
     inRoom = !end && RC.k > 0;
   }
+  if (S.mode !== "third") CUTBY.value.x = 0;
   // nobody further than 70 m away: a person is some thousand triangles, and there are 274 (until 1 January 2027 this line
   // switched on again whom stepTown had left out)
   for (let h of walkers)
@@ -555,7 +557,7 @@ function draw(i) {
         (S.mode === "view" || S.mode === "map" || Math.hypot(h.x - cam.position.x, h.z - cam.position.z) < 70) &&
         !(S.mode === "talk" && Math.hypot(h.x - S.look[0], h.z - S.look[2]) < 3.2 && h !== S.busy && !inScene(h.id) && Math.hypot(h.x - cam.position.x, h.z - cam.position.z) < 2.2));
   // upstairs and in a film, lantern strings and poles right in front of the lens are left out (never the house itself)
-  cam.near = S.mode === "film" ? S.fnear || (cam.userData.near ??= cam.near) : (S.climb || S.fall) && S.mode === "third" ? clamp(Math.hypot(cam.position.x - S.x, cam.position.z - S.z) - 0.9, 0.1, 2.6) : (S.up === 1 || S.up === 2) && S.mode === "third" && cam.position.z < 21.95 ? Math.max(0.1, Math.hypot(cam.position.x - S.x, cam.position.z - S.z) - 0.42) : (cam.userData.near ??= cam.near);
+  cam.near = S.mode === "film" ? S.fnear || (cam.userData.near ??= cam.near) : (S.climb || S.fall) && S.mode === "third" ? clamp(Math.hypot(cam.position.x - S.x, cam.position.z - S.z) - 0.9, 0.1, 2.6) : (S.up === 1 || S.up === 2) && !WIDE.on && S.mode === "third" && cam.position.z < 21.95 ? Math.max(0.1, Math.hypot(cam.position.x - S.x, cam.position.z - S.z) - 0.42) : (cam.userData.near ??= cam.near);
   ((cam.fov = t), pixelSize(S.mode === "film" ? n * 1.9 : n), (cam.aspect = ys / xa), cam.updateProjectionMatrix(), cam.updateMatrixWorld(!0));
   let r = (h, c) => {
     let u = Math.sin(S.yaw),

@@ -83,7 +83,7 @@ var HIDE = {
   // in every picture a part of them; all at once after a jump, or when the lens swings round faster than that
   step() {
     let p = cam.position, f = this.from, go = f ? Math.hypot(p.x - f[0], p.y - f[1], p.z - f[2]) : 1e9, l = this.blocks;
-    if (this.off || S.home || p.z > SU.from - 20) return;
+    if (this.off || WIDE.on || S.home || p.z > SU.from - 20) return;
     if (this.next >= l.length) {
       if (go < 0.25) return;
       this.next = 0;

@@ -162,7 +162,7 @@ function yuLake(i, tools, sh, my, AT) {
       god = (x, z, r, k = 1, tint) => on(x, z, r, () => {
         let w = 2.1 * k;
         (cube("#5E1A18", w, 0.7, w * 0.8, 0, 0.35, 0.1, 0, IN), cube("#D8A23A", w + 0.1, 0.1, w * 0.8 + 0.1, 0, 0.7, 0.1, 0, IN), cube("#8E2A22", w * 0.9, 2.5 * k, 0.16, 0, 0.7 + 1.25 * k, -0.55 * k, 0, IN), cube("#E0AE3A", w, 0.14, 0.2, 0, 0.7 + 2.5 * k, -0.55 * k, 0, IN));
-        add(tint ? recolor(godGeo, tint) : godGeo, voxMat, 0, 0.72, 0.05, 0, { nr: 1 }).scale.setScalar(k);
+        add(tint ? recolor(godGeo, tint) : godGeo, STATUEMAT, 0, 0.72, 0.05, 0, { nr: 1 }).scale.setScalar(k);
       }),
       altar = (x, z, r, w = 2.4) => on(x, z, r, () => {
         (cube("#7E1E1A", w, 0.95, 0.7, 0, 0.48, 0, 0, IN), cube("#E0AE3A", w + 0.1, 0.07, 0.8, 0, 0.97, 0, 0, IN));

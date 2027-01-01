@@ -50,7 +50,7 @@ function temples(i, tools, sh, my, h) {
     W = PI / 2,
     G = { glow: 1 },
     IN = { nc: 1, glow: 1 },
-    put = (g, x, y, z, r = 0, k = 1) => { let m = add(g, voxMat, x, y, z, r, { nr: 1 }); return (m.scale.setScalar(k), m); };
+    put = (g, x, y, z, r = 0, k = 1) => { let m = add(g, STATUEMAT, x, y, z, r, { nr: 1 }); return (m.scale.setScalar(k), m); };
 
   // ================ a stone lion on its pedestal, one paw on a ball. side: which paw
   let S1 = "#8E8878", S2 = "#A39C8A", S3 = "#6E695C",
@@ -74,7 +74,7 @@ function temples(i, tools, sh, my, h) {
       on(x, z, r, () => {
         for (let [w, a, b, c] of [[1.24, 0, 0.22, "#A89E8A"], [1.12, 0.22, 0.36, "#8E8676"], [1.18, 0.36, 0.62, "#A0967F"], [1.02, 0.62, 0.72, "#8E8676"], [1.18, 0.72, 0.9, "#A89E8A"]]) cube(c, w, b - a, w + 0.3, 0, Y + (a + b) / 2, 0);
         for (let s of [-1, 1]) (cube("#BDB39C", 0.5, 0.5, 0.05, 0, Y + 0.56, s * 0.75, 0, { rz: PI / 4 }), cube("#BDB39C", 0.05, 0.5, 0.5, s * 0.6, Y + 0.56, 0, 0, { rx: PI / 4 }));
-        add(lionGeo, voxMat, 0, Y + 0.9, 0.05, 0, {}).scale.set(side, 1, 1);
+        add(lionGeo, STATUEMAT, 0, Y + 0.9, 0.05, 0, {}).scale.set(side, 1, 1);
       });
       (solid(x - 0.55, x + 0.55, z - 0.65, z + 0.65, Y, Y + 2.5), block(x - 0.9, x + 0.9, z - 1, z + 1));
     };

@@ -35,6 +35,10 @@ var v3 = (i, e, t) => new THREE.Vector3(i, e, t),
   CUT = { value: new THREE.Vector4(0, 0, 0, 1) },
   // thin things closer to the lens than this are not drawn; only while walking behind the player
   NEARBY = { value: 0 },
+  // far view (`wideCut`): where Lin stands and which way the lens is; half the width, knee height, where the cut
+  // begins on the way to the lens, and from what height the roof over him goes
+  CUTAT = { value: new THREE.Vector4() },
+  CUTBY = { value: new THREE.Vector4() },
   // trees in the way, gone as a whole: x, z, half the crown, top of the trunk (0: none).
   // A column of a hall: x, z, -(half its width + 10 for every quarter it has faded), top. Its foot stays
   TREEGONE = { value: Array.from({ length: 4 }, () => new THREE.Vector4()) },
@@ -47,7 +51,7 @@ var v3 = (i, e, t) => new THREE.Vector3(i, e, t),
       (e.onBeforeCompile = (t) => {
         ((t.uniforms.cut = CUT),
           Object.assign(t.uniforms, { nt: NIGHT.nt, lm: NIGHT.lm, lr: NIGHT.lr }, EM[i.t] && { em: { value: EM[i.t] }, gd: { value: new THREE.Vector3(...(PANES[i.t] || [1, 1]), /^tw_/.test(i.t) ? 0.34 : 0.6) } }),
-          Object.assign(t.uniforms, { gt: TREEGONE, nb: NEARBY }),
+          Object.assign(t.uniforms, { gt: TREEGONE, nb: NEARBY, ca: CUTAT, cb: CUTBY }),
           (t.vertexShader = t.vertexShader
             .replace(
               "#include <common>",
@@ -66,13 +70,16 @@ vD=dot(cut.xyz,mvPosition.xyz)+cut.w;vN=thin;vW=(modelMatrix*vec4(transformed,1.
             .replace(
               "#include <common>",
               `#include <common>
-varying float vD;varying float vN;varying vec3 vW;uniform vec4 gt[4];uniform float nb;
+varying float vD;varying float vN;varying vec3 vW;uniform vec4 gt[4];uniform float nb;uniform vec4 ca;uniform vec4 cb;
 ${NIGHTHEAD}`,
             )
             .replace(
               "#include <clipping_planes_fragment>",
               `#ifdef CUTS
 if(vD<0.||vN>.5&&distance(vW,cameraPosition)<nb)discard;
+#endif
+#if !defined(WHO)&&!defined(TREE)
+if(cb.x>0.&&vW.y>cb.y){vec2 q=vW.xz-ca.xy;float t=dot(q,ca.zw);if(t>-12.&&abs(q.x*ca.w-q.y*ca.z)<cb.x&&(t>cb.z||vW.y>cb.w))discard;}
 #endif
 #ifdef TREE
 for(int i=0;i<4;i++)if(gt[i].w>0.&&max(abs(vW.x-gt[i].x),abs(vW.z-gt[i].y))<gt[i].z+.6)discard;
@@ -594,6 +601,7 @@ zd.free = 1; // stays apart from the merged town: it follows the camera
 scene.add(zd);
 var FOLK = {},
   voxMat = shader({ who: 1 }),
+  STATUEMAT = shader(), // statues are no people: the far view takes them out of the way too
   CARMAT = shader({ who: 1, keep: 1 }), // never cut open in front of the lens
   dE = shader({ glow: 0 }),
   person = (i, e, t, n, s = 0, a) => {

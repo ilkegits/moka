@@ -686,7 +686,7 @@
       },
       b = () => [...x.values()],
       R = () => {
-        S.mode === "third" && ((EYE.el = S.el), (EYE.zoom = S.zoom), clearTimeout(R.t), (R.t = setTimeout(() => ((Q.eye = [EYE.el, EYE.zoom]), save()), 700)));
+        S.mode === "third" && !WIDE.on && ((EYE.el = S.el), (EYE.zoom = S.zoom), clearTimeout(R.t), (R.t = setTimeout(() => ((Q.eye = [EYE.el, EYE.zoom]), save()), 700)));
       };
     (canvas.addEventListener("contextmenu", (P) => P.preventDefault()),
       canvas.addEventListener("pointerdown", (P) => {
@@ -723,7 +723,7 @@
         let $ = x.size > 1 ? 0.5 : 1,
           le = S.mode === "first" ? -1.3 : S.mode === "view" ? -0.4 : -1.1;
         S.look_ = 0.8;
-        if (((S.yaw -= oe * 0.0085 * $), S.mode === "third" && RC.room ? roomFingers(me * $, 1) : S.mode === "third" && !S.boat && !S.home ? lookFingers(me * 0.0072 * $) : (S.el = clamp(S.el + me * 0.0072 * $, le, S.mode === "first" ? 1.3 : 1.54)), x.size > 1)) {
+        if (((S.yaw -= oe * 0.0085 * $), S.mode === "third" && RC.room ? roomFingers(me * $, 1) : S.mode === "third" && WIDE.on ? (S.el = clamp(S.el + me * 0.0072 * $, 0.02, 1.54)) : S.mode === "third" && !S.boat && !S.home ? lookFingers(me * 0.0072 * $) : (S.el = clamp(S.el + me * 0.0072 * $, le, S.mode === "first" ? 1.3 : 1.54)), x.size > 1)) {
           let [pe, Ee] = b(),
             ue = Math.hypot(pe[0] - Ee[0], pe[1] - Ee[1]),
             q = S.pinch;
@@ -739,7 +739,7 @@
           !q.twist && Math.abs(q.turned) > 0.07 && (Math.abs(q.turned) * q.from) / 2 > Math.hypot(q.x, q.y) * 0.8 && Math.abs(q.turned) * q.from > Math.abs(ue - q.from) && (q.twist = 1);
           q.twist && ue > 40 && (S.yaw += da * 1.7);
           !q.on && !q.twist && Math.abs(ue - q.from) > Math.max(26, Math.hypot(q.x, q.y) * 0.9) && ((q.on = 1), (C = ue));
-          q.on && S.mode === "third" && (RC.room ? roomFingers(0, C / ue) : (S.zoom = clamp((S.zoom * C) / ue, 0.5, 5)));
+          q.on && S.mode === "third" && zoomBy(C / ue);
           C = ue;
         }
         R();
@@ -754,7 +754,7 @@
     canvas.addEventListener(
       "wheel",
       (P) => {
-        (P.preventDefault(), RC.room ? roomFingers(0, Math.exp(P.deltaY * 0.001)) : (S.zoom = clamp(S.zoom * Math.exp(P.deltaY * 0.001), 0.5, 5)), R());
+        (P.preventDefault(), S.mode === "third" ? zoomBy(Math.exp(P.deltaY * 0.001)) : (S.zoom = clamp(S.zoom * Math.exp(P.deltaY * 0.001), 0.5, 5)), R());
       },
       { passive: !1 },
     );
@@ -971,7 +971,7 @@
         land: land,
         PLACES: PLACES,
         CUT: CUT,
-        view: { deck, spans: SPANS, arm: ARM, rc: RC, rooms: ROOMS, gone: TREEGONE, hide: HIDE, air: AIRMAP, freeWay, lookFingers, hiddenFrom, talkSide, tex: Vs, SCREEN, trains: () => [TRAIN, TRAIN2, SU.train] },
+        view: { deck, spans: SPANS, arm: ARM, halls: HALLS, wide: WIDE, cutBy: CUTBY, zoomBy, rc: RC, rooms: ROOMS, gone: TREEGONE, hide: HIDE, air: AIRMAP, freeWay, lookFingers, hiddenFrom, talkSide, tex: Vs, SCREEN, trains: () => [TRAIN, TRAIN2, SU.train] },
         dress: dress,
         phone: { STORY, open: openPhone, dial, text, ring: ringUp, answer: answerIt, miss: missIt, due, shoot, at: AT, target: phTarget, go: phGo, clockText },
         heat: { start: startHeat, end: endHeat, sees, text: heatText, place: copPlace },
