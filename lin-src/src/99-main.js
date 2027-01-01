@@ -4,9 +4,9 @@
       (SUN = new THREE.DirectionalLight("#ffffff", PI)),
       (SUN.castShadow = !0),
       SUN.shadow.mapSize.set(2048, 2048),
-      Object.assign(SUN.shadow.camera, { left: -13, right: 13, top: 13, bottom: -13, near: 0.5, far: 32 }),
+      Object.assign(SUN.shadow.camera, { left: -SUNWIDE, right: SUNWIDE, top: SUNWIDE, bottom: -SUNWIDE, near: 0.5, far: 125 }),
       (SUN.shadow.normalBias = 0.025),
-      (SUN.shadow.bias = -8e-4),
+      (SUN.shadow.bias = -2.2e-4),
       (gl.shadowMap.autoUpdate = !1),
       scene.add(SUN, SUN.target),
       buildAll());

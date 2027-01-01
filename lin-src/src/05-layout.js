@@ -8,9 +8,11 @@ var PIECES = [
     ["home", -29, 50.5, -33, 26, 10.75, -3.5, 0],
     ["people", 28, 90, -70, -28, 132.5, -139, 0],
     ["anfu", -28, 62, 26, 44, -6, -337.5, 1],
-    ["nanjing", 50.5, 90, -28, 51, 171.25, -76.5, 0],
-    ["bund", -28, 50.5, 51, 80, 184.25, -22.5, 0],
-    ["banks", -17, 17, 44, 51, 208, -40.5, 0],
+    ["nanjing", 50.5, 90, -28, 52, 171.25, -76, 0],
+    ["bund", -32, 50.5, 52, 80, 182.25, -22, 0],
+    // these two only hold what was built for them (only() below): the tall banks, and two of the old ones next to Yu Garden
+    ["banks", 30, 56, 45, 53, 204, -39, 0, 1],
+    ["dome", 0, 16, 45, 52.35, 127, -39.325, 0, 1],
     ["jingan", -53, -29, -21, 15.5, 64, -330, 0],
     ["yu", -98, -52, 12, 56, 96, -17, 0],
     ["station", -136, -98, 24, 56, 269, -259, 0],
@@ -19,14 +21,23 @@ var PIECES = [
     ["huaihai", 82, 160, 51.5, 81, 1, -201, 0],
     ["french", 97, 196, 81, 163, 40.5, -80, 0],
     ["bridge", -50, -42, 62, 112, 248, -30, 1],
-    ["tunnel", -140, -125, 49, 68, 137.5, -29.5, 0],
-    ["tunnel2", -80, -66, 157, 171, 139, 78, 0],
-    ["pudong", -66, 71, 101.4, 218, 214.5, 73.7, 0],
+    ["pudong", -70.1, 71, 101.4, 218, 212.45, 73.7, 0],
     ["market", -117, -66, 107, 157, 172, 170, 0],
-  ].map(([id, x0, x1, z0, z1, X, Z, q]) => ({ id, x0, x1, z0, z1, X, Z, q, cx: (x0 + x1) / 2, cz: (z0 + z1) / 2, r: (q * Math.PI) / 2, w: q & 1 ? z1 - z0 : x1 - x0, d: q & 1 ? x1 - x0 : z1 - z0 })),
+  ].map(([id, x0, x1, z0, z1, X, Z, q, own]) => ({ id, own, x0, x1, z0, z1, X, Z, q, cx: (x0 + x1) / 2, cz: (z0 + z1) / 2, r: (q * Math.PI) / 2, w: q & 1 ? z1 - z0 : x1 - x0, d: q & 1 ? x1 - x0 : z1 - z0 })),
   // sides of houses that the cutting left open: which way, x0, x1, z0, z1, y0, y1
   OPENED = [],
-  pieceOf = (x, z) => PIECES.find((p) => x >= p.x0 && x <= p.x1 && z >= p.z0 && z <= p.z1),
+  // sides of houses that a builder left plain, because another house stood there: way, x0, x1, z0, z1, y0, y1, picture, its width, height of a floor
+  PLAIN = [],
+  // what f builds belongs to one piece alone, or to none ("none": it is not in the town any more)
+  only = (id, f) => {
+    let lists = [SOLIDS, ROOFS, BLOCKS, POSTS, LAMPLIGHT, PLAIN], n = lists.map((l) => l.length), m = scene.children.length;
+    f();
+    lists.forEach((l, k) => l.slice(n[k]).forEach((s) => (s.only = id)));
+    scene.children.slice(m).forEach((o) => (o.only = id));
+  },
+  // may this thing stand in that piece?
+  belongs = (o, p) => (o.only ? p.id === o.only : !p.own),
+  pieceOf = (x, z) => PIECES.find((p) => !p.own && x >= p.x0 && x <= p.x1 && z >= p.z0 && z <= p.z1),
   piece = (id) => PIECES.find((p) => p.id === id),
   turnBy = (q, x, z) => (q === 1 ? [z, -x] : q === 2 ? [-x, -z] : q === 3 ? [-z, x] : [x, z]),
   // an old point in new coordinates; what belongs to no piece (Suzhou, people who wait far outside) stays
@@ -92,7 +103,7 @@ function moveTown() {
       let [x, z] = T(o.position.x, o.position.z, p);
       (o.position.set(x, o.position.y, z), o.quaternion.premultiply(turn.setFromAxisAngle(up, p.r)), (o.settled = 1));
     },
-    pieces = (q) => PIECES.filter((p) => q.min.x < p.x1 - 0.02 && q.max.x > p.x0 + 0.02 && q.min.z < p.z1 - 0.02 && q.max.z > p.z0 + 0.02),
+    pieces = (q, o) => PIECES.filter((p) => belongs(o, p) && q.min.x < p.x1 - 0.02 && q.max.x > p.x0 + 0.02 && q.min.z < p.z1 - 0.02 && q.max.z > p.z0 + 0.02),
     inside = (q, p, e = 0.35) => q.min.x > p.x0 - e && q.max.x < p.x1 + e && q.min.z > p.z0 - e && q.max.z < p.z1 + e,
     copies = (o, all) => {
       if (!o.free) for (let p of all.slice(1)) { let n = o.clone(); (move(n, p), fresh.push(n)); }
@@ -105,11 +116,11 @@ function moveTown() {
     box.setFromObject(o);
     if (box.isEmpty() || box.min.z > SU.from - 6 || inRooms(box.min.x, box.min.z)) return;
     let c = box.getCenter(v3()),
-      list = pieces(box),
+      list = pieces(box, o),
       homes = list.filter((p) => inside(box, p));
     // a wall, sign or window right on the line between two places goes with the house it hangs on
     if (!o.free) {
-      let near = PIECES.filter((p) => inside(box, p));
+      let near = PIECES.filter((p) => belongs(o, p) && inside(box, p));
       if (near.length > 1 || (near.length && !list.length)) {
         let held = near.filter((p) => SOLIDS.some((s) => {
           let x0 = Math.max(s[0], p.x0), x1 = Math.min(s[1], p.x1), z0 = Math.max(s[4], p.z0), z1 = Math.min(s[5], p.z1);
@@ -122,7 +133,7 @@ function moveTown() {
     if (homes.length) return copies(o, homes);
     // hedges and walls right on the rim of a place, up to a metre outside, still belong to it, unless a street begins there
     if (!o.free && !list.length) {
-      let p = PIECES.find((p) => c.x > p.x0 - 1.1 && c.x < p.x1 + 1.1 && c.z > p.z0 - 1.1 && c.z < p.z1 + 1.1);
+      let p = PIECES.find((p) => belongs(o, p) && c.x > p.x0 - 1.1 && c.x < p.x1 + 1.1 && c.z > p.z0 - 1.1 && c.z < p.z1 + 1.1);
       if (!p) return gone.push(o);
       let q = { ...p, x0: p.x0 - (c.x < p.x0 ? 1.3 : 0), x1: p.x1 + (c.x > p.x1 ? 1.3 : 0), z0: p.z0 - (c.z < p.z0 ? 1.3 : 0), z1: p.z1 + (c.z > p.z1 ? 1.3 : 0) },
         [x, z] = T(c.x, c.z, p);
@@ -137,12 +148,12 @@ function moveTown() {
     // small things go where their middle is; a thing that moves by itself (free) is never cut
     let size = box.getSize(v3());
     if (o.free || (o.isMesh && Math.max(size.x, size.z) < 3.2)) {
-      let all = PIECES.filter((p) => c.x >= p.x0 && c.x <= p.x1 && c.z >= p.z0 && c.z <= p.z1);
+      let all = PIECES.filter((p) => belongs(o, p) && c.x >= p.x0 && c.x <= p.x1 && c.z >= p.z0 && c.z <= p.z1);
       return all.length ? copies(o, all) : o.free ? 0 : gone.push(o);
     }
     if (!list.length) return gone.push(o);
     if (!o.isMesh) {
-      for (let k of [...o.children]) (scene.attach(k), k.updateMatrixWorld(!0), put(k));
+      for (let k of [...o.children]) (scene.attach(k), (k.only = o.only), k.updateMatrixWorld(!0), put(k));
       return o.children.length || gone.push(o);
     }
     gone.push(o);
@@ -157,7 +168,7 @@ function moveTown() {
     list.length = 0;
     for (let s of all) {
       if (far(s)) { list.push(s); continue; }
-      let ps = PIECES.filter((p) => s[a] < p.x1 - 0.02 && s[c] > p.x0 + 0.02 && s[d] < p.z1 - 0.02 && s[e] > p.z0 + 0.02);
+      let ps = PIECES.filter((p) => belongs(s, p) && s[a] < p.x1 - 0.02 && s[c] > p.x0 + 0.02 && s[d] < p.z1 - 0.02 && s[e] > p.z0 + 0.02);
       ps.forEach((p, k) => {
         let n = k ? s.slice() : s,
           v = s.was || (s.was = [s[a], s[c], s[d], s[e]]),
@@ -168,7 +179,7 @@ function moveTown() {
         // a house that stood across the line is open there now: 40 closes it with a wall
         if (list === SOLIDS && n[2] < 0.5 && n[3] - n[2] > 2.4 && !TREES.has(s)) {
           let cut = [[v[0] < p.x0 - 0.05, -1, 0], [v[1] > p.x1 + 0.05, 1, 0], [v[2] < p.z0 - 0.05, 0, -1], [v[3] > p.z1 + 0.05, 0, 1]];
-          for (let [is, i, j] of cut) if (is) { let [I, J] = turnBy(p.q, i, j); OPENED.push([I > 0.5 ? "e" : I < -0.5 ? "w" : J > 0 ? "s" : "n", n[0], n[1], n[4], n[5], n[2], n[3]]); }
+          for (let [is, i, j] of cut) if (is) { let [I, J] = turnBy(p.q, i, j); OPENED.push([I > 0.5 ? "e" : I < -0.5 ? "w" : J > 0 ? "s" : "n", n[0], n[1], n[4], n[5], n[2], n[3], p.id]); }
         }
       });
     }
@@ -180,10 +191,18 @@ function moveTown() {
     for (let s of all) {
       if (s[c] >= SU.from - 6 || inRooms(s[a], s[c])) { list.push(s); continue; }
       let [x, z] = [s[a], s[c]];
-      PIECES.filter((p) => x >= p.x0 && x <= p.x1 && z >= p.z0 && z <= p.z1).forEach((p, k) => { let n = k ? s.slice() : s; ([n[a], n[c]] = T(x, z, p)), list.push(n); });
+      PIECES.filter((p) => belongs(s, p) && x >= p.x0 && x <= p.x1 && z >= p.z0 && z <= p.z1).forEach((p, k) => { let n = k ? s.slice() : s; ([n[a], n[c]] = T(x, z, p)), list.push(n); });
     }
   };
   (points(POSTS, 0, 1), points(LAMPLIGHT, 0, 2));
+  // the plain sides, each in every piece that its house stands in
+  PLAIN.splice(0, 1e4, ...PLAIN.flatMap((s) => {
+    let [way, x0, x1, z0, z1, ...more] = s, [i, j] = { e: [1, 0], w: [-1, 0], s: [0, 1], n: [0, -1] }[way];
+    return PIECES.filter((p) => belongs(s, p) && x0 < p.x1 - 0.3 && x1 > p.x0 + 0.3 && z0 < p.z1 - 0.3 && z1 > p.z0 + 0.3 && (i ? (i > 0 ? x1 < p.x1 + 0.1 : x0 > p.x0 - 0.1) : j > 0 ? z1 < p.z1 + 0.1 : z0 > p.z0 - 0.1)).map((p) => {
+      let [a, b] = T(Math.max(x0, p.x0), Math.max(z0, p.z0), p), [c, d] = T(Math.min(x1, p.x1), Math.min(z1, p.z1), p), [I, J] = turnBy(p.q, i, j);
+      return [I > 0.5 ? "e" : I < -0.5 ? "w" : J > 0 ? "s" : "n", Math.min(a, c), Math.max(a, c), Math.min(b, d), Math.max(b, d), ...more];
+    });
+  }));
   moveTables();
   scene.updateMatrixWorld(!0);
 }

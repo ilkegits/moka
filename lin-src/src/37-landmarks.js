@@ -253,7 +253,7 @@ function landmarks(i, tools, sh, my) {
     (cube(DARK, 0.3, 0.4, 6.9, -56.6, 3.9, 18), cube(RED, 0.24, 0.9, 6.5, -56.6, 4.55, 18), swept(-56.6, 18, 8.2, 2, 5.05, 0.9, 0.7, 6.6, W), solid(-57.6, -55.6, 14, 22, 3.6, 7));
     (pic("sign_yu", 2.8, 0.84, -56.4, 4.5, 18, W), pic("sign_yu", 2.8, 0.84, -56.8, 4.5, 18, -W));
     // poles with festival posters, strings of lanterns across the street, small trees full of lights
-    for (let [x, z] of [[-91, 15], [-74.5, 21.1], [-64.2, 15]]) {
+    for (let [x, z] of [[-91, 16.2], [-74.5, 19.8], [-64.2, 16.2]]) {
       (cube("#26262C", 0.1, 4, 0.1, x, 2, z), post(x, z, 0.25));
       for (let e of [-1, 1]) for (let r of [-W, W]) pic("bz_post", 0.8, 1.1, x + (r > 0 ? 0.05 : -0.05), 3.2, z + e * 0.52, r);
       for (let e of [-1, 1]) cube("#3A2A1E", 0.07, 1.18, 0.88, x, 3.2, z + e * 0.52);

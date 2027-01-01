@@ -5,7 +5,7 @@
 var NANPU = { a: 62.5, b: 133, z: 18.5, w: 3.2, h: 4.2, towers: [84, 112] },
   // a, b: where it starts and ends along x; z: its middle; w: half its width; h: how high it gets
   SPANS = [
-    ...CITYPLAN.bridges.filter((q) => q[3] - q[2] < 8).map(([a, b, c, d]) => ({ a: a - 1.2, b: b + 1.2, z: (c + d) / 2, w: (d - c) / 2, h: Math.min(1.9, 0.55 + (b - a) * 0.045) })),
+    ...CITYPLAN.bridges.filter((q) => q[3] - q[2] < 8).map(([a, b, c, d]) => ({ a: a - 1.2, b: b + 1.2, z: (c + d) / 2, w: (d - c) / 2, h: Math.min(2.6, 0.95 + (b - a) * 0.065) })),
     NANPU,
   ],
   // how high the way lies there
@@ -48,7 +48,11 @@ function buildBridges({ quad, wall, top, slab, ONE, flat, mat, ground, open, sol
     (open(a - 0.4, b + 0.4, z - w + 0.35, z + w - 0.35), solid(a + 0.5, b - 0.5, z - w, z - w + 0.3, 0, 0.35), solid(a + 0.5, b - 0.5, z + w - 0.3, z + w, 0, 0.35));
     for (let i = 0; i < n; i++) {
       let x0 = a + i * st, x1 = x0 + st, y0 = y(x0), y1 = y(x1);
-      way("pave", x0, x1, z - w + 0.3, z + w - 0.3, y0, y1, 0.016);
+      // slabs of two greys across the way with a dark joint between them, so that one sees from far that it goes up
+      for (let j = 0; j < 2; j++) {
+        let p = x0 + (j * st) / 2, r = p + st / 2, e = 0.05, yp = y(p) + 0.016, yr = y(r) + 0.016, A = z - w + 0.3, B = z + w - 0.3, up = [0, 1, 0];
+        (quad(flat(j ? "#C6BFB0" : "#B2AB9C"), [p, yp, B], [r - e, yr, B], [r - e, yr, A], [p, yp, A], up, ONE, N1), quad(flat("#7E786C"), [r - e, yr, B], [r, yr, B], [r, yr, A], [r - e, yr, A], up, ONE, N1));
+      }
       for (let s of [-1, 1]) {
         let f = z + s * (w - 0.15);
         bar("#CFC9BB", x0, x1, f - 0.15, f + 0.15, [y0 - 0.1, y0 + 0.2], [y1 - 0.1, y1 + 0.2]);

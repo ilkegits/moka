@@ -266,8 +266,6 @@ var AIRMAP = {
     }
     return 0.8;
   },
-  // after the river tunnel he stands somewhere else: a fresh start
-  fromTunnel = () => (ARM.from = null),
   // Halls to walk through, in the world; `both`: a door on the north side too. Their roofs are high for the camera.
   HALLS = [],
   hallHere = () => HALLS.find((h) => S.x > h.x0 && S.x < h.x1 && S.z > h.z0 && S.z < h.z1),

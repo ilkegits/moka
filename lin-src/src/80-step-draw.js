@@ -77,31 +77,19 @@ var angle = (i) => Math.atan2(Math.sin(i), Math.cos(i)),
       ease = far > 54 && !S.look_ ? far + (54 - far) * (1 - Math.exp(-i * 2.5)) : far;
     ((stick.ox = stick.fx - Math.sin(way) * ease), (stick.oy = stick.fy + Math.cos(way) * ease));
   };
-// into the tunnel on foot; the picture only changes once the dark has him
-function intoTunnel(from, to) {
-  if (S.into) return;
-  // with the camera on the tunnel's side there is nothing to look at
-  if (Math.sin(S.yaw) < 0.2 && S.mode === "third") return land(...to, -PI / 2), fromTunnel();
-  (getOff(1), (S.into = { x: from[0] - 3.3, z: from[1], to, t: 0 }));
-}
-function stepInto(i) {
-  let q = S.into,
-    dx = q.x - S.x,
-    dz = q.z - S.z,
-    l = Math.hypot(dx, dz),
-    d = Math.min(l, 2.9 * i),
-    u = Math.floor(S.ph * 2);
-  // whoever is taken somewhere else on the way does not go on into the tunnel
-  if (S.home || l > 7) return (S.into = null);
-  if (l < 0.1 || (q.t += i) > 3) return (S.into = null), land(...q.to, -PI / 2), fromTunnel();
-  ((S.x += (dx / l) * d), (S.z += (dz / l) * d), (S.ph += d / ig), (S.dist += d), (S.go = 1), (S.v = 2.9), (S.mx = S.mz = 0));
-  S.r += angle(Math.atan2(dx, dz) - S.r) * (1 - Math.exp(-i * 13));
-  S.mode === "first" && (S.yaw += angle(S.r - PI - S.yaw) * (1 - Math.exp(-i * 6)));
-  Math.floor(S.ph * 2) !== u && footstep();
-}
+// The sun, straight over Lin and as far away as the highest houses need: it used to hang 12 m away, so that the shadow of a tall house
+// was cut off in the middle of the street, and the cut jumped with every few steps. It moves in whole dots of the shadow picture,
+// so no edge of a shadow shivers while he walks.
+var SUNWIDE = 16,
+  SUNAXES = (() => { let d = v3(4.6, 10, 5.4).normalize(), x = v3(0, 1, 0).cross(d).normalize(); return { d, x, y: d.clone().cross(x) }; })(),
+  sunOver = (px, pz) => {
+    let { d, x, y } = SUNAXES, dot = (SUNWIDE * 2) / 2048, p = v3(px, 0, pz), a = p.dot(x), b = p.dot(y);
+    (p.addScaledVector(x, Math.round(a / dot) * dot - a).addScaledVector(y, Math.round(b / dot) * dot - b), SUN.target.position.copy(p), SUN.position.copy(p).addScaledVector(d, 95));
+    return [Math.round(px * 20), Math.round(pz * 20)];
+  };
 function step(i) {
   let first = S.mode === "first",
-    a = (S.mode === "third" || first) && !S.into && !S.climb && !S.fall && !(BALL.shot && BALL.has), // his feet stay where they are until the ball is gone
+    a = (S.mode === "third" || first) && !S.climb && !S.fall && !(BALL.shot && BALL.has), // his feet stay where they are until the ball is gone
     n = 0,
     head = null; // where the player wants to go, as a direction in the world
   if (a && stick.id !== null && stick.fx !== void 0) {
@@ -151,7 +139,6 @@ function step(i) {
     } else S.bike && (S.v *= 0.6);
     S.bike || (S.r += angle(head - S.r) * (1 - Math.exp(-i * 13)));
   }
-  S.into && (S.mode === "third" || first) && stepInto(i);
   { let d = overEdge(); d && fallIn(d); }
   S.sail && S.sail(i);
   stepSplash(i);
@@ -429,7 +416,7 @@ var SHAPE = {
     fragmentShader: "void main(){if(mod(floor(gl_FragCoord.x)+floor(gl_FragCoord.y),2.)<1.)discard;gl_FragColor=vec4(.96,.9,.78,1.);}",
   }),
   draw() {
-    if (S.mode !== "third" || S.home || S.into || S.cab || !FOLK.lin.visible) return;
+    if (S.mode !== "third" || S.home || S.cab || !FOLK.lin.visible) return;
     let c = cam.position,
       y = deck(S.x, S.z) + (S.lie || 0),
       l = Math.hypot(c.x - S.x, c.y - y - 1, c.z - S.z),
@@ -545,8 +532,6 @@ function draw(i) {
       cam.position.copy(d).addScaledVector(g, q.d),
       // from the ladder back behind him, in one move
       S.kmix > 0 && S.kcam && ((S.kmix = Math.max(0, S.kmix - dt * 1.6)), cam.position.lerp(S.kcam, S.kmix * S.kmix * (3 - 2 * S.kmix)), S.kmix || (S.kcam = null)),
-      // he walks into the tunnel, the camera stays outside and watches
-      S.into && cam.position.copy((S.into.cam ||= cam.position.clone())),
       cam.lookAt(d),
       !p && RC.k < 1 && cam.rotateX((ARM.tip + (S.mode === "third" ? 0.12 * ARM.in * (1 - clamp(ARM.tip * 4, 0, 1)) : 0)) * (1 - RC.k)),
       !S.home)
@@ -586,9 +571,7 @@ function draw(i) {
   arrow.visible && arrow.position.distanceTo(cam.position) < 1.9 && (arrow.visible = !1);
   NEARBY.value = S.mode === "third" && !S.home ? 1.6 : 0;
   zd.position.copy(cam.position);
-  let o = Math.round(S.z / 4) * 4,
-    l = Math.round(S.x / 4) * 4;
-  (SUN.target.position.set(l, 0, o), SUN.position.set(l + 4.6, 10, o + 5.4), (SUN.position.y = 10));
+  let [l, o] = sunOver(S.x, S.z);
   {
     let h = S.go ? "w" + (++S.n >> 1) : "i" + Math.floor(i * 6) + S.mode + l + o + S.x + S.r;
     h !== S.sh && ((S.sh = h), (gl.shadowMap.needsUpdate = !0));

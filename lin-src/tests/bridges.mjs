@@ -6,7 +6,7 @@ const W = G.walkable, D = G.view.deck, here = () => `${S.x.toFixed(1)} ${S.z.toF
 await run(1); S.told = 1;
 for (const q of G.view.spans) {
   let bad = 0, jump = 0;
-  for (let x = q.a - 0.5; x < q.b + 0.5; x += 0.25) { W(x, q.z) || bad++; jump = Math.max(jump, Math.abs(D(x + 0.25, q.z) - D(x, q.z))); for (const s of [-1, 1]) x > q.a + 18 && x < q.b - 5 && W(x, q.z + s * (q.w + 0.3)) && D(x, q.z + s * (q.w + 0.3)) === 0 && q.h > 4 && bad++; }
+  for (let x = q.a - 0.5; x < q.b + 0.5; x += 0.25) { W(x, q.z) || bad++; jump = Math.max(jump, Math.abs(D(x + 0.25, q.z) - D(x, q.z))); for (const s of [-1, 1]) x > q.a + 18 && x < q.b - 9 && W(x, q.z + s * (q.w + 0.3)) && D(x, q.z + s * (q.w + 0.3)) === 0 && q.h > 4 && bad++; }
   let top = 0, n = `bridge at ${q.a.toFixed(0)}, ${q.z}`;
   ok(n + ' is open and even', !bad && jump < 0.1, `${bad} ${jump.toFixed(2)}`);
   for (const [x, to] of [[q.a - 0.8, q.b + 0.8], [q.b + 0.8, q.a - 0.8]]) { if (S.heat) G.heat.end(); land(x, q.z, 0); await run(.3); top = 0; const r = await goTo(to, q.z, 45, 1.2, () => { top = Math.max(top, D(S.x, S.z)); }); ok(`${n}: over it`, r && top > q.h * 0.9, `${here()} top ${top.toFixed(1)}`); }

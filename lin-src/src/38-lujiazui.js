@@ -128,6 +128,6 @@ function lujiazui(i, tools, sh, my) {
 
   // ================ the river promenade: planks along the water, a brown wooden handrail, lifebuoys
   (ground("plank", -63.8, 62, 108.7, 111.5, 0.0245));
-  for (let [a, c] of [[-63.4, -48.9], [-43, 38.4], [41.6, 69.4]]) cube("#8A5A38", c - a, 0.07, 0.16, (a + c) / 2, 1.2, 108.5);
+  for (let [a, c] of [[-63.4, 38.4], [41.6, 69.4]]) cube("#8A5A38", c - a, 0.07, 0.16, (a + c) / 2, 1.2, 108.5);
   for (let x of [-55, -34, -12, 14, 31, 52]) add(new THREE.TorusGeometry(0.27, 0.07, 6, 16), flat("#E8502E"), x, 0.7, 108.72);
 }

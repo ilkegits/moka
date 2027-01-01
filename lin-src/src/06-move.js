@@ -5,7 +5,7 @@ function moveTables() {
     pair = (a) => { let p = pieceOf(a[0], a[1]); p && a.splice(0, 2, ...T(a[0], a[1], p)); return p; };
   // doors
   for (let h of Object.values(HOME)) { let [x, z] = h.door, p = pieceOf(x, z); if (p) ((h.door = [...T(x, z, p), ...h.door.slice(2)]), h.out !== void 0 && (h.out += p.r)); }
-  (pair(STANDAT), at(MARKET), at(SNACK), (TUNNEL.a = T(...TUNNEL.a, "tunnel")), (TUNNEL.b = T(...TUNNEL.b, "tunnel2")));
+  (pair(STANDAT), at(MARKET), at(SNACK));
   // the ferry: from the pier on the Bund to the one in Pudong, a little further along the river
   { let [x, z] = T(PIER.x, PIER.a, "bund"), [X] = T(PIER.x, 110, "pudong"); Object.assign(PIER, { x, a: z, X, b: T(PIER.x, PIER.b, "pudong")[1], x1: x }); }
   // Waibaidu Bridge runs from west to east on the map; a to b are now along x

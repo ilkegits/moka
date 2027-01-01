@@ -9,7 +9,7 @@ old=np.asarray(Image.open(D+'/oldground.png'))//100 # the ground of the old town
 def O(x,z):
     i,k=int((x+145)*2),int((z+75)*2); return old[k,i] if 0<=k<600 and 0<=i<700 else 0
 src=open(L+'/src/05-layout.js',encoding='utf8').read()
-PC=[(m[0],*map(float,m[1:])) for m in re.findall(r'^    \["(\w+)", ([-\d.]+), ([-\d.]+), ([-\d.]+), ([-\d.]+), ([-\d.]+), ([-\d.]+), (\d)\]',src,re.M)]
+PC=[(m[0],*map(float,m[1:])) for m in re.findall(r'^    \["(\w+)", ([-\d.]+), ([-\d.]+), ([-\d.]+), ([-\d.]+), ([-\d.]+), ([-\d.]+), (\d)(?:, 1)?\]',src,re.M)]
 X0,Z0,X1,Z1=-180,-450,330,218; W,H=X1-X0,Z1-Z0
 def R(m,a,b,c,d,v=True): m[max(0,int(round(c-Z0))):max(0,int(round(d-Z0))),max(0,int(round(a-X0))):max(0,int(round(b-X0)))]=v
 z=lambda:np.zeros((H,W),bool)
@@ -30,6 +30,9 @@ for k in range(H):
         if P[k,i]:
             p=back(X0+i+.5,Z0+k+.5)
             if p: walk[k,i]=O(*p)==1
+# what changed since that picture: no parked cars beside Yu Garden, and Pudong is open to its river walk and to the west
+R(walk,73,119,2,5); R(walk,141,145,23,82); R(walk,280,284,23,31)
+R(walk,217,224,-36,-34) # the corner beside the pale bank
 # the french lanes are not in the export yet: open all round
 if not walk[int(rect['french'][2]-Z0)+2:int(rect['french'][3]-Z0)-2,int(rect['french'][0]-X0)+2:int(rect['french'][1]-X0)-2].any():
     a,b,c,d=rect['french']; R(walk,a,b,c,d); R(walk,a+7,b-7,c+7,d-7,False)
@@ -53,12 +56,18 @@ for k in range(H):
     for i in range(W):
         u=X0+i+.5
         # north shore: straight at the Bund, further west it bends down like the real one
-        top=-22.5 if u>135 else -22.5+(135-u)*0.62 if u>60 else 24+(60-u)*0.30
-        if u>268: top=-14+(u-268)*0.2
-        bot=top+42 if u>140 else top+46
+        was=-22.5 if u>135 else -22.5+(135-u)*0.62 if u>60 else 24+(60-u)*0.30
+        # the river walk: along the Bund, down beside Yu Garden, past it, and on in one straight line below Lin's streets
+        top=-22 if u>126 else 13 if u>62 else was
+        if u>258: top=-22+(u-258)*0.35
+        if u>268: was=-14+(u-268)*0.2
+        bot=was+42 if u>140 else was+46
         if v>top and (v<bot if u<140 else (v<20 if u<pu[1]+6 else True)): river[k,i]=True
         if u<pu[0]-16 and v>top: river[k,i]= v<top+46
 R(river,*pu,False)
+# the river reaches the quay of Pudong, which is part of the place
+over=P&river # the Bund stands over the water, and the edge runs on below it
+moat=z(); R(moat,pu[0],pu[1]+16,pu[2]-2,22); P&=~moat; river|=moat
 water=(river|creek)&~P
 mouth=z(); R(mouth,227,258,-37,-10); river|=mouth
 # ---------- where the town is
@@ -79,7 +88,7 @@ t2=nd.binary_closing(np.pad(t2,2),np.ones((3,3)))[2:-2,2:-2]; town=z(); tt=t2.re
 town|=core
 # Pudong
 m=rect['market']; pud=z(); R(pud,pu[0]-16,pu[1]+16,pu[2],min(217,pu[3]+16)); R(pud,min(m[0]-16,pu[0]-16),pu[1]+16,m[2]-12,min(217,m[3]+16))
-river&=~(pud); water=(river|creek)&~(P&~mouth)&~pud
+pud&=~moat; river&=~(pud); water=(river|creek)&~(P&~mouth)&~pud
 north=town&~pud&~river; land=(north|pud)
 lab,k=nd.label(land); 
 water&=~land|creek
@@ -87,11 +96,11 @@ land&=~water
 # ---------- edges: a closed row of houses, a street behind it
 pad=lambda m_,r_: nd.distance_transform_edt(~m_)<=r_
 wet=pad(river,1.5)|pad(creek,1.5)
-inner=nd.distance_transform_edt(np.pad(land|water,1))[1:-1,1:-1]
+inner=nd.distance_transform_edt(np.pad(land|water|P,1))[1:-1,1:-1]
 rim=(inner<=9)&land
 st=z()                        # streets
 st|=(inner>9)&(inner<=16)&land
-shore=pad(water,7)&land; st|=shore
+shore=(pad(water,7)|pad(river,8))&land; st|=shore
 # ---------- round each place: a street where it is open, houses against it where it is closed
 house=z(); thin=[]
 def side(r,name):
@@ -100,7 +109,7 @@ def side(r,name):
         n0,n1=(a,b_) if s in 'ns' else (c,d); run=None; runs=[]
         for t in range(n0,n1+1):
             i,k={'n':(t,c+1),'s':(t,d-2),'w':(a+1,t),'e':(b_-2,t)}[s]
-            o=bool(walk[k-Z0,i-X0]) if t<n1 else None
+            o=bool(walk[k-Z0,i-X0]) if t<n1 and P[k-Z0,i-X0] else None
             if run is None or run[0]!=o:
                 if run: runs.append((run[0],run[1],t))
                 run=(o,t)
@@ -110,7 +119,7 @@ def side(r,name):
             e={'n':(u,v,c-dep,c),'s':(u,v,d,d+dep),'w':(a-dep,a,u,v),'e':(b_,b_+dep,u,v)}[s]
             if o: open_.append(e)
             elif v-u>=6: R(house,*e); 
-            thin.append((s,u,v,{'n':c,'s':d,'w':a,'e':b_}[s],bool(o)))
+            name in('banks','dome') or thin.append((s,u,v,{'n':c,'s':d,'w':a,'e':b_}[s],bool(o)))
 open_=[]
 for n,r in rect.items(): side(r,n)
 for e in open_: R(house,*e,False); R(st,*e)
@@ -203,7 +212,7 @@ wr=strips(water&pad(land|P,60))
 # where land meets water: stone edge and railing
 shoreE=[]
 from skimage.measure import find_contours,approximate_polygon
-wf=nd.gaussian_filter(water.astype(float),1.3); nearland=pad(land&~rim,2.2)&~pad(P,.9)
+wf=nd.gaussian_filter((water|over).astype(float),1.3); nearland=pad(land&~rim,2.2)&~pad(P,.9)
 PL=[]
 for c in find_contours(wf,0.6):
     keep=[]
@@ -218,7 +227,22 @@ for l in PL:
     l=np.array(l); m=len(l)//2; d_=l[min(m+1,len(l)-1)]-l[m-1]; n_=np.array([d_[1],-d_[0]])/max(1e-6,np.hypot(*d_))  # left hand side of the way (z down)
     q_=l[m]+n_*1.2; w_=wf[min(H-1,max(0,int(q_[1]-Z0))),min(W-1,max(0,int(q_[0]-X0)))]
     if w_<.6: l=l[::-1]
-    a_=approximate_polygon(l,.3); shoreE.append([[round(float(u),2),round(float(v),2)] for u,v in a_])
+    a_=approximate_polygon(l,.3)
+    # along the big river: straight lines and sharp corners
+    if a_[:,1].min()>-37 and np.hypot(*(a_[1:]-a_[:-1]).T).sum()>8:
+        sg=[(p,q) for p,q in zip(a_[:-1],a_[1:]) if np.hypot(*(q-p))>4.2]
+        if sg:
+            o=[sg[0][0]]
+            for (p,q),(r,s) in zip(sg[:-1],sg[1:]):
+                d1,d2=q-p,s-r; den=d1[0]*d2[1]-d1[1]*d2[0]
+                if abs(den)/np.hypot(*d1)/np.hypot(*d2)<.08: m_=(q+r)/2; o+=[m_] if abs(q[1]-r[1])<1.5 or abs(d1[1])>1 else [np.array([m_[0],q[1]]),np.array([m_[0],r[1]])]; continue
+                t_=((r[0]-p[0])*d2[1]-(r[1]-p[1])*d2[0])/den; c_=p+d1*t_
+                o+=[c_] if np.hypot(*(c_-(q+r)/2))<5 else [q,r]
+            o.append(sg[-1][1])
+            # a little longer at both ends, and in one line with the railing of the Bund
+            for e_,i_ in ((0,1),(-1,-2)): d1=o[e_]-o[i_]; o[e_]=o[e_]+d1/np.hypot(*d1)*.8
+            a_=np.array(o); a_[abs(a_[:,1]+21.65)<.15,1]=-22.15
+    shoreE.append([[round(float(u),2),round(float(v),2)] for u,v in a_])
 print('shore lines',len(shoreE),'points',sum(map(len,shoreE)))
 AZ=[[float(v) for v in r] for r in AR]
 flat_=lambda l:[[round(v,1) if v%1 else int(v) for v in r] for r in l]

@@ -15,7 +15,7 @@ var TAXI = { car: null, who: "driver", phase: "", t: 0, stand: null },
     if (TAXI.car || inRace() || S.bike || S.home || S.boat || !/third|first/.test(S.mode)) return null;
     let best = null, d = 14;
     for (let c of CARS) {
-      if (!c.taxi || c.hide) continue;
+      if (!c.taxi) continue;
       let dx = S.x - c.x, dz = S.z - c.z,
         far = Math.hypot(dx, dz),
         on = dx * Math.sin(c.r) + dz * Math.cos(c.r);
@@ -98,7 +98,7 @@ var placeOf = (p) => (typeof p[3] === "string" ? SPOTS.find((s) => s.id === p[3]
     for (let k = 0; k < 30; k++) {
       let u = (((s - k * 1.5) % n) + n) % n,
         p = c.way[Math.floor(u / LANE_STEP) % c.way.length];
-      if (p.hide || CARS.some((o) => o !== c && !o.hide && Math.hypot(o.x - p.x, o.z - p.z) < 5)) continue;
+      if (CARS.some((o) => o !== c && Math.hypot(o.x - p.x, o.z - p.z) < 5)) continue;
       return (c.s = u), placeCar(c), !0;
     }
     return !1;
@@ -107,7 +107,7 @@ var placeOf = (p) => (typeof p[3] === "string" ? SPOTS.find((s) => s.id === p[3]
   kerbFor = (c, job) => {
     let best = -1, low = 1e9;
     c.way.forEach((p, k) => {
-      if (p.hide || k % 4) return;
+      if (k % 4) return;
       let q = navCell(p.x - Math.cos(p.r) * 2.1, p.z + Math.sin(p.r) * 2.1),
         d = NAV.clr[q] ? job.dist[q] : 1e9;
       d < low && c.way.stops.every(([s]) => Math.abs(s - k * LANE_STEP) > 5) && ((low = d), (best = k));
@@ -125,11 +125,14 @@ async function taxiRide(to) {
     from = TAXI.car ? null : [STANDAT[0] + 4, STANDAT[1] + 2.8];
   if (!c) {
     // the one that waits: a taxi of the street takes its place, and the parked one is gone meanwhile
-    c = cars.find((q) => !q.hide && Math.hypot(q.x - S.x, q.z - S.z) > 40) || cars[0];
-    let k = c.way.reduce((b, p, n) => { let d = p.hide ? 1e9 : Math.hypot(p.x - from[0], p.z - from[1]); return d < b[1] ? [n, d] : b; }, [0, 1e9])[0];
+    c = cars.find((q) => Math.hypot(q.x - S.x, q.z - S.z) > 40) || cars[0];
+    let k = c.way.reduce((b, p, n) => { let d = Math.hypot(p.x - from[0], p.z - from[1]); return d < b[1] ? [n, d] : b; }, [0, 1e9])[0];
     (putCar(c, k * LANE_STEP), (TAXI.stand.visible = !1), (TAXI.car = c));
   }
-  let [stop] = kerbFor(c, job);
+  // no trip goes everywhere: when a taxi of another one gets closer, it drives the last part (Pudong, the railway station)
+  let goal = c, [stop, low] = kerbFor(c, job);
+  for (let q of cars) if (q.way !== goal.way) { let [s, d] = kerbFor(q, job); d < low - 80 && ((goal = q), (stop = s), (low = d)); }
+  let change = () => { c !== goal && ((c.halt = null), (c = TAXI.car = goal)); };
   // one metre in the middle of a street is 20 in this measure
   TAXI.fee = far > 1e8 || far > 7600 ? 18 : far > 3600 ? 12 : 8;
   (closeMic(), hush(), menuOpen(!1), helper.open(0), (el("#box").hidden = el("#talk").hidden = !0));
@@ -144,12 +147,11 @@ async function taxiRide(to) {
       t += dt;
       if (id !== talkId) return (S.sail = null), done();
       let gap = gapTo(c, stop),
-        near = gap < 32 || gap > roundOfWay(c) - 3,
-        soon = c.way[Math.floor((c.s + 5) / LANE_STEP) % c.way.length].hide;
+        near = c === goal && (gap < 32 || gap > roundOfWay(c) - 3);
       // a long way: the middle part is left out
-      if (!late && !near && (t > 9 || soon || c.hide)) ((late = t), putCar(c, stop - 24), (c.v = 5), (S.yaw = c.r + PI), cut());
+      if (!late && !near && t > 9) ((late = t), change(), putCar(c, stop - 24), (c.v = 5), (S.yaw = c.r + PI), cut());
       if (near) c.halt = stop;
-      if (S.skip || t > (late || 9) + 14) (putCar(c, stop), (c.halt = c.s), (c.v = 0));
+      if (S.skip || t > (late || 9) + 14) (change(), putCar(c, stop), (c.halt = c.s), (c.v = 0));
       ((S.x = c.x), (S.z = c.z), (S.r = c.r));
       S.look_ > 0 || (S.yaw += angle(c.r + PI - S.yaw) * (1 - Math.exp(-dt * 2.4)));
       if (c.halt !== null && c.v < 0.05 && (S.skip || t > (late || 9) + 14 || gapTo(c, c.halt) < 0.8 || gapTo(c, c.halt) > roundOfWay(c) - 3)) ((S.sail = null), done());

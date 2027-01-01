@@ -5,7 +5,7 @@ const A = G.view.air, C = .25, X0 = -182, Z0 = -454, NX = 2040, NZ = 3200, N = N
 // (what he can see over and walk around, up to 3 m wide, is left out: the stone rings of the trees)
 // x0, x1, z0, z1, why he stops there although nothing stands in the way
 const FINE = [[73, 77, -318.25, -312.25, 'crack between two houses'], [245, 251, -53, -7, 'bridge railing'], [92, 94, -17, -11, 'pond'], [87, 88, -19, -15, 'pond'], [184, 190, -35, -32, 'taxi stand'], [169, 172, -109, -73, 'shop front'], [256, 286, -266, -265, 'platform edge'], [205, 221, -22, -14, 'ferry piers'], [39, 46, -34, -27, 'wall behind a bench'], [243, 250, 44, 52, 'hedge at a gate'], [194, 202, 51, 57, 'corner of the court'], [188, 196, 116, 129, 'round tower'], [246, 258, 14, 28, 'ferry piers'],
-  [139, 140, -35, -27, 'tunnel'], [142, 143, 75, 81, 'tunnel'], [212, 219, 34, 35, 'back of a house'], [-15, 15, 238, 239, 'platform edge'], [-104, -100, 264, 299, 'bridge over the canal'], [-12, 12, 269, 330, 'roped lawn'], [-99, -97, 323, 327, 'steps to the boat'], [286, 289, -257, -256, 'fence of the tracks']];
+  [212, 219, 34, 35, 'back of a house'], [-15, 15, 238, 239, 'platform edge'], [-104, -100, 264, 299, 'bridge over the canal'], [-12, 12, 269, 330, 'roped lawn'], [-99, -97, 323, 327, 'steps to the boat'], [286, 289, -257, -256, 'fence of the tracks']];
 // Suzhou Creek and the river have a railing that this comparison does not know
 const { water } = new Function(fs.readFileSync(new URL('../src/06-city.js', import.meta.url), 'utf8') + ';return CITYPLAN')(), wet = (x, z) => water.some(w => x > w[0] - 2.4 && x < w[1] + 2.4 && z > w[2] - 2.4 && z < w[3] + 2.4);
 const at = (i, k) => [X0 + (i + .5) * C, Z0 + (k + .5) * C];

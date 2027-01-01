@@ -321,8 +321,8 @@ function moreTown(i, tools, sh) {
   let PZ = 108.4;
   (ground("prom", -64, 72, PZ, 117, 0.02), pontoon(103.9, 107.5), open(PIER.x - 1.1, PIER.x + 1.1, 106.8, 109.2), open(-60, 62, 109, 116.6));
   (cube("#8E8A80", 200, 1.9, 0.5, 0, -0.92, 108.1), ground("prom", PIER.x - 1.4, PIER.x + 1.4, 107.3, 108.6, 0.03));
-  for (let x = -63; x < 72; x += 1.5) abs(x - PIER.x) < 1.5 || abs(x - BRIDGE.x) < 2.8 || (cube("#5A5E66", 0.12, 1.05, 0.12, x, 0.54, PZ + 0.1), cube("#8E9298", 0.18, 0.1, 0.18, x, 1.1, PZ + 0.1));
-  for (let y of [0.35, 0.65, 0.98]) (cube("#6E727A", 14.6, 0.05, 0.05, -56.2, y, PZ + 0.1), cube("#6E727A", 81.6, 0.05, 0.05, -2.2, y, PZ + 0.1), cube("#6E727A", 28, 0.05, 0.05, PIER.x + 15.5, y, PZ + 0.1));
+  for (let x = -63; x < 72; x += 1.5) abs(x - PIER.x) < 1.5 || (cube("#5A5E66", 0.12, 1.05, 0.12, x, 0.54, PZ + 0.1), cube("#8E9298", 0.18, 0.1, 0.18, x, 1.1, PZ + 0.1));
+  for (let y of [0.35, 0.65, 0.98]) (cube("#6E727A", 102.1, 0.05, 0.05, -12.45, y, PZ + 0.1), cube("#6E727A", 28, 0.05, 0.05, PIER.x + 15.5, y, PZ + 0.1));
   for (let x of [-30, -20, -4, 6, 16, 26, 34, 46]) { (add(mn(0.06, 0.09, 2.9, 8), flat("#5A6472"), x, 1.45, 109.7), cube("#5A6472", 0.06, 0.06, 1, x, 2.85, 110.1), add(new THREE.SphereGeometry(0.2, 8, 6), flat("#FFF4D8", G), x, 2.75, 110.5, 0, { nc: 1 })); post(x, 109.7, 0.3); }
   for (let [x, z, r] of [[-27, 115.6, 1], [-22, 115.6, 2], [-4, 115.8, 3], [7.5, 115.8, 4], [13.4, 115.8, 2], [19.4, 115.8, 5], [31.6, 115.8, 1], [37.2, 115.8, 3], [43, 115.8, 0], [48.6, 115.8, 2]]) smallTree(x, z, r);
   for (let x of [-25, -8, 11, 21, 30, 44]) bench(x, 110, PI);
@@ -344,7 +344,7 @@ function moreTown(i, tools, sh) {
 
   let my = { cube, B, bigTree, smallTree, bench, pole, flowers, stall, goods, board, rack, scooter };
   Object.assign(BUILT, { tools, sh, my });
-  (farSide(i, tools, sh, my), ringStreets(i, tools, sh, my), riverside(i, tools, sh, my), landmarks(i, tools, sh, my), garden(i, tools, sh, my), market(i, tools, sh, my), jingan(i, tools, sh, my), suzhou(i, tools, sh, my), huaihai(i, tools, sh, my), nanjing(i, tools, sh, my), peoplesSquare(i, tools, sh, my), oldBanks(i, tools, sh, my), waterfront(i, tools, sh, my), madang(i, tools, sh, my), lujiazui(i, tools, sh, my), trafficTown(i, tools, my), taxiStand(i, my), ruleSigns(i, my));
+  (farSide(i, tools, sh, my), ringStreets(i, tools, sh, my), riverside(i, tools, sh, my), landmarks(i, tools, sh, my), garden(i, tools, sh, my), market(i, tools, sh, my), jingan(i, tools, sh, my), suzhou(i, tools, sh, my), huaihai(i, tools, sh, my), nanjing(i, tools, sh, my), peoplesSquare(i, tools, sh, my), only("banks", () => oldBanks(i, tools, sh, my)), waterfront(i, tools, sh, my), madang(i, tools, sh, my), lujiazui(i, tools, sh, my), trafficTown(i, tools, my), taxiStand(i, my), ruleSigns(i, my));
 
   // ---- the shared bikes
   for (let [x, z, r, c] of [[3.4, 21.1, 0, "byb"], [26.2, 32.6, 0, "bbyy"], [-25.8, 39.3, 0, "ybyb"], [21, 61.7, 0, "byyb"], [-32, 61.7, 0, "yby"], [36.2, 61.7, 0, "bbyb"], [-53, 39.4, 0, "bby"], [34, 110, 0, "ybb"], [-17.8, 115.9, 0, "bbyy"], [21.6, -17.4, PI / 2, "byb"], [60.4, 39.2, 0, "ybb"], [-52, 61.7, 0, "byb"], [-52, 110.2, 0, "yby"], [-80, 61.7, 0, "byyb"], [-29.6, 135, 0, "bbyb"], [36, 141, 0, "yby"], [8, 141, 0, "byb"], [28, 20.9, 0, "byb"], [73.5, 63.9, 0, "byyb"], [-28, 20.9, 0, "yby"], [-61, 20.9, 0, "bby"], [-68.8, 114, PI / 2, "yby"], [-36, 161.1, 0, "byb"], [58, 161.1, 0, "ybb"]]) {

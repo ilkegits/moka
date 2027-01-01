@@ -106,7 +106,7 @@ function streetLamps(i) {
       walkable(x, z) && walkable(x + ox * 0.75, z + oz * 0.75) && !MOUTHS_FREE.some((q) => x > q[0] && x < q[1] && z > q[2] && z < q[3]) && !inRoad(x, z, 0.12) && inRoad(x - ox * 0.5, z - oz * 0.5, 0) &&
       !POSTS.some((p) => Math.hypot(p[0] - x, p[1] - z) < p[2] + 0.75) && !put.some((p) => Math.hypot(p[0] - x, p[1] - z) < 6) &&
       ![[-1.3, 0], [1.3, 0], [0, -1.3], [0, 1.3]].some(([a, b]) => !inRoad(x + a, z + b, 0) && !walkable(x + a * 0.6, z + b * 0.6)) &&
-      !lanes.some((w) => w.some((p) => !p.hide && Math.abs(p.x - x) < 1.25 && Math.abs(p.z - z) < 1.25)) &&
+      !lanes.some((w) => w.some((p) => Math.abs(p.x - x) < 1.25 && Math.abs(p.z - z) < 1.25)) &&
       !spots.some((p) => Math.hypot(p[0] - x, p[1] - z) < 2.6) && !PLACES.some((p) => Math.hypot(p[3] - x, p[4] - z) < 1.5) && air(x, 1, z) && air(x, 3, z);
   for (let [x0, x1, z0, z1] of ROADS) {
     let along = x1 - x0 > z1 - z0,

@@ -39,7 +39,7 @@ function farSide(i, tools, sh, my) {
     sign = (id, w, x, y, z, r = 0) => add(plane(id, w, (w * 46) / TEXS[id].image.width, { fit: 1 }), mat(id, G), x, y, z, r, { nc: 1 });
 
   // ---- the bridge: steel, with two arches on each side, like the old one over the Suzhou creek
-  {
+  only("bridge", () => {
     let { x: X, a, b: z1, h } = BRIDGE,
       n = 42,
       step = (z1 - a) / n,
@@ -80,7 +80,7 @@ function farSide(i, tools, sh, my) {
     for (let k of [6, 14, 28, 36]) { let z = a + k * step; for (let s of [-1, 1]) (cube("#2E4A40", 0.08, 1.9, 0.08, X + s * 2.5, deck(X, z) + 0.95, z), add(new THREE.SphereGeometry(0.15, 8, 6), flat("#FFF4D8", G), X + s * 2.5, deck(X, z) + 1.95, z, 0, { nc: 1 })); }
     open(X - BRIDGE.w + 0.25, X + BRIDGE.w - 0.25, 64.8, 109.6);
     (pole(X + 4, 62.4, 0, "sign_pudong", 1.15), pole(X + 4, 111.4, 0, "sign_bund", 1.15));
-  }
+  });
 
   // ---- Pudong: the promenade grows, and behind the towers there are streets where people live
   (ground("prom", -64, 72, 117, 117.7, 0.02), open(-60, 62, 109, 116.6));

@@ -1,7 +1,6 @@
 // The streets that close the city into one net, so that no street just stops:
 // North street and the square go on to the east and the west, an avenue on each side joins them with Anfu Road and the Bund,
-// a lane leads to the station, and Pudong gets an avenue on each side and a south street. A tunnel joins the two west ends.
-var TUNNEL = { a: [-129.2, 55], b: [-68.4, 164] };
+// a lane leads to the station, and Pudong gets an avenue on each side and a south street.
 function ringStreets(i, tools, sh, my) {
   let { on, ground, house, face, roof, solid, block, post, open } = tools,
     { add, plane, mat, flat, M, lamp, into } = i,
@@ -134,7 +133,7 @@ function ringStreets(i, tools, sh, my) {
   for (let [x, z] of [[27, -25.9], [38, -25.9], [55, -25.9], [66, -25.9], [33, 15.2], [43, 21], [56, 15.2], [65, 21]]) smallTree(x, z, x);
   for (let [x, z] of [[34, -20], [60, -20], [38, 14.9], [60, 21]]) light(x, z);
   (bench(44.2, -26, 0), bench(31, 21, PI), bench(61, 15.1, 0), scooter(53.5, 15.3, "#C8504A"), scooter(41, -20.2, "#4A8A9A"), scooter(46.9, 2, "#E8DCC4"));
-  (lanterns(46, 51, -8), lanterns(46, 51, 4), car(31, 54.4, "#8E9AA8"), car(-34, 54.4, "#C8504A"), car(-76, 54.4, "#E8DCC4"));
+  (lanterns(46, 51, -8), lanterns(46, 51, 4), car(33, 54.4, "#8E9AA8"));
   (pole(65.2, 15.2, 0, "sign_square", 1.7), pole(65.2, -20, 0, "sign_north", 1.15));
 
   // West road, from North street to the quiet street by the garden
@@ -153,7 +152,7 @@ function ringStreets(i, tools, sh, my) {
   (pole(-51.7, 21, 0, "sign_west", 1.15), pole(-92.6, 15, 0, "sign_station", 1.7), pole(-57.8, -20, 0, "sign_north", 1.15), pole(-49, 15, 0, "sign_square", 1.7));
 
   // ================ Pudong: a ring of streets
-  (ground("prom", -71, -64, 108.4, 117.7, 0.02), open(-69.6, -58, 109, 116.6), open(60, 69.6, 109, 116.6));
+  (ground("prom", -71, -64, 108.4, 117.7, 0.02), open(-69.6, -58, 109, 116.6), open(-98.1, -64.5, 50.65, 56.1), open(-65, -51.9, 52.5, 56.1), open(60, 71, 109, 116.6), open(-70.2, -69, 109, 168));
   for (let x = -70.5; x < -63.5; x += 1.5) (cube("#5A5E66", 0.12, 1.05, 0.12, x, 0.54, 108.5), cube("#8E9298", 0.18, 0.1, 0.18, x, 1.1, 108.5));
   for (let y of [0.35, 0.65, 0.98]) cube("#6E727A", 7.5, 0.05, 0.05, -67, y, 108.5);
   let N = 160,
@@ -178,7 +177,7 @@ function ringStreets(i, tools, sh, my) {
   for (let [x, z] of [[4.8, 169], [9.6, 169], [4.8, 176.4], [9.6, 176.4], [-2.4, 174.2], [18.6, 170.8]]) flowers(x, z, ["#E86A8A", "#F6D266", "#F4F0EC"]);
   (add(mn(1.3, 1.5, 0.4, 16), flat("#C4B99E"), 7.2, 0.2, 172.5), add(mn(1.12, 1.12, 0.06, 16), flat("#6EB4D8", G), 7.2, 0.42, 172.5, 0, { nc: 1 }), add(mn(0.2, 0.3, 1, 8), flat("#DAD0B8"), 7.2, 0.7, 172.5), add(mn(0.5, 0.2, 0.16, 10), flat("#DAD0B8"), 7.2, 1.26, 172.5), post(7.2, 172.5, 1.75));
   // the two outer sides
-  (row(-W, 70.1, 108.2, E, 6.4, 0.6), row(-W, 70.1, E + 0.2, 174, 6.4));
+  (row(-W, 70.1, 117.6, E, 6.4, 0.6), row(-W, 70.1, E + 0.2, 174, 6.4));
   for (let [x, z] of [[-63.3, 121], [-63.3, 130], [-69.1, 126], [-63.3, 146], [-69.1, 151], [63.3, 121], [69.1, 128], [69.1, 145], [63.3, 151], [-52, 161], [-38, 167], [-22, 161], [-6, 161], [18, 161], [30, 167], [44, 161], [56, 167]]) smallTree(x, z, x + z);
   for (let [x, z] of [[-69.1, 119], [-63.3, 156], [-69.1, 143], [69.1, 120], [63.3, 143.6], [69.1, 155], [-60, 167.2], [-45, 160.9], [-28, 167.2], [-14, 160.9], [2.6, 167.2], [25, 160.9], [38, 167.2], [51, 160.9], [63, 167.2]]) light(x, z);
   (car(-64.9, 125, "#E8DCC4", 1), car(-67.3, 121.5, "#3A5A8A", 1), car(67.4, 124.6, "#C8D0D8", 1)); // the streets with traffic (39) stay free
@@ -186,20 +185,6 @@ function ringStreets(i, tools, sh, my) {
   (zebra(0, 0.6, N, E), zebra(1, 132.4, -70, -62.4), zebra(1, 143.6, -70, -62.4), zebra(1, 132.4, 62.4, 70), zebra(1, 143.6, 62.4, 70), zebra(1, 158.4, 62.4, 70), zebra(1, 158.4, -70, -62.4));
   (pole(3.6, 160.8, 0, "sign_south", 1.15), pole(61.6, 160.8, 0, "sign_south", 1.15), pole(-63, 116.4, 0, "sign_pudong", 1.15), pole(63, 116.4, 0, "sign_pudong", 1.15));
 
-  // ================ the tunnel under the river: the Bund's west end and South street's west end
-  let mouth = (x, z0, z1, a, c) => {
-    // the hole from z0 to z1, in a wall that reaches from a to c
-    let m = (z0 + z1) / 2,
-      w = z1 - z0;
-    (cube("#A8A294", 3, 4.9, z0 - a, x - 1.5, 2.45, (a + z0) / 2), cube("#A8A294", 3, 4.9, c - z1, x - 1.5, 2.45, (c + z1) / 2), cube("#B8B2A6", 3, 1.5, w, x - 1.5, 4.15, m), cube("#DAD0B8", 3.3, 0.26, c - a + 0.2, x - 1.5, 4.98, (a + c) / 2));
-    (cube("#17141C", 0.2, 3.4, w, x - 2.6, 1.7, m, 0, { glow: 1, nc: 1 }), cube("#3A3640", 2.6, 0.02, w, x - 1.3, 0.024, m, 0, { nc: 1 }));
-    for (let q of [z0 + 0.05, z1 - 0.05]) for (let k = 0; k < 3; k++) cube("#FFE6A0", 0.4, 0.12, 0.08, x - 0.5 - k * 0.75, 2.7, q, 0, { glow: 1, nc: 1 });
-    (add(plane("sign_tunnel", 3, 0.575, { fit: 1 }), mat("sign_tunnel", G), x + 0.06, 4.15, m, W, { nc: 1 }), cube("#153E70", 0.1, 0.66, 3.1, x, 4.15, m));
-    solid(x - 3, x, a, c, 0, 5);
-    for (let k = 0; k < 9; k++) add(new THREE.IcosahedronGeometry(0.8 + rnd(k, 7, 2) * 0.4, 0), flat(["#5E8A44", "#4E7A3C", "#7EA05A"][k % 3]), x - 1.8, 5.2, a + 0.6 + (k * (c - a - 1.2)) / 8, k);
-  };
-  (mouth(-130.7, 53.4, 61, 52.3, 66.4), solid(-138, -130.8, 52.3, 66.4, 0, 3), cube("#6E8E4E", 5, 3, 14, -136, 1.5, 59.4));
-  (mouth(-70, 161.2, 166.8, 159.9, 168.1), cube("#6E8E4E", 5, 3, 8.4, -75.5, 1.5, 164));
   // ================ open to the very edge: whatever stops you has to be something you can see
   {
     // North road up to the temple wall, the shop fronts of the bazaar, doorsteps along the river, the way beside the station

@@ -1,4 +1,4 @@
-// Cars and a few motorcycles. They drive on the right, on two round trips that lead through the tunnel to Pudong and back.
+// Cars and a few motorcycles. They drive on the right, on four round trips: two from the Bund through the old side, two in Pudong.
 // They stop at red lights, behind each other and for people, never touch anybody, and nobody can walk through them.
 // All of this is in new coordinates (05-layout), only LIGHT_PLAN is in old ones, because those lights stand in the places.
 // Lanes (x or z of their middle): Bund -28.25 east and -30.8 west (the lane at -33.5 is for parking), the main roads of 06-city
@@ -9,23 +9,21 @@ var CARS = [],
   CARGEO = {},
   ROUTES = [],
   LANE_STEP = 0.25,
-  // [x, z, radius of the corner]. A null is the dark part of the tunnel, where nobody sees them
+  // [x, z, radius of the corner]. Each trip ends where it began
   ROUTE_POINTS = (() => {
-    let out = [[134.8, -28.25], [216, -28.25], [219, -28.25, 2.6], [219, -33.45, 2.55], [214.5, -33.45], [210.5, -30.8], [146.25, -30.8, 2.6], [146.25, -112.25, 2.4], [97.25, -112.25, 2.4]],
-      home = [[-56.25, -207.5, 3], [94.75, -207.5, 2.2], [94.75, -109.75, 3], [143.75, -109.75, 2.2], [143.75, -30.8, 2.2], [134.8, -30.8], null],
+    let out = [[150, -28.25], [216, -28.25], [219, -28.25, 2.6], [219, -33.45, 2.55], [214.5, -33.45], [210.5, -30.8], [146.25, -30.8, 2.6], [146.25, -112.25, 2.4], [97.25, -112.25, 2.4]],
+      home = [[-56.25, -207.5, 3], [94.75, -207.5, 2.2], [94.75, -109.75, 3], [143.75, -109.75, 2.2], [143.75, -28.25, 2.2]],
       far = (l) => l.map(([x, z, r]) => [...T(x, z, "pudong"), r]);
     return [
-      [...out, [97.25, -210.05, 3], [-53.75, -210.05, 2.2], [-53.75, -391.05, 3], [-77.4, -391.05, 3], [-77.4, -366.25, 3], [-56.25, -366.25, 2.2], ...home,
-        ...far([[-72.6, 165.25], [-67.3, 165.25, 1.7], [-67.3, 192.8, 3], [67.3, 192.8, 3], [67.3, 136.95, 3], [-67.3, 136.95, 3.2], [-67.3, 162.75, 2], [-72.6, 162.75]]), null],
-      [...out, [97.25, -270.75, 2.2], [213, -270.75], [217, -268.9], [221.5, -268.9, 3], [221.5, -275.1, 3], [217, -275.1], [213, -273.25], [-56.25, -273.25, 3], ...home,
-        ...far([[-72.6, 165.25], [-65.1, 165.25, 3], [-65.1, 139.05, 1.7], [65.1, 139.05, 1.7], [65.1, 162.75, 1.9], [-72.6, 162.75]]), null],
+      [...out, [97.25, -210.05, 3], [-53.75, -210.05, 2.2], [-53.75, -391.05, 3], [-77.4, -391.05, 3], [-77.4, -366.25, 3], [-56.25, -366.25, 2.2], ...home],
+      [...out, [97.25, -270.75, 2.2], [213, -270.75], [217, -268.9], [221.5, -268.9, 3], [221.5, -275.1, 3], [217, -275.1], [213, -273.25], [-56.25, -273.25, 3], ...home],
+      far([[0, 192.8], [67.3, 192.8, 3], [67.3, 136.95, 3], [-67.3, 136.95, 3.2], [-67.3, 192.8, 3]]),
+      far([[0, 139.05], [65.1, 139.05, 1.7], [65.1, 162.75, 1.9], [-65.1, 162.75, 1.9], [-65.1, 139.05, 1.7]]),
     ];
   })(),
   // a light: where its white line is, which way the cars come (dx, dz), how far to the right its post stands, how long its arm is,
   // and when it is green: from, to, in a round of so many seconds
   LIGHT_PLAN = [
-    // in Pudong, right behind the tunnel: each side has its own turn
-    [-69.7, 165.25, 1, 0, 1.95, 0, 14, 21, 27], [-61.6, 162.75, -1, 0, 1.6, 0, 23, 30, 27], [-67.3, 156.6, 0, 1, 1.6, 0, 5, 12, 27],
     // for people on foot: the Bund, two in Pudong
     [7.2, 59.75, 1, 0, 1.75, 0, 4, 18, 24], [10.8, 57.2, -1, 0, 4.1, 2.5, 4, 18, 24],
     [31.2, 139.05, 1, 0, 1.4, 0, 0, 13, 21], [36, 136.95, -1, 0, 1.4, 0, 0, 13, 21],
@@ -106,11 +104,10 @@ var CARS = [],
     return carGeo(parts, [[0.29, 0.11, 0, 0.72], [0.29, 0.13, 0, -0.6]]);
   };
 
-// what does not move: the lights, their white lines and the patches where a lane leaves the pavement
+// what does not move: the lights, their white lines 
 function trafficTown(i, tools, my) {
-  let { ground } = tools;
-  // the little west road meets Anfu Road and the Bund
-  (ground("asphalt", -62.3, -56.4, 37.9, 40.1, 0.0225), ground("asphalt", -62.3, -56.4, 51.9, 53.6, 0.0225));
+  // the end of Anfu Road beside Yu Garden is for people on foot
+  tools.ground("pave", -62.3, -52, 33.8, 38.2, 0.0225);
   trafficLights(LIGHT_PLAN, i, tools, my);
 }
 function trafficLights(plan, i, { post }, { cube }) {
@@ -136,43 +133,30 @@ function trafficLights(plan, i, { post }, { cube }) {
 // a route as a list of places every LANE_STEP metres: where, which way, how fast one may drive there
 function layRoute(points) {
   let out = [],
-    runs = [[]],
-    at = (x, z, hide) => out.push({ x, z, hide, v: 99, r: 0 });
-  for (let p of points) p ? runs[runs.length - 1].push(p) : runs.push([]);
-  runs = runs.filter((r) => r.length);
-  runs.forEach((run, k) => {
-    let line = [];
-    run.forEach(([x, z, r], n) => {
-      if (!r) return line.push([x, z]);
-      let [a, b] = [run[n - 1], run[n + 1]],
-        u = Math.hypot(a[0] - x, a[1] - z),
-        w = Math.hypot(b[0] - x, b[1] - z),
-        p = [x + ((a[0] - x) / u) * r, z + ((a[1] - z) / u) * r],
-        q = [x + ((b[0] - x) / w) * r, z + ((b[1] - z) / w) * r],
-        c = [p[0] + q[0] - x, p[1] + q[1] - z], // the middle of the round corner
-        t = Math.atan2(p[1] - c[1], p[0] - c[0]),
-        d = angle(Math.atan2(q[1] - c[1], q[0] - c[0]) - t);
-      for (let e = 0; e <= 16; e++) line.push([c[0] + Math.cos(t + (d * e) / 16) * r, c[1] + Math.sin(t + (d * e) / 16) * r]);
-    });
-    let left = 0;
-    for (let n = 1; n < line.length; n++) {
-      let [a, b] = [line[n - 1], line[n]],
-        l = Math.hypot(b[0] - a[0], b[1] - a[1]);
-      for (; left < l; left += LANE_STEP) at(a[0] + ((b[0] - a[0]) * left) / l, a[1] + ((b[1] - a[1]) * left) / l, 0);
-      left -= l;
-    }
-    // the dark part of the tunnel lies far away from everything; both routes share it, so nobody drives into anybody there
-    for (let n = 0; n < 72; n++) at(-900 + n * LANE_STEP, k * 40, 1);
+    line = [],
+    run = [...points, points[0].slice(0, 2)];
+  run.forEach(([x, z, r], n) => {
+    if (!r) return line.push([x, z]);
+    let [a, b] = [run[n - 1], run[n + 1]],
+      u = Math.hypot(a[0] - x, a[1] - z),
+      w = Math.hypot(b[0] - x, b[1] - z),
+      p = [x + ((a[0] - x) / u) * r, z + ((a[1] - z) / u) * r],
+      q = [x + ((b[0] - x) / w) * r, z + ((b[1] - z) / w) * r],
+      c = [p[0] + q[0] - x, p[1] + q[1] - z], // the middle of the round corner
+      t = Math.atan2(p[1] - c[1], p[0] - c[0]),
+      d = angle(Math.atan2(q[1] - c[1], q[0] - c[0]) - t);
+    for (let e = 0; e <= 16; e++) line.push([c[0] + Math.cos(t + (d * e) / 16) * r, c[1] + Math.sin(t + (d * e) / 16) * r]);
   });
+  let left = 0;
+  for (let n = 1; n < line.length; n++) {
+    let [a, b] = [line[n - 1], line[n]],
+      l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    for (; left < l; left += LANE_STEP) out.push({ x: a[0] + ((b[0] - a[0]) * left) / l, z: a[1] + ((b[1] - a[1]) * left) / l, v: 99, r: 0 });
+    left -= l;
+  }
   let n = out.length;
-  out.forEach((p, k) => {
-    let a = out[(k + n - 1) % n], b = out[(k + 1) % n];
-    p.r = p.hide ? Math.PI / 2 : Math.atan2(b.hide === p.hide ? b.x - p.x : p.x - a.x, b.hide === p.hide ? b.z - p.z : p.z - a.z);
-  });
-  out.forEach((p, k) => {
-    let b = out[(k + 4) % n];
-    if (p.hide === b.hide && Math.abs(angle(b.r - p.r)) > 0.04) for (let e = 0; e < 5; e++) out[(k + e) % n].v = 3.3;
-  });
+  out.forEach((p, k) => { let b = out[(k + 1) % n]; p.r = Math.atan2(b.x - p.x, b.z - p.z); });
+  out.forEach((p, k) => { if (Math.abs(angle(out[(k + 4) % n].r - p.r)) > 0.04) for (let e = 0; e < 5; e++) out[(k + e) % n].v = 3.3; });
   // brake before a corner, not in it
   for (let k = 2 * n; k--; ) { let p = out[k % n]; p.v = Math.min(p.v, Math.sqrt(out[(k + 1) % n].v ** 2 + 2 * 2.6 * LANE_STEP)); }
   return out;
@@ -184,7 +168,7 @@ var onLane = (x, z, r = 1.3) => ROUTES.some((w) => w.some((p) => Math.abs(p.x - 
   carFree = (x, z, fx, fz, wary) => {
     for (let c of CARS) {
       let dx = x - c.x, dz = z - c.z;
-      if (dx * dx + dz * dz > 90 || c.hide) continue;
+      if (dx * dx + dz * dz > 90) continue;
       let s = Math.sin(c.r), k = Math.cos(c.r),
         w = c.half + 0.3, l = c.long + 0.3,
         ex = fx - c.x, ez = fz - c.z,
@@ -199,8 +183,8 @@ var onLane = (x, z, r = 1.3) => ROUTES.some((w) => w.some((p) => Math.abs(p.x - 
   },
   // [kind, colour or colours, route, where on it (0 to 1)]
   FLEET = [
-    ...[["taxi", "#F6C21E"], ["car", "#C8504A"], ["van", "#E8E4DA"], ["taxi", "#2E8A62"], ["car", "#3A5A8A"], ["moto", ["#E8B020", "#F6C21E", "#F6C21E", "#F6C21E"]], ["taxi", "#F6C21E"], ["car", "#E8DCC4"], ["car", "#2E7E86"], ["moto", ["#C8323A", "#F4F0EC", "#3E5E8A"]], ["taxi", "#2E8A62"], ["car", "#F4F0EC"], ["van", "#5A7AA8"]].map((c, k) => [...c, 0, (k + 0.4) / 13]),
-    ...[["taxi", "#2E8A62"], ["car", "#C8D0D8"], ["moto", ["#3A72B4", "#3A8AD8", "#3A8AD8", "#3A8AD8"]], ["taxi", "#F6C21E"], ["car", "#8A3A4A"], ["van", "#5A7AA8"], ["taxi", "#F6C21E"], ["car", "#2E7E86"], ["car", "#E8DCC4"], ["moto", ["#2E4A40", "#C8323A", "#5A5E66"]], ["taxi", "#2E8A62"], ["car", "#4A4E58"], ["car", "#C8504A"]].map((c, k) => [...c, 1, (k + 0.9) / 13]),
+    ...[["taxi", "#F6C21E"], ["car", "#C8504A"], ["van", "#E8E4DA"], ["taxi", "#2E8A62"], ["car", "#3A5A8A"], ["moto", ["#E8B020", "#F6C21E", "#F6C21E", "#F6C21E"]], ["taxi", "#F6C21E"], ["car", "#E8DCC4"], ["car", "#2E7E86"], ["moto", ["#C8323A", "#F4F0EC", "#3E5E8A"]], ["taxi", "#2E8A62"], ["car", "#F4F0EC"], ["van", "#5A7AA8"]].map((c, k) => (k < 9 ? [...c, 0, (k + 0.4) / 9] : [...c, 2, (k - 8.6) / 4])),
+    ...[["taxi", "#2E8A62"], ["car", "#C8D0D8"], ["moto", ["#3A72B4", "#3A8AD8", "#3A8AD8", "#3A8AD8"]], ["taxi", "#F6C21E"], ["car", "#8A3A4A"], ["van", "#5A7AA8"], ["taxi", "#F6C21E"], ["car", "#2E7E86"], ["car", "#E8DCC4"], ["moto", ["#2E4A40", "#C8323A", "#5A5E66"]], ["taxi", "#2E8A62"], ["car", "#4A4E58"], ["car", "#C8504A"]].map((c, k) => (k < 9 ? [...c, 1, (k + 0.9) / 9] : [...c, 3, (k - 8.9) / 4])),
   ];
 function startTraffic() {
   ROUTES = ROUTE_POINTS.map(layRoute);
@@ -231,17 +215,11 @@ function startTraffic() {
 // a car stands on its route with both axles, so it swings through a corner like a real one
 function placeCar(c) {
   let n = c.way.length,
-    at = (s) => c.way[((Math.round(s / LANE_STEP) % n) + n) % n],
-    m = at(c.s),
     e = c.moto ? 0.6 : 1.1,
     k = (((c.s % (n * LANE_STEP)) + n * LANE_STEP) % (n * LANE_STEP)) / LANE_STEP,
     between = (s) => { let u = (((s / LANE_STEP) % n) + n) % n, a = c.way[Math.floor(u)], b = c.way[(Math.floor(u) + 1) % n], f = u % 1; return Math.abs(a.x - b.x) + Math.abs(a.z - b.z) < 1 ? [a.x + (b.x - a.x) * f, a.z + (b.z - a.z) * f] : [a.x, a.z]; };
-  c.hide = m.hide;
-  if (at(c.s + e).hide !== m.hide || at(c.s - e).hide !== m.hide) ((c.x = m.x), (c.z = m.z), (c.r = m.r));
-  else {
-    let a = between(k * LANE_STEP + e), b = between(k * LANE_STEP - e);
-    ((c.x = (a[0] + b[0]) / 2), (c.z = (a[1] + b[1]) / 2), (c.r = Math.atan2(a[0] - b[0], a[1] - b[1])));
-  }
+  let a = between(k * LANE_STEP + e), b = between(k * LANE_STEP - e);
+  ((c.x = (a[0] + b[0]) / 2), (c.z = (a[1] + b[1]) / 2), (c.r = Math.atan2(a[0] - b[0], a[1] - b[1])));
 }
 var CARTIME = 0,
   hornAt = (d, moto) => {
@@ -287,15 +265,13 @@ function stepTraffic(dt) {
       reach2 = (look + 4) ** 2,
       fw = Math.sin(c.r), fz = Math.cos(c.r),
       end = c.way[Math.round((c.s + c.long + look) / LANE_STEP) % n],
-      dark = c.hide || end.hide, // in the tunnel it looks out at the other end
-      eye = c.hide ? end : c,
-      near = eye.hide ? [] : folk.filter((p) => (p.x - eye.x) ** 2 + (p.z - eye.z) ** 2 < reach2),
-      cars = CARS.filter((o) => o !== c && (dark || (o.x - c.x) ** 2 + (o.z - c.z) ** 2 < (look + 6) ** 2)),
+      near = folk.filter((p) => (p.x - c.x) ** 2 + (p.z - c.z) ** 2 < reach2),
+      cars = CARS.filter((o) => o !== c && (o.x - c.x) ** 2 + (o.z - c.z) ** 2 < (look + 6) ** 2),
       seen = new Set();
     for (let e = 0; e < look; e += LANE_STEP * 2) {
       let k = Math.round((c.s + c.long + e) / LANE_STEP) % n,
         p = c.way[k], ps = Math.sin(p.r), pc = Math.cos(p.r);
-      if (!p.hide) for (let q of near) {
+      for (let q of near) {
         if (seen.has(q)) continue;
         // where they are, and where they will be in a moment
         let go = q.go && !q.sail, vx = go ? (q === S ? S.mx || 0 : Math.sin(q.r) * q.v) : 0, vz = go ? (q === S ? S.mz || 0 : Math.cos(q.r) * q.v) : 0,
@@ -338,7 +314,7 @@ function stepTraffic(dt) {
     let d2 = (c.x - S.x) ** 2 + (c.z - S.z) ** 2,
       qx = cam.position.x - c.x, qz = cam.position.z - c.z,
       inside = live && S.mode === "third" && cam.position.y < (c.moto ? 2 : 1.9) && Math.abs(qx * fz - qz * fw) < c.half + 0.7 && Math.abs(qx * fw + qz * fz) < c.long + 0.7;
-    c.g.visible = !c.hide && !inside && (all || (!S.home && d2 < 4900));
+    c.g.visible = !inside && (all || (!S.home && d2 < 4900));
     if (!c.g.visible) continue;
     let turn = dt > 0 ? angle(c.r - was) / dt : 0;
     c.lean += ((c.moto ? clamp(-turn * c.v * 0.1, -0.35, 0.35) : 0) - c.lean) * Math.min(1, dt * 8);

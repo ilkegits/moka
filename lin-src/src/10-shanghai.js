@@ -40,6 +40,8 @@ function shanghai(i, { on: e, ground: t, house: n, face: s, roof: a, solid: r, b
       Mn += ct;
     }
     for (let ot of ge.sides || []) e(ot < 0 ? H : Y, Rt, (ot * _t) / 2, () => u(f(ge.side || ge.up[0][0], xe, ge.gh, w), _(ge.side || ge.up[0][0]), 0, ge.gh / 2, 0.03));
+    // the sides that stay plain here: where nothing stands in front of them they get windows too (40)
+    ge.hollow || [["w", -1], ["e", 1], [ie ? "s" : "n", 0]].forEach(([way, jt]) => (ge.sides || []).includes(jt) || PLAIN.push([way, H, Y, Rt - xe / 2, Rt + xe / 2, 0, Et, ge.side || ge.up[0][0]]));
     return (
       u(Ue(je + 0.3, 0.24, xe + 0.3), m(ge.edge), dt, Et + 0.02, Rt),
       u(Ue(je + 0.16, 0.12, 0.3), m(ge.edge), dt, ge.gh, ne + sn * 0.06),
@@ -316,32 +318,16 @@ function shanghai(i, { on: e, ground: t, house: n, face: s, roof: a, solid: r, b
     le = (H, Y, ne) => {
       (u(mn(0.05, 0.05, 2, 6), m("#8E9298"), H, Y + 1, ne), u(Ue(0.9, 0.55, 0.03), m("#C8323A"), H + 0.48, Y + 1.7, ne));
     };
-  (t("pave", -131, 84, 52, 53.4, 0.02),
-    t("asphalt", -131, 84, 53.4, 61, 0.014),
+  (t("pave", -131, -32, 52, 56.2, 0.02), // beside Yu Garden one only walks
+    t("pave", -32, 84, 52, 53.4, 0.02),
+    t("asphalt", -32, 84, 53.4, 61, 0.014),
     t("prom", -131, 84, 61, 66.1, 0.022),
     u(Ue(215, 0.12, 0.2), m("#C8C2B6"), -23.5, 0.06, 61),
-    u(Ue(68.7, 0.12, 0.2), m("#C8C2B6"), -96.65, 0.05, 53.4), u(Ue(128, 0.12, 0.2), m("#C8C2B6"), 7.6, 0.05, 53.4), u(Ue(1.6, 0.12, 0.2), m("#C8C2B6"), 76.2, 0.05, 53.4));
-  for (let H = -129.8; H < 84; H += 2.6) for (let Y of [55.9, 58.5]) u(Ue(1.2, 0.004, 0.09), m("#E8E4D8"), H, 0.018, Y, 0, { nc: 1 });
+    u(Ue(103.6, 0.12, 0.2), m("#C8C2B6"), 19.8, 0.05, 53.4), u(Ue(1.6, 0.12, 0.2), m("#C8C2B6"), 76.2, 0.05, 53.4));
+  for (let H = -31; H < 84; H += 2.6) for (let Y of [55.9, 58.5]) u(Ue(1.2, 0.004, 0.09), m("#E8E4D8"), H, 0.018, Y, 0, { nc: 1 });
   for (let H of [-9, 9]) for (let Y = 0; Y < 9; Y++) u(Ue(2.2, 0.004, 0.42), m("#E8E4D8"), H, 0.02, 53.9 + Y * 0.82, 0, { nc: 1 });
-  {
-    let H = b(-16, -10, me, 0, $, { wall: "#D8D0C0", edge: "#C4B8A2", side: "bd_red", gh: 4, g: [["bd_arch", 6]], up: [["bd_red", 3.4]], sides: [-1, 1] });
-    for (let Y of [-15.2, -10.8]) (u(Ue(1.5, 1.3, 1.5), m("#A8442E"), Y, H + 0.7, me - 0.8), u(new THREE.ConeGeometry(1.15, 1.3, 4), m("#4E8A74"), Y, H + 2, me - 0.8, _t / 4));
-  }
-  {
-    let H = b(-10, -4, me, 0, $, { ...ee, side: "bd_deco", gh: 4, g: [["bd_arch", 6]], up: [1].map(() => ["bd_deco", 3.4]), sides: [-1, 1] }),
-      Y = me - 1.75,
-      ne = H;
-    for (let ge of [0, _t / 2, -_t / 2]) E(-7, 0, Y, ge, () => u(f("bd_deco", 4, 2.2, w), _("bd_deco"), 0, ne + 1.1, 1.78));
-    (u(Ue(3.5, 2.2, 3.5), m("#BAAE94"), -7, ne + 1.1, Y), u(Ue(4.1, 0.25, 4.1), m("#DAD0B8"), -7, ne + 2.2, Y));
-    let ie = new THREE.ConeGeometry(2.75, 4.6, 4, 1),
-      xe = ie.attributes.uv;
-    for (let ge = 0; ge < xe.count; ge++) xe.setXY(ge, xe.getX(ge) * 20, xe.getY(ge) * 7);
-    (u(ie, _("copper"), -7, ne + 4.6, Y, _t / 4), u(Ue(0.3, 0.6, 0.3), m("#DAD0B8"), -7, ne + 7, Y), le(-7, ne + 7, Y), r(-8.9, -5.1, Y - 1.9, Y + 1.8, ne, ne + 6));
-  }
-  {
-    let H = b(-4, 0, me, 0, $, { ...ee, side: "bd_deco", gh: 4, g: [["bd_arch", 4]], up: [1, 1].map(() => ["bd_deco", 3.4]), sides: [-1, 1] });
-    a(-2, me - $ / 2, 4.7, $ + 0.7, H + 0.2, 1, 0.9, "copper");
-  }
+  // two of the old banks; they stand between Yu Garden and the Bund now (05, "dome")
+  only("dome", () => {
   {
     let H = b(0, 7, me, 0, $, {
         ...ee,
@@ -394,18 +380,9 @@ function shanghai(i, { on: e, ground: t, house: n, face: s, roof: a, solid: r, b
         u(ie, m("#DAD0B8"), Y, H + 0.15, me + 0.1));
     }
   }
-  for (let H of [-1, 1])
-    for (let [Y, ne, ie, xe] of [
-      [30, 6.5, 3, "bd_stone"],
-      [36.7, 8, 2, "bd_deco"],
-      [45, 11.2, 4, "bd_red"],
-      [62.8, H > 0 ? 7 : 9, 3, "bd_stone"],
-      [72, 10, 2, "bd_deco"],
-    ]) {
-      if (H > 0 && (Y > 70 || Y < 50)) continue; // Nanjing Road comes out there; the two tall banks are in 38-square
-      let ge = H > 0 ? Y : -Y - ne;
-      b(ge, ge + ne, me, 0, H < 0 && Y > 60 ? 1.45 : $, { ...ee, side: xe, gh: 4, g: [["bd_arch", ne]], up: Array.from({ length: ie }, () => [xe, 3.4]), sides: Y > 55 && Y < 70 ? [-H, H] : Y === 45 ? [-H, H] : [-H] });
-    }
+  });
+  // the corner house at the end of Nanjing Road; the two tall banks are in 38-square
+  b(62.8, 69.8, me, 0, $, { ...ee, gh: 4, g: [["bd_arch", 7]], up: [oe(3.4), oe(3.4), oe(3.4)], sides: [-1, 1] });
   for (let H = -131; H < 84; H += 1.5) Us(H - 40) < 1.4 || (H > RIVER.x0 && H < RIVER.x1) || Us(H - BRIDGE.x) < 2.8 || (u(Ue(0.12, 1.05, 0.12), m("#5A5E66"), H, 0.54, 65.85), u(Ue(0.18, 0.1, 0.18), m("#8E9298"), H, 1.1, 65.85));
   for (let H of [0.35, 0.65, 0.98]) u(Ue(82, 0.05, 0.05), m("#6E727A"), -90, H, 65.85), u(Ue(22, 0.05, 0.05), m("#6E727A"), -32, H, 65.85), u(Ue(43.6, 0.05, 0.05), m("#6E727A"), 16.8, H, 65.85), u(Ue(42, 0.05, 0.05), m("#6E727A"), 62.4, H, 65.85);
   (u(Ue(217, 1.9, 0.5), m("#8E8A80"), -23.5, -0.92, 66.3), u(Ue(217, 0.1, 0.7), m("#B8B2A6"), -23.5, 0.02, 66.2));
