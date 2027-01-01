@@ -130,7 +130,7 @@ function step(i) {
       p = S.x,
       x = S.z;
     for (let I = 0; I < m; I++)
-      clear(S.x + f * d, S.z + g * d) ? ((S.x += f * d), (S.z += g * d)) : clear(S.x + f * d, S.z) && Math.abs(f) > 0.2 ? (S.x += f * d) : clear(S.x, S.z + g * d) && Math.abs(g) > 0.2 ? (S.z += g * d) : roundPost(f, g, d, clear);
+      (clear(S.x + f * d, S.z + g * d) ? ((S.x += f * d), (S.z += g * d)) : clear(S.x + f * d, S.z) && Math.abs(f) > 0.2 ? (S.x += f * d) : clear(S.x, S.z + g * d) && Math.abs(g) > 0.2 ? (S.z += g * d) : roundPost(f, g, d, clear)), jaFeet();
     let C = Math.hypot(S.x - p, S.z - x);
     ((S.mx = (S.x - p) / i), (S.mz = (S.z - x) / i));
     if (C > _ * 0.15) {
@@ -146,7 +146,7 @@ function step(i) {
   stepRules();
   stepHoops(i);
   S.climb || follow(i, going && !first ? head : null);
-  ktFeet(i);
+  (jaFeet(), ktFeet(i));
   let o = FOLK.lin;
   (o.position.set(S.x, (S.bike ? 0.3 : S.lie || 0) + (S.dip || 0) + (S.hop || 0) + deck(S.x, S.z), S.z), o.rotation.set(S.tip ? S.tip : S.go && !S.bike ? 0.24 * S.run : S.bike ? 0.1 : 0, S.r, 0, "YXZ"));
   {
@@ -154,7 +154,7 @@ function step(i) {
       c = 9;
     if (a)
       for (let u of SPOTS) {
-        if (!shown(u) || (u.up || 0) !== (S.up || 0)) continue;
+        if (!shown(u) || (u.up || 0) !== (S.up || 0) || (JA.on && !u.up && Math.abs(hill(...u.at()) - S.ky) > 1)) continue;
         let [f, g] = u.at(),
           _ = Math.hypot(S.x - f, S.z - g) + (u.id === "passer" ? 0.5 : 0); // whoever has a name comes first
         if (u.first && _ < u.r) _ -= 0.7; // what you are in the middle of
@@ -182,7 +182,7 @@ function step(i) {
   let blue = !!own && !S.home && S.told;
   blue && (far = NAV.html || `${Math.round(Math.hypot(S.x - own.at()[0], S.z - own.at()[1]))} m`);
   (far !== S.far || blue !== S.blue) && ((S.far = far), (S.blue = blue), (el("#far").innerHTML = far), el("#far").classList.toggle("pin", blue));
-  stepNav(i, S.up || S.climb ? null : own || (arrow.visible ? l : null));
+  stepNav(i, S.up || JA.on || S.climb ? null : own || (arrow.visible ? l : null));
   drawMini(i);
   S.told && (ib.t += i);
   for (let h of walkers)
@@ -336,7 +336,7 @@ function stepTown(i) {
   // what is too far away to be seen well does not have to be drawn
   let all = S.mode === "view" || S.mode === "map",
     close = (x, z, r) => all || (!S.home && (x - S.x) ** 2 + (z - S.z) ** 2 < r * r);
-  { let on = close(64, -326, 45); on && stepSmoke(t); for (let q of SMOKE) q.m.visible = on && v3().setFromMatrixPosition(q.m.matrixWorld).distanceTo(cam.position) > (S.d || 0) + 1; }
+  { let on = close(56, -306, 45); on && stepSmoke(t); for (let q of SMOKE) q.m.visible = on && v3().setFromMatrixPosition(q.m.matrixWorld).distanceTo(cam.position) > (S.d || 0) + 1; }
   for (let b of BIKES) b.g && (b.g.visible = b === S.bike ? S.mode !== "first" : close(b.x, b.z, 60));
   for (let n in FOLK) { let p = FOLK[n].position; n === "lin" || (inRooms(p.x, p.z) ? (FOLK[n].visible = !!S.home) : FOLK[n].visible = close(p.x, p.z, 60)); }
   if (S.guests && S.mode !== "talk") {

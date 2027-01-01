@@ -3,7 +3,7 @@
 // then you come back to where you stood before that.
 var SPOT = { wait: 0 },
   keepSpot = () => {
-    if (!Q.intro || !/third|first/.test(S.mode) || S.boat || S.rails || S.up || S.climb || S.fall || noMap()) return;
+    if (!Q.intro || !/third|first/.test(S.mode) || S.boat || S.rails || S.up || JA.on || S.climb || S.fall || noMap()) return;
     let at = [+S.x.toFixed(2), +S.z.toFixed(2), +S.r.toFixed(2), +S.yaw.toFixed(2), S.home || ""];
     String(at) !== String(Q.at) && ((Q.at = at), save());
   },

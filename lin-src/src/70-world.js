@@ -675,10 +675,10 @@ var eb = new THREE.ShaderMaterial({
 var others = () => STILL.concat(walkers),
   clear = (i, e) =>
     S.up ? ktClear(i, e) :
-    walkable(i, e) &&
+    (jaHere(i, e) ? jaStep(i, e, jaY()) !== null : walkable(i, e)) &&
     carFree(i, e, S.x, S.z) &&
     others().every((t) => {
       let n = Math.hypot(i - t.x, e - t.z);
-      return n > (S.mode === "first" ? 0.8 : 0.42) || n > Math.hypot(S.x - t.x, S.z - t.z);
+      return (S.ky && Math.abs(hill(t.x, t.z) - S.ky) > 1) || n > (S.mode === "first" ? 0.8 : 0.42) || n > Math.hypot(S.x - t.x, S.z - t.z);
     }),
   STILL = [];

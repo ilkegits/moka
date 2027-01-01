@@ -175,14 +175,14 @@ function temples(i, tools, sh, my, h) {
       [-0.65, 0.65], 2.62, [-0.45, 0.6], 5,
     ),
     // everything in the great hall. x, z: its middle; w, d: inside; Y: the floor; H: up to the ceiling
-    greatRoom = (x, z, w, d, Y, H) => {
+    greatRoom = (x, z, w, d, Y, H, silver) => {
       let n = z - d / 2,
         bz = n + 1.55;
       // white marble, a red band, the lotus, the light round his head
       for (let [a, b, c2, y0, y1] of [[4, 2.5, "#F0EDE6", 0, 0.22], [3.6, 2.2, "#DAD6CC", 0.22, 0.62], [3.9, 2.4, "#F0EDE6", 0.62, 0.78]]) cube(c2, a, y1 - y0, b, x, Y + (y0 + y1) / 2, bz, 0, IN);
       for (let k = 0; k < 9; k++) cube(k & 1 ? "#C8922E" : "#A83226", 0.28, 0.26, 0.04, x - 1.52 + k * 0.38, Y + 0.42, bz + 1.12, 0, IN);
       for (let q of [0, 1]) for (let k = 0; k < 22; k++) { let a = ((k + q / 2) / 22) * PI * 2; add(new THREE.SphereGeometry(0.24, 6, 5), flat(q ? "#C87A38" : "#9A5226", G), x + sin(a) * (1.36 - q * 0.08), Y + 0.9 + q * 0.17, bz + cos(a) * (0.94 - q * 0.06), a, { nc: 1 }).scale.set(0.8, 0.8, 0.5); }
-      put(buddhaGeo, x, Y + 1.08, bz - 0.05, 0, 1.02);
+      put(silver ? recolor(buddhaGeo, { [B1]: "#C4CCD4", [B2]: "#8E98A4", [B3]: "#E8ECF0", "#2E3EA0": "#7E8A98", "#1E2A78": "#66727E", "#4A2210": "#3E4650", "#6A3418": "#6E7884", "#6A2A16": "#6E7884" }) : buddhaGeo, x, Y + 1.08, bz - 0.05, 0, 1.02);
       (add(mn(1.5, 1.5, 0.1, 24), flat("#8E4A20", G), x, Y + 3.3, n + 0.3, 0, { rx: W, nc: 1 }), add(mn(1.36, 1.36, 0.12, 24), flat("#C8842E", G), x, Y + 3.3, n + 0.31, 0, { rx: W, nc: 1 }), add(mn(1, 1, 0.14, 24), flat("#5E6A78", G), x, Y + 3.5, n + 0.32, 0, { rx: W, nc: 1 }));
       for (let k = 0; k < 16; k++) { let a = (k / 16) * PI * 2; cube("#F0C24A", 0.22, 0.22, 0.1, x + sin(a) * 1.43, Y + 3.3 + cos(a) * 1.43, n + 0.36, 0, { ...IN, rz: PI / 4 - a }); }
       // the silk: a band along the top, a curtain on both sides, flags in front

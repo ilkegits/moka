@@ -221,7 +221,7 @@ function suzhouTown(i, tools, sh, my) {
       }
       strip(x0, x1, z0, z0 + 0.1, Y);
     },
-    TEM = temples(i, tools, sh, my, { pic, rep }),
+    TEM = (TEMPLEKIT ||= temples(i, tools, sh, my, { pic, rep })),
     // a great hall that looks to the south: red doors in the middle, yellow walls beside them, two roofs. n: how many door bays
     greatHall = (cx, z, w, d, Y, n, H = 3.5, inside) => {
       let

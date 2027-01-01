@@ -36,6 +36,8 @@ R(walk,217,224,-36,-34) # the corner beside the pale bank
 # the french lanes are not in the export yet: open all round
 if not walk[int(rect['french'][2]-Z0)+2:int(rect['french'][3]-Z0)-2,int(rect['french'][0]-X0)+2:int(rect['french'][1]-X0)-2].any():
     a,b,c,d=rect['french']; R(walk,a,b,c,d); R(walk,a+7,b-7,c+7,d-7,False)
+# Jing'an Temple is bigger than on that picture: pavement and squares all round it, the temple in the middle
+a,b,c,d=rect['jingan']; R(walk,a,b,c,d); R(walk,a+2,b-18,c+2,d-6,False)
 # ---------- water: the big river and the creek, real shapes
 CK=[]
 for q in json.load(open(D+'/creek.json')):
@@ -72,7 +74,7 @@ mouth=z(); R(mouth,227,258,-37,-10); river|=mouth
 # ---------- where the town is
 core=z()
 for n,r in rect.items():
-    if n not in('market','pudong','tunnel2'): R(core,r[0],r[1],r[2],r[3])
+    if n not in('market','pudong','tunnel2'): R(core,r[0],min(r[1],81) if n=='jingan' else r[1],max(r[2],-371) if n=='jingan' else r[2],r[3]) # the edge of the town stays where it was
 AV=json.load(open(D+'/avenues.json')); A=z(); AR=[]
 for x0,z0,x1,z1 in AV:
     a,b_=sorted((x0,x1)); c,d=sorted((z0,z1)); r=(a-5.5,b_+5.5,c-5.5,d+5.5); R(A,*r); R(core,*r); AR.append(r)

@@ -282,7 +282,7 @@ var openLog = () => {
     ["Nanpu Bridge", 62, 87, 62, 60.5, PI],
     ["South bank", 74, 150, 74, 143.6, PI],
     ["Snack alley", 159, -89.8, "squid"],
-    ["Jing'an Temple", 66, -332.25, 64.6, -308.6, 0],
+    ["Jing'an Temple", 56, -322, 57.4, -286.4, 0],
     ["South street", 182, 78, 192, 80.9, W2],
     ["Night market", 175.5, 176, 189.9, 174, W2],
     ["River walk", 171.5, 150.6, 185.5, 150.8, W2],

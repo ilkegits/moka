@@ -13,7 +13,7 @@ var PIECES = [
     // these two only hold what was built for them (only() below): the tall banks, and two of the old ones next to Yu Garden
     ["banks", 30, 56, 45, 53, 204, -39, 0, 1],
     ["dome", 0, 16, 45, 52.35, 127, -39.325, 0, 1],
-    ["jingan", -53, -29, -21, 15.5, 64, -330, 0],
+    ["jingan", -290, -236, -46, 36, 64, -324, 0], // on empty old ground of its own, so that it could become big (1 January 2027)
     ["yu", -98, -52, 12, 56, 82, -17, 0],
     // the rest of Yu Garden, the lake, the City God Temple, and the big square of the bazaar (38-yu); written on empty old ground
     ["lake", 230, 278, 0, 50, 83, 30, 0],
