@@ -109,7 +109,7 @@ function garden(i, tools, sh, my) {
       k % 2 && (cube("#C8C6C0", 0.12, 0.16, 0.14, x, y + 0.1, Z));
     }
     // neck, head with open mouth, white teeth, whiskers. He looks to the west
-    on(-76.4, Z, 0, () => {
+    let head = (sh.dragonHead = () => {
       let c = (w, h, d, x, y, col = K, rz = 0, ry = 0) => ((cube(col, w, h, d, x, y, 0, ry)).rotation.z = rz);
       (c(1.7, 1.5, 0.9, 0.5, 3.1), c(1.3, 1.2, 1, -0.3, 3.55, "#444952"), c(1.3, 0.5, 0.74, -1.15, 3.78, K, -0.12), c(0.42, 0.34, 0.6, -1.7, 4, "#4C515A"), c(1.2, 0.26, 0.66, -1.05, 3.08, "#444952", 0.16), c(0.9, 0.08, 0.4, -1, 3.28, "#B8322A", 0.12));
       for (let s of [-1, 1]) {
@@ -122,6 +122,7 @@ function garden(i, tools, sh, my) {
         (cube(K, 0.7, 0.2, 0.2, -0.3, 2.62, s * 0.5, 0, { rz: -0.3 }), cube("#D6D4CE", 0.24, 0.08, 0.1, -0.74, 2.8, s * 0.52, 0, { rz: -0.4 }), cube("#D6D4CE", 0.24, 0.08, 0.1, -0.74, 2.62, s * 0.52));
       }
     });
+    on(-76.4, Z, 0, head);
     solid(-78.3, -64.6, 49.9, 50.5, 2.5, 4.4);
   }
 
@@ -150,6 +151,7 @@ function garden(i, tools, sh, my) {
     for (let k = 0; k < 22; k++) cube(["#F68AB4", "#F0609A"][k % 2], 0.09, 0.012, 0.09, x + (rnd(k, seed, 1) - 0.5) * 3, 0.03 + k * 1e-4, z + (rnd(k, seed, 2) - 0.5) * 3, k, { nc: 1 });
     (TREES.add(solid(x - 1.5 * s, x + 1.5 * s, z - 1.5 * s, z + 1.5 * s, 1.8 * s, 4 * s)));
   };
+  sh.plum = plum;
   (plum(-69.4, 41.4, 1, 1), plum(-67.4, 30.4, 1.05, 4), plum(-86.6, 47.2, 0.95, 7), plum(-61.5, 42.2, 1.1, 3), plum(-61.4, 49.6, 1, 9));
 
   // ---- the gate house in the white wall towards the little road: grey carved stone over an arch

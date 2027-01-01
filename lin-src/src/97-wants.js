@@ -42,7 +42,7 @@ var GOLD = ["#F2BE34", "#C08A1E"],
   wantGuide = () => note(WANT_T[S.wantTo], "", S.wantTo === "bazaar" ? "Two people whisper there at night" : ""),
   dark = () => NIGHT.nt.value > 0.55,
   // ---- the word of the day: two people whisper it far away from the door
-  WHISPER = [94.5, -33],
+  WHISPER = [80.5, -33],
   SECRET = [-22, -10.2, -PI / 2],
   // two doors you can see from the street: the flat on the Bund, and the one without a name with its small red lamp
   wantDoors = () => [

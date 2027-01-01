@@ -49,8 +49,8 @@ function newStreets(i) {
   { let m = add(new THREE.PlaneGeometry(980, 1000), flat("#8E9A80"), 70, -1.7, -110, 0, { rx: -PI / 2, nc: 1 }); m.noAir = 1; }
 
   // sides of houses that were left plain: whatever of them can be seen gets windows and doors at the end
-  let dress = [...PLAIN, ["s", 114.7, 119, -5.4, 1, 0, 3, "up_cream"]]; // the last one: the low house between Yu Garden and the river
-  HOUSEAIR.push([114.7, 119, 0.6, 1, 3]);
+  let dress = [...PLAIN, ["s", 100.7, 105, -5.4, 1, 0, 3, "up_cream"]]; // the last one: the low house between Yu Garden and the river
+  HOUSEAIR.push([100.7, 105, 0.6, 1, 3]);
   // houses that were cut at the rim of their place get a side wall there
   // the last ones lost a face that another house used to hide
   OPENED.push(["s", -1, 3, -376.9, -372.7, 0, 9.3], ["n", -1, 3, -376.9, -372.7, 0, 9.3], ["s", 183, 191, -63.6, -58.2, 0, 9.7], ["n", 183, 191, -44.6, -37, 0, 12.7], ["n", -118, -107, -361.4, -360, 0, 9.7], ["e", 252.3, 255.3, -246.7, -243, 0, 5]);
@@ -74,13 +74,14 @@ function newStreets(i) {
   // the stone edge and its railing. The water is on the left hand of each line
   let stone = flat("#B8B2A6"), quay = flat("#8E8A80"), iron = "#4A5058";
   // the edge is open where Nanpu Bridge begins
-  let alongPudong = (a, b) => abs(a[1] - 21.7) < 0.4 && abs(b[1] - 21.7) < 0.4 && a[0] < 283 && b[0] > 283,
-    banks = [], gap = ([x, z]) => x > NANPU.a - 2 && x < NANPU.b + 2 && abs(z - NANPU.z) < NANPU.w + 0.1;
+  C.shore = C.shore.map((l) => l.flatMap((b, k) => { let a = l[k - 1]; return a && abs(a[1] - 21.7) < 0.6 && abs(b[1] - 21.7) < 0.6 && a[0] < 141 && b[0] > 283 ? [[141.95, a[1]], [283, b[1]], b] : [b]; }));
+  let alongPudong = (a, b) => abs(a[1] - 21.7) < 0.6 && a[0] > 141.5 && b[0] < 283.5 && a[0] < 142.5 && b[0] > 282.5,
+    banks = [], gap = ([x, z]) => z > NANPU.a - 2 && z < NANPU.b + 2 && abs(x - NANPU.z) < NANPU.w + 0.1;
   for (let l of C.shore) {
     let run = [l[0]];
     for (let k = 1; k < l.length; k++) {
       let [a, b] = [l[k - 1], l[k]], n = ceil(hypot(b[0] - a[0], b[1] - a[1]) / 0.2), at = (u) => [a[0] + ((b[0] - a[0]) * u) / n, a[1] + ((b[1] - a[1]) * u) / n];
-      if (max(a[0], b[0]) < 60 || min(a[0], b[0]) > 134 || max(a[1], b[1]) < 8 || min(a[1], b[1]) > 25) { run.push(b); continue; }
+      if (max(a[0], b[0]) < NANPU.z - 5 || min(a[0], b[0]) > NANPU.z + 5 || max(a[1], b[1]) < NANPU.a - 3 || min(a[1], b[1]) > NANPU.b + 3) { run.push(b); continue; }
       for (let u = 1; u <= n; u++) {
         let p = at(u), q = at(u - 1);
         gap(p) ? (gap(q) || (run.push(q), banks.push(run)), (run = [])) : (gap(q) && (run = [p]), u === n && run.push(p));
@@ -93,7 +94,7 @@ function newStreets(i) {
     for (let k = 1; k < l.length; k++) {
       let [a, b] = [l[k - 1], l[k]];
       // in front of Pudong's river walk the edge is in the place itself
-      if (alongPudong(a, b)) a = [283, a[1]];
+      if (alongPudong(a, b)) continue;
       let L = hypot(b[0] - a[0], b[1] - a[1]);
       if (L < 0.05) continue;
       let ux = (b[0] - a[0]) / L, uz = (b[1] - a[1]) / L,
@@ -280,9 +281,8 @@ function newStreets(i) {
           // t: how far along, o: how far from the water
           at = (t, o, y) => { let p = [a[0] + ca[0] * o, a[1] + ca[1] * o], q = [b[0] + cb[0] * o, b[1] + cb[1] * o]; return [p[0] + (q[0] - p[0]) * t, y, p[1] + (q[1] - p[1]) * t]; },
           strip = (m, t0, t1, o0, o1, y) => { let w = [at(t0, o1, y), at(t1, o1, y), at(t1, o0, y), at(t0, o0, y)]; quad(m, ...w, [0, 1, 0], w.map((p) => [p[0] / 2, -p[2] / 2]), { nc: 1 }); },
-          first = alongPudong(a, b) ? (283 - a[0]) / L : 0, n = ceil(((1 - first) * L) / 20);
-        // the corner of Pudong, where the river bridge comes down, is paved as a whole
-        if (L < 8) { ground("prom", 131.6, 142, 14.9, 31, 0.0305); continue; }
+          first = 0, n = ceil(L / 20);
+        if (alongPudong(a, b)) continue;
         for (let j = 0; j < n; j++) {
           let t0 = first + ((1 - first) * j) / n, t1 = first + ((1 - first) * (j + 1)) / n;
           (strip(paving, t0, t1, 0.3, WIDE, 0.03), strip(flat("#C8C2B6"), t0, t1, WIDE - 0.1, WIDE + 0.12, 0.034));
@@ -311,7 +311,10 @@ function newStreets(i) {
     slab("#C8C2B6", 140.9, 141.1, -34.6, -27, 0, 0.1);
     for (let z = -34; z < -27; z += 1.3) (slab("#3A4248", 140.55, 140.75, z - 0.1, z + 0.1, 0, 0.75), slab("#E8E4D8", 140.54, 140.76, z - 0.11, z + 0.11, 0.55, 0.64), post(140.65, z, 0.16));
   }
-  let put = [], room = (x, z, r) => !put.some((p) => hypot(p[0] - x, p[1] - z) < r) && !SPANS.some((q) => abs(z - q.z) < q.w + 1 && x > q.a - 7 && x < q.b + 7);
+  // the gate of the City God Temple and the round door of Yu Garden stay in sight from the river
+  let put = [[69.5, 58, 4.2], [69.5, 61, 4.2], [110, 48.1, 2.6]], room = (x, z, r) => !put.some((p) => hypot(p[0] - x, p[1] - z) < max(r, p[2] || 0)) && !nearSpan(x, z, 1, 7);
+  // a tree is 15,000 triangles: on the far bank, which one sees as a whole from Nanpu Bridge, two of three are flower pots
+  let southern = 0, plant = (x, z, r) => (z > 104 && x < 130 && southern++ % 3 ? (flowers(x, z, [["#E86A8A", "#F6C8D8"], ["#F6C21E", "#F4F0EC"], ["#C8323A", "#F6A03A"]][southern % 3]), post(x, z, 0.4)) : smallTree(x, z, r));
   riverWalk();
   for (let [x0, x1, z0, z1] of C.blocks)
     for (let [s, a, c, f] of [["s", x0, x1, z1], ["n", x0, x1, z0], ["e", z0, z1, x1], ["w", z0, z1, x0]]) {
@@ -323,7 +326,7 @@ function newStreets(i) {
         if (![0.7, 3, 4.2, 5].every((o) => [-1.2, 1.2].every((e) => inside(C.ways, ...at(u + e, o)))) || !room(x, z, 4.6) || (road && !inside(C.ways, ...at(u, 2.6)))) continue;
         if (C.avenues.some((r) => x > r[0] + 0.9 && x < r[1] - 0.9 && z > r[2] + 0.9 && z < r[3] - 0.9)) continue;
         let near = at(u, 0.75);
-        if (q < 0.5) (smallTree(x, z, rnd() * 6), put.push([x, z]));
+        if (q < 0.5) (plant(x, z, rnd() * 6), put.push([x, z]));
         else if (q < 0.62) (bench(...at(u, 0.8), { s: 0, n: PI, e: PI / 2, w: -PI / 2 }[s]), put.push(near));
         else if (q < 0.76) (flowers(...at(u, 0.55), pick([["#E86A8A", "#F6C8D8"], ["#F6C21E", "#F4F0EC"], ["#C8323A", "#F6A03A"]])), post(...at(u, 0.55), 0.4), put.push(near));
         // shared bikes, never far away
@@ -336,12 +339,12 @@ function newStreets(i) {
     let X = x + rnd() * 2, Z = z + rnd() * 2;
     if (![0, 1, 2, 3, 4, 5, 6, 7].every((k) => inside(C.ways, X + 4.6 * Math.cos((k * PI) / 4), Z + 4.6 * Math.sin((k * PI) / 4))) || inside(C.avenues, X, Z, 2.4) || !room(X, Z, 5.5) || hypot(X - PHONES.phone2[0], Z - PHONES.phone2[1]) < 7) continue;
     if (TAIL.some((b, k) => { let a = TAIL[k - 1]; if (!a) return !1; let l = hypot(b[0] - a[0], b[1] - a[1]), t = max(0, min(1, ((X - a[0]) * (b[0] - a[0]) + (Z - a[1]) * (b[1] - a[1])) / l / l)); return hypot(X - a[0] - (b[0] - a[0]) * t, Z - a[1] - (b[1] - a[1]) * t) < 1.8; })) continue;
-    (smallTree(X, Z, rnd() * 6), put.push([X, Z]));
+    (plant(X, Z, rnd() * 6), put.push([X, Z]));
     rnd() < 0.3 && inside(C.ways, X, Z + 2) && bench(X, Z + 1.3, 0);
   }
   // the flower stand next to the second phone of the red box (91)
   {
-    let [x, z] = [PHONES.phone2[0] + 3.4, PHONES.phone2[1] - 0.6], m = flat("#4E7A5A");
+    let [x, z] = [PHONES.phone2[0] - 0.4, PHONES.phone2[1] - 3.2], m = flat("#4E7A5A");
     (slab(m, x - 2.1, x + 2.1, z - 1.6, z, 0, 2.7), slab("#F4EBD2", x - 2.3, x + 2.3, z - 1.8, z + 0.2, 2.7, 2.86), solid(x - 2.1, x + 2.1, z - 1.6, z, 0, 2.9), HOUSEAIR.push([x - 2.1, x + 2.1, z - 1.6, z, 2.8]), block(x - 2.3, x + 2.3, z - 1.8, z + 0.75));
     (wall(mat("sh_flower"), "s", z + 0.03, x - 1.8, x + 1.8, 0.02, 2.66, 1, 1, { nc: 1 }), LAMPLIGHT.push([x, 1.2, z + 1.1, 4.4, 1, 0.74, 0.42, 0.62]));
     for (let k = 0; k < 6; k++) flowers(x - 1.7 + k * 0.68, z + 0.5, [["#C8323A"], ["#F6C21E"], ["#E86A8A", "#F4F0EC"], ["#9A7AC4"]][k % 4], 10);

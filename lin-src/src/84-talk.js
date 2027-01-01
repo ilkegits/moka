@@ -494,7 +494,7 @@ var save = () => {
   // where the yellow arrow points
   bridgeEnd = (side) => ({ id: "bridge", at: () => [side < 0 ? BRIDGE.a + 1.5 : BRIDGE.b - 1.5, BRIDGE.z] }),
   // on the other side of the Huangpu
-  inPudong = (x = S.x, z = S.z) => x > 120 && z > 8 && z < SU.from,
+  inPudong = (x = S.x, z = S.z) => z < SU.from && (z > 87 || (x > 124 && z > 8)),
   // everything you can be asked to do is in Shanghai: from Suzhou the arrow points to the train
   target = (i) => {
     let t = goalOf(i);

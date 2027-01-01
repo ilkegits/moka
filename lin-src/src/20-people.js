@@ -91,6 +91,9 @@ function vox(i, [e, t], [n, s], [a, r], o, l = {}) {
         }
       }
   let k = new THREE.BufferGeometry();
+  // the same thing out of blocks twice as big, for far away (42-hidden)
+  let rough;
+  k.coarse = () => (rough ||= vox((q, r, s) => i(q * 2, r * 2, s * 2), [Math.floor(e / 2), Math.ceil(t / 2)], [Math.floor(n / 2), Math.ceil(s / 2)], [Math.floor(a / 2), Math.ceil(r / 2)], o, { s: (l.s || 1) * 2, base: R / 2, r: 1 }));
   return (
     k.setAttribute("position", new THREE.Float32BufferAttribute(p, 3)),
     k.setAttribute("normal", new THREE.Float32BufferAttribute(x, 3)),
@@ -749,6 +752,8 @@ var COLORS = {
       ((s[r] = o ? o[0] : n[r]), (s[r + 1] = o ? o[1] : n[r + 1]), (s[r + 2] = o ? o[2] : n[r + 2]));
     }
     for (let r of ["position", "normal", "kind"]) t.setAttribute(r, i.attributes[r]);
+    let rough;
+    i.coarse && (t.coarse = () => (rough ||= recolor(i.coarse(), e)));
     return (t.setAttribute("color", new THREE.BufferAttribute(s, 3)), t.setIndex(i.index), t);
   },
   legTint = (i) => {

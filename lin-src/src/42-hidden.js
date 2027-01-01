@@ -4,6 +4,8 @@
 // group leaves the picture. Lower points need no line: whoever is covered at the top is covered below it too.
 // A row of houses counts two metres smaller than it is, so that a group is back before you come round the corner.
 var HIDE = {
+  // walls of halls one can walk into (their boxes are not solid, so they do not count by themselves): x0, x1, z0, z1, height
+  walls: [[62, 77, 7.9, 9.9, 8]], // behind the City God
   groups: [], blocks: [], from: null, next: 0, off: 0,
   X: -200, Z: -470, W: 560, D: 680,
   build(meshes) {
@@ -16,6 +18,7 @@ var HIDE = {
     let half = new Uint8Array(W * D);
     for (let k = 2; k < D - 2; k++) for (let i = 2; i < W - 2; i++) { let q = k * W + i; half[q] = Math.min(raw[q - 2], raw[q - 1], raw[q], raw[q + 1], raw[q + 2]); }
     for (let k = 2; k < D - 2; k++) for (let i = 2; i < W - 2; i++) { let q = k * W + i; g[q] = Math.min(half[q - 2 * W], half[q - W], half[q], half[q + W], half[q + 2 * W]); }
+    for (let [x0, x1, z0, z1, h] of this.walls) for (let k = Math.round(z0 - Z); k < z1 - Z; k++) for (let i = Math.round(x0 - X); i < x1 - X; i++) g[k * W + i] = Math.max(g[k * W + i], h * 4);
     for (let o of meshes) {
       o.geometry.boundingBox || o.geometry.computeBoundingBox();
       b.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld);
@@ -24,6 +27,8 @@ var HIDE = {
         key = [Math.floor(b.min.x / 15), Math.floor(b.max.x / 15), Math.floor(b.min.z / 15), Math.floor(b.max.z / 15), top].join(),
         q = m.get(key);
       q || m.set(key, (q = { x0: 1e9, x1: -1e9, z0: 1e9, z1: -1e9, y: 0, l: [], hid: !1 }));
+      // trees, statues and the like: 15,000 triangles each, far away a quarter of that looks the same
+      o.geometry.coarse && o.geometry.attributes.position.count > 9e3 && ((o.fine = o.geometry), (o.rough = o.geometry.coarse()), (q.lod = 1));
       (q.l.push(o), (q.x0 = Math.min(q.x0, b.min.x)), (q.x1 = Math.max(q.x1, b.max.x)), (q.z0 = Math.min(q.z0, b.min.z)), (q.z1 = Math.max(q.z1, b.max.z)), (q.y = Math.max(q.y, b.max.y)));
     }
     // whole blocks first: when a block is covered, nothing in it needs a line of its own
@@ -60,11 +65,20 @@ var HIDE = {
     q.hid = hid;
     for (let o of q.l) hid ? ((o.seenBy = o.layers.mask), (o.layers.mask = 0)) : (o.layers.mask = o.seenBy);
   },
+  // from 70 m on the rough one
+  far(q, far) {
+    if (!q.lod || q.far === far) return;
+    q.far = far;
+    for (let o of q.l) o.fine && (o.geometry = far ? o.rough : o.fine);
+  },
   // everything back, for a picture from above
-  all() { (this.groups.forEach((q) => this.set(q, !1)), (this.from = null), (this.next = 0)); },
+  all() { (this.groups.forEach((q) => (this.set(q, !1), this.far(q, !1))), (this.from = null), (this.next = 0)); },
   look(b, x, y, z) {
     let all = this.covered(b, x, y, z);
-    for (let q of b.l) this.set(q, all || this.covered(q, x, y, z));
+    for (let q of b.l) {
+      q.lod && this.far(q, Math.hypot((q.x0 + q.x1) / 2 - x, (q.z0 + q.z1) / 2 - z) > (q.far ? 66 : 70));
+      this.set(q, all || this.covered(q, x, y, z));
+    }
   },
   // in every picture a part of them; all at once after a jump, or when the lens swings round faster than that
   step() {

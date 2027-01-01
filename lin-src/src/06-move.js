@@ -21,6 +21,7 @@ function moveTables() {
   }
   // the first floor of the bazaar
   { let p = piece("yu"), X = p.X - p.cx, Z = p.Z - p.cz; (UP_TABLES.forEach((t) => ((t[0] += X), (t[2] += Z))), (UP_SILK[0] += X), (UP_SILK[1] += X)); }
+  for (let h of HALLS) { let p = h.z0 < SU.from && pieceOf(h.x0, h.z0); if (p) { let [x0, z0] = T(h.x0, h.z0, p); Object.assign(h, { x1: h.x1 + x0 - h.x0, z1: h.z1 + z0 - h.z0, x0, z0 }); } }
   for (let k of KOI) at(k);
   for (let q of SMOKE) at(q);
   // bikes; the ones that stood on ground that is gone now go with it

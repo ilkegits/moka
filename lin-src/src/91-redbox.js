@@ -4,7 +4,7 @@
 // Q.bx.s is the step; everything that moves is in S and starts again from the last phone after a reload.
 var RB = { RING: 0, FOLLOW: 1, TAKE: 2, DELIVER: 3, UNCLE: 4, CALL: 5, RACE1: 6, RACE2: 7, WITNESS: 8, FIND: 9, CHASE: 10, BAKER: 11, GRANNY: 12, LAST: 13, END: 14 },
   // where the phones stand, which way they face, and where you stand in front of them
-  PHONES = { phone1: [-3.4, 14.72, 0], phone2: [60, -4, 0], phone3: [173.6, -22.7, PI] },
+  PHONES = { phone1: [-3.4, 14.72, 0], phone2: [57, -5, 0], phone3: [173.6, -22.7, PI] },
   RACE_TIME = 30, // or more, when the way to the next phone is long
   PARTS = ["Do not open it", "Thirty seconds", "The man on the Bund", "The bun man"],
   partOf = (s = Q.bx.s) => (s < RB.UNCLE ? 0 : s < RB.WITNESS ? 1 : s < RB.BAKER ? 2 : 3),
@@ -17,10 +17,10 @@ var RB = { RING: 0, FOLLOW: 1, TAKE: 2, DELIVER: 3, UNCLE: 4, CALL: 5, RACE1: 6,
     let s = Q.bx.s;
     return s === RB.RING || s === RB.CALL || s === RB.LAST ? "phone1" : s === RB.DELIVER ? "phone3" : s === RB.RACE1 ? (S.race ? "phone2" : "phone1") : s === RB.RACE2 ? (S.race ? "phone3" : "phone2") : "";
   },
-  BOX_AT = () => [76.6, -32.6],
+  BOX_AT = () => [62.6, -32.6],
   // the man in yellow: from the old street to the bazaar. He stops at every point and looks round.
-  TAIL = [[11, 17.4], [28, 17.4], [51, 17.4], [52.5, 6], [52.5, -12], [60, -24], [70, -31], [76.6, -32]],
-  AWAY = [[70, -31], [52.5, -14], [52.5, 17.4], [20, 17.4]],
+  TAIL = [[11, 17.4], [28, 17.4], [51, 17.4], [52.5, 6], [52.2, -12], [53, -24], [56, -31], [62.6, -32]],
+  AWAY = [[56, -31], [52.2, -14], [52.5, 17.4], [20, 17.4]],
   // the four people on the Bund, and the way one of them runs
   SUSPECTS = [[180.4, -23.1], [185.2, -23.1], [191.4, -23.1], [196.8, -23.1]],
   FLIGHT = [[214, -24.4], [214, -31.9], [163.4, -31.9], [163.4, -24.4]],

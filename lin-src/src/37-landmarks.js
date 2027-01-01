@@ -208,6 +208,7 @@ function landmarks(i, tools, sh, my) {
         (swept(m, zm + s * 0.1, w + 1.5, depth + 1.7, H, 1.9, 1.25, w - depth * 0.7), o.deep ? (solid(a, c, z0, z1, 0, 3.1), solid(a, c, z1 - 0.3, z1, 3.1, H + 0.4)) : solid(a, c, z0, z1, 0, H + 0.4), solid(a - 0.7, c + 0.7, z0 - 0.7, z1 + 0.7, H, H + 1.9));
         return [m, zm, H];
       };
+    sh.hall = hall; // also for the big square (38-yu)
     // north side
     hall(1, 14, -97.4, -87.2, 6, 3, { tall: "bz_v1", at: 0 });
     hall(1, 14, -78.8, -68.6, 6, 3, { full: 1 });

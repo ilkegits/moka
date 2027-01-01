@@ -31,7 +31,7 @@ for k in range(H):
             p=back(X0+i+.5,Z0+k+.5)
             if p: walk[k,i]=O(*p)==1
 # what changed since that picture: no parked cars beside Yu Garden, and Pudong is open to its river walk and to the west
-R(walk,73,119,2,5); R(walk,141,145,23,82); R(walk,280,284,23,31)
+R(walk,59,105,2,5); [R(walk,*rect[n]) for n in ('lake','bazaar')]; R(walk,141,145,23,82); R(walk,280,284,23,31)
 R(walk,217,224,-36,-34) # the corner beside the pale bank
 # the french lanes are not in the export yet: open all round
 if not walk[int(rect['french'][2]-Z0)+2:int(rect['french'][3]-Z0)-2,int(rect['french'][0]-X0)+2:int(rect['french'][1]-X0)-2].any():
@@ -55,15 +55,14 @@ for k in range(H):
     v=Z0+k+.5
     for i in range(W):
         u=X0+i+.5
-        # north shore: straight at the Bund, further west it bends down like the real one
-        was=-22.5 if u>135 else -22.5+(135-u)*0.62 if u>60 else 24+(60-u)*0.30
-        # the river walk: along the Bund, down beside Yu Garden, past it, and on in one straight line below Lin's streets
-        top=-22 if u>126 else 13 if u>62 else was
+        # the shore of the town: along the Bund, down beside Yu Garden and the temple, then straight on below Lin's streets.
+        # The river bends there like the real one, with Pudong in the bend (ilkem, 1 January 2027: Yu Garden must not touch the other side)
+        top=-22 if u>112 else 64; was=-22.5
         if u>258: top=-22+(u-258)*0.35
         if u>268: was=-14+(u-268)*0.2
         bot=was+42 if u>140 else was+46
-        if v>top and (v<bot if u<140 else (v<20 if u<pu[1]+6 else True)): river[k,i]=True
-        if u<pu[0]-16 and v>top: river[k,i]= v<top+46
+        if v>top and (v<bot if u<140 else (v<22 if u<pu[1]+6 else True)): river[k,i]=True
+        if u<pu[0]-6 and v>top: river[k,i]= v<110
 R(river,*pu,False)
 # the river reaches the quay of Pudong, which is part of the place
 over=P&river # the Bund stands over the water, and the edge runs on below it
@@ -77,6 +76,7 @@ for n,r in rect.items():
 AV=json.load(open(D+'/avenues.json')); A=z(); AR=[]
 for x0,z0,x1,z1 in AV:
     a,b_=sorted((x0,x1)); c,d=sorted((z0,z1)); r=(a-5.5,b_+5.5,c-5.5,d+5.5); R(A,*r); R(core,*r); AR.append(r)
+R(core,-22,112,34,64) # the town goes down to the river everywhere
 for x,zz in CK:
     if zz>-330 and x>190 and zz<-45: R(core,x-9,x+9,zz-9,zz+9)
 for a,b_,c,d in [(-140,-100,-468,-430)]: pass
@@ -91,7 +91,7 @@ for oz in range(0,Q,2):
         if best is None or v<best[0]: best=(v,oz,ox,c_,turn,c_.sum()*Q*Q)
 _,oz,ox,c_,turn,ar=best; m_=c_.repeat(Q,0).repeat(Q,1); town=m_[Q-oz:Q-oz+H,Q-ox:Q-ox+W].copy(); print('town edge: corners',turn,'m2',ar)
 # Pudong
-m=rect['market']; pud=z(); R(pud,pu[0]-16,pu[1]+16,pu[2],min(217,pu[3]+16)); R(pud,min(m[0]-16,pu[0]-16),pu[1]+16,m[2]-12,min(217,m[3]+16))
+m=rect['market']; pud=z(); R(pud,pu[0]-6,pu[1]+16,22,217); R(pud,-10,pu[1]+16,110,217) # and the streets on the other side, south of it
 pud&=~moat; river&=~(pud); water=(river|creek)&~(P&~mouth)&~pud
 north=town&~pud&~river; land=(north|pud)
 lab,k=nd.label(land); 
@@ -140,6 +140,8 @@ gs=z()
 for v in lines(X0+20,X1): R(gs,v-3.5,v+3.5,Z0,Z1)
 HZ=lines(Z0+22,Z1)
 for v in HZ: R(gs,X0,X1,v-3.5,v+3.5)
+# the other side of the river: lanes, a little park and a square, so that its blocks are not all alike
+for r_ in [(6,24,139,143),(20,24,110,143),(60,88,140,162),(72,76,110,140),(104,108,140,162),(106,131,140,144),(26,30,170,201),(6,42,184,188),(64,88,184,188),(60,64,170,201),(96,112,170,186),(112,131,182,186)]: R(gs,*r_)
 st|=gs&land&(inner>9)
 BR=[]
 print('lines',HZ)

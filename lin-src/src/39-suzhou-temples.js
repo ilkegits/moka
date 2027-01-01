@@ -242,7 +242,8 @@ function temples(i, tools, sh, my, h) {
         u = p.attributes.uv;
       for (let e = 0; e < u.count; e++) u.setXY(e, (u.getX(e) * (w - 0.7)) / 1.2, (u.getY(e) * (d - 0.7)) / 1.2);
       add(p, mat("su_floor", { glow: 0.55 }), x, Y + 0.03, z, 0, { rx: -W, nc: 1 });
-      HALLS.push({ x0: x - w / 2 + t, x1: x + w / 2 - t, z0: SU.z + z - d / 2 + t, z1: SU.z + z + d / 2 - t, both });
+      let [ox, oz] = h.at || [0, SU.z]; // where the group stands in which all of this is written
+      HALLS.push({ x0: ox + x - w / 2 + t, x1: ox + x + w / 2 - t, z0: oz + z - d / 2 + t, z1: oz + z + d / 2 - t, both });
     },
     // what makes a hall rich: red columns with gold rings against the walls, beams across, a carpet, silk flags, small lanterns
     adorn = (x, z, w, d, Y, H, door, both) => {

@@ -338,7 +338,6 @@ function stepTown(i) {
     close = (x, z, r) => all || (!S.home && (x - S.x) ** 2 + (z - S.z) ** 2 < r * r);
   { let on = close(64, -326, 45); on && stepSmoke(t); for (let q of SMOKE) q.m.visible = on && v3().setFromMatrixPosition(q.m.matrixWorld).distanceTo(cam.position) > (S.d || 0) + 1; }
   for (let b of BIKES) b.g && (b.g.visible = b === S.bike ? S.mode !== "first" : close(b.x, b.z, 60));
-  for (let w of walkers) w.kind && (w.g.visible = close(w.x, w.z, 60));
   for (let n in FOLK) { let p = FOLK[n].position; n === "lin" || (inRooms(p.x, p.z) ? (FOLK[n].visible = !!S.home) : FOLK[n].visible = close(p.x, p.z, 60)); }
   if (S.guests && S.mode !== "talk") {
     let q = FOLK.qing;
@@ -387,7 +386,7 @@ function stepTown(i) {
     want = Q.ph.kai === 1 ? 2 : Q.lv === 4 && Q.st > 1 ? (Q.st > 5 ? 2 : 1) : 0;
   if (S.kai !== want && S.mode !== "talk") {
     S.kai = want;
-    let [x, z, r] = [[25.2, -7.1, -1.9], [102.4, -12.1, 1.9], [91.5, -13.7, 2.6]][want];
+    let [x, z, r] = [[25.2, -7.1, -1.9], [88.4, -12.1, 1.9], [77.5, -13.7, 2.6]][want];
     (k.position.set(x, 0, z), (k.rotation.y = r), (S.sh = ""));
   }
 }
@@ -545,11 +544,14 @@ function draw(i) {
     n = 2 * Math.tan((t * PI) / 360) * q.size;
     inRoom = !end && RC.k > 0;
   }
+  // nobody further than 70 m away: a person is some thousand triangles, and there are 274 (until 1 January 2027 this line
+  // switched on again whom stepTown had left out)
   for (let h of walkers)
     h.g.visible =
       S.shooting ? S.shooting.includes(h.id) : h === S.busy || /^(xm|hong)$/.test(h.id) ||
       (!(/end|test|log|map|look/.test(S.mode) && !S.face && Math.hypot(h.x - S.x, h.z - S.z) < 3.2) &&
         Math.hypot(h.x - cam.position.x, h.z - cam.position.z) > 0.95 &&
+        (S.mode === "view" || S.mode === "map" || Math.hypot(h.x - cam.position.x, h.z - cam.position.z) < 70) &&
         !(S.mode === "talk" && Math.hypot(h.x - S.look[0], h.z - S.look[2]) < 3.2 && h !== S.busy && !inScene(h.id) && Math.hypot(h.x - cam.position.x, h.z - cam.position.z) < 2.2));
   // upstairs and in a film, lantern strings and poles right in front of the lens are left out (never the house itself)
   cam.near = S.mode === "film" ? S.fnear || (cam.userData.near ??= cam.near) : (S.climb || S.fall) && S.mode === "third" ? clamp(Math.hypot(cam.position.x - S.x, cam.position.z - S.z) - 0.9, 0.1, 2.6) : (S.up === 1 || S.up === 2) && S.mode === "third" && cam.position.z < 21.95 ? Math.max(0.1, Math.hypot(cam.position.x - S.x, cam.position.z - S.z) - 0.42) : (cam.userData.near ??= cam.near);

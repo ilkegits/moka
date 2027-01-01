@@ -5,12 +5,12 @@
 var KT_Y = [0, 3.3, 6.1, 10.89],
   KT_SIZE = 0.66,
   // where he can walk on the first and second floor: west, east, north (the railing), south (the back wall)
-  KT_FLOOR = [null, [78.4, 113.4, -28.95, -25.7], [89.4, 100.2, -28.95, -25.7]],
+  KT_FLOOR = [null, [64.4, 99.4, -28.95, -25.7], [75.4, 86.2, -28.95, -25.7]],
   // the three roofs: middle, width and depth with the eaves, height of the eaves, half the ridge (see swept in 37)
-  KT_ROOFS = [[83.3, 12.1, 6, 4], [94.8, 13.1, 8.8, 4.5], [107.4, 14.3, 6, 5.1]].map(([x, w, y, r]) => ({ x, w: w / 2, y, r })),
+  KT_ROOFS = [[69.3, 12.1, 6, 4], [80.8, 13.1, 8.8, 4.5], [93.4, 14.3, 6, 5.1]].map(([x, w, y, r]) => ({ x, w: w / 2, y, r })),
   KT_RZ = -27.25,
-  KT_GIRL = [95, -33.6],
-  KT_MAN = [112, -35.3],
+  KT_GIRL = [81, -33.6],
+  KT_MAN = [98, -35.3],
   KT_REWARD = 40,
   // how high this roof is at x, z, or -1 beside it
   ktRoofAt = (R, x, z) => {
@@ -28,9 +28,9 @@ var KT_Y = [0, 3.3, 6.1, 10.89],
   ktGround = (x, z, y) => Math.max(0, ...KT_ROOFS.map((R) => ktRoofAt(R, x, z)).filter((h) => h <= y + 0.5)),
   // the three ladders: the floor below, and the way up as [x, y, z], over the railing
   KT_LADDERS = [
-    { from: 0, say: "Climb up", way: [[104.8, 0, -30.1], [104.8, 4.2, -29.5], [104.8, 4.25, -29.05], [104.8, 3.3, -28.6]], rail: [[104.8, 0, -29.95], [104.8, 4.5, -29.34]] },
-    { from: 1, say: "Climb up", way: [[90.5, 3.3, -28.6], [90.5, 4.25, -29.05], [90.5, 4.25, -29.55], [90.5, 7, -29.55], [90.5, 7.05, -29.05], [90.5, 6.1, -28.6]], rail: [[90.5, 3.35, -29.4], [90.5, 7.3, -29.4]] },
-    { from: 2, say: "Climb onto the roof", way: [[99, 6.1, -28.6], [99, 7.05, -29.05], [99, 7.05, -29.6], [99, 8.95, -30.15], [99, 9.1, -29.6], [99, 9.52, -28.7]], rail: [[99, 6.2, -29.38], [99, 9.5, -30.2]] },
+    { from: 0, say: "Climb up", way: [[90.8, 0, -30.1], [90.8, 4.2, -29.5], [90.8, 4.25, -29.05], [90.8, 3.3, -28.6]], rail: [[90.8, 0, -29.95], [90.8, 4.5, -29.34]] },
+    { from: 1, say: "Climb up", way: [[76.5, 3.3, -28.6], [76.5, 4.25, -29.05], [76.5, 4.25, -29.55], [76.5, 7, -29.55], [76.5, 7.05, -29.05], [76.5, 6.1, -28.6]], rail: [[76.5, 3.35, -29.4], [76.5, 7.3, -29.4]] },
+    { from: 2, say: "Climb onto the roof", way: [[85, 6.1, -28.6], [85, 7.05, -29.05], [85, 7.05, -29.6], [85, 8.95, -30.15], [85, 9.1, -29.6], [85, 9.52, -28.7]], rail: [[85, 6.2, -29.38], [85, 9.5, -30.2]] },
   ],
   ktOn = () => !!(Q.kt && Q.kt.on && Q.kt.s < 3),
   ktStep = (s) => {
@@ -82,10 +82,10 @@ var KT_Y = [0, 3.3, 6.1, 10.89],
   // on a floor he stays behind the railing and walks round the tables; on a roof he can go anywhere, over the edge too
   ktClear = (x, z) => {
     // the upper floor of the tea house stands between the two lower roofs
-    if (S.up === 3) return !(S.ky < 8.3 && x > 88.6 && x < 101 && z > -29.4 && z < -25.1);
+    if (S.up === 3) return !(S.ky < 8.3 && x > 74.6 && x < 87 && z > -29.4 && z < -25.1);
     let f = KT_FLOOR[S.up];
     if (x < f[0] || x > f[1] || z < f[2] || z > f[3]) return !1;
-    if (S.up === 1 && ((Math.min(Math.abs(x - 88.8), Math.abs(x - 100.8)) < 0.6 && z > -26.75) || (x > UP_SILK[0] - 0.4 && x < UP_SILK[1] + 0.2 && z > -26.15))) return !1;
+    if (S.up === 1 && ((Math.min(Math.abs(x - 74.8), Math.abs(x - 86.8)) < 0.6 && z > -26.75) || (x > UP_SILK[0] - 0.4 && x < UP_SILK[1] + 0.2 && z > -26.15))) return !1;
     return UP_TABLES.every(([a, y, b]) => y !== KT_Y[S.up] || Math.abs(x - a) > 1.12 || Math.abs(z - b) > 0.6);
   },
   // his feet on the tiles; past the eaves he falls, onto a lower roof or into the street
@@ -109,7 +109,7 @@ var KT_Y = [0, 3.3, 6.1, 10.89],
     let { x, z } = S;
     ktDown();
     // behind the houses is no way out: back in front of them
-    walkable(x, z) && z < -29 ? 0 : (([S.x, S.z] = freeGround(clamp(x, 79, 113), -30.6)), (S.yaw = PI), cut());
+    walkable(x, z) && z < -29 ? 0 : (([S.x, S.z] = freeGround(clamp(x, 65, 99), -30.6)), (S.yaw = PI), cut());
     (guide(), setTimeout(() => pop("Ouch!", "<small>You fell off the roof. Stay away from the edge</small>"), 60));
   },
   // back on the street, whatever he was doing
@@ -176,7 +176,7 @@ var KT_Y = [0, 3.3, 6.1, 10.89],
       d = kite.position.clone().sub(a);
     (string.position.copy(a).addScaledVector(d, 0.5), string.scale.set(1, d.length(), 1), string.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()));
   },
-  KT_STUCK = [90.7, 11.3, -27.25],
+  KT_STUCK = [76.7, 11.3, -27.25],
   stepKite = (dt) => {
     ktWalk(dt);
     let G_ = ktThings(),

@@ -14,7 +14,10 @@ var PIECES = [
     ["banks", 30, 56, 45, 53, 204, -39, 0, 1],
     ["dome", 0, 16, 45, 52.35, 127, -39.325, 0, 1],
     ["jingan", -53, -29, -21, 15.5, 64, -330, 0],
-    ["yu", -98, -52, 12, 56, 96, -17, 0],
+    ["yu", -98, -52, 12, 56, 82, -17, 0],
+    // the rest of Yu Garden, the lake, the City God Temple, and the big square of the bazaar (38-yu); written on empty old ground
+    ["lake", 230, 278, 0, 50, 83, 30, 0],
+    ["bazaar", 300, 340, 0, 32, 113, -60, 0],
     ["station", -136, -98, 24, 56, 269, -259, 0],
     ["hunan", 82, 143, 24, 51.5, -35, -385, 1],
     ["wukang", 143, 193.4, 24, 66, -92.8, -381, 0],

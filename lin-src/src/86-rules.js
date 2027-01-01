@@ -2,7 +2,9 @@
 // In a shop somebody just tells you, and the bike waits outside.
 var NOBIKE = [
     // [x0, x1, z0, z1], where the guard stands and looks, where the sign stands
-    { id: "yu", box: [78.2, 106.8, -24.6, -1], guard: [108.1, -17.25, 1.571], sign: [109.3, -10.8, 1.571] },
+    { id: "yu", box: [64.2, 92.8, -24.6, -1], guard: [94.1, -17.25, 1.571], sign: [95.3, -10.8, 1.571] },
+    { id: "yu2", box: [82, 106.4, 31.6, 53.8], guard: [99, 29.2, 3.142], sign: [93.9, 29.2, 3.142] },
+    { id: "citygod", box: [60.2, 78.8, 7.6, 49], guard: [73.9, 55.6, 0], sign: [65.2, 55.6, 0] },
     { id: "jingan", box: [54.6, 71, -346.25, -314.25], guard: [67.4, -312.15, 0], sign: [61.4, -311.95, 0] },
     { id: "temple", box: [-15.3, -9.7, -14.3, 2.3], guard: [-17.2, -8.1, -1.571], sign: [-17, -3.9, -1.571] },
     { id: "station", box: [257, 285, -265.3, -257.8], guard: [274.6, -256.7, 0], sign: [266.6, -256.8, 0] },

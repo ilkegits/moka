@@ -32,10 +32,10 @@
       person("bake", -10.45, -353.5, PI / 2, 0, 1),
       person("flo", -10.45, -363.3, PI / 2, 0, 1),
       person("shu", -10.45, -374.3, PI / 2, 0, 1),
-      person("long", 111.9, -20.45, 0, 0, 1),
+      person("long", 97.9, -20.45, 0, 0, 1),
       person("tick", 216.4, -24.45, PI, 0, 1),
       person("chen", 203.4, 26.2, PI + 0.5, 0, 1),
-      person("mei", 90.4, -14.4, PI / 2, 0, 1),
+      person("mei", 76.4, -14.4, PI / 2, 0, 1),
       person("abbot", HOME.temple.x + 1.75, -1.7, -0.5, 0, 1),
       person("gif", 215.4, 32.05, PI, 0, 1),
       person("boss", HOME.office.x - 2.6, -2.72, 0, 0, 1),
@@ -47,7 +47,7 @@
       person("snap", 169.7, -45.9, PI + 0.5, 0, 1),
       person("driver", STANDAT[0] + 3.1, STANDAT[1] - 1.3, PI, 0, 1),
       person("cabby", -300, 0, 0, 0, 1),
-      person("guard", 108.1, -17.25, 1.571, 0, 1),
+      person("guard", 94.1, -17.25, 1.571, 0, 1),
       person("huo", HOME.hot.x + 1.5, 1.7, 0.4, 0, 1),
       person("dali", -300, 0, 0, 0, 1),
       person("gu1", HOME.hot.x - 4.12, 0.1, 1.2, -0.28, 1),
@@ -475,7 +475,8 @@
     {
       let free = streetWalks();
       m.forEach((w, k) => { let q = newRoute(w, d[k]) || free.shift(); ((m[k] = q.way), (d[k] = q.start)); });
-      let more = free.slice(0, 30);
+      // visitors of the lake, the temple and the big square (38-yu), on the old ground too
+      let more = [...YUWALKS.map(([w, ...s]) => newRoute(w, s)), ...free.slice(0, 30)];
       (m.splice(-1, 0, ...more.map((q) => q.way)), d.splice(-1, 0, ...more.map((q) => q.start)), (LATER += more.length));
     }
     for (let P in BIKE_COLORS) bikeGeo[P] = recolor(BUILT.bike, BIKE_COLORS[P]);

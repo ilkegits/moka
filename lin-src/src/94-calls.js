@@ -3,7 +3,7 @@
 // wn: a boy calls the wrong number. ph: somebody sends photos of you (goes on from the end of the red box). kai: flowers against the clock.
 var WN = { IDLE: 0, POND: 1, AGAIN: 2, STATION: 3, HOME: 4, END: 5 },
   PX_ = { IDLE: 0, PLACE: 1, CALL: 2, BRIDGE: 3, WALK: 4, END: 5 },
-  AT = { station: [268, -260.6], bridge: [248, -31], pic: [62.4, -325.05], nana: [18.9, 2.7], door: [-22.05, 3.4], flower: [-7.9, -363.1], yu: [91.5, -13.7] },
+  AT = { station: [268, -260.6], bridge: [248, -31], pic: [62.4, -325.05], nana: [18.9, 2.7], door: [-22.05, 3.4], flower: [-7.9, -363.1], yu: [77.5, -13.7] },
   gone = (a) => Math.hypot(S.x - a[0], S.z - a[1]),
   secs = (...way) => {
     // enough for somebody who runs and looks around, a little more after every try
@@ -54,7 +54,7 @@ var WN = { IDLE: 0, POND: 1, AGAIN: 2, STATION: 3, HOME: 4, END: 5 },
     if (id === "tw") return S.home && s !== TW.LI ? null : twTarget(s);
     if (S.home && !(id === "ph" && s === PX_.WALK)) return null;
     if (!S.home && inPudong() && !byBridge(60, -30)) return spotOf("ferry2");
-    if (id === "wn") return s === WN.POND ? (helped(70) ? { id: "pond", at: () => [95.5, -10] } : null) : s === WN.STATION ? (helped(60) ? spotOf("xm") : null) : s === WN.HOME ? spotOf("nana") : null;
+    if (id === "wn") return s === WN.POND ? (helped(70) ? { id: "pond", at: () => [81.5, -10] } : null) : s === WN.STATION ? (helped(60) ? spotOf("xm") : null) : s === WN.HOME ? spotOf("nana") : null;
     if (id === "ph") return s === PX_.PLACE ? (helped(90) ? spotOf("oldpic") : null) : s === PX_.BRIDGE ? (helped(40) ? spotOf("hong") : null) : s === PX_.WALK ? (S.mate?.wait ? spotOf("hong") : S.home === "li" ? spotOf("li") : spotOf("knock")) : null;
     return bringable({ item: "sunf", n: 1 }) ? spotOf("kai") : spotOf("flower");
   },
@@ -130,7 +130,7 @@ async function boyCall(c) {
     if (!(await tell(c, "W1_d", ...(S.clock ? [] : ["W1_e"])))) return;
     if (S.clock) return leave();
     phStep("wn", WN.POND);
-    clockOn(secs([99, -9]), "Battery");
+    clockOn(secs([85, -9]), "Battery");
     return bxOut();
   }
   if (s === WN.AGAIN) {
