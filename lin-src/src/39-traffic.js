@@ -3,7 +3,7 @@
 // All of this is in new coordinates (05-layout), only LIGHT_PLAN is in old ones, because those lights stand in the places.
 // Lanes (x or z of their middle): Bund -28.25 east and -30.8 west (the lane at -33.5 is for parking), the main roads of 06-city
 // 1.25 to each side of their middle, Huaihai Road -207.5 east and -210.05 west, Hunan Road's end -366.25 and -391.05.
-// Both trips go up to Huaihai Road or on to Jing'an, round by the Wukang Mansion or the creek, and home the same way.
+// Both trips go up to Huaihai Road or on to Jing'an, round by the Wukang Mansion or past the station and 1000 Trees, and home the same way.
 var CARS = [],
   LIGHTS = [],
   CARGEO = {},
@@ -16,7 +16,7 @@ var CARS = [],
       far = (l) => l.map(([x, z, r]) => [...T(x, z, "pudong"), r]);
     return [
       [...out, [97.25, -210.05, 3], [-53.75, -210.05, 2.2], [-53.75, -391.05, 3], [-77.4, -391.05, 3], [-77.4, -366.25, 3], [-56.25, -366.25, 2.2], ...home],
-      [...out, [97.25, -270.75, 2.2], [213, -270.75], [217, -268.9], [221.5, -268.9, 3], [221.5, -275.1, 3], [217, -275.1], [213, -273.25], [-56.25, -273.25, 3], ...home],
+      [...out, [97.25, -270.75, 2.2], [226.75, -270.75, 2.2], [226.75, -228.75, 3], [316.25, -228.75, 3], [316.25, -356.25, 3], [176.75, -356.25, 3], [176.75, -273.25, 2.2], [-56.25, -273.25, 3], ...home],
       far([[0, 192.8], [67.3, 192.8, 3], [67.3, 136.95, 3], [-67.3, 136.95, 3.2], [-67.3, 192.8, 3]]),
       far([[0, 139.05], [65.1, 139.05, 1.7], [65.1, 162.75, 1.9], [-65.1, 162.75, 1.9], [-65.1, 139.05, 1.7]]),
     ];
@@ -35,6 +35,8 @@ var CARS = [],
   // the lights of the main roads, in new coordinates: where the road from Jing'an meets the one to the Wukang Mansion, each side has its turn
   NEW_LIGHTS = [
     [-53.75, -265.6, 0, -1, 4.9, 0, 0, 11, 26], [-56.25, -278.4, 0, 1, 4.9, 0, 0, 11, 26], [-48.8, -273.25, -1, 0, 4.9, 0, 14, 23, 26],
+    // for people on foot between 1000 Trees and Mengqing Park
+    [261.6, -356.25, -1, 0, 2.95, 1.6, 0, 14, 24],
   ],
   // how much of the green is left; below 0 it is red, and for a moment before that yellow
   greenLeft = (l, t) => {

@@ -33,8 +33,10 @@ for k in range(H):
 # what changed since that picture: no parked cars beside Yu Garden, and Pudong is open to its river walk and to the west
 R(walk,59,105,2,5); [R(walk,*rect[n]) for n in ('lake','bazaar','trees')]; R(walk,141,145,23,82); R(walk,280,284,23,31)
 R(walk,217,224,-36,-34) # the corner beside the pale bank
-# 1000 Trees: the houses behind it and the back of the station stay, the water goes through
-t=rect['trees']; R(walk,t[0],t[0]+66,t[2],t[2]+2,False); R(walk,t[0]+67,t[0]+81,t[2],t[2]+2,False); R(walk,t[0]+46,t[0]+91,t[3]-2,t[3],False); R(walk,t[0]+1,t[0]+17,t[3]-2,t[3],False)
+# 1000 Trees: it lies open to the streets on both sides; the back of the station stays, the water goes through at the top and at the bottom
+t=rect['trees']; R(walk,t[0],t[1],t[2],t[2]+2,False); R(walk,t[0]+46,t[0]+91,t[3]-2,t[3],False); R(walk,t[0]+1,t[0]+17,t[3]-2,t[3],False)
+# the ground kept for Jade Buddha Temple (ilkem sends photos later): one block of ordinary houses for now, with a street all round it
+JADE=(124,164,-350,-314)
 # the french lanes are not in the export yet: open all round
 if not walk[int(rect['french'][2]-Z0)+2:int(rect['french'][3]-Z0)-2,int(rect['french'][0]-X0)+2:int(rect['french'][1]-X0)-2].any():
     a,b,c,d=rect['french']; R(walk,a,b,c,d); R(walk,a+7,b-7,c+7,d-7,False)
@@ -51,6 +53,9 @@ for q in segs:
     l=[(((p[0]-31.238)*111320/14+168-X0)*4,((p[1]-121.4865)*111320*math.cos(math.radians(31.23))/14-22-Z0)*4) for p in q]
     dr.line(l,fill=255,width=44,joint='curve')
     for u in l: dr.ellipse((u[0]-22,u[1]-22,u[0]+22,u[1]+22),fill=255)
+# above 1000 Trees the creek goes straight on to the edge of the town: its real bends up there would cut the streets (meets CRK in 38-trees)
+dr.rectangle((0,0,W*4,(t[3]-Z0)*4-1),fill=0); dr.line([((x-X0)*4,(y-Z0)*4) for x,y in ((285.5,t[2]+2),(286.5,-400),(292,-452))],fill=255,width=46,joint='curve')
+dr.rectangle(((t[0]-X0)*4,(t[2]-Z0)*4,(t[1]-X0)*4-1,(t[3]-Z0)*4-1),fill=0)
 creek=np.asarray(im.resize((W,H),Image.BOX))>127
 river=z()
 b=rect['bund']; pu=rect['pudong']
@@ -80,6 +85,7 @@ for n,r in rect.items():
 AV=json.load(open(D+'/avenues.json')); A=z(); AR=[]
 for x0,z0,x1,z1 in AV:
     a,b_=sorted((x0,x1)); c,d=sorted((z0,z1)); r=(a-5.5,b_+5.5,c-5.5,d+5.5); R(A,*r); R(core,*r); AR.append(r)
+R(core,t[0],t[1],t[2]+17,t[3]); R(core,*JADE)
 R(core,-22,112,34,64) # the town goes down to the river everywhere
 for x,zz in CK:
     if zz>-330 and x>190 and zz<-45: R(core,x-9,x+9,zz-9,zz+9)
@@ -93,7 +99,7 @@ for oz in range(0,Q,2):
         edge_=int((c_[1:]!=c_[:-1]).sum()+(c_[:,1:]!=c_[:,:-1]).sum()); turn=int((((c_[1:,1:].astype(int)+c_[1:,:-1]+c_[:-1,1:]+c_[:-1,:-1])%2)==1).sum())
         v=c_.sum()*Q*Q+turn*600
         if best is None or v<best[0]: best=(v,oz,ox,c_,turn,c_.sum()*Q*Q)
-_,oz,ox,c_,turn,ar=best; m_=c_.repeat(Q,0).repeat(Q,1); town=m_[Q-oz:Q-oz+H,Q-ox:Q-ox+W].copy(); print('town edge: corners',turn,'m2',ar)
+_,oz,ox,c_,turn,ar=best; m_=c_.repeat(Q,0).repeat(Q,1); town=m_[Q-oz:Q-oz+H,Q-ox:Q-ox+W].copy(); print('town edge: corners',turn,'m2',ar,'grid',oz,ox)
 # Pudong
 m=rect['market']; pud=z(); R(pud,pu[0]-6,pu[1]+16,22,217); R(pud,-10,pu[1]+16,110,217) # and the streets on the other side, south of it
 pud&=~moat; river&=~(pud); water=(river|creek)&~(P&~mouth)&~pud
@@ -146,6 +152,10 @@ HZ=lines(Z0+22,Z1)
 for v in HZ: R(gs,X0,X1,v-3.5,v+3.5)
 # the other side of the river: lanes, a little park and a square, so that its blocks are not all alike
 for r_ in [(6,24,139,143),(20,24,110,143),(60,88,140,162),(72,76,110,140),(104,108,140,162),(106,131,140,144),(26,30,170,201),(6,42,184,188),(64,88,184,188),(60,64,170,201),(96,112,170,186),(112,131,182,186)]: R(gs,*r_)
+# round 1000 Trees the streets follow the real map (ilkem, 1 January 2027: "the streets dont make too much sense"): Anyuan Road runs from
+# Jing'an past the temple's ground to the mall, two lanes lead from the main road to the mall's side street
+R(gs,101,196,-381,-278,False)
+for r_ in [(92,178,-358.5,-351.5),(92,178,-314,-307),(117,124,-358,-278),(164,173,-358,-278),(183,202,-334,-328),(183,202,-307,-301),(140,146,-307,-278)]: R(gs,*r_)
 st|=gs&land&(inner>9)
 BR=[]
 print('lines',HZ)

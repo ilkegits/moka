@@ -63,7 +63,7 @@ function newStreets(i) {
   // ================ water: the Huangpu, and Suzhou Creek with its bends
   {
     let p = [], u = [], n = [];
-    for (let [a, b, c, d] of [...C.water, [141, 224, -22.2, -7], [142, 299, 21, 22.4], [222, 262, -37, -7], [202, 296, -349, -283]]) {
+    for (let [a, b, c, d] of [...C.water, [141, 224, -22.2, -7], [142, 299, 21, 22.4], [222, 262, -37, -7], [202, 309, -381, -283]]) {
       let x0 = a - 1.6, x1 = b + 0.7;
       for (let [x, z] of [[x0, d], [x1, d], [x1, c], [x0, d], [x1, c], [x0, c]]) (p.push(x, 0, z), n.push(0, 1, 0), u.push(x / 4, -z / 4));
     }
@@ -142,8 +142,8 @@ function newStreets(i) {
     }
   }
 
-  // where the first road meets the Bund the pavement of the Bund ends, and the end of the second one is wide enough to turn round
-  (ground("asphalt", 141.4, 148.6, -40, -32.4, 0.0242), ground("asphalt", 213, 225.6, -276.6, -267.4, 0.0245), ROADS.push([141.4, 148.6, -40, -32.4], [213, 225.6, -276.6, -267.4]));
+  // where the first road meets the Bund the pavement of the Bund ends
+  (ground("asphalt", 141.4, 148.6, -40, -32.4, 0.0242), ROADS.push([141.4, 148.6, -40, -32.4]));
   trafficLights(NEW_LIGHTS, i, tools, my);
 
   // ================ the houses
