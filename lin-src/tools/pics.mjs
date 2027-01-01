@@ -9,7 +9,7 @@ const W = 412, H = 850, b = await pp.launch({ executablePath: exe, headless: tru
 const end = async (c) => { await Promise.race([b.close(), new Promise(r => setTimeout(r, 5000))]).catch(() => { }); b.process()?.kill(); process.exit(c); }; setTimeout(() => { console.log('the game did not finish within 8 minutes: is the laptop busy?'); end(1); }, 480000);
 try {
   const p = await b.newPage(), w = ms => new Promise(r => setTimeout(r, ms)), errs = []; p.on('pageerror', e => errs.push(e.message.slice(0, 200))); const t0 = Date.now();
-  await p.goto(pathToFileURL(path.join(L, '../lin/index.html')).href); await p.waitForFunction('window.READY', { timeout: 380000 }); const ready = Math.round((Date.now() - t0) / 1000);
+  await p.goto(pathToFileURL(path.join(L, '../lin/index.html')).href, { waitUntil: 'domcontentloaded', timeout: 380000 }); await p.waitForFunction('window.READY', { timeout: 380000 }); const ready = Math.round((Date.now() - t0) / 1000);
   await p.evaluate(q => { Object.assign(G.Q, { intro: 1, news: 0 }, q); G.onward(); G.S.told = 1; G.S.nextRing = 1e9; }, { when: process.env.NIGHT ? 'night' : 'day', ...JSON.parse(process.env.Q || '{}') });
   const names = [], save = async n => { const f = `${String(names.length).padStart(2, '0')}-${n.replace(/[^\w-]+/g, '_')}.png`; await p.screenshot({ path: path.join(out, f) }); names.push([f, n]); };
   for (const a of places) { const [n, x, z, yaw = 0, el = .37, zoom = 1.5] = a.split('@'); await p.evaluate((x, z, yaw, el, zoom) => { G.land(x, z, yaw); Object.assign(G.S, { x, z, yaw, el, zoom, d: 3.4 * zoom, r: yaw + Math.PI, told: 1 }); }, +x, +z, +yaw, +el, +zoom); await w(1800); await save(n); }
