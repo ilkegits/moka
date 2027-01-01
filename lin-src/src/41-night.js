@@ -8,7 +8,7 @@ var NIGHT = { nt: { value: 0 }, lm: { value: null }, lr: { value: new THREE.Vect
   EMIT = new Set(["#E8302A", "#F6C24A", "#F6A83A", "#FFE9C0", "#FFE6A0", "#F6D08A", "#F2D08A", "#FF4A3A", "#FFC83A", "#3AE88A", "#D8282A", "#8CD0E8", "#FFE0A0", "#FFF4D8", "#F08A3A", "#FFD070", "#FF5AC8", "#5AD0FF", "#B45AFF", "#F4F0FF"]),
   BEAMS = [],
   // how many windows one picture holds, across and up: each one is lit or dark by itself
-  PANES = { tt_stone: [1, 1], tt_stone2: [1, 1], tt_flat: [1, 1], tt_bay: [1, 1], xt_win: [1, 1], xt_win2: [1, 1], xt_brown: [1, 1], xt_flats: [2, 1], xt_flats2: [2, 1], bk_stone: [1, 1], bk_pale: [1, 1], ps_stone: [1, 1], ps_glass: [5, 1], tw_blue: [4, 6], tw_green: [4, 6], sc_flat: [2, 1], sc_bay: [1, 1], ja_mall: [3, 1], ja_teal: [4, 3], ja_flat: [2, 1], bd_arch: [1, 1], bd_col: [1, 2], bd_deco: [2, 1], bd_red: [1, 1], bd_stone: [1, 1], nj_cream: [1, 1], nj_hotel: [2, 2], nj_white: [2, 1], up_brick: [1, 1], up_cream: [1, 1], up_grey: [1, 1], win2: [1, 1], wk_brick: [1, 1], wk_stone: [1, 1], wk_arch: [1, 1], yu_win: [4, 1], sh_door: [1, 1], tw_a: [4, 6], tw_b: [4, 6], tw_c: [4, 6], tw_fin: [8, 4], tw_dark: [5, 4], tw_gold: [5, 5], tw_band: [4, 5], hh_shiku: [1, 1], hh_cream: [2, 1], hh_rose: [2, 1], hh_fins: [1, 1], hh_glitter: [4, 4], ns_pink: [2, 1], ns_snack: [1, 1] },
+  PANES = { tt_stone: [1, 1], tt_stone2: [1, 1], tt_flat: [1, 1], tt_bay: [1, 1], xt_win: [1, 1], xt_win2: [1, 1], xt_brown: [1, 1], xt_flats: [2, 1], xt_flats2: [2, 1], bk_stone: [1, 1], bk_pale: [1, 1], ps_stone: [1, 1], ps_glass: [5, 1], tw_blue: [4, 6], tw_green: [4, 6], sc_flat: [2, 1], sc_bay: [1, 1], ja_mall: [3, 1], ja_teal: [4, 3], ja_flat: [2, 1], bd_arch: [1, 1], bd_col: [1, 2], bd_deco: [2, 1], bd_red: [1, 1], bd_stone: [1, 1], nj_cream: [1, 1], nj_hotel: [2, 2], nj_white: [2, 1], up_brick: [1, 1], up_cream: [1, 1], up_grey: [1, 1], win2: [1, 1], wk_brick: [1, 1], wk_stone: [1, 1], wk_arch: [1, 1], yu_win: [4, 1], sh_door: [1, 1], tw_a: [4, 6], tw_b: [4, 6], tw_c: [4, 6], tw_fin: [8, 4], tw_dark: [5, 4], tw_gold: [5, 5], tw_band: [4, 5], hh_shiku: [1, 1], hh_cream: [2, 1], hh_rose: [2, 1], hh_fins: [1, 1], hh_glitter: [4, 4], ns_pink: [2, 1], ns_snack: [1, 1], nj_rbrick: [1, 1], nj_warm: [2, 1] },
   nightPictures = () => {
     let c = document.createElement("canvas"),
       g = c.getContext("2d", { willReadFrequently: !0 });
@@ -18,7 +18,7 @@ var NIGHT = { nt: { value: 0 }, lm: { value: null }, lr: { value: new THREE.Vect
         warm = /^(win|bz_win|wk_arch|nj_white|fridge|shelf|ja_(win|door|arch|round)|su_(win|shop|door|buddha|dark|pagoda))$/.test(id),
         tower = /^tw_/.test(id),
         pane = PANES[id],
-        flood = /^ns_(food|hotel)$/.test(id); // houses in floodlight: warm, brightest above each ledge
+        flood = /^ns_(food|hotel|gold|goldroof)$/.test(id); // houses in floodlight: warm, brightest above each ledge
       if (!(sign || shop || warm || pane || flood || id === "pearl" || id === "view_city")) continue;
       let im = TEXS[id].image,
         w = (c.width = im.width),

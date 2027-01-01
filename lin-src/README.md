@@ -133,15 +133,17 @@ ilkem chose from pictures: walking = a mix of "Lin's phone" and "Round map", men
 - The grids (41, 42, 44) and `CITY.areas` reach to x 200. A wider town means wider grids and a longer start: measure it.
 - Cars: the outer round uses Century Avenue to the east, the inner one South street to the west. Both rounds go on to the big crossing.
 
-## Nanjing Road (31 December 2026, after 7 photos)
-- `38-nanjing.js`: the whole old East avenue, without cars. x 66 to 82 from North street (z -27) over the square to Anfu Road, x 70 to 82 from there to the Bund (z 53). It replaced the small Nanjing Road that was in 37. The end houses of North street stay in 35.
-- A snack alley (z -4.4 to 0.6) joins it with the lane at x 51. The squid stall there (`SNACK`, spot `squid`, shop `sq`) sells grilled squid, pan-fried buns and hot tea.
-- Nothing may stand in the car lanes of Anfu Road and the Bund; both crossings have traffic lights (`LIGHT_PLAN`) and are kept free of street lamps (`MOUTHS_FREE`).
+## Nanjing Road (rebuilt 1 January 2027: "straight and spacious", after a map and 4 photos)
+- `38-nanjing.js`: one straight street without cars from People's Square to the Bund. x 163 to 184.5 (21.5 m wide), z -147 to -36, the hotel with the saucer at the top. Written in **new** coordinates on empty old ground: `NJ` holds the offset (+320, +200), `nanjing()` moves walls, lights and posts along. Three pieces in `PIECES`: `nanjing`, `njtop`, `njend`. None of them is turned or may be moved alone.
+- **The middle stays free from end to end.** Trees, lamps with red flags, benches and flower beds stand in two rows at x 168 and 179.5. The little train, the kiosk and the police car stand beside the middle too. The view down the street ends at the Pearl Tower.
+- Side streets at z -117 to -106 (North street, from the square) and z -78 to -71. A snack alley (z -95 to -90) goes west to the avenue; the squid stall (`SNACK`, spot `squid`, shop `sq`) sells grilled squid, pan-fried buns and hot tea.
+- The clock tower with the watch screen stands on the east side at z -84. The domed store came here from `38-square.js`.
+- Walkers: `NJWALKS`. The planner keeps the ways in open (`nanjing`, `njtop` in `tools/city.py`).
 - Coloured light on the ground at night: `shine(x, z, colour, how far, how strong)`. Glowing plain colours have to be in `EMIT` (41), walls in floodlight match `flood` there.
 - Pictures: `python tex_nanjing.py`. `font/zw.woff2` holds the few characters that the main font lacks. Test: `tests/nanjing.mjs`.
 
 ## People's Square and the old banks (31 December 2026, after 9 photos by day)
-- `38-square.js`: the two ends of Nanjing Road. `peoplesSquare` (x 40 to 90, z -68 to -19): fountain, museum, metro entrance, domed store on the corner, clock tower house, and the park with its matchmaking corner. `oldBanks` (x 30 to 56, z 45 to 52): custom house with the clock, pale bank. `waterfront` (x 37 to 62, z 118 to 126): four towers across the river, seen from the Bund.
+- `38-square.js`: the two ends of Nanjing Road. `peoplesSquare` (x 40 to 90, z -68 to -19): fountain, museum, metro entrance, clock tower house, and the park with its matchmaking corner. `oldBanks` (x 30 to 56, z 45 to 52): custom house with the clock, pale bank. `waterfront` (x 37 to 62, z 118 to 126): four towers across the river, seen from the Bund.
 - The map and the grids reach north to z -71 (44, 86-suzhou-train).
 - Pictures: `python tex_square.py`. Test: `tests/square.mjs`.
 

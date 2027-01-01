@@ -8,7 +8,10 @@ var PIECES = [
     ["home", -29, 50.5, -33, 26, 10.75, -3.5, 0],
     ["people", 28, 90, -70, -28, 132.5, -139, 0],
     ["anfu", -28, 62, 26, 44, -6, -337.5, 1],
-    ["nanjing", 50.5, 90, -28, 52, 171.25, -76, 0],
+    // Nanjing Road (38-nanjing), one straight street in three pieces, all 320 to the right and 200 down from their real place
+    ["nanjing", 471.5, 511, 83, 164, 171.25, -76.5, 0],
+    ["njtop", 483.5, 511, 53, 83, 177.25, -132, 0],
+    ["njend", 483.5, 501.5, 31, 45, 172.5, -162, 0],
     ["bund", -32, 50.5, 52, 80, 182.25, -22, 0],
     // these two only hold what was built for them (only() below): the tall banks, and two of the old ones next to Yu Garden
     ["banks", 30, 56, 45, 53, 204, -39, 0, 1],

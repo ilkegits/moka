@@ -53,7 +53,7 @@ function newStreets(i) {
   HOUSEAIR.push([100.7, 105, 0.6, 1, 3]);
   // houses that were cut at the rim of their place get a side wall there
   // the last ones lost a face that another house used to hide
-  OPENED.push(["s", -1, 3, -376.9, -372.7, 0, 9.3], ["n", -1, 3, -376.9, -372.7, 0, 9.3], ["s", 183, 191, -63.6, -58.2, 0, 9.7], ["n", 183, 191, -44.6, -37, 0, 12.7], ["n", -118, -107, -361.4, -360, 0, 9.7], ["e", 252.3, 255.3, -246.7, -243, 0, 5]);
+  OPENED.push(["s", -1, 3, -376.9, -372.7, 0, 9.3], ["n", -1, 3, -376.9, -372.7, 0, 9.3], ["n", -118, -107, -361.4, -360, 0, 9.7], ["e", 252.3, 255.3, -246.7, -243, 0, 5]);
   for (let [side, x0, x1, z0, z1, y0, y1, id] of OPENED) {
     dress.push([side, x0, x1, z0, z1, y0, y1, /bund|nanjing|banks|dome|people/.test(id) ? "bd_stone" : "up_cream"]);
     let along = side === "s" || side === "n", w = along ? x1 - x0 : z1 - z0;

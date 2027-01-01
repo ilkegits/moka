@@ -32,6 +32,10 @@ for k in range(H):
             if p: walk[k,i]=O(*p)==1
 # what changed since that picture: no parked cars beside Yu Garden, and Pudong is open to its river walk and to the west
 R(walk,59,105,2,5); [R(walk,*rect[n]) for n in ('lake','bazaar','trees')]; R(walk,141,145,23,82); R(walk,280,284,23,31)
+# Nanjing Road (1 January 2027): open at the top and the bottom, at North street, the side street and the snack alley; houses along the rest
+for n in ('nanjing','njtop'): R(walk,*rect[n])
+for a_,b_,c_,d_ in [(151,163,-106,-95),(151,163,-90,-78),(151,163,-71,-36),(184.5,191,-106,-77),(184.5,191,-71,-36),(184.5,191,-147,-117)]: R(walk,a_,b_,c_,d_,False)
+R(walk,163,182,-157,-155); R(walk,180,182,-169,-155) # streets in front of the hotel at the top, and beside it
 R(walk,217,224,-36,-34) # the corner beside the pale bank
 # 1000 Trees: it lies open to the streets on both sides; the back of the station stays, the water goes through at the top and at the bottom
 t=rect['trees']; R(walk,t[0],t[1],t[2],t[2]+2,False); R(walk,t[0]+46,t[0]+91,t[3]-2,t[3],False); R(walk,t[0]+1,t[0]+17,t[3]-2,t[3],False)

@@ -112,3 +112,45 @@ im.save(T('board_squid'))
 # tall name boards that hang over the street, one behind the other
 for n, t, bg, c in (('sign_nw1', '眼镜大全', '#1E4A3A', '#F4ECD0'), ('sign_nw2', '百年钟表', '#1E3E7A', '#F6E6BC'), ('sign_nw3', '老号食品', '#7A1A1E', '#F6D88A'), ('sign_nw4', '布鞋帽子', '#C8861E', '#3A1A0E'), ('sign_nw5', '百货商场', '#124E48', '#FFFFFF')):
     im, d = pic(64, 256, '#1E1A22'); d.rounded_rectangle((2, 2, 61, 253), 22, fill=rgb(bg), outline=rgb('#D8B060'), width=3); put(im, t, 32, 128, 40, c, 54, 1); im.save(T(n))
+
+# ---- the wide street of 1 January 2027, after ilkem's map and four photos: walls, paving, flags, tall boards
+def brickwall(d, w, h, c):
+    for y in range(0, h, 6):
+        for x in range(-(y // 6 % 2) * 7, w, 14): d.rectangle((x, y, x + 12, y + 4), fill=shade(c, R.choice((.92, .98, 1.05))))
+def window(d, x, y, w, h, frame, glass, dark, e=5):
+    d.rectangle((x - e, y - e, x + w + e, y + h + e), fill=rgb(frame)); d.rectangle((x, y, x + w, y + h), fill=rgb(glass)); d.polygon([(x, y + h * .55), (x + w * .6, y), (x + w, y), (x, y + h * .95)], fill=shade(glass, 1.12))
+    d.rectangle((x + w / 2 - 1, y, x + w / 2 + 1, y + h), fill=rgb(dark)); d.rectangle((x, y + h * .3, x + w, y + h * .3 + 2), fill=rgb(dark))
+# red brick with pale bays (3 x 3.2 m)
+im, d = pic(120, 128, '#7E3A2E'); brickwall(d, 120, 128, '#9A4636'); d.rectangle((26, 0, 93, 127), fill=rgb('#E2D4C2')); d.rectangle((26, 0, 28, 127), fill=rgb('#B8A48E')); d.rectangle((91, 0, 93, 127), fill=rgb('#B8A48E'))
+window(d, 42, 26, 36, 70, '#F2E8D8', '#4E6272', '#8A4A3A'); d.rectangle((0, 112, 119, 121), fill=rgb('#EADCC8')); d.rectangle((0, 121, 119, 123), fill=rgb('#A08A74')); im.save(T('nj_rbrick'))
+# warm stone, two tall windows with an iron balcony (3.4 x 3.4 m)
+im, d = pic(136, 136, '#D6BE9C'); [d.line((0, y, 135, y), fill=rgb('#C4AA86')) for y in range(0, 136, 17)]
+for x in (0, 126): d.rectangle((x, 0, x + 9, 135), fill=rgb('#E6D2B2'))
+for x in (24, 82): window(d, x, 22, 30, 84, '#EEDFC4', '#50646E', '#3A4046')
+d.rectangle((14, 104, 122, 109), fill=rgb('#B89C76')); d.rectangle((14, 82, 122, 84), fill=rgb('#2E3036')); [d.rectangle((x, 84, x + 1, 104), fill=rgb('#2E3036')) for x in range(14, 124, 6)]; im.save(T('nj_warm'))
+# the store with the golden roof: wide windows between flat columns (4 x 3.6 m); and the roof itself
+im, d = pic(160, 144, '#D2B27A'); d.rectangle((0, 0, 159, 11), fill=rgb('#EAD29C')); d.rectangle((0, 130, 159, 143), fill=rgb('#E2C88E')); d.rectangle((0, 128, 159, 130), fill=rgb('#9A7C48'))
+for x in (0, 148): d.rectangle((x, 11, x + 11, 130), fill=rgb('#E6CC94'))
+d.rectangle((20, 20, 139, 120), fill=rgb('#8A6A3A')); d.rectangle((24, 24, 135, 116), fill=rgb('#5A7080'))
+for x in range(24, 136, 28): d.rectangle((x, 24, x + 2, 116), fill=rgb('#F0DCA8'))
+for y in (46, 70, 94): d.rectangle((24, y, 135, y + 2), fill=rgb('#F0DCA8'))
+im.save(T('ns_gold'))
+im, d = pic(80, 80, '#C8922E'); [d.rectangle((x, 0, x + 9, 79), fill=rgb(c)) for x, c in zip(range(0, 80, 20), ('#E0B04A', '#D8A43E', '#E6B852', '#DCAA44'))]; [d.rectangle((0, y, 79, y + 1), fill=rgb('#A87624')) for y in (0, 40)]; im.save(T('ns_goldroof'))
+# silver diamonds in front of the clock tower house
+im, d = pic(120, 120, '#B4BCC6')
+for a in range(0, 120, 20):
+    for b in range(0, 120, 20): d.polygon([(a + 10, b), (a + 20, b + 10), (a + 10, b + 20), (a, b + 10)], fill=rgb(R.choice(('#C8D0D8', '#D4DAE0', '#BEC6D0', '#DCE2E8'))), outline=rgb('#98A2AE'))
+im.save(T('nj_silver'))
+# paving: red granite for the bands across the street
+im, d = pic(160, 160, '#8E5048'); [d.rectangle((x - (j % 2) * 20, y, x - (j % 2) * 20 + 38, y + 18), fill=rgb(R.choice(('#B8685C', '#C27468', '#AE6054', '#BC7064')))) for j, y in enumerate(range(0, 160, 20)) for x in range(0, 200, 40)]; im.save(T('nj_red'))
+# the red flag on the lamps
+im, d = pic(56, 96, '#C2283A'); put(im, '上海', 28, 30, 22, '#FBE6E2', 24)
+for x, h in ((2, 16), (9, 24), (16, 14), (22, 34), (29, 20), (35, 28), (42, 16), (48, 22)): d.rectangle((x, 92 - h, x + 5, 92), fill=rgb('#E88A8E'))
+im.save(T('nj_flag'))
+sign('sign_ndept', '新上海百货大楼', 76, 420, 50, '#17161A', '#E8B84A', '#4A4238', 57, 1)
+sign('sign_nblue', '上海食品公司', 84, 400, 56, '#1E56B0', '#FFFFFF', '#3A78D8', 62, 1)
+sign('sign_ngate', '南京路步行街', 380, 64, 42, '#7E1E22', '#F6DC9A', '#D8A84A', 58)
+im, d = pic(320, 48, '#26241F'); f = ImageFont.truetype('C:/Windows/Fonts/segoeuib.ttf', 30); d.text((160, 23), 'S H A N G H A I', rgb('#F4ECD8'), f, anchor='mm'); d.rectangle((0, 44, 319, 47), fill=rgb('#C89A4A')); im.save(T('sign_ncorner'))
+# the sides of the little train: a beach, a kite, palms
+im, d = pic(120, 72, '#8ED0EC'); d.rectangle((0, 44, 119, 54), fill=rgb('#3AA0C8')); d.rectangle((0, 54, 119, 71), fill=rgb('#F2DCA0')); d.ellipse((88, 6, 104, 22), fill=rgb('#FFE27A')); d.polygon([(30, 8), (42, 18), (30, 32), (18, 18)], fill=rgb('#E8485A')); d.line((30, 32, 40, 52), fill=rgb('#5A3A2A'))
+d.rectangle((70, 30, 73, 58), fill=rgb('#8A5A38')); [d.polygon([(71, 30), (71 + a, 30 + b), (71 + a * .5, 24 + b * .4)], fill=rgb('#3E8A4A')) for a, b in ((-18, 6), (18, 6), (-12, -8), (12, -8))]; d.rectangle((0, 0, 119, 71), outline=rgb('#F4F0E8'), width=3); im.save(T('nj_tram'))

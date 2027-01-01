@@ -93,6 +93,8 @@ function huaihai(i, tools, sh, my) {
   // the lane between both roads, with tram rails that nobody uses any more
   (ground("cobble", 112, 119, 43.2, 52, 0.0205), zebra(0, 115.4, 32, 41.9), zebra(0, 115.4, 52, 62.8));
   for (let x of [114.4, 115.9]) cube("#6E727A", 0.09, 0.012, 8.8, x, 0.026, 47.6, 0, { nc: 1 });
+  // the corner house with Anfu Road stands on closed ground, with open pavement in front of it
+  (open(82, 84.4, 30.2, 39.5), block(82, 92.3, 24, 30.1));
   (open(76, 84, 32.4, 39.55), open(83.9, 192.6, 30.3, 43.1), open(83.9, 192.6, 40, 42.95), open(76, 83.9, 52.4, 65.6), open(83.9, 192.6, 52.4, 64.1), open(81, 192.6, 39.3, 53), open(62.2, 70.6, 39.3, 44.4));
   // the houses between both roads, with their round corners
   for (let p of [sh.shape(82, 112, 43.4, 51.8, [0, 2.6, 2.6, 0]), [[119, 43.4], [142.8, 43.4], [142.8, 51.8], [119, 51.8]], [[143, 43.2], [167.2, 44], [168.9, 45], [169.8, 46.4], [170, 47.6], [169.8, 48.8], [168.9, 50.2], [167.2, 51.2], [143, 52]]]) underHouse(p);

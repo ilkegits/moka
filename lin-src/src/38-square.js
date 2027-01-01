@@ -1,5 +1,6 @@
 // The two ends of Nanjing Road, after ilkem's photos by day.
-// North, across North street: People's Square with its fountain, the museum, the clock tower house and the park, and the store with the dome on the corner.
+// North, across North street: People's Square with its fountain, the museum, the clock tower house and the park.
+// The back of the clock tower house looks at Nanjing Road (38-nanjing), which also has the store with the dome.
 // x 40 to 90, z -68 to -19. South: the two tall old houses on the Bund, and the four at the water in Pudong that one looks at from there.
 function peoplesSquare(i, tools, sh, my) {
   let { on, ground, solid, block, post, open, TREES } = tools,
@@ -82,8 +83,8 @@ function peoplesSquare(i, tools, sh, my) {
 
   // ================ the house with the clock tower, by the park
   {
-    let S = { up: "ps_stone", per: 3, fh: 3.4, gh: 4, base: "nj_stone", bper: 3, edge: "#E2DAC8" }, c = "#C2BAA8", e = "#E2DAC8", x = 83, z = -46;
-    (big(82, 90, -68, -49.2, { ...S, n: 2 }), big(82, 90, -42.8, -29.6, { ...S, n: 2 }), big(84.6, 90, -49.2, -42.8, { ...S, n: 3 }));
+    let S = { up: "ps_stone", per: 3, fh: 3.4, gh: 4, base: "nj_stone", bper: 3, edge: "#E2DAC8", e: { list: ["sh_hcoat", "sh_nshoe", "sh_hcafe", "sh_ntea"], h: 3, wide: 4.6 } }, c = "#C2BAA8", e = "#E2DAC8", x = 83, z = -46;
+    (big(82, 90, -68, -49.2, { ...S, n: 3 }), big(82, 90, -42.8, -29.6, { ...S, n: 3 }), big(84.6, 90, -49.2, -42.8, { ...S, n: 3 }));
     block(81.75, 90, -68, -29.3);
     // the tower stands a little forward: stone, a strip of brick on both sides of the windows
     let w = 5.4, y = 19.4;
@@ -100,21 +101,6 @@ function peoplesSquare(i, tools, sh, my) {
     for (let k = 0; k < 8; k++) { let a = ((k + 0.5) * PI) / 4; cube(c, 0.55, 2.6, 0.55, x + sin(a) * 2.5, y + 1.5, z + cos(a) * 2.5, a); }
     (add(mn(1.9, 1.9, 2.6, 8), flat("#4A4E58"), x, y + 1.5, z, PI / 8), add(mn(3.2, 3, 0.36, 8), flat(e), x, y + 2.95, z, PI / 8), add(mn(0.5, 3.1, 1.3, 8), flat("#6E6A64"), x, y + 3.75, z, PI / 8), add(mn(0.05, 0.07, 4, 6), flat("#E8E4DA"), x, y + 6.2, z), cube("#D8282A", 0.05, 0.9, 1.4, x, y + 7.6, z + 0.75));
     (pic("front_revolve", 2.6, 3.2, 80.22, 1.6, z, -W), cube(e, 0.7, 0.3, 3.6, 80.1, 3.5, z), shine(79, z, 6, 0.8));
-  }
-
-  // ================ the store on the corner of North street: bent glass, a white round tower with columns and a dome
-  {
-    let H = big(82, 89.8, -29.2, -19.2, { up: "ps_glass", per: 4, n: 4, gh: 4, base: "nj_stone", bper: 3, edge: "#EFE8DA", r: [3.4, 0, 0, 0], w: { list: ["sh_hshoe"], h: 3 } }), x = 84.6, z = -22, y = H + 0.3, c = "#EFE8DA";
-    (cube("#D0342C", 0.16, 1.5, 5, 81.86, H - 1.6, -25.6), pic("sign_pstore", 4.6, 1.15, 81.74, H - 1.6, -25.6, -W));
-    for (let [r, h, n] of [[2.7, 3, 12], [1.7, 2.2, 8]]) {
-      (add(mn(r * 0.72, r * 0.72, h, 16), flat("#5E8A86", G), x, y + h / 2, z), add(mn(r + 0.2, r + 0.1, 0.4, 20), flat(c), x, y + 0.2, z), add(mn(r + 0.25, r + 0.1, 0.4, 20), flat(c), x, y + h, z));
-      for (let k = 0; k < n; k++) add(mn(0.17, 0.2, h - 0.5, 8), flat(c), x + sin((k * 2 * PI) / n) * r * 0.94, y + h / 2, z + cos((k * 2 * PI) / n) * r * 0.94);
-      y += h + 0.2;
-    }
-    (add(new THREE.SphereGeometry(1.7, 18, 8, 0, PI * 2, 0, W), flat("#7E8A8E"), x, y, z), add(mn(0.3, 0.4, 0.5, 8), flat(c), x, y + 1.8, z), add(mn(0.03, 0.08, 3, 6), flat("#C4CCD6"), x, y + 3.4, z), solid(x - 2.4, x + 2.4, z - 2.4, z + 2.4, H, y + 2));
-    // the screen on its north half looks at the square
-    (cube("#1E1A22", 5.6, 4.3, 0.2, 86.4, 10.4, -29.3), pic("sign_pscreen", 5.3, 4, 86.4, 10.4, -29.44, PI), shine(80.6, -24, 7, 0.8));
-    block(81.7, 90, -29.5, -19);
   }
 
   // ================ the park: lawns, big trees, one red one, hedges; the tall tower looks over them
