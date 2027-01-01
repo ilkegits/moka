@@ -202,6 +202,8 @@ var AIRMAP = {
     ((ROOM.far += ((q ? Math.min(1, q[0] / full) : 1) - ROOM.far) * e), (ROOM.el += ((q ? clamp(S.el, q[1], q[2]) - S.el : 0) - ROOM.el) * e));
     Math.abs(ROOM.far - 1) < 1e-3 && !q && ((ROOM.far = 1), Math.abs(ROOM.el) < 1e-3 && (ROOM.el = 0));
   },
+  // so long may a house be between the lens and a rider before the lens comes closer
+  PASSING = 1.5,
   ARM = { x: 0, z: 0, up: 0, tilt: 0, aim: 0, tv: 0, in: 0, high: 0, hall: 0.5, hand: 0, tip: 0, ask: 0, wait: 0, far: 0, from: null },
   // Lower than this the lens does not go: it would drag over the ground and behind benches. Who wants to look higher
   // still can: the lens stays there and only turns up (`ARM.tip`)
@@ -339,15 +341,22 @@ var AIRMAP = {
     let e = el + ARM.tilt,
       free = freeWay(from, yaw, e, far),
       goal = free;
-    // it sees a wall coming: where he will be in a moment, and where the view turns to
-    if (S.go)
+    // it sees a wall coming: where he will be in a moment, and where the view turns to. Not on a bike or scooter: there
+    // "in a moment" is metres away, past the corner he is about to take, and the camera dived onto him for nothing
+    if (S.go && !S.bike)
       for (let t of [0.12, 0.25, 0.4]) goal = Math.min(goal, Math.max(1.2, freeWay({ x: from.x + (S.mx || 0) * t, y: from.y, z: from.z + (S.mz || 0) * t }, yaw + (S.turn || 0) * t, e, far)));
+    // Riding, a corner of a house that only passes between the two moves nothing, as long as the lens itself is in
+    // the open (ilkem, 1 January 2027: "the zoom in is way too drastic", "bring more stability")
+    let held = !1;
+    if (S.bike && !fresh && !hall && free < S.d && outside(from.x + Math.sin(yaw) * Math.cos(e) * S.d, from.y + Math.sin(e) * S.d, from.z + Math.cos(yaw) * Math.cos(e) * S.d)) {
+      if ((ARM.past = (ARM.past || 0) + dt) < PASSING) ((held = !0), (goal = S.d));
+    } else ARM.past = 0;
     if (RC.room && !fresh) goal = S.d;
     if (fresh) S.d = free;
     else if (goal < S.d) ((ARM.wait = 0.25), (S.d += (goal - S.d) * (1 - Math.exp(-dt * 9))));
     else if ((ARM.wait -= dt) <= 0) S.d += Math.min(3.2 * dt, (goal - S.d) * (1 - Math.exp(-dt * 2.5)));
     // never in or behind a wall, not even for one picture. On the way into a room `roomView` sees to that
-    RC.room || RC.k ? 0 : (S.d = Math.min(S.d, free));
+    RC.room || RC.k || held ? 0 : (S.d = Math.min(S.d, free));
     return e;
   },
   // the nearest side with room for the lens
@@ -378,7 +387,8 @@ var AIRMAP = {
     // with little room it turns sooner: behind his back the way is free
     else (ARM.off = a > (S.d < ARM.far * 0.65 ? 0.2 : 0.55) ? (ARM.off || 0) + dt : 0) > 0.25 && (ARM.turn = 1);
     // half a turn goes faster than a corner, and where a wall leaves little room it has to be quick
-    let most = S.v > 6 ? 2.2 : 1.3 + 0.9 * clamp(a - 1.2, 0, 1) + 0.6 * clamp((2.6 - S.d) / 1.2, 0, 1),
+    // riding, round a corner or back the other way in a wider, calmer arc
+    let most = S.bike ? 1.8 : 1.3 + 0.9 * clamp(a - 1.2, 0, 1) + 0.6 * clamp((2.6 - S.d) / 1.2, 0, 1),
       want = ARM.turn ? clamp(off * 2, -most, most) * Math.min(1, 0.35 + S.v / 3) : 0;
     S.turn = (S.turn || 0) + (want - (S.turn || 0)) * (1 - Math.exp(-dt * 5));
     return S.turn * dt;
