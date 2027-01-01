@@ -195,17 +195,29 @@ var openLog = () => {
     for (let b of document.querySelectorAll("#log li button")) b.setAttribute("aria-pressed", (b.dataset.go || b.dataset.id) === k);
     ((el("#going").textContent = k === "cr" && S.cr ? "Stop delivering" : STORY[k] && !Q.ph[k] ? "Start" : "Show me the way"), (el("#going").onclick = go));
   },
-  // nobody is put down inside a post or a wall: the nearest free ground instead
+  // Nobody is put down where he cannot move: in a wall, in a post, in the river, or on a scrap of ground with no way off.
+  // Then it is the nearest open ground, however far that is (ilkem, 1 January 2027: "i sometimes spawn in places i cant
+  // move in, like the sea": the town is rearranged and the spot where he left off is not ground any more).
+  roomy = (x, z) => {
+    // can one get a few steps away from here? 60 squares of half a metre
+    let seen = new Set(["0,0"]), list = [[0, 0]];
+    for (let n = 0; n < list.length && list.length < 60; n++)
+      for (let [c, d] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        let i = list[n][0] + c, k = list[n][1] + d;
+        !seen.has(i + "," + k) && walkable(x + i * 0.5, z + k * 0.5) && (seen.add(i + "," + k), list.push([i, k]));
+      }
+    return list.length >= 60;
+  },
   freeGround = (x, z) => {
-    let ok = (a, b) => [[0, 0], [0.25, 0], [-0.25, 0], [0, 0.25], [0, -0.25]].every(([c, d]) => walkable(a + c, b + d));
-    if (walkable(x, z)) return [x, z];
-    for (let r = 0.2; r < 5; r += 0.2)
-      for (let k = 0; k < 16; k++) {
-        let a = x + Math.sin((k * PI) / 8) * r,
-          b = z + Math.cos((k * PI) / 8) * r;
+    let ok = (a, b) => [[0, 0], [0.25, 0], [-0.25, 0], [0, 0.25], [0, -0.25]].every(([c, d]) => walkable(a + c, b + d)) && roomy(a, b);
+    if (walkable(x, z) && roomy(x, z)) return [x, z];
+    for (let r = 0.2; r < 300; r += r < 5 ? 0.2 : 1)
+      for (let k = 0, n = r < 5 ? 16 : Math.ceil(r * 6); k < n; k++) {
+        let a = x + Math.sin((k * 2 * PI) / n) * r,
+          b = z + Math.cos((k * 2 * PI) / n) * r;
         if (ok(a, b)) return [a, b];
       }
-    return [x, z];
+    return [0, -12];
   },
   land = (i, e, t, n = 0) => {
     getOff(1);

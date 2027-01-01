@@ -50,6 +50,8 @@ var TAXI = { car: null, who: "driver", phase: "", t: 0, stand: null },
       let u = x + rx * a + fx * b, v = z + rz * a + fz * b;
       if (walkable(u, v)) { ((S.x = u), (S.z = v), (S.r = Math.atan2(x - u, z - v))); break; }
     }
+    // no room beside the car: never leave him standing on the road's edge or in the water
+    walkable(S.x, S.z) || ([S.x, S.z] = freeGround(x, z));
   },
   CABBY = { id: "cabby", at: () => whereIs(TAXI.who), talk: (i) => (TAXI.fee ? payTaxi(i) : taxiTalk(i)) },
   stepTaxi = (dt) => {
