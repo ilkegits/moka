@@ -1,9 +1,9 @@
 // the far view: where a wall stops the lens, a pinch out takes it further, from every side; in again, or away, ends it
 import { sim, SAVE } from './sim.mjs'; const { G, S, run, ok, done } = await sim({ ...SAVE, when: 'day' }); await run(.5); S.nextRing = 1e9;
-const { wide, zoomBy, rc, halls } = G.view, c = G.cam.position, far = () => Math.hypot(c.x - S.x, c.z - S.z, c.y - 1.16);
+const { wide, zoomBy, rc, halls } = G.view, c = G.cam.position, far = () => Math.hypot(c.x - S.x, c.z - S.z, c.y - (S.ky || 0) - 1.16);
 const pinch = async (k, n) => { for (let i = 0; i < n; i++) { zoomBy(k); await run(.15); } await run(1.5); };
 const round = async () => { let least = 99; for (let a = 0; a < 6.28; a += .8) { S.yaw = a; S.look_ = .8; await run(.4); least = Math.min(least, far()); } return least; };
-const places = [...halls.map((h, i) => ['hall ' + i, () => G.land((h.x0 + h.x1) / 2, (h.z0 + h.z1) / 2, 0)]), ['supermarket', () => G.land(25, 5, -1.57)], ...Object.keys(G.HOME).slice(0, 3).map((id) => ['home ' + id, () => G.enter(id)])];
+const places = [...[['temple hall', 0, -8, 3.6], ['temple gate', 0, 27, 0], ['temple, behind the hall', 2, -14.8, 3.6], ['temple gallery', 4, -20.6, 3.6]].map(([n, x, z, k]) => [n, () => { G.land(x + 56, z - 319, 0); S.ky = k || null; }]), ...halls.map((h, i) => ['hall ' + i, () => G.land((h.x0 + h.x1) / 2, (h.z0 + h.z1) / 2, 0)]), ['supermarket', () => G.land(25, 5, -1.57)], ...Object.keys(G.HOME).slice(0, 3).map((id) => ['home ' + id, () => G.enter(id)])];
 for (const [name, go] of places) {
   S.zoom = 1.5; S.el = .36; go(); await run(1.5);
   const before = wide.on, near = await round(); S.yaw = 0; await run(1);

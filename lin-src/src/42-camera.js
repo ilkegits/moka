@@ -78,6 +78,7 @@ var AIRMAP = {
           }
         }
       }
+      templeDoors(walls);
       this.props = [];
       (this.loose(walls, slim), this.loose(mid, null), this.boxes(walls, HOUSEAIR));
     },
@@ -86,12 +87,13 @@ var AIRMAP = {
       let { c, nx, nz } = this,
         n = nx * nz,
         seen = new Uint8Array(n),
-        most = 2.3 / c,
         used = (k) => { let i = k % nx, z = (k - i) / nx; return this.word(bits, i, z, 0) | this.word(bits, i, z, 1); },
         starts = Object.keys(bits).flatMap((g) => { let px = g % 65, pz = (g - px) / 65, l = []; for (let q = 0; q < 1024; q++) if (bits[g][2 * q] | bits[g][2 * q + 1]) l.push((pz * 32 + (q >> 5)) * nx + px * 32 + (q & 31)); return l; });
       for (let s of starts) {
         if (seen[s]) continue;
         let list = [s],
+          // the great burners in the yard of Jing'an Temple are wider, and stand free all the same
+          most = (inTempleYard(this.x + (s % nx) * c, this.z + Math.floor(s / nx) * c) ? 4.2 : 2.3) / c,
           [a, b, d, e] = [nx, 0, nz, 0],
           top = 0;
         seen[s] = 1;
@@ -111,7 +113,7 @@ var AIRMAP = {
               ((seen[w] = 1), list.push(w));
             }
         }
-        if (b - a >= most || e - d >= most) continue;
+        if (b - a >= most || e - d >= most || overTempleGate(this.x + a * c, this.z + d * c)) continue;
         if (to) for (let k of list) { let i = k % nx, w = (k - i) / nx, q = ((w & 31) * 32 + (i & 31)) * 2, f = this.page(bits, i, w), t = this.page(to, i, w); for (let j of [q, q + 1]) ((t[j] |= f[j]), (f[j] = 0)); }
         let x = this.x + ((a + b + 1) / 2) * c,
           z = this.z + ((d + e + 1) / 2) * c,
@@ -206,11 +208,13 @@ var AIRMAP = {
     Object.assign(S, { zoom: clamp(d / 3.4, 0.5, 5), el: clamp(el, 0.02, 1.4), d });
     Object.assign(RC, { room: null, k: 0, x: null, side: null });
     Object.assign(ROOM, { far: 1, el: 0 });
-    ((ARM.side = null), HIDE.all());
+    ((ARM.side = null), (TC.a = null), HIDE.all());
   },
   // `pinched`: he came back in himself, so the distance stays as he left it
   endWide = (pinched) => {
     WIDE.on = 0;
+    // in Jing'an Temple its own camera goes on from exactly there, and his angle for the street stays as it was
+    if (pinched && templeHere()) return ((TC.a = S.el), (TC.el = null), (S.el = WIDE.el), void (TC.e = 0));
     pinched ? S.home && (S.el = WIDE.el) : ((S.zoom = WIDE.zoom), (S.el = WIDE.el));
     ((RC.far = clamp(3.4 * S.zoom, 2.4, 9)), (RC.lx = S.x), (RC.lz = S.z), (ARM.from = null));
   },
@@ -269,7 +273,7 @@ var AIRMAP = {
   lookFingers = (by) => {
     let k = ARM.in,
       was = S.el * (1 - k) + ARM.hall * k,
-      off = ARM.tilt + ARM.high * k,
+      off = TC.a === null ? ARM.tilt + ARM.high * k + TC.e : TC.a - S.el,
       to = clamp(was + by, Math.min(was, -0.72 - off), Math.max(was, 1.54 - off)) - was;
     k > 0.5 ? (ARM.hall += to / k) : (S.el += to / (1 - k));
     ARM.hand = 0.6;
@@ -334,12 +338,18 @@ var AIRMAP = {
   steady = (from, yaw, el, far, dt) => {
     // far view: distance and angle are only his (`wideCut` takes away what is in between)
     if (WIDE.on) {
+      stepTemple(dt);
       ((ARM.from = { x: from.x, y: from.y, z: from.z }), (ARM.far = far), Object.assign(ARM, { in: 0, tilt: 0, high: 0, tip: 0, tv: 0, side: null, el }));
       S.d += (far - S.d) * (1 - Math.exp(-dt * 12));
       return el;
     }
     // upstairs behind the railing nothing between the lens and Lin is drawn anyway (cam.near in draw)
     if (S.up === 1 || S.up === 2) return ((ARM.from = { x: from.x, y: from.y, z: from.z }), (ARM.far = S.d = far), (ARM.tilt = 0), el);
+    let temple = stepTemple(dt);
+    ((el += TC.e), (far *= TC.d));
+    if (temple) { if (TC.a === null && ARM.from) ((TC.a = el - TC.e + ARM.tilt), (TC.el = null)); return templeArm(from, yaw, el, far, dt); }
+    if (TC.a !== null) ((ARM.tilt = TC.a - el), (ARM.aim = ARM.tilt), (TC.a = null));
+    TC.y = null;
     let was = ARM.from,
       fresh = !was || Math.hypot(was.x - from.x, was.z - from.z) > 3;
     if (!dt && !fresh) return el + ARM.tilt;
@@ -444,7 +454,7 @@ var AIRMAP = {
   // going round houses to find a view was refused
   aroundCorner = (off) => {
     let f = ARM.from;
-    if (!f || WIDE.on || !S.go || S.up || S.home || S.boat || S.cab || RC.room || RC.k || ARM.hand > 0 || Math.abs(off) < 0.12 || hallHere()) return null;
+    if (!f || WIDE.on || TC.a !== null || !S.go || S.up || S.home || S.boat || S.cab || RC.room || RC.k || ARM.hand > 0 || Math.abs(off) < 0.12 || hallHere()) return null;
     let e = Math.max(S.el + ROOM.el, LOWEST - ARM.tilt) + ARM.tilt,
       far = ARM.far,
       t = S.bike ? 0.3 : 0.4,
@@ -466,6 +476,12 @@ var AIRMAP = {
   // Behind the back again, in a wide calm arc, but only when he really goes another way: small turns move nothing
   swing = (off, dt) => {
     let a = Math.abs(off);
+    if (TC.rail !== null && S.go) {
+      let q = angle(TC.rail - S.yaw);
+      ((ARM.side = null), (ARM.turn = 0), (ARM.off = 0));
+      S.turn = (S.turn || 0) + (clamp(q * 4, -2.3, 2.3) - (S.turn || 0)) * (1 - Math.exp(-dt * 6));
+      return S.turn * dt;
+    }
     if (ARM.side != null) {
       let q = angle(ARM.side - S.yaw);
       if (Math.abs(q) < 0.04) ((ARM.side = null), (ARM.tight = 0));
@@ -477,7 +493,7 @@ var AIRMAP = {
     if (!S.go) ((ARM.turn = 0), (ARM.off = 0));
     else if (ARM.turn) a < 0.1 && ((ARM.turn = 0), (ARM.off = 0));
     // with little room it turns sooner: behind his back the way is free
-    else (ARM.off = a > (S.d < ARM.far * 0.65 ? 0.2 : 0.55) ? (ARM.off || 0) + dt : 0) > 0.25 && (ARM.turn = 1);
+    else (ARM.off = a > (TC.lane ? 0.12 : S.d < ARM.far * 0.65 ? 0.2 : 0.55) ? (ARM.off || 0) + dt : 0) > 0.25 && (ARM.turn = 1);
     // half a turn goes faster than a corner, and where a wall leaves little room it has to be quick
     // riding, round a corner or back the other way in a wider, calmer arc
     let most = S.bike ? 1.8 : 1.3 + 0.9 * clamp(a - 1.2, 0, 1) + 0.6 * clamp((2.6 - S.d) / 1.2, 0, 1),

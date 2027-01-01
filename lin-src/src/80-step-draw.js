@@ -520,9 +520,9 @@ function draw(i) {
     t = end ? 42 : 52;
     // on the street and in the halls the lens never goes that low (LOWEST)
     g.y < 0 && (p || RC.k > 0) && (_ = Math.min(_, (d.y - 0.2) / -g.y));
-    if (!p && RC.k < 1) ((u = steady(d, S.yaw, u, _, dt)), (g = f(u)), (t += 9 * ARM.in));
+    if (!p && RC.k < 1) ((u = steady(d, S.yaw, u, _, dt)), (g = f(u)), (t += 9 * ARM.in + TC.fov));
     else if (p) S.d = Math.abs(_ - S.d) < 0.01 ? _ : S.d + (_ - S.d) * ease(18);
-    let q = { y: d.y, el: u, d: S.d, fov: t, size: Math.max(3.4 * S.zoom, 2.2) };
+    let q = { y: d.y, el: u, d: S.d, fov: t, size: Math.max(3.4 * S.zoom, 2.2) * (p ? 1 : TC.d) };
     end || (q = roomView(dt, q));
     ((d.y = q.y), (u = q.el), (g = f(u)), (t = q.fov));
     treesAway(S.home ? null : d.clone().addScaledVector(g, q.d), deck(S.x, S.z), dt);
@@ -535,7 +535,7 @@ function draw(i) {
       // from the ladder back behind him, in one move
       S.kmix > 0 && S.kcam && ((S.kmix = Math.max(0, S.kmix - dt * 1.6)), cam.position.lerp(S.kcam, S.kmix * S.kmix * (3 - 2 * S.kmix)), S.kmix || (S.kcam = null)),
       cam.lookAt(d),
-      !p && RC.k < 1 && cam.rotateX((ARM.tip + (S.mode === "third" ? 0.12 * ARM.in * (1 - clamp(ARM.tip * 4, 0, 1)) : 0)) * (1 - RC.k)),
+      !p && RC.k < 1 && cam.rotateX((ARM.tip + TC.up + (S.mode === "third" ? 0.12 * ARM.in * (1 - clamp(ARM.tip * 4, 0, 1)) : 0)) * (1 - RC.k)),
       !S.home)
     )
       for (let v of LAMPS) {

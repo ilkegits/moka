@@ -12,9 +12,9 @@ var SMOKE = [],
     let A = 3.6, B = 7.2, both = (l) => l.flatMap((q) => [q, [-q[1], -q[0], q[2], q[3], q[5] ?? q[4], q[5] === void 0 ? void 0 : q[4]]]);
     return [
       [-17.7, 17.7, 24.3, 29.7, A], // over the gate
-      [-8.9, 8.9, -15.7, 0.7, A], // the terrace of the great hall
       ...both([
         [11.5, 17.7, -20.5, 24.4, A], // on the wings
+        [7.4, 8.9, -15.7, -2.2, A], // beside the great hall
         [8.8, 11.6, -1.7, -0.3, A], [8.8, 11.6, -13.3, -11.9, A], // bridges
         [0.7, 1.2, -19.6, -18.7, 0], [1.2, 7, -19.6, -18.7, 0, A], [6.95, 8.3, -20.5, -18.7, A], // from the back yard up
         [-0.1, 11.6, -21.5, -20.3, A], [-0.1, 2.05, -22.9, -21.4, A], [8.3, 11.6, -22.9, -21.4, A], [11.5, 17.7, -26.7, -20.3, A],
@@ -29,7 +29,7 @@ var SMOKE = [],
     return [
       [-6.85, 6.85, 24.85, 27.65, A],
       ...both([
-        [11.1, 13.9, 25.6, 28.4, A], [13.7, 18, 8.2, 19.8, A], [13.7, 18, -17.6, -5, A], [12.6, 16.6, -25.4, -21.4, A], [12.6, 16.6, -25.4, -21.4, B],
+        [11.1, 13.9, 25.6, 28.4, A], [13.7, 18, 8.2, 19.8, A], [13.7, 18, -17.6, -5, A], [10.9, 16.6, -25.4, -21.4, A], [10.9, 16.6, -25.4, -21.4, B],
         [14.3, 15.9, -0.9, 0.7, A], [14.3, 15.9, 4, 5.6, A], [16.2, 17.8, 21.2, 22.8, A], [16.6, 17.8, 1.3, 3.3, A],
       ]),
       [-13.8, -8.8, -33.5, -28.5, B],
@@ -282,7 +282,7 @@ function jingan(i, tools, sh, my) {
     railX(-9.2, 9.2, -15.92, Y);
     // the hall. Its inside comes from Suzhou (39-suzhou-temples), with a silver Buddha
     TEM.shell(cx, z, w, d, Y, H, [3.2, 3.5], 0, RED);
-    { let h = HALLS[HALLS.length - 1]; ((h.x0 += JA.X - cx), (h.x1 += JA.X - cx), (h.z0 += JA.Z - SU.z), (h.z1 += JA.Z - SU.z)); }
+    HALLS.pop(); // the camera here has rules of its own (42-temple-camera)
     (TEM.greatRoom(cx, z, w - 0.7, d - 0.7, Y, H, 1), TEM.adorn(cx, z, w - 0.7, d - 0.7, Y, H, 3.2, 0));
     for (let s of [-1, 1]) {
       for (let k of [0, 1]) pic("ja_door", 2.6, 3.8, s * (2.98 + k * 2.68), Y + 1.95, -2.94);
@@ -325,6 +325,9 @@ function jingan(i, tools, sh, my) {
       for (let k = 0; k < n; k++) tread("#7E3024", "#B0603A", s, 2 + (k * 6) / n, 8, -23.15, -21.85, A + (k ? ((k - 0.35) * A) / n : 0), A + ((k + 0.65) * A) / n);
       { let m = cube("#8E3A2A", hypot(6, A), 0.12, 0.12, s * 5, A * 1.5 + 0.9, -21.82); m.rotation.z = s * Math.atan2(A, 6); for (let k = 0; k < 6; k++) cube("#8E3A2A", 0.1, 0.9, 0.1, s * (2.15 + k * 1.14), A + ((k * 1.14) / 6) * A + 0.5, -21.82); }
       (railX(...X(2, 8), -21.72, B2, 1), railZ(s * 1.96, -23.2, -21.75, B2, 1));
+      // the house reaches to the tower: no gap between them, in there no camera could hang
+      (cube(RED, 1.8, 7.1, 3.3, s * 12, A + 3.55, z), solid(...X(E - 0.1, 12.9), z - 1.65, z + 1.65, A, 10.7));
+      for (let y of [A, B2]) for (let [b, r] of [[z + 1.67, 0], [z - 1.67, PI]]) rep("ja_win", 1.65, 3.1, 1.65, 1, s * 12.02, y + 1.58, b, r, G);
       // the tower: three storeys, a balcony round the lower two
       (cube(RED, 3.5, 9.6, 3.5, x, A + 4.8, z), solid(x - 1.75, x + 1.75, z - 1.75, z + 1.75, A, 15.5));
       for (let y of [A, B2]) four("ja_win", x, z, 3.5, 3.5, 3.1, y + 1.58, 1.75);
