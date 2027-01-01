@@ -521,10 +521,10 @@ var save = () => {
     // rooms are reached through their doors
     let room = { abbot: "temple", boss: "office", lan: "office", huo: "hot" }[at];
     if (room && S.home !== room) at = { temple: "temple", office: "officed", hot: "hotd" }[room];
-    // the river is crossed on the ferry (or in a taxi)
+    // the river is crossed on the ferry, or on the bridge when that is nearer (or in a taxi)
     let far = /^(chen|tower|gift|officed|cv)$/.test(at);
     if (at === "bridge") return bridgeEnd(S.x > (BRIDGE.a + BRIDGE.b) / 2 ? -1 : 1);
-    if (at && !S.home && at !== "ferry" && at !== "ticket" && inPudong() !== far && at !== "job" && at !== "env" && at !== "bike") at = far ? (Q.ticket ? "ferry" : "ticket") : "ferry2";
+    if (at && !S.home && at !== "ferry" && at !== "ticket" && inPudong() !== far && at !== "job" && at !== "env" && at !== "bike" && !byBridge(...(SPOTS.find((p) => p.id === at)?.at() || [0, 0]))) at = far ? (Q.ticket ? "ferry" : "ticket") : "ferry2";
     if (at === "job") at = nextGiver() || GIVERS.find((g) => isActive(g));
     if (at === "env") return { id: "env", at: () => envNear() || [S.x, S.z], rest: !envNear() };
     return at && SPOTS.find((p) => p.id === at);

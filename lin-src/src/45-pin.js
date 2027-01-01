@@ -10,9 +10,9 @@ var PIN = { view: 0 },
   pinGoal = () => {
     if (!Q.pin || noMap()) return null;
     let here = +inSu(),
-      over = (x, z) => !inSu() && inPudong(x, z) !== inPudong(...standsAt()),
+      over = (x, z) => !inSu() && inPudong(x, z) !== inPudong(...standsAt()) && !byBridge(x, z),
       spot = onIsle() ? "boat4" : pinCity(Q.pin[1]) === here ? "" : here ? "trainback" : Q.su ? "train" : "rail";
-    // to the other side of the Huangpu only the ferry goes
+    // to the other side of the Huangpu: the ferry, unless the bridge is nearer
     if (over(...(spot ? spotOf(spot).at() : Q.pin))) spot = inPudong(...standsAt()) ? "ferry2" : Q.ticket ? "ferry" : "ticket";
     return { ...(spot ? spotOf(spot) : { id: "pin", at: () => Q.pin }), pin: 1, to: null };
   },

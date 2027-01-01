@@ -53,7 +53,7 @@ var WN = { IDLE: 0, POND: 1, AGAIN: 2, STATION: 3, HOME: 4, END: 5 },
     if (waits(id, s)) return null;
     if (id === "tw") return S.home && s !== TW.LI ? null : twTarget(s);
     if (S.home && !(id === "ph" && s === PX_.WALK)) return null;
-    if (!S.home && inPudong()) return spotOf("ferry2");
+    if (!S.home && inPudong() && !byBridge(60, -30)) return spotOf("ferry2");
     if (id === "wn") return s === WN.POND ? (helped(70) ? { id: "pond", at: () => [95.5, -10] } : null) : s === WN.STATION ? (helped(60) ? spotOf("xm") : null) : s === WN.HOME ? spotOf("nana") : null;
     if (id === "ph") return s === PX_.PLACE ? (helped(90) ? spotOf("oldpic") : null) : s === PX_.BRIDGE ? (helped(40) ? spotOf("hong") : null) : s === PX_.WALK ? (S.mate?.wait ? spotOf("hong") : S.home === "li" ? spotOf("li") : spotOf("knock")) : null;
     return bringable({ item: "sunf", n: 1 }) ? spotOf("kai") : spotOf("flower");

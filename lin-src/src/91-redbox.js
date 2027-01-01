@@ -32,7 +32,7 @@ var RB = { RING: 0, FOLLOW: 1, TAKE: 2, DELIVER: 3, UNCLE: 4, CALL: 5, RACE1: 6,
       r = S.race;
     if (r && r.t > r.of - 9) return null;
     // from the other side of the river: back over it first
-    if (!S.home && inPudong()) return bxSpot("ferry2");
+    if (!S.home && inPudong() && !byBridge(60, -30)) return bxSpot("ferry2");
     if (s === RB.FOLLOW) return { id: "tail", at: () => whereIs("bxy") };
     if (s === RB.TAKE) return bxSpot("redbox");
     if (s === RB.UNCLE) return bxSpot("uncle");

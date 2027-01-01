@@ -68,7 +68,21 @@ function newStreets(i) {
   }
   // the stone edge and its railing. The water is on the left hand of each line
   let stone = flat("#B8B2A6"), quay = flat("#8E8A80"), iron = "#4A5058";
-  for (let l of [...C.shore, [[146.2, 15.6], [146.2, 22.2]], [[283, 22.2], [283, 15.6]]]) {
+  // the edge is open where Nanpu Bridge begins
+  let banks = [], gap = ([x, z]) => x > NANPU.a - 2 && x < NANPU.b + 2 && abs(z - NANPU.z) < NANPU.w + 0.1;
+  for (let l of C.shore) {
+    let run = [l[0]];
+    for (let k = 1; k < l.length; k++) {
+      let [a, b] = [l[k - 1], l[k]], n = ceil(hypot(b[0] - a[0], b[1] - a[1]) / 0.2), at = (u) => [a[0] + ((b[0] - a[0]) * u) / n, a[1] + ((b[1] - a[1]) * u) / n];
+      if (a[0] < 60 || a[0] > 134 || a[1] < 8 || a[1] > 25) { run.push(b); continue; }
+      for (let u = 1; u <= n; u++) {
+        let p = at(u), q = at(u - 1);
+        gap(p) ? (gap(q) || (run.push(q), banks.push(run)), (run = [])) : (gap(q) && (run = [p]), u === n && run.push(p));
+      }
+    }
+    run.length > 1 && banks.push(run);
+  }
+  for (let l of [...banks, [[146.2, 15.6], [146.2, 22.2]], [[283, 22.2], [283, 15.6]]]) {
     let left = 0;
     for (let k = 1; k < l.length; k++) {
       let [a, b] = [l[k - 1], l[k]], L = hypot(b[0] - a[0], b[1] - a[1]);
@@ -79,6 +93,8 @@ function newStreets(i) {
         at = (p, o, y) => [p[0] + nx * o, y, p[1] + nz * o],
         // the corners are closed by letting every piece run on a little
         A = [a[0] - ux * 0.12, a[1] - uz * 0.12], B = [b[0] + ux * 0.12, b[1] + uz * 0.12];
+      // the pavement is made of square cells: this fills the corners they leave at a slanting edge
+      { let w = [at(a, -0.2, 0.006), at(b, -0.2, 0.006), at(b, -1.9, 0.006), at(a, -1.9, 0.006)].reverse(), m = mat("pave", { keep: 1 }), uv = w.map((p) => [p[0] / 2, -p[2] / 2]); quad(m, ...w, [0, 1, 0], uv, { nc: 1 }); }
       quad(quay, at(A, 0.25, -1.9), at(B, 0.25, -1.9), at(B, 0.25, 0.09), at(A, 0.25, 0.09), [nx, 0, nz], ONE, { nc: 1 });
       quad(quay, at(B, 0.25, -1.9), at(A, 0.25, -1.9), at(A, 0.25, 0.09), at(B, 0.25, 0.09), [nx, 0, nz], ONE, { nc: 1 });
       for (let f of [0, 1]) quad(stone, at(f ? A : B, 0.25, 0.09), at(f ? B : A, 0.25, 0.09), at(f ? B : A, -0.35, 0.09), at(f ? A : B, -0.35, 0.09), [0, 1, 0], ONE, { nc: 1 });
@@ -91,20 +107,7 @@ function newStreets(i) {
       left -= L;
     }
   }
-  // flat bridges over the creek
-  for (let [a, b, c, d] of C.bridges) {
-    let car = d - c > 8;
-    slab("#9A948A", a - 1, b + 1, c, d, -0.62, 0.008);
-    (ground("pave", a - 1, b + 1, c, d, 0.0135), open(a - 1.2, b + 1.2, c + 0.35, d - 0.35));
-    for (let s of [c, d]) {
-      let f = s === c ? c + 0.16 : d - 0.16;
-      slab(car ? "#C8C2B6" : "#B8B2A6", a - 0.6, b + 0.6, f - 0.14, f + 0.14, 0, 0.3);
-      for (let y of [0.55, 0.82, 1.08]) slab(iron, a - 0.6, b + 0.6, f - 0.03, f + 0.03, y, y + 0.06);
-      for (let k = 0, n = round((b - a + 1.2) / 2.2); k <= n; k++) { let x = a - 0.5 + ((b - a + 1) * k) / n, big = k % 4 === 0; slab(big ? "#C8C2B6" : iron, x - (big ? 0.17 : 0.05), x + (big ? 0.17 : 0.05), f - (big ? 0.17 : 0.05), f + (big ? 0.17 : 0.05), 0, big ? 1.32 : 1.14); }
-      solid(a - 0.6, b + 0.6, f - 0.14, f + 0.14, 0, 0.35);
-    }
-    for (let x = a + 3; x < b - 2; x += 7) slab("#8E8A80", x, x + 1.1, c + 0.4, d - 0.4, -1.9, -0.6, { nc: 1 });
-  }
+  buildBridges({ quad, wall, top, slab, ONE, flat, mat, ground, open, solid, iron });
 
   // ================ the main roads
   for (let [x0, x1, z0, z1] of C.avenues) {
@@ -250,7 +253,7 @@ function newStreets(i) {
   }
 
   // ================ what stands in the streets: plane trees along the walls, benches, flower pots, scooters
-  let put = [], room = (x, z, r) => !put.some((p) => hypot(p[0] - x, p[1] - z) < r);
+  let put = [], room = (x, z, r) => !put.some((p) => hypot(p[0] - x, p[1] - z) < r) && !SPANS.some((q) => abs(z - q.z) < q.w + 1 && x > q.a - 7 && x < q.b + 7);
   for (let [x0, x1, z0, z1] of C.blocks)
     for (let [s, a, c, f] of [["s", x0, x1, z1], ["n", x0, x1, z0], ["e", z0, z1, x1], ["w", z0, z1, x0]]) {
       let out = s === "s" || s === "e" ? 1 : -1,
