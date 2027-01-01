@@ -239,5 +239,12 @@ try {
   if (old.v === 2 && !(old.up >= 4)) old.news = 1; // the red box, and eating
   if (old.v === 2 && !(old.up >= 5)) old.news = 1; // the phone
   if (old.v === 2 && !(old.up >= 6)) (old.news = 1), (old.fined = 1); // guards, deliveries, things worth a lot
-  Object.assign(Q, old, { v: 2, up: 6 });
+  // the places stand like on the real map now (05): the spot where you left off goes with its place
+  if (!old.map) {
+    let [x, z, r, yaw, home] = old.at || [];
+    if (old.at && !home && z < SU.from) { let p = pieceOf(x, z); old.at = p ? [...T(x, z, p), r + p.r, yaw + p.r, ""] : null; }
+    if (old.pin && old.pin[1] < SU.from) old.pin = null;
+    old.env = null;
+  }
+  Object.assign(Q, old, { v: 2, up: 6, map: 2 });
 } catch {}

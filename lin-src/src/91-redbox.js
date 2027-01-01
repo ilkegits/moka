@@ -4,8 +4,8 @@
 // Q.bx.s is the step; everything that moves is in S and starts again from the last phone after a reload.
 var RB = { RING: 0, FOLLOW: 1, TAKE: 2, DELIVER: 3, UNCLE: 4, CALL: 5, RACE1: 6, RACE2: 7, WITNESS: 8, FIND: 9, CHASE: 10, BAKER: 11, GRANNY: 12, LAST: 13, END: 14 },
   // where the phones stand, which way they face, and where you stand in front of them
-  PHONES = { phone1: [-3.4, 14.72, 0], phone2: [47.2, 32.5, 0], phone3: [0.6, 65.3, PI] },
-  RACE_TIME = 30,
+  PHONES = { phone1: [-3.4, 14.72, 0], phone2: [60, -4, 0], phone3: [173.6, -22.7, PI] },
+  RACE_TIME = 30, // or more, when the way to the next phone is long
   PARTS = ["Do not open it", "Thirty seconds", "The man on the Bund", "The bun man"],
   partOf = (s = Q.bx.s) => (s < RB.UNCLE ? 0 : s < RB.WITNESS ? 1 : s < RB.BAKER ? 2 : 3),
   bxOpen = () => Q.lv > 1 || Q.st >= 3 || Q.bx.s > 0,
@@ -17,13 +17,13 @@ var RB = { RING: 0, FOLLOW: 1, TAKE: 2, DELIVER: 3, UNCLE: 4, CALL: 5, RACE1: 6,
     let s = Q.bx.s;
     return s === RB.RING || s === RB.CALL || s === RB.LAST ? "phone1" : s === RB.DELIVER ? "phone3" : s === RB.RACE1 ? (S.race ? "phone2" : "phone1") : s === RB.RACE2 ? (S.race ? "phone3" : "phone2") : "";
   },
-  BOX_AT = () => (dogState() === 1 ? [46.2, 42.4] : [47.9, 42.6]),
-  // the man in yellow: from the old street to the park. He stops at every point and looks round.
-  TAIL = [[11, 17.4], [19.5, 17.4], [19.5, 24], [19.5, 34], [26, 39.1], [36, 39.1], [47.9, 39.1], [47.9, 42]],
-  AWAY = [[47.9, 39.1], [59.4, 39.1], [59.4, 63]],
+  BOX_AT = () => [76.6, -32.6],
+  // the man in yellow: from the old street to the bazaar. He stops at every point and looks round.
+  TAIL = [[11, 17.4], [28, 17.4], [51, 17.4], [52.5, 6], [52.5, -12], [60, -24], [70, -31], [76.6, -32]],
+  AWAY = [[70, -31], [52.5, -14], [52.5, 17.4], [20, 17.4]],
   // the four people on the Bund, and the way one of them runs
-  SUSPECTS = [[7.4, 64.9], [12.2, 64.9], [18.4, 64.9], [23.8, 64.9]],
-  FLIGHT = [[19.5, 63.4], [19.5, 39.1], [-19.5, 39.1], [-19.5, 63.4]],
+  SUSPECTS = [[180.4, -23.1], [185.2, -23.1], [191.4, -23.1], [196.8, -23.1]],
+  FLIGHT = [[214, -24.4], [214, -31.9], [163.4, -31.9], [163.4, -24.4]],
   CLOTHES_OF = ["blue", "green", "white", "black"],
   bxSpot = (id, at) => SPOTS.find((s) => s.id === id) || { id, at },
   // where the arrow points; null: nowhere, you have to work it out yourself
@@ -48,7 +48,7 @@ var RB = { RING: 0, FOLLOW: 1, TAKE: 2, DELIVER: 3, UNCLE: 4, CALL: 5, RACE1: 6,
     return [
       ["Answer the phone", "It rings on the street in front of your home"],
       ["Follow the man in yellow", "Stand still when he looks round"],
-      ["Take the red box", "He left it in the park"],
+      ["Take the red box", "He left it at the bazaar"],
       ["Bring the box to the Bund", "The phone there is ringing"],
       ["The uncle is calling you", "Something happened in the alley"],
       ["Answer the phone", "It rings on the street in front of your home"],
@@ -245,7 +245,7 @@ async function bakerGift(i) {
 
 // ---- what moves
 var startRace = () => {
-    let of = RACE_TIME + (Q.bx.slow || 0) * 10;
+    let of = Math.max(RACE_TIME, Math.round(wayLength(...PHONES[Q.bx.s === RB.RACE2 ? "phone3" : "phone2"], S.x, S.z) / 3.3)) + (Q.bx.slow || 0) * 10;
     S.race = { t: of, of };
   },
   // one of the four walks straight to the next point; the pavements on these ways are free

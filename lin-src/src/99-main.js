@@ -300,6 +300,23 @@
         [[56, -50.2], [41.9, -50.2]],
         [[79.6, -27.6], [57.6, -27.6]],
         [[45.1, -50.7]], [[45.7, -49.7]], [[54.7, -49.3]], [[63.4, -45.6]], [[71, -37.9]], [[70.9, -54.2]], [[71.2, 65.1]], [[76.6, 65.2]], [[79.2, 65.1]], [[80.3, 65.2]],
+        // Madang Road, the arcade, the cafe lane and the corner street (38-madang); the last one is the traffic policeman
+        [[106, 101.4], [186, 101.4]],
+        [[186, 110.6], [174, 107.6], [111, 107.6], [174, 107.6]],
+        [[108, 105], [170, 105.6]],
+        [[156.2, 104], [156.2, 83], [147, 78.6], [156.2, 83]],
+        [[134, 104], [134, 82], [120, 80.6], [134, 82]],
+        [[142, 106], [142, 137.6], [160, 140], [142, 137.6]],
+        [[141, 132], [141, 114]],
+        [[107, 104], [107, 140], [124, 140.4], [107, 140]],
+        [[110, 140.2], [175, 140.2]],
+        [[174, 139.6], [118, 139.6]],
+        [[177.8, 140], [177.8, 114], [180, 106], [177.8, 114]],
+        [[187.2, 113.4], [187.2, 144]],
+        [[158.6, 105.4]],
+        [[143.4, 122.4]],
+        [[128, 138.6]],
+        [[176.8, 116.6]],
       ],
       d = [
         [0.3, 1, 1],
@@ -434,21 +451,45 @@
         [77.6, 40.6, 0, PI],
         [71, -30, 1], [66, -36, 2], [48.6, -40, 1], [50, -50.2, 1], [70, -27.6, 1],
         [45.1, -50.7, 0, 0.4], [45.7, -49.7, 0, 3.5], [54.7, -49.3, 0, 3.0], [63.4, -45.6, 0, 1.5], [71, -37.9, 0, 3.4], [70.9, -54.2, 0, 3.14], [71.2, 65.1, 0, 0], [76.6, 65.2, 0, 0], [79.2, 65.1, 0, 0.2], [80.3, 65.2, 0, -0.2],
+        [120, 101.4, 1],
+        [150, 107.6, 1],
+        [132, 105, 1],
+        [156.2, 94, 1],
+        [134, 94, 1],
+        [142, 116, 1],
+        [141, 124, 1],
+        [107, 118, 1],
+        [140, 140.2, 1],
+        [160, 139.6, 1],
+        [177.8, 128, 1],
+        [187.2, 124, 1],
+        [158.6, 105.4, 0, 2.9],
+        [143.4, 122.4, 0, 1.3],
+        [128, 138.6, 0, -0.6],
+        [176.8, 116.6, 0, 2.6],
       ],
-      LATER = 54, // the last ones came later: the woman of the boat is one of those before them
+      LATER = 70, // the last ones came later: the woman of the boat is one of those before them
       lanes = { 10: 2.9, 12: 2.7, 21: 1.25, 22: 1.1, 23: 1.05, 25: 0.4, 27: 1.05, 28: 1.25, 35: 0.3, 36: 0.3, 43: 1.1 }, // how far to the right of their line they keep
       riders = { 37: "yellow", 43: "blue", 21: "blue", 22: "yellow", 23: "blue", 27: "yellow", 28: "blue", 31: "yellow" };
+    // the ways above are written on the old ground: here they go to where the place stands now. Whoever has lost his way walks in',    // an ordinary street instead, and more people come to those streets (they go before the policeman, who stays the last one)
+    {
+      let free = streetWalks();
+      m.forEach((w, k) => { let q = newRoute(w, d[k]) || free.shift(); ((m[k] = q.way), (d[k] = q.start)); });
+      let more = free.slice(0, 30);
+      (m.splice(-1, 0, ...more.map((q) => q.way)), d.splice(-1, 0, ...more.map((q) => q.start)), (LATER += more.length));
+    }
     for (let P in BIKE_COLORS) bikeGeo[P] = recolor(BUILT.bike, BIKE_COLORS[P]);
     ((bikeGeo.loan = scootGeo("#3A8AD8", "#F6C21E")), (bikeGeo.mine = scootGeo("#E8322E")));
     startTraffic();
     for (let P of BIKES) ((P.g = add(bikeGeo[P.color], voxMat, P.x, 0, P.z, P.r, { nr: 1 })));
-    for (let [g, x, z, r] of wantDoors()) add(g, voxMat, x, 0, z, r);
+    for (let [g, x, z, r] of wantDoors()) { let [X, Z] = T(x, z); add(g, voxMat, X, 0, Z, r); }
     (m.forEach((P, D) => {
-      let W = CROWD[D % CROWD.length],
+      let kind = D === m.length - 1 ? CROWD.length : D % CROWD.length, // the last one: the traffic policeman
+        W = CROWD[kind] || TRAFFICMAN,
         ee = new THREE.Group(),
         oe = {},
         me = h[W.hair],
-        $ = (o[D % CROWD.length] ||= { m: {}, w: null }),
+        $ = (o[kind] ||= { m: {}, w: null }),
         le = (Ae, gt, H) => add(($.m[H] ||= recolor(Ae, gt)), voxMat, 0, 0, 0, 0, { to: ee, nc: 1, nr: 1 });
       ((oe.head = le(me.head.geometry, W.head, 0)),
         (oe.shut = le(me.shut.geometry, W.head, 1)),
@@ -471,7 +512,7 @@
           lane: lanes[D] ? lanes[D] : riders[D] ? 0.7 : [0.45, 0.7, 1.1, 0.6, 0.4, 0.8, 0.25, 0.5, 1.1, 0.6, 1, 0.4, 0.5, 0.4, 0.4][D % 15],
           rest: riders[D] ? 0 : P.length < 4 ? 1.2 : 0,
           wheels: riders[D] ? 1 : 0,
-          kind: { lin: "boy", uncle: "man", girl: "girl", clerk: "girl", auntie: "woman" }[W.hair],
+          kind: { lin: "boy", uncle: "man", girl: "girl", clerk: "girl", auntie: "woman", guard: "man" }[W.hair],
         }));
       if (riders[D]) add(bikeGeo[riders[D]], voxMat, 0, -0.3, 0, -Math.PI / 2, { to: ee, nr: 1 });
     }),
@@ -720,12 +761,12 @@
       addEventListener("blur", () => {
         for (let P in keys) keys[P] = 0;
       }));
-    let T = () => {
+    let tuneRow = () => {
       (el("#tune").setAttribute("aria-checked", !Q.still), (el("#tune em").textContent = Q.still ? "Off" : "On"));
     };
-    (T(),
+    (tuneRow(),
       (el("#tune").onclick = () => {
-        (wakeAudio(), (Q.still = Q.still ? 0 : 1), save(), T());
+        (wakeAudio(), (Q.still = Q.still ? 0 : 1), save(), tuneRow());
       }),
       document.addEventListener("visibilitychange", () => {
         AC && (document.hidden ? AC.suspend() : AC.resume());
@@ -808,6 +849,7 @@
       let P = S.mode;
       (cityLayers(),
         draw(0),
+        HIDE.all(),
         cam.layers.enableAll(),
         scene.traverse((D) => {
           D.isMesh && (D.visible = !0);
@@ -884,6 +926,7 @@
         folk: FOLK,
         target: target,
         nav: NAV,
+        home: HOME, pier: PIER, ways: m,
         way: { navStart, navRun, navPath, navLength, kerbFor, placeOf, CABTO },
         taxi: TAXI,
         nearTaxi: nearTaxi,
@@ -907,7 +950,7 @@
         land: land,
         PLACES: PLACES,
         CUT: CUT,
-        view: { deck, arm: ARM, rc: RC, rooms: ROOMS, gone: TREEGONE, air: AIRMAP, freeWay, lookFingers, hiddenFrom, talkSide, tex: Vs, SCREEN, trains: () => [TRAIN, TRAIN2, SU.train] },
+        view: { deck, arm: ARM, rc: RC, rooms: ROOMS, gone: TREEGONE, hide: HIDE, air: AIRMAP, freeWay, lookFingers, hiddenFrom, talkSide, tex: Vs, SCREEN, trains: () => [TRAIN, TRAIN2, SU.train] },
         dress: dress,
         phone: { STORY, open: openPhone, dial, text, ring: ringUp, answer: answerIt, miss: missIt, due, shoot, at: AT, target: phTarget, go: phGo, clockText },
         heat: { start: startHeat, end: endHeat, sees, text: heatText, place: copPlace },

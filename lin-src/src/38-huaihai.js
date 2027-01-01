@@ -152,7 +152,7 @@ function huaihai(i, tools, sh, my) {
     (ground("plaza", 103, 136, 64.8, 84, 0.0202), open(103.4, 135.6, 63, 83.6), open(98, 103.6, 64, 69), underHouse(sh.shape(84.2, 103, 64.6, 76, [0, 0, 4, 0])));
     big(136, 146, S0, 76, { up: "hh_lattice", per: 3, n: 3, fh: 3.6, gh: 4.4, base: "front_lobby", bper: 4, edge: "#E8C06A", glow: 1 });
     pic("front_revolve", 4, 4.3, 135.92, 2.2, 70, -W);
-    big(101.8, 136.2, 84, 90, { up: "hh_glitter", per: 4, n: 3, fh: 4, gh: 5, base: "front_lobby", bper: 4, edge: "#E8EEF4", glow: 1 });
+    big(101.8, 131.8, 84, 90, { up: "hh_glitter", per: 4, n: 3, fh: 4, gh: 5, base: "front_lobby", bper: 4, edge: "#E8EEF4", glow: 1 });
     (pic("front_revolve", 4, 4.9, 119.5, 2.45, 83.92, PI), cube("#39424C", 6, 0.24, 1.8, 119.5, 5, 83.2));
     big(97, 103, 76.2, 84, { ...GREY, n: 2, e: { list: ["sh_hcafe", "sh_hbag"], wide: 3.8 } });
     // the bridge with the poster, from the mall to the lattice house
@@ -162,7 +162,7 @@ function huaihai(i, tools, sh, my) {
     (add(mn(3.2, 3.4, 0.55, 28), flat("#D8D2C6"), 119.5, 0.28, 69.6), add(mn(2.95, 2.95, 0.1, 28), flat("#4E7A44"), 119.5, 0.56, 69.6), post(119.5, 69.6, 3.75));
     for (let k = 0; k < 90; k++) { let a = k * 2.4, r = 0.3 * Math.sqrt(k); cube(["#E8506E", "#F6D266", "#F4F0EC", "#E8506E", "#C8323A"][Math.floor(r * 1.7) % 5], 0.24, 0.24, 0.24, 119.5 + cos(a) * r, 0.7 + (2.9 - r) * 0.16, 69.6 + sin(a) * r, k); }
     add(new THREE.IcosahedronGeometry(0.7, 1), flat("#C8504A"), 119.5, 1.6, 69.6);
-    for (let [x, z] of [[106, 80.6], [132.6, 80.6], [106, 67.4], [132.6, 67.4]]) smallTree(x, z, x);
+    for (let [x, z] of [[106, 80.6], [130.4, 80.6], [106, 67.4], [132.6, 67.4]]) smallTree(x, z, x);
     for (let [x, z, r] of [[112.6, 81.8, 0], [126.4, 81.8, 0]]) bench(x, z, PI);
     for (let x of [109, 130]) light(x, 78);
   }
@@ -171,8 +171,8 @@ function huaihai(i, tools, sh, my) {
     (ground("cobble", 154, 158.4, 64.7, 81, 0.0215), ground("cobble", 135.6, 154, 76.6, 81, 0.0213), open(154.4, 158, 63, 80.6), open(134, 158, 77, 80.6), open(134, 145.8, 76.1, 78));
     big(146.4, 154, S0, 76.6, { ...GREY, n: 2, n_: { list: ["sh_hcafe"] }, e: { list: ["sh_books", "sh_hcake", "sh_flower"], wide: 3.6 } });
     big(158.4, 166.6, S0, 81.4, { ...GREY, n: 2, n_: { list: ["sh_tearoom", "sh_dress"] }, w: { list: ["sh_perfume", "sh_vinyl", "sh_hbag", "sh_photo"], wide: 3.6 } });
-    big(136.2, 158.4, 81, 87, { ...GREY, n: 2 });
-    for (let x of [139, 143, 151, 155.6]) pic("hh_gate", 2.6, 2.9, x, 1.45, 80.94, PI, {});
+    big(136.2, 153.8, 81, 86.8, { ...GREY, n: 2 }); // both sides of it lead on to Madang Road (38-madang)
+    for (let x of [139, 143, 151]) pic("hh_gate", 2.6, 2.9, x, 1.45, 80.94, PI, {});
     // gables, as on the old lane houses
     for (let [x, z, r] of [[150.2, S0 - 0.02, PI], [162.5, S0 - 0.02, PI]]) { let g = new THREE.CylinderGeometry(2.6, 2.6, 0.4, 3, 1); on(x, z, r, () => (add(g, flat("#8A8E92"), 0, 10.2, -0.2, 0, { rx: W, rz: 0 }).scale.set(1, 1, 0.8))); }
     // tables under orange parasols on the pavement, flowers over them

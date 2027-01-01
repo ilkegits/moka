@@ -1,0 +1,237 @@
+# works out the ordinary streets between the places. python city.py <scratch> <lin-src>
+import sys,json,re,math
+import numpy as np
+from scipy import ndimage as nd
+from PIL import Image,ImageDraw,ImageFont
+S,L=sys.argv[1:3]
+import os; D=os.path.dirname(os.path.abspath(__file__))
+old=np.asarray(Image.open(D+'/oldground.png'))//100 # the ground of the old town in squares of 50 cm: 1 free, 2 something stands there
+def O(x,z):
+    i,k=int((x+145)*2),int((z+75)*2); return old[k,i] if 0<=k<600 and 0<=i<700 else 0
+src=open(L+'/src/05-layout.js',encoding='utf8').read()
+PC=[(m[0],*map(float,m[1:])) for m in re.findall(r'^    \["(\w+)", ([-\d.]+), ([-\d.]+), ([-\d.]+), ([-\d.]+), ([-\d.]+), ([-\d.]+), (\d)\]',src,re.M)]
+X0,Z0,X1,Z1=-180,-450,330,218; W,H=X1-X0,Z1-Z0
+def R(m,a,b,c,d,v=True): m[max(0,int(round(c-Z0))):max(0,int(round(d-Z0))),max(0,int(round(a-X0))):max(0,int(round(b-X0)))]=v
+z=lambda:np.zeros((H,W),bool)
+rect={}; P=z(); walk=z(); wallm=z()
+for n,a,b,c,d,X,Z,q in PC:
+    w,h=(d-c,b-a) if q in(1,3) else (b-a,d-c); rect[n]=(X-w/2,X+w/2,Z-h/2,Z+h/2); R(P,*rect[n])
+def back(X,Z):
+    for n,a,b,c,d,PX,PZ,q in PC:
+        r=rect[n]
+        if r[0]<=X<=r[1] and r[2]<=Z<=r[3]:
+            u,v=X-PX,Z-PZ
+            if q==1: u,v=-v,u
+            return (a+b)/2+u,(c+d)/2+v
+    return None
+FR=(97,196,81,163)
+for k in range(H):
+    for i in range(W):
+        if P[k,i]:
+            p=back(X0+i+.5,Z0+k+.5)
+            if p: walk[k,i]=O(*p)==1
+# the french lanes are not in the export yet: open all round
+if not walk[int(rect['french'][2]-Z0)+2:int(rect['french'][3]-Z0)-2,int(rect['french'][0]-X0)+2:int(rect['french'][1]-X0)-2].any():
+    a,b,c,d=rect['french']; R(walk,a,b,c,d); R(walk,a+7,b-7,c+7,d-7,False)
+# ---------- water: the big river and the creek, real shapes
+CK=[]
+for q in json.load(open(D+'/creek.json')):
+    for p in q: CK.append(((p[0]-31.238)*111320/14+168,(p[1]-121.4865)*111320*math.cos(math.radians(31.23))/14-22))
+im=Image.new('L',(W*4,H*4)); dr=ImageDraw.Draw(im); pts=[((x-X0)*4,(y-Z0)*4) for x,y in CK]
+json.dump(CK,open(S+'/ck.json','w'))
+segs=json.load(open(D+'/creek.json')); 
+for q in segs:
+    l=[(((p[0]-31.238)*111320/14+168-X0)*4,((p[1]-121.4865)*111320*math.cos(math.radians(31.23))/14-22-Z0)*4) for p in q]
+    dr.line(l,fill=255,width=44,joint='curve')
+    for u in l: dr.ellipse((u[0]-22,u[1]-22,u[0]+22,u[1]+22),fill=255)
+creek=np.asarray(im.resize((W,H),Image.BOX))>127
+river=z()
+b=rect['bund']; pu=rect['pudong']
+# the river: below the Bund, then down on both sides of Pudong
+for k in range(H):
+    v=Z0+k+.5
+    for i in range(W):
+        u=X0+i+.5
+        # north shore: straight at the Bund, further west it bends down like the real one
+        top=-22.5 if u>135 else -22.5+(135-u)*0.62 if u>60 else 24+(60-u)*0.30
+        if u>268: top=-14+(u-268)*0.2
+        bot=top+42 if u>140 else top+46
+        if v>top and (v<bot if u<140 else (v<20 if u<pu[1]+6 else True)): river[k,i]=True
+        if u<pu[0]-16 and v>top: river[k,i]= v<top+46
+R(river,*pu,False)
+water=(river|creek)&~P
+mouth=z(); R(mouth,227,258,-37,-10); river|=mouth
+# ---------- where the town is
+core=z()
+for n,r in rect.items():
+    if n not in('market','pudong','tunnel2'): R(core,r[0],r[1],r[2],r[3])
+AV=json.load(open(D+'/avenues.json')); A=z(); AR=[]
+for x0,z0,x1,z1 in AV:
+    a,b_=sorted((x0,x1)); c,d=sorted((z0,z1)); r=(a-5.5,b_+5.5,c-5.5,d+5.5); R(A,*r); R(core,*r); AR.append(r)
+for x,zz in CK:
+    if zz>-330 and x>190 and zz<-45: R(core,x-9,x+9,zz-9,zz+9)
+for a,b_,c,d in [(-140,-100,-468,-430)]: pass
+far=nd.distance_transform_edt(~core); town=far<30; g=nd.distance_transform_edt(~town)<34; town=nd.distance_transform_edt(g)>34
+town=nd.binary_fill_holes(town)
+# square off the edge, so it is made of straight pieces
+q=8; t2=town[:H//q*q,:W//q*q].reshape(H//q,q,W//q,q).mean((1,3))>.5
+t2=nd.binary_closing(np.pad(t2,2),np.ones((3,3)))[2:-2,2:-2]; town=z(); tt=t2.repeat(q,0).repeat(q,1); town[:tt.shape[0],:tt.shape[1]]=tt
+town|=core
+# Pudong
+m=rect['market']; pud=z(); R(pud,pu[0]-16,pu[1]+16,pu[2],min(217,pu[3]+16)); R(pud,min(m[0]-16,pu[0]-16),pu[1]+16,m[2]-12,min(217,m[3]+16))
+river&=~(pud); water=(river|creek)&~(P&~mouth)&~pud
+north=town&~pud&~river; land=(north|pud)
+lab,k=nd.label(land); 
+water&=~land|creek
+land&=~water
+# ---------- edges: a closed row of houses, a street behind it
+pad=lambda m_,r_: nd.distance_transform_edt(~m_)<=r_
+wet=pad(river,1.5)|pad(creek,1.5)
+inner=nd.distance_transform_edt(np.pad(land|water,1))[1:-1,1:-1]
+rim=(inner<=9)&land
+st=z()                        # streets
+st|=(inner>9)&(inner<=16)&land
+shore=pad(water,7)&land; st|=shore
+# ---------- round each place: a street where it is open, houses against it where it is closed
+house=z(); thin=[]
+def side(r,name):
+    a,b_,c,d=[int(round(v)) for v in r]; dep=9
+    for s in 'nswe':
+        n0,n1=(a,b_) if s in 'ns' else (c,d); run=None; runs=[]
+        for t in range(n0,n1+1):
+            i,k={'n':(t,c+1),'s':(t,d-2),'w':(a+1,t),'e':(b_-2,t)}[s]
+            o=bool(walk[k-Z0,i-X0]) if t<n1 else None
+            if run is None or run[0]!=o:
+                if run: runs.append((run[0],run[1],t))
+                run=(o,t)
+        # merge little gaps
+        for o,u,v in runs:
+            if o is None: continue
+            e={'n':(u,v,c-dep,c),'s':(u,v,d,d+dep),'w':(a-dep,a,u,v),'e':(b_,b_+dep,u,v)}[s]
+            if o: open_.append(e)
+            elif v-u>=6: R(house,*e); 
+            thin.append((s,u,v,{'n':c,'s':d,'w':a,'e':b_}[s],bool(o)))
+open_=[]
+for n,r in rect.items(): side(r,n)
+for e in open_: R(house,*e,False); R(st,*e)
+house&=~P&~A&land&~shore&~rim
+ring=(nd.distance_transform_cdt(~(P|house),'chessboard')<=6)&land; st|=ring
+st|=A
+# ---------- the grid
+rng=np.random.RandomState(7)
+def lines(a,b_):
+    o=[];v=a
+    while v<b_: o.append(v); v+=rng.choice([34,38,42,46])
+    return o
+gs=z()
+for v in lines(X0+20,X1): R(gs,v-3.5,v+3.5,Z0,Z1)
+HZ=lines(Z0+22,Z1)
+for v in HZ: R(gs,X0,X1,v-3.5,v+3.5)
+st|=gs&land&(inner>9)
+BR=[]
+print('lines',HZ)
+for zz in HZ:
+    k=int(zz-Z0); on=np.where(creek[max(0,k-4):k+5].any(0))[0] if 6<k<H-6 else []
+    if len(on)==0 or zz>-60 or zz<-330: continue
+    for run in np.split(on,np.where(np.diff(on)>1)[0]+1):
+        a,b_=run[0]-1,run[-1]+2
+        if b_-a<34 and land[k,a-3] and land[k,b_+3] and not P[k,a-4:b_+4].any(): w=5.5 if A[k,a] else 3; BR.append([int(a+X0),int(b_+X0),float(zz-w),float(zz+w)]); w==3 and (R(st,a+X0-6,a+X0,zz-3,zz+3),R(st,b_+X0,b_+X0+6,zz-3,zz+3))
+print('bridges',BR)
+st&=land&~P&~house|A&~P
+st&=~(rim&~A)
+hs=land&~P&~st
+# ---------- into rectangles
+def rects(mask,least,want=None):
+    m_=mask.copy(); out=[]
+    while True:
+        h=np.zeros(W,int); best=(0,)
+        for k in range(H):
+            h=np.where(m_[k],h+1,0); stk=[]
+            if not h.any(): continue
+            for i in range(W+1):
+                cur=h[i] if i<W else 0; s=i
+                while stk and stk[-1][1]>=cur:
+                    s,hh=stk.pop(); w_=i-s; ar=hh*w_ if min(hh,w_)>=least else 0
+                    if ar>best[0]: best=(ar,s,k-hh+1,i,k+1)
+                stk.append((s,cur))
+        if best[0]==0: return out,m_
+        _,a,c,b_,d=best; m_[c:d,a:b_]=False; out.append([a+X0,b_+X0,c+Z0,d+Z0])
+def comps(mask,least):
+    out=[]; rest=z(); lab,n=nd.label(mask)
+    for i,s in enumerate(nd.find_objects(lab)):
+        sub=lab[s]==i+1; m_=np.zeros((H,W),bool); 
+        o,l=rects_small(sub,least); out+=[[a+s[1].start+X0,b_+s[1].start+X0,c+s[0].start+Z0,d+s[0].start+Z0] for a,b_,c,d in o]; rest[s]|=l
+    return out,rest
+def rects_small(m_,least):
+    m_=m_.copy(); hh_,ww=m_.shape; out=[]
+    while m_.any():
+        h=np.zeros(ww,int); best=(0,)
+        for k in range(hh_):
+            h=np.where(m_[k],h+1,0)
+            if not h.any(): continue
+            stk=[]
+            for i in range(ww+1):
+                cur=int(h[i]) if i<ww else 0; s=i
+                while stk and stk[-1][1]>=cur:
+                    s,q_=stk.pop(); w_=i-s
+                    if min(q_,w_)>=least and q_*w_>best[0]: best=(q_*w_,s,k-q_+1,i,k+1)
+                stk.append((s,cur))
+        if not best[0]: break
+        _,a,c,b_,d=best; m_[c:d,a:b_]=False; out.append((a,b_,c,d))
+    return out,m_
+def strips(mask):
+    live={}; out=[]
+    for k in range(H+1):
+        row={}
+        if k<H:
+            d=np.diff(np.concatenate(([0],mask[k].astype(int),[0]))); 
+            for a,b_ in zip(np.where(d==1)[0],np.where(d==-1)[0]): row[(a,b_)]=1
+        for key in [q for q in live if q not in row]: out.append([int(key[0])+X0,int(key[1])+X0,live.pop(key)+Z0,k+Z0])
+        for key in row: live.setdefault(key,k)
+    return out
+blocks,rest=comps(hs,6)
+edge,_=comps(rest&rim,1); rest&=~rim
+st|=rest
+# streets nobody can reach are closed
+full=st|(walk&P)
+for b_ in BR: R(full,*b_)
+R(full,222,275,-32,-28)
+lab,n=nd.label(full); cnt=np.bincount(lab.ravel()); cnt[0]=0; print('pieces of walkable ground over 40 m2:',sorted([int(c) for c in cnt if c>40],reverse=True)[:12])
+ways=strips(st)
+print('blocks',len(blocks),'street pieces',len(ways),'street m2',int(st.sum()),'house m2',int(sum((b-a)*(d-c) for a,b,c,d in blocks)))
+wr=strips(water&pad(land|P,60))
+# where land meets water: stone edge and railing
+shoreE=[]
+from skimage.measure import find_contours,approximate_polygon
+wf=nd.gaussian_filter(water.astype(float),1.3); nearland=pad(land&~rim,2.2)&~pad(P,.9)
+PL=[]
+for c in find_contours(wf,0.6):
+    keep=[]
+    for k_ in range(len(c)):
+        zc,xc=c[k_][0]+.5,c[k_][1]+.5; i_,j_=min(W-1,int(xc)),min(H-1,int(zc)); X,Z=xc+X0,zc+Z0
+        ok=nearland[j_,i_] and not any(a_-5<X<b_+5 and c_-.3<Z<d_+.3 for a_,b_,c_,d_ in BR) and 2<xc<W-2 and 2<zc<H-2
+        if ok: keep.append((X,Z))
+        elif len(keep)>3: PL.append(keep); keep=[]
+        else: keep=[]
+    if len(keep)>3: PL.append(keep)
+for l in PL:
+    l=np.array(l); m=len(l)//2; d_=l[min(m+1,len(l)-1)]-l[m-1]; n_=np.array([d_[1],-d_[0]])/max(1e-6,np.hypot(*d_))  # left hand side of the way (z down)
+    q_=l[m]+n_*1.2; w_=wf[min(H-1,max(0,int(q_[1]-Z0))),min(W-1,max(0,int(q_[0]-X0)))]
+    if w_<.6: l=l[::-1]
+    a_=approximate_polygon(l,.3); shoreE.append([[round(float(u),2),round(float(v),2)] for u,v in a_])
+print('shore lines',len(shoreE),'points',sum(map(len,shoreE)))
+AZ=[[float(v) for v in r] for r in AR]
+flat_=lambda l:[[round(v,1) if v%1 else int(v) for v in r] for r in l]
+open(L+'/src/06-city.js','w',encoding='utf8',newline='\n').write('// Made by city.py: the ordinary streets between the places, in new coordinates. blocks and edge: houses [x0, x1, z0, z1]; ways: ground to walk on; avenues: with cars;\n// thin: the sides of each place [side, from, to, line, open]; shore: lines [[x, z], ...] where land meets water, the water on the left hand\nvar CITYPLAN = '+json.dumps({'blocks':flat_(blocks),'edge':flat_(edge),'ways':flat_(ways),'avenues':flat_(AZ),'water':flat_(wr),'bridges':flat_(BR),'shore':shoreE,'thin':[t_ for t_ in thin if not t_[4]]},separators=(',',':'))+';\n')
+json.dump({'blocks':blocks,'ways':ways,'water':wr,'thin':thin,'rect':rect},open(S+'/city.json','w'))
+K=4; a=np.zeros((H,W,3),np.uint8); a[:]=(232,234,230); a[st]=(250,250,250); a[A&st]=(214,214,220); a[hs]=(246,214,150); a[rim&hs]=(226,190,130); a[water]=(160,206,230); a[P]=(186,214,198); a[P&walk]=(222,244,230); a[rest]=(255,170,170)
+im=Image.fromarray(a).resize((W*K,H*K),0); dr=ImageDraw.Draw(im); f=ImageFont.truetype('C:/Windows/Fonts/segoeuib.ttf',26)
+for a_,b_,c,d in BR: dr.rectangle(((a_-X0)*K,(c-Z0)*K,(b_-X0)*K-1,(d-Z0)*K-1),fill=(120,120,130))
+for a_,b_,c,d in edge: dr.rectangle(((a_-X0)*K,(c-Z0)*K,(b_-X0)*K-1,(d-Z0)*K-1),fill=(150,90,40))
+for a_,b_,c,d in blocks: dr.rectangle(((a_-X0)*K,(c-Z0)*K,(b_-X0)*K-1,(d-Z0)*K-1),outline=(180,130,60))
+for n,r in rect.items(): dr.text(((r[0]+r[1])/2*K-X0*K,(r[2]+r[3])/2*K-Z0*K),n,font=f,fill=(10,90,50),anchor='mm',stroke_width=3,stroke_fill='white')
+for v in range(-150,330,50): dr.text(((v-X0)*K,8),str(v),font=f,fill=(200,0,0))
+for v in range(-400,200,50): dr.text((4,(v-Z0)*K),str(v),font=f,fill=(0,0,200))
+
+for l in shoreE: dr.line([((x-X0)*K,(z_-Z0)*K) for x,z_ in l],fill=(200,0,120),width=3)
+im.save(S+'/city.png')

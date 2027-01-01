@@ -24,12 +24,17 @@ var NAV = { c: 0.5, x0: -182, z0: -454, w: 1030, h: 1758, clr: null, dist: null,
       for (let i = w + 1; i < g.length - w - 1; i++) if (g[i] > n && (g[i - 1] < n || g[i + 1] < n || g[i - w] < n || g[i + w] < n)) edge.push(i);
       edge.forEach((i) => (g[i] = n));
     }
+    // gardens and temples: on a bike the way leads round them
+    NAV.ban = new Uint8Array(w * h);
+    for (let { box: [a, b, d, e] } of NOBIKE)
+      for (let k = Math.max(1, Math.floor((d - z0) / c)); k < h && k <= (e - z0) / c; k++)
+        for (let i = Math.max(1, Math.floor((a - x0) / c)); i < w && i <= (b - x0) / c; i++) NAV.ban[k * w + i] = 1;
   },
   // starts working out the walk to (x, z) from everywhere
-  navStart = (x, z) => {
+  navStart = (x, z, bike = !1) => {
     navGround();
     let { w, clr } = NAV,
-      job = { x, z, dist: new Int32Array(clr.length).fill(1e9), b: Array.from({ length: 64 }, () => []), at: 0, n: 0 },
+      job = { x, z, bike: !!bike, dist: new Int32Array(clr.length).fill(1e9), b: Array.from({ length: 64 }, () => []), at: 0, n: 0 },
       best = -1,
       near = 1e9;
     for (let k = -8; k <= 8; k++)
@@ -43,6 +48,8 @@ var NAV = { c: 0.5, x0: -182, z0: -454, w: 1030, h: 1758, clr: null, dist: null,
     return job;
   },
   NAVCOST = [0, 9, 5, 3, 2],
+  // one more square; never above 63, that is as far as the heaps in job.b reach
+  navCost = (job, q, k) => (job.bike && NAV.ban[q] ? 63 : NAVCOST[NAV.clr[q]] * (k < 4 ? 5 : 7)),
   // goes on with it for so many squares; true when it is finished
   navRun = (job, many = 1e9) => {
     let { w, clr } = NAV,
@@ -59,7 +66,7 @@ var NAV = { c: 0.5, x0: -182, z0: -454, w: 1030, h: 1758, clr: null, dist: null,
           dz = k < 4 ? [0, 0, 1, -1][k] : k & 2 ? 1 : -1,
           q = i + dx + dz * w;
         if (!clr[q] || (k > 3 && (!clr[i + dx] || !clr[i + dz * w]))) continue;
-        let d = job.at + NAVCOST[clr[q]] * (k < 4 ? 5 : 7);
+        let d = job.at + navCost(job, q, k);
         d < dist[q] && ((dist[q] = d), b[d & 63].push(q), job.n++);
       }
     }
@@ -87,16 +94,17 @@ var NAV = { c: 0.5, x0: -182, z0: -454, w: 1030, h: 1758, clr: null, dist: null,
           dz = k < 4 ? [0, 0, 1, -1][k] : k & 2 ? 1 : -1,
           q = i + dx + dz * w;
         if (!clr[q] || (k > 3 && (!clr[i + dx] || !clr[i + dz * w]))) continue;
-        let d = dist[q] + NAVCOST[clr[i]] * (k < 4 ? 5 : 7);
+        let d = dist[q] + navCost(job, i, k);
         d < low && ((low = d), (best = q));
       }
       if (dist[best] >= dist[i]) break;
       cells.push((i = best));
     }
-    let free = (a, b, need) => {
+    let round = job.bike && !NAV.ban[cells[0]] && !NAV.ban[cells[cells.length - 1]],
+      free = (a, b, need) => {
         let ax = navX(a), az = navZ(a), bx = navX(b), bz = navZ(b),
           n = Math.ceil(Math.hypot(bx - ax, bz - az) / 0.3);
-        for (let k = 1; k < n; k++) if (clr[navCell(ax + ((bx - ax) * k) / n, az + ((bz - az) * k) / n)] < need) return !1;
+        for (let k = 1; k < n; k++) { let q = navCell(ax + ((bx - ax) * k) / n, az + ((bz - az) * k) / n); if (clr[q] < need || (round && NAV.ban[q])) return !1; }
         return !0;
       },
       out = [[x, z]];
@@ -112,6 +120,8 @@ var NAV = { c: 0.5, x0: -182, z0: -454, w: 1030, h: 1758, clr: null, dist: null,
     return (out.push([job.x, job.z]), out);
   },
   navLength = (p) => p.reduce((s, q, k) => (k ? s + Math.hypot(q[0] - p[k - 1][0], q[1] - p[k - 1][1]) : 0), 0),
+  // how far it is from (x, z) to (a, b) through the streets
+  wayLength = (a, b, x, z) => { let job = navStart(a, b, S.bike); navRun(job); return Math.max(Math.hypot(a - x, b - z), navLength(navPath(job, x, z) || [])); },
   // a point every metre
   navSteps = (p, max = 1e9) => {
     let out = [],
@@ -191,7 +201,7 @@ var NAV = { c: 0.5, x0: -182, z0: -454, w: 1030, h: 1758, clr: null, dist: null,
     if (!on) return ((NAV.next = NAV.aim = NAV.path = null), (NAV.html = ""));
     let [x, z] = goal.at();
     // a new goal, or somebody who walked away: work it out again, a little in every frame
-    if (!NAV.work && (!NAV.goal || Math.hypot(NAV.goal.x - x, NAV.goal.z - z) > 4)) NAV.work = navStart(x, z);
+    if (!NAV.work && (!NAV.goal || NAV.goal.bike !== !!S.bike || Math.hypot(NAV.goal.x - x, NAV.goal.z - z) > 4)) NAV.work = navStart(x, z, S.bike);
     if (NAV.work && navRun(NAV.work, 9000)) ((NAV.goal = NAV.work), (NAV.work = null), (NAV.wait = 0));
     if ((NAV.wait -= dt) > 0) return;
     NAV.wait = 0.2;
@@ -240,7 +250,7 @@ var NAV = { c: 0.5, x0: -182, z0: -454, w: 1030, h: 1758, clr: null, dist: null,
     if (!goal) return null;
     let [x, z] = goal.at(),
       g = NAV.goal;
-    if (!g || Math.hypot(g.x - x, g.z - z) > 1) ((g = navStart(x, z)), navRun(g), (NAV.goal = g), (NAV.work = null));
+    if (!g || g.bike !== !!S.bike || Math.hypot(g.x - x, g.z - z) > 1) ((g = navStart(x, z, S.bike)), navRun(g), (NAV.goal = g), (NAV.work = null));
     let p = navPath(g, from[0], from[1]);
     if (!p) return null;
     let W = MAP.x1 - MAP.x0,

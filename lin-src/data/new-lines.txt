@@ -56,26 +56,26 @@ G_at_fruit|水果店在小巷的南边。|The fruit stall is at the south end of
 G_at_cloth|衣服店在小巷的东边。|The clothes shop is east of the alley.
 G_at_super|超市在小巷的东边。|The supermarket is east of the alley.
 G_at_cafe|咖啡店在安福路上。|The cafe is on Anfu Road.
-G_at_bake|面包房在安福路的东边。|The bakery is on the east part of Anfu Road.
-G_at_flower|花店在安福路的东边。|The flower shop is on the east part of Anfu Road.
-G_at_paper|书店在安福路的东边。|The book shop is on the east part of Anfu Road.
-G_at_yu|豫园在西边，一直往西走。|Yu Garden is in the west. Keep walking west.
-G_at_bund|外滩在南边，在河边。|The Bund is in the south, by the river.
+G_at_bake|面包房在安福路的北边。|The bakery is on the north part of Anfu Road.
+G_at_flower|花店在安福路的北边。|The flower shop is on the north part of Anfu Road.
+G_at_paper|书店在安福路的北边。|The book shop is on the north part of Anfu Road.
+G_at_yu|豫园在东边，一直往东走。|Yu Garden is in the east. Keep walking east.
+G_at_bund|外滩在东边，在河边。|The Bund is in the east, by the river.
 G_at_pier|码头在外滩的东边。|The pier is on the east part of the Bund.
-G_at_pearl|东方明珠在河对面。你可以坐船，也可以走大桥。|The Pearl Tower is across the river. You can take the ferry or the bridge.
+G_at_pearl|东方明珠在河对面。你可以坐船，也可以坐出租车。|The Pearl Tower is across the river. You can take the ferry or a taxi.
 G_go_cv|你可以去便利店买。|You can buy it at the convenience store.
 G_go_hot|你可以去火锅店吃。|You can eat it at the hot pot restaurant.
-G_at_station|火车站在西边，很远。你可以骑车去。|The railway station is in the west, far away. You can go by bike.
-G_at_hot|火锅店在去火车站的路上。|The hot pot restaurant is on the way to the railway station.
+G_at_station|火车站在东边，很远。你可以骑车去。|The railway station is in the east, far away. You can go by bike.
+G_at_hot|火锅店在豫园旁边。|The hot pot restaurant is next to Yu Garden.
 G_at_office|公司在浦东，在最高的楼里。|The office is in Pudong, in the tallest building.
-G_at_bridge|大桥在外滩的西边。|The bridge is on the west part of the Bund.
+G_at_bridge|大桥在外滩的东边。|The bridge is at the east end of the Bund.
 G_at_cv|便利店在浦东，在东方明珠后面。|The convenience store is in Pudong, behind the Pearl Tower.
 G_at_temple|寺庙在小巷的西边。|The temple is west of the alley.
 G_at_palace|故宫在北边。|The palace is in the north.
 G_at_wc|洗手间在那边。|The toilet is over there.
 G_at_bike|车在路边，扫码就可以骑。|The bikes are by the road. Scan one and ride.
-G_at_anfu|安福路在南边。|Anfu Road is in the south.
-G_at_park|公园在安福路的东边。|The park is on the east part of Anfu Road.
+G_at_anfu|安福路在北边，很远。|Anfu Road is in the north, far away.
+G_at_park|公园在安福路的北边。|The park is on the north part of Anfu Road.
 G_myname|我叫小李。|I'm Xiaoli.
 G_walk|我在散步。|I'm taking a walk.
 G_likes|我喜欢吃面包！|I like bread!
@@ -123,7 +123,7 @@ C_nana_ask|你会做饭吗？|Can you cook?
 C_qing_name|我叫青青。|I'm Qingqing.
 C_qing_do|我在卖画。每一张都是我画的。|I'm selling paintings. I painted every one.
 C_qing_like|我喜欢安福路。这里的树很漂亮。|I like Anfu Road. The trees here are beautiful.
-C_qing_tell|东边有一家新的面包房，蛋挞很好吃！|There's a new bakery in the east. The egg tarts are great!
+C_qing_tell|北边有一家新的面包房，蛋挞很好吃！|There's a new bakery in the north. The egg tarts are great!
 C_qing_ask|你喜欢画画吗？|Do you like painting?
 @Grandpa Zhou
 C_zhou_name|我姓周。|My family name is Zhou.
@@ -248,7 +248,7 @@ M1_j|大家都喜欢小巷里的奶茶店。你也去买一杯吧！|Everyone li
 @Uncle
 M2_a|小林，你知道吗？今天是李奶奶的生日！|Xiao Lin, did you know? It's Granny Li's birthday today!
 M2_b|我的腿很疼，走不动。你能帮我买一个大蛋糕吗？|My leg hurts, I can't walk far. Can you buy a big cake for me?
-M2_c|面包房在安福路的东边。她也喜欢红色的玫瑰。|The bakery is on the east part of Anfu Road. She likes red roses, too.
+M2_c|面包房在安福路的北边。她也喜欢红色的玫瑰。|The bakery is on the north part of Anfu Road. She likes red roses, too.
 M2_d|给你六十块。请你送到她家去！|Here are 60 yuan. Please take them to her home!
 @Granny Li
 C_li_name|叫我李奶奶吧。|Call me Granny Li.
@@ -487,11 +487,11 @@ C_guard_like|我喜欢安静的地方。|I like quiet places.
 C_guard_tell|里面很漂亮。请走路进去！|It's beautiful inside. Please walk in!
 @*
 SH_bike|不好意思，店里不能骑车！|Sorry, you can't ride a bike in the shop!
-G_at_jingan|静安寺在小巷的西边，很近。|Jing'an Temple is west of the alley, very near.
-G_at_nanjing|南京路在小巷的东边。|Nanjing Road is east of the alley.
+G_at_jingan|静安寺在安福路的东边。|Jing'an Temple is east of Anfu Road.
+G_at_nanjing|南京路在外滩的北边。|Nanjing Road is north of the Bund.
 G_at_people|人民广场在南京路的北边。|People's Square is at the north end of Nanjing Road.
-G_at_huaihai|淮海路在外滩的东边。|Huaihai Road is east of the Bund.
-G_at_wukang|武康大楼在安福路的东边。|The Wukang Mansion is at the east end of Anfu Road.
+G_at_huaihai|淮海路在安福路的南边。|Huaihai Road is south of Anfu Road.
+G_at_wukang|武康大楼在安福路的西边。|The Wukang Mansion is west of Anfu Road.
 G_at_lujiazui|陆家嘴在河对面，那里的楼很高。|Lujiazui is across the river. The buildings there are very tall.
 # ---- The red box: a story in four parts, told over the street phones (91-redbox.js)
 @Unknown caller

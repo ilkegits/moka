@@ -47,6 +47,14 @@ function newStreets(i) {
   }
   { let m = add(new THREE.PlaneGeometry(980, 1000), flat("#8E9A80"), 70, -1.7, -110, 0, { rx: -PI / 2, nc: 1 }); m.noAir = 1; }
 
+  // houses that were cut at the rim of their place get a plain side wall there
+  // the last ones lost a face that another house used to hide
+  OPENED.push(["s", -1, 3, -376.9, -372.7, 0, 9.3], ["n", -1, 3, -376.9, -372.7, 0, 9.3], ["s", 183, 191, -63.6, -58.2, 0, 9.7], ["n", 183, 191, -44.6, -37, 0, 12.7], ["n", -118, -107, -361.4, -360, 0, 9.7], ["e", 252.3, 255.3, -246.7, -243, 0, 5]);
+  for (let [side, x0, x1, z0, z1, y0, y1] of OPENED) {
+    let along = side === "s" || side === "n", w = along ? x1 - x0 : z1 - z0;
+    if (w > 0.6 && min(x1 - x0, z1 - z0) > 0.5) HOUSEAIR.push([side === "e" ? x1 - 0.12 : x0, side === "w" ? x0 + 0.12 : x1, side === "s" ? z1 - 0.12 : z0, side === "n" ? z0 + 0.12 : z1, y1]), wall(flat("#D9CDB6"), side, side === "s" ? z1 - 0.03 : side === "n" ? z0 + 0.03 : side === "e" ? x1 - 0.03 : x0 + 0.03, along ? x0 : z0, along ? x1 : z1, y0, y1);
+  }
+
   // ================ water: the Huangpu, and Suzhou Creek with its bends
   {
     let p = [], u = [], n = [];
@@ -60,11 +68,12 @@ function newStreets(i) {
   }
   // the stone edge and its railing. The water is on the left hand of each line
   let stone = flat("#B8B2A6"), quay = flat("#8E8A80"), iron = "#4A5058";
-  for (let l of C.shore) {
+  for (let l of [...C.shore, [[146.2, 15.6], [146.2, 22.2]], [[283, 22.2], [283, 15.6]]]) {
     let left = 0;
     for (let k = 1; k < l.length; k++) {
       let [a, b] = [l[k - 1], l[k]], L = hypot(b[0] - a[0], b[1] - a[1]);
-      if (L < 0.05) continue;
+      // in front of Pudong's river walk the edge is in the place itself
+      if (L < 0.05 || (min(a[0], b[0]) > 143 && max(a[0], b[0]) < 286 && min(a[1], b[1]) > 0 && max(a[1], b[1]) < 18)) continue;
       let ux = (b[0] - a[0]) / L, uz = (b[1] - a[1]) / L,
         nx = uz, nz = -ux, // to the water
         at = (p, o, y) => [p[0] + nx * o, y, p[1] + nz * o],
@@ -120,6 +129,10 @@ function newStreets(i) {
       for (let v = -2.9; v < 3; v += 0.82) { let [x, z] = at(u, v); along ? top(flat("#E8E4D8"), x - 1, x + 1, z - 0.21, z + 0.21, 0.0265, ONE, { nc: 1 }) : top(flat("#E8E4D8"), x - 0.21, x + 0.21, z - 1, z + 1, 0.0265, ONE, { nc: 1 }); }
     }
   }
+
+  // where the first road meets the Bund the pavement of the Bund ends, and the end of the second one is wide enough to turn round
+  (ground("asphalt", 141.4, 148.6, -40, -32.4, 0.0242), ground("asphalt", 213, 225.6, -276.6, -267.4, 0.0245), ROADS.push([141.4, 148.6, -40, -32.4], [213, 225.6, -276.6, -267.4]));
+  trafficLights(NEW_LIGHTS, i, tools, my);
 
   // ================ the houses
   let KINDS = [
@@ -251,11 +264,26 @@ function newStreets(i) {
         if (q < 0.5) (smallTree(x, z, rnd() * 6), put.push([x, z]));
         else if (q < 0.62) (bench(...at(u, 0.8), { s: 0, n: PI, e: PI / 2, w: -PI / 2 }[s]), put.push(near));
         else if (q < 0.76) (flowers(...at(u, 0.55), pick([["#E86A8A", "#F6C8D8"], ["#F6C21E", "#F4F0EC"], ["#C8323A", "#F6A03A"]])), post(...at(u, 0.55), 0.4), put.push(near));
+        // shared bikes, never far away
+        else if (!BIKES.some((b) => hypot(b.x - x, b.z - z) < 42)) (rack(...at(u, 1.3), { s: 0, n: PI, e: PI / 2, w: -PI / 2 }[s], pick(["byb", "yby", "bbyy"])), put.push(near));
         else if (q < 0.9) (scooter(...near, pick(["#C8504A", "#4A8A9A", "#E8DCC4", "#5E9A6E", "#E8B84A"])), put.push(near));
       }
     }
-  // shared bikes on the way to everywhere
-  for (let [x, z, r, c] of STREETBIKES) rack(x, z, r, c);
+  // wide open ground gets trees with a bench here and there; the way of the man in yellow (91) stays free
+  for (let x = -176; x < 326; x += 7.5) for (let z = -446; z < 214; z += 7.5) {
+    let X = x + rnd() * 2, Z = z + rnd() * 2;
+    if (![0, 1, 2, 3, 4, 5, 6, 7].every((k) => inside(C.ways, X + 4.6 * Math.cos((k * PI) / 4), Z + 4.6 * Math.sin((k * PI) / 4))) || inside(C.avenues, X, Z, 2.4) || !room(X, Z, 5.5) || hypot(X - PHONES.phone2[0], Z - PHONES.phone2[1]) < 7) continue;
+    if (TAIL.some((b, k) => { let a = TAIL[k - 1]; if (!a) return !1; let l = hypot(b[0] - a[0], b[1] - a[1]), t = max(0, min(1, ((X - a[0]) * (b[0] - a[0]) + (Z - a[1]) * (b[1] - a[1])) / l / l)); return hypot(X - a[0] - (b[0] - a[0]) * t, Z - a[1] - (b[1] - a[1]) * t) < 1.8; })) continue;
+    (smallTree(X, Z, rnd() * 6), put.push([X, Z]));
+    rnd() < 0.3 && inside(C.ways, X, Z + 2) && bench(X, Z + 1.3, 0);
+  }
+  // the flower stand next to the second phone of the red box (91)
+  {
+    let [x, z] = [PHONES.phone2[0] + 3.4, PHONES.phone2[1] - 0.6], m = flat("#4E7A5A");
+    (slab(m, x - 2.1, x + 2.1, z - 1.6, z, 0, 2.7), slab("#F4EBD2", x - 2.3, x + 2.3, z - 1.8, z + 0.2, 2.7, 2.86), solid(x - 2.1, x + 2.1, z - 1.6, z, 0, 2.9), HOUSEAIR.push([x - 2.1, x + 2.1, z - 1.6, z, 2.8]), block(x - 2.3, x + 2.3, z - 1.8, z + 0.75));
+    (wall(mat("sh_flower"), "s", z + 0.03, x - 1.8, x + 1.8, 0.02, 2.66, 1, 1, { nc: 1 }), LAMPLIGHT.push([x, 1.2, z + 1.1, 4.4, 1, 0.74, 0.42, 0.62]));
+    for (let k = 0; k < 6; k++) flowers(x - 1.7 + k * 0.68, z + 0.5, [["#C8323A"], ["#F6C21E"], ["#E86A8A", "#F4F0EC"], ["#9A7AC4"]][k % 4], 10);
+  }
 
   // ================ into the scene
   for (let h of heaps.values()) {
@@ -265,8 +293,29 @@ function newStreets(i) {
     m.noAir = 1;
   }
 }
-// racks of bikes in the new streets [x, z, turn, colours]
-var STREETBIKES = [],
-  // the place that covers a point in new coordinates
-  pieceNew = (x, z) => PIECES.find((p) => abs_(x - p.X) <= p.w / 2 && abs_(z - p.Z) <= p.d / 2),
+// the place that covers a point in new coordinates
+var pieceNew = (x, z) => PIECES.find((p) => abs_(x - p.X) <= p.w / 2 && abs_(z - p.Z) <= p.d / 2),
   abs_ = Math.abs;
+
+// Where a street comes into a place there can be half a metre that belongs to neither of them: Lin walks over it
+function joinPlaces() {
+  let more = [], deep = (at) => [1.3, 1.7, 2.1, 2.5, 2.9].find((o) => walkable(...at(-o)));
+  for (let p of PIECES) {
+    if (!p.w) continue;
+    for (let [side, out] of [["x", -1], ["x", 1], ["z", -1], ["z", 1]]) {
+      let x = side === "x", f = x ? p.X + (out * p.w) / 2 : p.Z + (out * p.d) / 2, m = x ? p.Z : p.X, half = (x ? p.d : p.w) / 2, from = null;
+      for (let u = m - half + 0.25; u <= m + half + 0.25; u += 0.25) {
+        let at = (o) => (x ? [f + out * o, u] : [u, f + out * o]),
+          gap = u < m + half && walkable(...at(1.1)) && walkable(...at(-1.9)) && ![0.6, 0.2, -0.2, -0.6, -1, -1.4].every((o) => walkable(...at(o))) && ![0.6, 0.2, -0.2, -0.6, -1, -1.4].some((o) => { let [X, Z] = at(o); return SOLIDS.some((s) => X > s[0] - 0.2 && X < s[1] + 0.2 && Z > s[4] - 0.2 && Z < s[5] + 0.2); });
+        // a house right behind the edge: up to its wall
+        if (u < m + half && [...CITYPLAN.blocks, ...CITYPLAN.edge].some((b) => { let [X, Z] = at(0.6); return X > b[0] && X < b[1] && Z > b[2] && Z < b[3]; }) && !walkable(...at(-0.6)) && deep(at) && ![-0.4, -0.8, -1.2, -1.6].some((o) => { let [X, Z] = at(o); return SOLIDS.some((s) => X > s[0] - 0.2 && X < s[1] + 0.2 && Z > s[4] - 0.2 && Z < s[5] + 0.2); })) {
+          let l = deep(at) + 0.1, [a, b] = out > 0 ? [f - l, f - 0.35] : [f + 0.35, f + l];
+          more.push(x ? [a, b, u - 0.14, u + 0.14] : [u - 0.14, u + 0.14, a, b]);
+        }
+        if (gap && from === null) from = u;
+        if (!gap && from !== null) { let [a, b] = [f - 1.9, f + 1.9]; (more.push(x ? [a, b, from - 0.2, u - 0.05] : [from - 0.2, u - 0.05, a, b]), (from = null)); }
+      }
+    }
+  }
+  OPEN.push(...more);
+}

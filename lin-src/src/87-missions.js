@@ -120,7 +120,7 @@ var hasPup = () => Q.pup || (Q.old || 0) >= 7,
             if (await tell(c, "M2_c", "M2_d")) return pay(60), !0;
           },
         },
-        { t: "Buy a big cake at the bakery", sub: "On the east part of Anfu Road", at: "bake", has: { item: "bigcake", n: 1 } },
+        { t: "Buy a big cake at the bakery", sub: "On the north part of Anfu Road", at: "bake", has: { item: "bigcake", n: 1 } },
         { t: "Buy roses for Granny Li", sub: "The flower shop is next to the bakery", at: "flower", has: { item: "rose", n: 1 } },
         {
           t: "Bring the cake to Granny Li", sub: "Knock on her door, west of the alley", at: "knock", inside: "li", need: { item: "bigcake", n: 1 },
@@ -272,7 +272,7 @@ var hasPup = () => Q.pup || (Q.old || 0) >= 7,
           },
         },
         {
-          t: "Ask at the flower shop", sub: "On the east part of Anfu Road", at: "flower",
+          t: "Ask at the flower shop", sub: "On the north part of Anfu Road", at: "flower",
           async run(c) {
             if (!(await ask(c, ["M6_f"], "finddog dog", has(/狗|豆豆/), "M6_f2"))) return;
             return tell(c, "M6_g", "M6_h");
@@ -280,7 +280,7 @@ var hasPup = () => Q.pup || (Q.old || 0) >= 7,
         },
         { t: "Buy some bread for Doudou", sub: "At the bakery", at: "bake", has: WANT.bread },
         {
-          t: "Find Doudou in the park", sub: "On the south side of Anfu Road", at: "doudou", need: WANT.bread,
+          t: "Find Doudou in the park", sub: "On the east side of Anfu Road", at: "doudou", need: WANT.bread,
           async run(c) {
             note("Call him", "He is scared. Say his name");
             menu([["Words", "doudou comehere"]], "Words");
@@ -365,7 +365,7 @@ var hasPup = () => Q.pup || (Q.old || 0) >= 7,
       title: "A day at the office",
       steps: [
         {
-          t: "Go to work in the skyscraper", sub: "In Pudong. Walk over the bridge or take the ferry", at: "boss",
+          t: "Go to work in the skyscraper", sub: "In Pudong. Take the ferry or a taxi", at: "boss",
           async run(c) {
             if (!(await ask(c, ["M8_a"], "iamlin yesw", (z, a, t) => (/林|是|对|我/.test(z) && !/不是/.test(z) ? "ok" : "")))) return;
             if (!(await ask(c, ["M8_b"], "cando alittle", (z, a) => (/会|可以|能|一点|中文|英文/.test(z) || a.includes("yes")) && "ok"))) return;
@@ -401,7 +401,7 @@ var hasPup = () => Q.pup || (Q.old || 0) >= 7,
           },
         },
       ],
-      tasks: [{ id: "bridge", t: "Cross the bridge to the other side", at: "bridge" }, { id: "word", t: "Say five new words", n: 5 }],
+      tasks: [{ id: "bridge", t: "Cross Waibaidu Bridge", at: "bridge" }, { id: "word", t: "Say five new words", n: 5 }],
       gift: ["You can always visit the office"],
     },
     9: {

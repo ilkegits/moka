@@ -1,36 +1,42 @@
-// Cars and a few motorcycles. They drive on the right, on two round trips that lead through the tunnel:
-// one is the other one backwards, so every street has cars both ways. They stop at red lights, behind each other
-// and for people, never touch anybody, and nobody can walk through them.
-// Lanes (x or z of their middle): Bund 57.2 west and 59.75 east (the lane at 54.5 is for parking), Anfu Road 34.95 and 37.05,
-// the little west road -60.1 and -57.9, the big crossing 183.6 and 186 (both roads go on to it); Pudong: 136.95 / 139.05, -67.3 / -65.1, 65.1 / 67.3, 162.75 west, Century Avenue 192.8 east.
+// Cars and a few motorcycles. They drive on the right, on two round trips that lead through the tunnel to Pudong and back.
+// They stop at red lights, behind each other and for people, never touch anybody, and nobody can walk through them.
+// All of this is in new coordinates (05-layout), only LIGHT_PLAN is in old ones, because those lights stand in the places.
+// Lanes (x or z of their middle): Bund -28.25 east and -30.8 west (the lane at -33.5 is for parking), the main roads of 06-city
+// 1.25 to each side of their middle, Huaihai Road -207.5 east and -210.05 west, Hunan Road's end -366.25 and -391.05.
+// Both trips go up to Huaihai Road or on to Jing'an, round by the Wukang Mansion or the creek, and home the same way.
 var CARS = [],
   LIGHTS = [],
   CARGEO = {},
   ROUTES = [],
   LANE_STEP = 0.25,
   // [x, z, radius of the corner]. A null is the dark part of the tunnel, where nobody sees them
-  ROUTE_POINTS = [
-    [[-135.2, 59.75], [186, 59.75, 3.2], [186, 34.95, 3], [-60.1, 34.95, 3.4], [-60.1, 57.2, 2.2], [-135.2, 57.2], null,
-      [-74.6, 165.25], [-67.3, 165.25, 1.7], [-67.3, 192.8, 3], [67.3, 192.8, 3], [67.3, 136.95, 3], [-67.3, 136.95, 3.2], [-67.3, 162.75, 2], [-74.6, 162.75], null],
-    [[-135.2, 59.75], [-57.9, 59.75, 3], [-57.9, 37.05, 1.7], [183.6, 37.05, 1.6], [183.6, 57.2, 1.9], [-135.2, 57.2], null,
-      [-74.6, 165.25], [-65.1, 165.25, 3], [-65.1, 139.05, 1.7], [65.1, 139.05, 1.7], [65.1, 162.75, 1.9], [-74.6, 162.75], null],
-  ],
+  ROUTE_POINTS = (() => {
+    let out = [[134.8, -28.25], [216, -28.25], [219, -28.25, 2.6], [219, -33.45, 2.55], [214.5, -33.45], [210.5, -30.8], [146.25, -30.8, 2.6], [146.25, -112.25, 2.4], [97.25, -112.25, 2.4]],
+      home = [[-56.25, -207.5, 3], [94.75, -207.5, 2.2], [94.75, -109.75, 3], [143.75, -109.75, 2.2], [143.75, -30.8, 2.2], [134.8, -30.8], null],
+      far = (l) => l.map(([x, z, r]) => [...T(x, z, "pudong"), r]);
+    return [
+      [...out, [97.25, -210.05, 3], [-53.75, -210.05, 2.2], [-53.75, -391.05, 3], [-77.4, -391.05, 3], [-77.4, -366.25, 3], [-56.25, -366.25, 2.2], ...home,
+        ...far([[-72.6, 165.25], [-67.3, 165.25, 1.7], [-67.3, 192.8, 3], [67.3, 192.8, 3], [67.3, 136.95, 3], [-67.3, 136.95, 3.2], [-67.3, 162.75, 2], [-72.6, 162.75]]), null],
+      [...out, [97.25, -270.75, 2.2], [213, -270.75], [217, -268.9], [221.5, -268.9, 3], [221.5, -275.1, 3], [217, -275.1], [213, -273.25], [-56.25, -273.25, 3], ...home,
+        ...far([[-72.6, 165.25], [-65.1, 165.25, 3], [-65.1, 139.05, 1.7], [65.1, 139.05, 1.7], [65.1, 162.75, 1.9], [-72.6, 162.75]]), null],
+    ];
+  })(),
   // a light: where its white line is, which way the cars come (dx, dz), how far to the right its post stands, how long its arm is,
   // and when it is green: from, to, in a round of so many seconds
   LIGHT_PLAN = [
-    // the Bund and the little west road: each side has its own turn
-    [-64.6, 59.75, 1, 0, 1.75, 0, 0, 7, 27], [-54, 57.2, -1, 0, 4.1, 2.5, 9, 16, 27], [-60.1, 50.6, 0, 1, 1.75, 0, 18, 25, 27],
-    // the same in Pudong, right behind the tunnel
+    // in Pudong, right behind the tunnel: each side has its own turn
     [-69.7, 165.25, 1, 0, 1.95, 0, 14, 21, 27], [-61.6, 162.75, -1, 0, 1.6, 0, 23, 30, 27], [-67.3, 156.6, 0, 1, 1.6, 0, 5, 12, 27],
-    // for people on foot: Anfu Road twice, the Bund, two in Pudong
-    [15.6, 37.05, 1, 0, 1.4, 1.1, 0, 13, 22], [23.6, 34.95, -1, 0, 1.4, 1.1, 0, 13, 22],
-    [-23.6, 37.05, 1, 0, 1.4, 1.1, 9, 22, 22], [-15.6, 34.95, -1, 0, 1.4, 1.1, 9, 22, 22],
+    // for people on foot: the Bund, two in Pudong
     [7.2, 59.75, 1, 0, 1.75, 0, 4, 18, 24], [10.8, 57.2, -1, 0, 4.1, 2.5, 4, 18, 24],
     [31.2, 139.05, 1, 0, 1.4, 0, 0, 13, 21], [36, 136.95, -1, 0, 1.4, 0, 0, 13, 21],
     [5, 192.8, 1, 0, 3.8, 1.6, 6, 19, 21], [2.4, 162.75, -1, 0, 1.6, 0, 6, 19, 21],
-    // Anfu Road and Huaihai Road: at the lane between them, and at the big crossing
-    [113.2, 37.05, 1, 0, 3.4, 2.4, 0, 13, 22], [117.6, 34.95, -1, 0, 1.4, 1.1, 0, 13, 22], [113.2, 59.75, 1, 0, 1.75, 0, 9, 22, 22], [117.6, 57.2, -1, 0, 3.6, 2.4, 9, 22, 22],
+    // Huaihai Road: at the lane to Hunan Road, and at the big crossing
+    [113.2, 59.75, 1, 0, 1.75, 0, 9, 22, 22], [117.6, 57.2, -1, 0, 3.6, 2.4, 9, 22, 22],
     [173.4, 59.75, 1, 0, 1.75, 0, 0, 14, 24], [177.8, 57.2, -1, 0, 3.6, 2.4, 0, 14, 24], [173.4, 37.05, 1, 0, 3.4, 2.4, 10, 24, 24], [177.8, 34.95, -1, 0, 1.4, 1.1, 10, 24, 24],
+  ],
+  // the lights of the main roads, in new coordinates: where the road from Jing'an meets the one to the Wukang Mansion, each side has its turn
+  NEW_LIGHTS = [
+    [-53.75, -265.6, 0, -1, 4.9, 0, 0, 11, 26], [-56.25, -278.4, 0, 1, 4.9, 0, 0, 11, 26], [-48.8, -273.25, -1, 0, 4.9, 0, 14, 23, 26],
   ],
   // how much of the green is left; below 0 it is red, and for a moment before that yellow
   greenLeft = (l, t) => {
@@ -102,12 +108,14 @@ var CARS = [],
 
 // what does not move: the lights, their white lines and the patches where a lane leaves the pavement
 function trafficTown(i, tools, my) {
-  let { ground, post } = tools,
-    { add, flat, into, root } = i,
-    { cube } = my;
+  let { ground } = tools;
   // the little west road meets Anfu Road and the Bund
   (ground("asphalt", -62.3, -56.4, 37.9, 40.1, 0.0225), ground("asphalt", -62.3, -56.4, 51.9, 53.6, 0.0225));
-  for (let [x, z, dx, dz, right, arm, from, to, round] of LIGHT_PLAN) {
+  trafficLights(LIGHT_PLAN, i, tools, my);
+}
+function trafficLights(plan, i, { post }, { cube }) {
+  let { into } = i;
+  for (let [x, z, dx, dz, right, arm, from, to, round] of plan) {
     let r = Math.atan2(dx, dz), // like people: 0 looks along +z
       px = x + dx * 0.5 - dz * right,
       pz = z + dz * 0.5 + dx * right,
@@ -191,10 +199,8 @@ var onLane = (x, z, r = 1.3) => ROUTES.some((w) => w.some((p) => Math.abs(p.x - 
   },
   // [kind, colour or colours, route, where on it (0 to 1)]
   FLEET = [
-    ["taxi", "#F6C21E", 0, 0.03], ["car", "#C8504A", 0, 0.2], ["van", "#E8E4DA", 0, 0.4], ["car", "#3A5A8A", 0, 0.6], ["taxi", "#2E8A62", 0, 0.8],
-    ["taxi", "#2E8A62", 1, 0.08], ["car", "#C8D0D8", 1, 0.27], ["car", "#2E7E86", 1, 0.45], ["van", "#5A7AA8", 1, 0.68], ["car", "#E8DCC4", 1, 0.88],
-    ["moto", ["#E8B020", "#F6C21E", "#F6C21E", "#F6C21E"], 0, 0.12], ["moto", ["#C8323A", "#F4F0EC", "#3E5E8A"], 0, 0.7],
-    ["moto", ["#3A72B4", "#3A8AD8", "#3A8AD8", "#3A8AD8"], 1, 0.18], ["moto", ["#2E4A40", "#C8323A", "#5A5E66"], 1, 0.57],
+    ...[["taxi", "#F6C21E"], ["car", "#C8504A"], ["van", "#E8E4DA"], ["taxi", "#2E8A62"], ["car", "#3A5A8A"], ["moto", ["#E8B020", "#F6C21E", "#F6C21E", "#F6C21E"]], ["taxi", "#F6C21E"], ["car", "#E8DCC4"], ["car", "#2E7E86"], ["moto", ["#C8323A", "#F4F0EC", "#3E5E8A"]], ["taxi", "#2E8A62"], ["car", "#F4F0EC"], ["van", "#5A7AA8"]].map((c, k) => [...c, 0, (k + 0.4) / 13]),
+    ...[["taxi", "#2E8A62"], ["car", "#C8D0D8"], ["moto", ["#3A72B4", "#3A8AD8", "#3A8AD8", "#3A8AD8"]], ["taxi", "#F6C21E"], ["car", "#8A3A4A"], ["van", "#5A7AA8"], ["taxi", "#F6C21E"], ["car", "#2E7E86"], ["car", "#E8DCC4"], ["moto", ["#2E4A40", "#C8323A", "#5A5E66"]], ["taxi", "#2E8A62"], ["car", "#4A4E58"], ["car", "#C8504A"]].map((c, k) => [...c, 1, (k + 0.9) / 13]),
   ];
 function startTraffic() {
   ROUTES = ROUTE_POINTS.map(layRoute);

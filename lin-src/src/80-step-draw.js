@@ -593,6 +593,7 @@ function draw(i) {
     let h = S.go ? "w" + (++S.n >> 1) : "i" + Math.floor(i * 6) + S.mode + l + o + S.x + S.r;
     h !== S.sh && ((S.sh = h), (gl.shadowMap.needsUpdate = !0));
   }
+  HIDE.step();
   (gl.setRenderTarget(SCREEN),
     gl.clear(),
     gl.render(scene, cam),

@@ -439,6 +439,7 @@ function buildAll() {
     moveTown(),
     newStreets(l),
     nearIndex(),
+    joinPlaces(),
     streetLamps(l),
     nearIndex(),
     lightMap(),
@@ -566,6 +567,8 @@ var CLOUDS = new THREE.Group(),
       ((f.castShadow = n[0].castShadow), (f.receiveShadow = n[0].receiveShadow), scene.add(f), u.computeBoundingBox(), (inRooms(u.boundingBox.min.x, u.boundingBox.min.z) ? INSIDE : OUTSIDE).push(f));
     }
     TEXS.plain.needsUpdate = EM.plain.needsUpdate = !0;
+    let gone = new Set(e);
+    HIDE.build([...OUTSIDE, ...all.filter((n) => !gone.has(n))]);
     e.forEach((n) => n.removeFromParent());
   },
   ng = { value: 0 },

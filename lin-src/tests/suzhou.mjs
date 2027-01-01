@@ -1,10 +1,10 @@
 // node tests/suzhou.mjs : a ticket at the desk, the train to Suzhou, every place there on foot, the train back
 import { sim, SAVE } from './sim.mjs';
 const { G, S, Q, run, line, say, land, ok, goTo, click, done } = await sim({ ...SAVE, money: 50 });
-await run(1); land(-105.6, 45.4, 0); await run(.6); ok('ticket desk', S.near?.id === 'rail', S.near?.id); await click('#act'); await run(5);
+await run(1); land(280.4, -253.6, 0); await run(.6); ok('ticket desk', S.near?.id === 'rail', S.near?.id); await click('#act'); await run(5);
 const spot = id => G.spots.find(s => s.id === id);
 await say('我要去苏州。', '扫码'); await run(8); ok('ticket to Suzhou, 10 yuan', Q.su === 1 && Q.money === 40, `${Q.su} ${Q.money}`);
-land(-114, 35.4, 0); await run(.5); ok('the train can be boarded', spot('train').when()); spot('train').act();
+land(272, -263.6, 0); await run(.5); ok('the train can be boarded', spot('train').when()); spot('train').act();
 let far = 0; await run(20, () => S.mode === 'third', () => { far = Math.max(far, S.x + 200 * (S.z > 215)); }); ok('arrived in Suzhou', S.z > 215 && S.mode === 'third', `${S.x.toFixed(1)} ${S.z.toFixed(1)}`); ok('ticket used', !Q.su); await run(.5); ok('saved in Suzhou', Q.su2 === 1);
 ok('the goal is the train back', G.target()?.id === 'trainback', G.target?.()?.id);
 // a way on foot from the station to every place, and some of them really walked
@@ -14,5 +14,5 @@ for (const [n, x0, z0, x, z] of [['the hall terrace', -35, 328, -32, 309.8], ['t
 land(0, 300, 0); const W = G.walkers.filter(w => w.z > 215), was = W.map(w => w.dist), last = [...was], still = W.map(() => 0), worst = W.map(() => 0);
 for (let k = 0; k < 1600; k++) { G.step(.05); W.forEach((w, i) => { still[i] = w.dist - last[i] < .001 ? still[i] + 1 : 0; last[i] = w.dist; worst[i] = Math.max(worst[i], still[i]); }); }
 const go = W.map((w, i) => [Math.round(w.dist - was[i]), Math.round(worst[i] / 20), +w.x.toFixed(1), +w.z.toFixed(1)]); console.log('metres, longest stop in s, where:', JSON.stringify(go)); ok('people live here', W.length >= 15, W.length); ok('walkers keep going', go.filter(r => r[0] > 0).length >= 12 && go.every(r => !r[0] || r[1] < 9));
-land(0, 239.6, 0); await run(.5); spot('trainback').act(); await run(20, () => S.mode === 'third' && S.z < 215); ok('back in Shanghai', Number.isFinite(S.yaw) && S.z < 40 && S.x < -100, `${S.x.toFixed(1)} ${S.z.toFixed(1)}`); await run(.5); ok('saved in Shanghai', !Q.su2);
+land(0, 239.6, 0); await run(.5); spot('trainback').act(); await run(20, () => S.mode === 'third' && S.z < 215); ok('back in Shanghai', Number.isFinite(S.yaw) && S.z < -240 && S.x > 250, `${S.x.toFixed(1)} ${S.z.toFixed(1)}`); await run(.5); ok('saved in Shanghai', !Q.su2);
 done();

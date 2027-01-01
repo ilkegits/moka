@@ -24,6 +24,8 @@ var PIECES = [
     ["pudong", -66, 71, 101.4, 218, 214.5, 73.7, 0],
     ["market", -117, -66, 107, 157, 172, 170, 0],
   ].map(([id, x0, x1, z0, z1, X, Z, q]) => ({ id, x0, x1, z0, z1, X, Z, q, cx: (x0 + x1) / 2, cz: (z0 + z1) / 2, r: (q * Math.PI) / 2, w: q & 1 ? z1 - z0 : x1 - x0, d: q & 1 ? x1 - x0 : z1 - z0 })),
+  // sides of houses that the cutting left open: which way, x0, x1, z0, z1, y0, y1
+  OPENED = [],
   pieceOf = (x, z) => PIECES.find((p) => x >= p.x0 && x <= p.x1 && z >= p.z0 && z <= p.z1),
   piece = (id) => PIECES.find((p) => p.id === id),
   turnBy = (q, x, z) => (q === 1 ? [z, -x] : q === 2 ? [-x, -z] : q === 3 ? [-z, x] : [x, z]),
@@ -101,12 +103,37 @@ function moveTown() {
   let put = (o) => {
     if (o.isLight || o.settled) return;
     box.setFromObject(o);
-    if (box.isEmpty() || box.min.z > SU.from - 6) return;
+    if (box.isEmpty() || box.min.z > SU.from - 6 || inRooms(box.min.x, box.min.z)) return;
     let c = box.getCenter(v3()),
       list = pieces(box),
       homes = list.filter((p) => inside(box, p));
+    // a wall, sign or window right on the line between two places goes with the house it hangs on
+    if (!o.free) {
+      let near = PIECES.filter((p) => inside(box, p));
+      if (near.length > 1 || (near.length && !list.length)) {
+        let held = near.filter((p) => SOLIDS.some((s) => {
+          let x0 = Math.max(s[0], p.x0), x1 = Math.min(s[1], p.x1), z0 = Math.max(s[4], p.z0), z1 = Math.min(s[5], p.z1);
+          return x1 - x0 > 0.3 && z1 - z0 > 0.3 && s[3] > box.min.y && box.min.x < x1 + 0.4 && box.max.x > x0 - 0.4 && box.min.z < z1 + 0.4 && box.max.z > z0 - 0.4;
+        }));
+        if (held.length) return copies(o, held);
+      }
+    }
     // where two places were cut out of the same ground, both get the thing
     if (homes.length) return copies(o, homes);
+    // hedges and walls right on the rim of a place, up to a metre outside, still belong to it, unless a street begins there
+    if (!o.free && !list.length) {
+      let p = PIECES.find((p) => c.x > p.x0 - 1.1 && c.x < p.x1 + 1.1 && c.z > p.z0 - 1.1 && c.z < p.z1 + 1.1);
+      if (!p) return gone.push(o);
+      let q = { ...p, x0: p.x0 - (c.x < p.x0 ? 1.3 : 0), x1: p.x1 + (c.x > p.x1 ? 1.3 : 0), z0: p.z0 - (c.z < p.z0 ? 1.3 : 0), z1: p.z1 + (c.z > p.z1 ? 1.3 : 0) },
+        [x, z] = T(c.x, c.z, p);
+      // the front of a house stands right on the line
+      let front = c.x > p.x0 - 0.45 && c.x < p.x1 + 0.45 && c.z > p.z0 - 0.45 && c.z < p.z1 + 0.45;
+      if (!front && CITYPLAN.ways.some((w) => x > w[0] && x < w[1] && z > w[2] && z < w[3])) return gone.push(o);
+      if (inside(box, q, 0.1)) return move(o, p);
+      gone.push(o);
+      if (o.isMesh) { let n = cutMesh(o, q); n && (move(n, p), fresh.push(n)); }
+      return;
+    }
     // small things go where their middle is; a thing that moves by itself (free) is never cut
     let size = box.getSize(v3());
     if (o.free || (o.isMesh && Math.max(size.x, size.z) < 3.2)) {
@@ -125,7 +152,7 @@ function moveTown() {
   gone.forEach((o) => o.removeFromParent());
   fresh.forEach((o) => scene.add(o));
   // walls. at: where x0 x1 z0 z1 stand in each entry
-  let rects = (list, [a, c, d, e], far = (s) => s[d] > SU.from - 6) => {
+  let rects = (list, [a, c, d, e], far = (s) => s[d] > SU.from - 6 || inRooms(s[a], s[d])) => {
     let all = [...list];
     list.length = 0;
     for (let s of all) {
@@ -138,6 +165,11 @@ function moveTown() {
           [X, Z] = T(Math.min(v[1], p.x1), Math.min(v[3], p.z1), p);
         if (k && TREES.has(s)) return;
         ((n[a] = Math.min(x, X)), (n[c] = Math.max(x, X)), (n[d] = Math.min(z, Z)), (n[e] = Math.max(z, Z)), p.q & 1 && list === ROOFS && (n[6] = n[6] ? 0 : 1), list.push(n));
+        // a house that stood across the line is open there now: 40 closes it with a wall
+        if (list === SOLIDS && n[2] < 0.5 && n[3] - n[2] > 2.4 && !TREES.has(s)) {
+          let cut = [[v[0] < p.x0 - 0.05, -1, 0], [v[1] > p.x1 + 0.05, 1, 0], [v[2] < p.z0 - 0.05, 0, -1], [v[3] > p.z1 + 0.05, 0, 1]];
+          for (let [is, i, j] of cut) if (is) { let [I, J] = turnBy(p.q, i, j); OPENED.push([I > 0.5 ? "e" : I < -0.5 ? "w" : J > 0 ? "s" : "n", n[0], n[1], n[4], n[5], n[2], n[3]]); }
+        }
       });
     }
   };
@@ -146,7 +178,7 @@ function moveTown() {
     let all = [...list];
     list.length = 0;
     for (let s of all) {
-      if (s[c] >= SU.from - 6) { list.push(s); continue; }
+      if (s[c] >= SU.from - 6 || inRooms(s[a], s[c])) { list.push(s); continue; }
       let [x, z] = [s[a], s[c]];
       PIECES.filter((p) => x >= p.x0 && x <= p.x1 && z >= p.z0 && z <= p.z1).forEach((p, k) => { let n = k ? s.slice() : s; ([n[a], n[c]] = T(x, z, p)), list.push(n); });
     }

@@ -1509,12 +1509,12 @@
 0
 ],
 [
-"东边。",
-"dōngbiān",
+"北边。",
+"běibiān",
 0
 ]
 ],
-"en": "The bakery is on the east part of Anfu Road."
+"en": "The bakery is on the north part of Anfu Road."
 },
 "G_at_flower": {
 "who": "*",
@@ -1540,12 +1540,12 @@
 0
 ],
 [
-"东边。",
-"dōngbiān",
+"北边。",
+"běibiān",
 0
 ]
 ],
-"en": "The flower shop is on the east part of Anfu Road."
+"en": "The flower shop is on the north part of Anfu Road."
 },
 "G_at_paper": {
 "who": "*",
@@ -1571,12 +1571,12 @@
 0
 ],
 [
-"东边。",
-"dōngbiān",
+"北边。",
+"běibiān",
 0
 ]
 ],
-"en": "The book shop is on the east part of Anfu Road."
+"en": "The book shop is on the north part of Anfu Road."
 },
 "G_at_yu": {
 "who": "*",
@@ -1592,8 +1592,8 @@
 0
 ],
 [
-"西边，",
-"xībiān",
+"东边，",
+"dōngbiān",
 0
 ],
 [
@@ -1602,8 +1602,13 @@
 0
 ],
 [
-"往西",
-"wǎngxī",
+"往",
+"wǎng",
+0
+],
+[
+"东",
+"dōng",
 0
 ],
 [
@@ -1612,7 +1617,7 @@
 0
 ]
 ],
-"en": "Yu Garden is in the west. Keep walking west."
+"en": "Yu Garden is in the east. Keep walking east."
 },
 "G_at_bund": {
 "who": "*",
@@ -1628,8 +1633,8 @@
 0
 ],
 [
-"南边，",
-"nánbiān",
+"东边，",
+"dōngbiān",
 0
 ],
 [
@@ -1643,7 +1648,7 @@
 0
 ]
 ],
-"en": "The Bund is in the south, by the river."
+"en": "The Bund is in the east, by the river."
 },
 "G_at_pier": {
 "who": "*",
@@ -1725,17 +1730,17 @@
 0
 ],
 [
-"走",
-"zǒu",
+"坐",
+"zuò",
 0
 ],
 [
-"大桥。",
-"dàqiáo",
-0
+"出租车。",
+"chūzūchē",
+1
 ]
 ],
-"en": "The Pearl Tower is across the river. You can take the ferry or the bridge."
+"en": "The Pearl Tower is across the river. You can take the ferry or a taxi."
 },
 "G_go_cv": {
 "who": "*",
@@ -1813,8 +1818,8 @@
 0
 ],
 [
-"西边，",
-"xībiān",
+"东边，",
+"dōngbiān",
 0
 ],
 [
@@ -1838,7 +1843,7 @@
 0
 ]
 ],
-"en": "The railway station is in the west, far away. You can go by bike."
+"en": "The railway station is in the east, far away. You can go by bike."
 },
 "G_at_hot": {
 "who": "*",
@@ -1854,27 +1859,17 @@
 0
 ],
 [
-"去",
-"qù",
+"豫园",
+"yùyuán",
 0
 ],
 [
-"火车站",
-"huǒchēzhàn",
-0
-],
-[
-"的",
-"de",
-0
-],
-[
-"路上。",
-"lùshang",
+"旁边。",
+"pángbiān",
 0
 ]
 ],
-"en": "The hot pot restaurant is on the way to the railway station."
+"en": "The hot pot restaurant is next to Yu Garden."
 },
 "G_at_office": {
 "who": "*",
@@ -1941,12 +1936,12 @@
 0
 ],
 [
-"西边。",
-"xībiān",
+"东边。",
+"dōngbiān",
 0
 ]
 ],
-"en": "The bridge is on the west part of the Bund."
+"en": "The bridge is at the east end of the Bund."
 },
 "G_at_cv": {
 "who": "*",
@@ -2112,12 +2107,17 @@
 0
 ],
 [
-"南边。",
-"nánbiān",
+"北边，",
+"běibiān",
+0
+],
+[
+"很远。",
+"hěnyuǎn",
 0
 ]
 ],
-"en": "Anfu Road is in the south."
+"en": "Anfu Road is in the north, far away."
 },
 "G_at_park": {
 "who": "*",
@@ -2143,12 +2143,12 @@
 0
 ],
 [
-"东边。",
-"dōngbiān",
+"北边。",
+"běibiān",
 0
 ]
 ],
-"en": "The park is on the east part of Anfu Road."
+"en": "The park is on the north part of Anfu Road."
 },
 "G_myname": {
 "who": "*",
@@ -3459,8 +3459,8 @@
 "who": "Qingqing",
 "zh": [
 [
-"东边",
-"dōngbiān",
+"北边",
+"běibiān",
 0
 ],
 [
@@ -3504,7 +3504,7 @@
 0
 ]
 ],
-"en": "There's a new bakery in the east. The egg tarts are great!"
+"en": "There's a new bakery in the north. The egg tarts are great!"
 },
 "C_qing_ask": {
 "who": "Qingqing",
@@ -7008,8 +7008,8 @@
 0
 ],
 [
-"东边。",
-"dōngbiān",
+"北边。",
+"běibiān",
 0
 ],
 [
@@ -7043,7 +7043,7 @@
 1
 ]
 ],
-"en": "The bakery is on the east part of Anfu Road. She likes red roses, too."
+"en": "The bakery is on the north part of Anfu Road. She likes red roses, too."
 },
 "M2_d": {
 "who": "Uncle",
@@ -15391,8 +15391,8 @@
 0
 ],
 [
-"小巷",
-"xiǎoxiàng",
+"安福路",
+"ānfúlù",
 0
 ],
 [
@@ -15401,17 +15401,12 @@
 0
 ],
 [
-"西边，",
-"xībiān",
-0
-],
-[
-"很近。",
-"hěnjìn",
+"东边。",
+"dōngbiān",
 0
 ]
 ],
-"en": "Jing'an Temple is west of the alley, very near."
+"en": "Jing'an Temple is east of Anfu Road."
 },
 "G_at_nanjing": {
 "who": "*",
@@ -15427,8 +15422,8 @@
 0
 ],
 [
-"小巷",
-"xiǎoxiàng",
+"外滩",
+"wàitān",
 0
 ],
 [
@@ -15437,12 +15432,12 @@
 0
 ],
 [
-"东边。",
-"dōngbiān",
+"北边。",
+"běibiān",
 0
 ]
 ],
-"en": "Nanjing Road is east of the alley."
+"en": "Nanjing Road is north of the Bund."
 },
 "G_at_people": {
 "who": "*",
@@ -15489,8 +15484,8 @@
 0
 ],
 [
-"外滩",
-"wàitān",
+"安福路",
+"ānfúlù",
 0
 ],
 [
@@ -15499,12 +15494,12 @@
 0
 ],
 [
-"东边。",
-"dōngbiān",
+"南边。",
+"nánbiān",
 0
 ]
 ],
-"en": "Huaihai Road is east of the Bund."
+"en": "Huaihai Road is south of Anfu Road."
 },
 "G_at_wukang": {
 "who": "*",
@@ -15530,12 +15525,12 @@
 0
 ],
 [
-"东边。",
-"dōngbiān",
+"西边。",
+"xībiān",
 0
 ]
 ],
-"en": "The Wukang Mansion is at the east end of Anfu Road."
+"en": "The Wukang Mansion is west of Anfu Road."
 },
 "G_at_lujiazui": {
 "who": "*",

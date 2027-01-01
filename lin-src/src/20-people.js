@@ -794,6 +794,8 @@ var COLORS = {
       leg: ["#8E8A84", "#6E6A64", "#5A4030"],
     },
   ];
+// the traffic policeman on the corner of Madang Road: a white cap, a blue shirt, a bright yellow vest
+var TRAFFICMAN = { hair: "guard", body: jacket("#D4F03A", "#A8C828"), head: { "#26324E": "#F4F6FA", "#34425E": "#C8D0DC" }, arm: ["#7EA8DC", "#5E88BC"], leg: ["#26304A", "#1C2438", "#16131C"] };
 // a whole head: the hair (or hat), the ears and the face. u = eyes shut, f = mouth open
 var headShape = (hair, face) => (u, f) => (g, _, m) =>
   hair(g, _, m) || (uw(g, _, m) ? SKIN : hw(g, _, m) ? lw(g, _, m, f ? { ...face, open: 1 } : face, u) || SKIN : g === 0 && (_ === 30 || _ === 31) && m < 14 && m > 0 ? SKIN2 : 0);

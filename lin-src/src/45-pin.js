@@ -10,13 +10,17 @@ var PIN = { view: 0 },
   pinGoal = () => {
     if (!Q.pin || noMap()) return null;
     let here = +inSu(),
+      over = (x, z) => !inSu() && inPudong(x, z) !== inPudong(...standsAt()),
       spot = onIsle() ? "boat4" : pinCity(Q.pin[1]) === here ? "" : here ? "trainback" : Q.su ? "train" : "rail";
+    // to the other side of the Huangpu only the ferry goes
+    if (over(...(spot ? spotOf(spot).at() : Q.pin))) spot = inPudong(...standsAt()) ? "ferry2" : Q.ticket ? "ferry" : "ticket";
     return { ...(spot ? spotOf(spot) : { id: "pin", at: () => Q.pin }), pin: 1, to: null };
   },
   // the nearest spot to the tap that you can really walk to (a tap on a roof lands on the street next to it)
   pinSpot = (x, z) => {
     let city = pinCity(z),
-      from = city === +inSu() ? standsAt() : STATIONS()[city],
+      here = city === +inSu() ? standsAt() : STATIONS()[city],
+      from = city || inPudong(x, z) === inPudong(...here) ? here : spotOf(inPudong(x, z) ? "ferry2" : "ferry").at(),
       job = navStart(...from);
     navRun(job);
     for (let r = 6; r <= 96; r *= 2) {

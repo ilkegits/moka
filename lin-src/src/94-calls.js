@@ -11,8 +11,7 @@ var WN = { IDLE: 0, POND: 1, AGAIN: 2, STATION: 3, HOME: 4, END: 5 },
       p = [S.x, S.z];
     for (let q of way) {
       // through the streets, not as the crow flies
-      let job = navStart(...q), line = (navRun(job), navPath(job, ...p)) || [];
-      ((d += Math.max(Math.hypot(q[0] - p[0], q[1] - p[1]), line.reduce((n, a, k) => n + (k ? Math.hypot(a[0] - line[k - 1][0], a[1] - line[k - 1][1]) : 0), 0))), (p = q));
+      ((d += wayLength(q[0], q[1], ...p)), (p = q));
     }
     return Math.round(d / 3.3 + 25 + (Q.ph.slow || 0) * 20);
   },
