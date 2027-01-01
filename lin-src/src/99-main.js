@@ -585,7 +585,7 @@
       vox(
         (x, y, z) => {
           if (z) return 0;
-          let on = (x, y) => y >= 0 && y < 7 && Math.abs(x) <= 6 - y; // y counts downwards
+          let on = (x, y) => y >= 0 && y < 7 && Math.abs(x) <= (7 - y) >> 1; // y counts downwards
           if (on(x, y)) return y < 2 ? "#FCE9A0" : "#F6D266";
           for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) if (on(x + a, y + b)) return "#4A160E";
           return 0;

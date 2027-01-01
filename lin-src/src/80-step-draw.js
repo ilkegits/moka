@@ -570,8 +570,9 @@ function draw(i) {
   } else CUT.value.set(0, 0, 0, 1);
   // right in front of the lens it would cover the whole screen
   arrow.visible && arrow.position.distanceTo(cam.position) < 1.9 && (arrow.visible = !1);
-  // the arrow over his head: only while you play, and not when he is out of the picture
-  youArrow.visible = e.visible && S.mode === "third" && !S.face;
+  // the arrow over his head: only while you play and see him from a bit further away than usual (the usual is 5 m).
+  // Two limits, so that it does not blink right at the edge
+  youArrow.visible = e.visible && S.mode === "third" && !S.face && Math.hypot(cam.position.x - e.position.x, cam.position.y - e.position.y - 1.16, cam.position.z - e.position.z) > (youArrow.visible ? 5.5 : 5.8);
   youArrow.position.set(e.position.x, e.position.y + 1.93, e.position.z);
   youArrow.rotation.y = Math.atan2(cam.position.x - e.position.x, cam.position.z - e.position.z);
   NEARBY.value = S.mode === "third" && !S.home ? 1.6 : 0;
