@@ -257,8 +257,9 @@ var AIRMAP = {
     ((ROOM.far += ((q ? Math.min(1, q[0] / full) : 1) - ROOM.far) * e), (ROOM.el += ((q ? clamp(S.el, q[1], q[2]) - S.el : 0) - ROOM.el) * e));
     Math.abs(ROOM.far - 1) < 1e-3 && !q && ((ROOM.far = 1), Math.abs(ROOM.el) < 1e-3 && (ROOM.el = 0));
   },
-  // so long may a house be between the lens and a rider before the lens comes closer
-  PASSING = 1.5,
+  // so long may a house corner be between the lens and a rider before the lens comes closer. Short: `aroundCorner` has
+  // usually turned the view past it by then, and longer than this a wall fills the picture (ilkem, 1 January 2027)
+  PASSING = 0.35,
   ARM = { x: 0, z: 0, up: 0, tilt: 0, aim: 0, tv: 0, in: 0, high: 0, hall: 0.5, hand: 0, tip: 0, ask: 0, wait: 0, far: 0, from: null },
   // Lower than this the lens does not go: it would drag over the ground and behind benches. Who wants to look higher
   // still can: the lens stays there and only turns up (`ARM.tip`)
@@ -410,15 +411,18 @@ var AIRMAP = {
     // Riding, a corner of a house that only passes between the two moves nothing, as long as the lens itself is in
     // the open (ilkem, 1 January 2027: "the zoom in is way too drastic", "bring more stability")
     let held = !1;
-    if (S.bike && !fresh && !hall && free < S.d && outside(from.x + Math.sin(yaw) * Math.cos(e) * S.d, from.y + Math.sin(e) * S.d, from.z + Math.cos(yaw) * Math.cos(e) * S.d)) {
+    let clearAt = (d) => outside(from.x + Math.sin(yaw) * Math.cos(e) * d, from.y + Math.sin(e) * d, from.z + Math.cos(yaw) * Math.cos(e) * d),
+      open = S.bike && !fresh && !hall && free < S.d && clearAt(S.d);
+    if (open) {
       if ((ARM.past = (ARM.past || 0) + dt) < PASSING) ((held = !0), (goal = S.d));
     } else ARM.past = 0;
     if (RC.room && !fresh) goal = S.d;
     if (fresh) S.d = free;
     else if (goal < S.d) ((ARM.wait = 0.25), (S.d += (goal - S.d) * (1 - Math.exp(-dt * 9))));
     else if ((ARM.wait -= dt) <= 0) S.d += Math.min(3.2 * dt, (goal - S.d) * (1 - Math.exp(-dt * 2.5)));
-    // never in or behind a wall, not even for one picture. On the way into a room `roomView` sees to that
-    RC.room || RC.k || held ? 0 : (S.d = Math.min(S.d, free));
+    // never in a wall, not even for one picture. On the way into a room `roomView` sees to that. Only behind the corner
+    // of a house, in the open, it comes in softly instead of in one jump
+    RC.room || RC.k || (open && clearAt(S.d)) ? 0 : (S.d = Math.min(S.d, free));
     ((ARM.short = free < most - 0.3), (ARM.el = e));
     return e;
   },
@@ -433,6 +437,31 @@ var AIRMAP = {
         cost < least && ((least = cost), (best = yaw + a));
       }
     return best;
+  },
+  // Round a sharp corner the view turns first and only comes closer when that does not help (ilkem, 1 January 2027: "the cam
+  // is too slow to catch up and randomly zooms into the character"). Is a house between the lens and him, or will it be in a
+  // moment, this gives the nearest direction on the way to his back from which he is free, else null. Never past his back:
+  // going round houses to find a view was refused
+  aroundCorner = (off) => {
+    let f = ARM.from;
+    if (!f || WIDE.on || !S.go || S.up || S.home || S.boat || S.cab || RC.room || RC.k || ARM.hand > 0 || Math.abs(off) < 0.12 || hallHere()) return null;
+    let e = Math.max(S.el + ROOM.el, LOWEST - ARM.tilt) + ARM.tilt,
+      far = ARM.far,
+      t = S.bike ? 0.3 : 0.4,
+      soon = { x: f.x + (S.mx || 0) * t, y: f.y, z: f.z + (S.mz || 0) * t },
+      room = (a) => Math.min(freeWay(f, S.yaw + a, e, far), freeWay(soon, S.yaw + a, e, far)),
+      now = room(0),
+      best = now + 0.5,
+      to = null;
+    if (now > far * 0.92) return null;
+    for (let k = 1, n = Math.ceil(Math.abs(off) / 0.14); k <= n; k++) {
+      let a = (off * k) / n,
+        r = room(a);
+      if (r > best) ((best = r + 0.15), (to = a));
+      if (r > far * 0.92) break;
+    }
+    // a little further, so the corner does not touch the line again at once
+    return to === null ? null : S.yaw + Math.sign(off) * Math.min(Math.abs(off), Math.abs(to) + 0.2);
   },
   // Behind the back again, in a wide calm arc, but only when he really goes another way: small turns move nothing
   swing = (off, dt) => {
@@ -453,6 +482,16 @@ var AIRMAP = {
     // riding, round a corner or back the other way in a wider, calmer arc
     let most = S.bike ? 1.8 : 1.3 + 0.9 * clamp(a - 1.2, 0, 1) + 0.6 * clamp((2.6 - S.d) / 1.2, 0, 1),
       want = ARM.turn ? clamp(off * 2, -most, most) * Math.min(1, 0.35 + S.v / 3) : 0;
-    S.turn = (S.turn || 0) + (want - (S.turn || 0)) * (1 - Math.exp(-dt * 5));
+    // past the corner of a house, in time
+    if ((ARM.look = (ARM.look || 0) - dt) <= 0) ((ARM.look = 0.06), (ARM.clear = aroundCorner(off)));
+    if (!S.go) ARM.clear = null;
+    let quick = 0,
+      fast = S.bike ? 3.2 : 2.6;
+    if (ARM.clear != null) {
+      let q = angle(ARM.clear - S.yaw);
+      // the same way round as the calm swing, never against it
+      if (q * off > 0) ((quick = clamp(q * 7, -fast, fast)), Math.abs(quick) > Math.abs(want) && (want = quick));
+    }
+    S.turn = (S.turn || 0) + (want - (S.turn || 0)) * (1 - Math.exp(-dt * (quick ? 11 : 5)));
     return S.turn * dt;
   };

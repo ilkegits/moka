@@ -240,6 +240,8 @@ var NAV = { c: 0.5, x0: -182, z0: -454, w: 1030, h: 1758, clr: null, dist: null,
       p = v3(x, deck(x, z) + high, z);
       if (far < 0.35 || S.mode === "first" || p.clone().add(v3(0, 1, 0)).project(cam).y < 0.76) break;
     }
+    // it stands ahead of him. Round a corner it can come between the lens and Lin, and there it covered half the picture
+    if (S.mode === "third" && cam.position.distanceTo(p) < S.d + 0.5) return void (g.visible = !1);
     // bigger when it is far away, and leaning back when you look from above
     (g.position.copy(p), (g.position.y += (Math.floor(t * 2.5) % 2) * 0.07), g.scale.setScalar(clamp(cam.position.distanceTo(p) / 17, 0.75, 1.7)));
     g.rotation.set(-clamp(S.mode === "first" ? 0 : S.el, 0, 1.4) * 0.85, n.h + PI, 0, "YXZ");
