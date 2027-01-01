@@ -31,8 +31,10 @@ for k in range(H):
             p=back(X0+i+.5,Z0+k+.5)
             if p: walk[k,i]=O(*p)==1
 # what changed since that picture: no parked cars beside Yu Garden, and Pudong is open to its river walk and to the west
-R(walk,59,105,2,5); [R(walk,*rect[n]) for n in ('lake','bazaar')]; R(walk,141,145,23,82); R(walk,280,284,23,31)
+R(walk,59,105,2,5); [R(walk,*rect[n]) for n in ('lake','bazaar','trees')]; R(walk,141,145,23,82); R(walk,280,284,23,31)
 R(walk,217,224,-36,-34) # the corner beside the pale bank
+# 1000 Trees: the houses behind it and the back of the station stay, the water goes through
+t=rect['trees']; R(walk,t[0],t[0]+66,t[2],t[2]+2,False); R(walk,t[0]+67,t[0]+81,t[2],t[2]+2,False); R(walk,t[0]+46,t[0]+91,t[3]-2,t[3],False); R(walk,t[0]+1,t[0]+17,t[3]-2,t[3],False)
 # the french lanes are not in the export yet: open all round
 if not walk[int(rect['french'][2]-Z0)+2:int(rect['french'][3]-Z0)-2,int(rect['french'][0]-X0)+2:int(rect['french'][1]-X0)-2].any():
     a,b,c,d=rect['french']; R(walk,a,b,c,d); R(walk,a+7,b-7,c+7,d-7,False)
@@ -74,7 +76,7 @@ mouth=z(); R(mouth,227,258,-37,-10); river|=mouth
 # ---------- where the town is
 core=z()
 for n,r in rect.items():
-    if n not in('market','pudong','tunnel2'): R(core,r[0],min(r[1],81) if n=='jingan' else r[1],max(r[2],-371) if n=='jingan' else r[2],r[3]) # the edge of the town stays where it was
+    if n not in('market','pudong','tunnel2','trees'): R(core,r[0],min(r[1],81) if n=='jingan' else r[1],max(r[2],-371) if n=='jingan' else r[2],r[3]) # the edge of the town stays where it was
 AV=json.load(open(D+'/avenues.json')); A=z(); AR=[]
 for x0,z0,x1,z1 in AV:
     a,b_=sorted((x0,x1)); c,d=sorted((z0,z1)); r=(a-5.5,b_+5.5,c-5.5,d+5.5); R(A,*r); R(core,*r); AR.append(r)

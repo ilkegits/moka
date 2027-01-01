@@ -203,6 +203,7 @@ function step(i) {
   stepTraffic(i);
   stepTaxi(i);
   sailBoats(i);
+  stepCreek(i);
   (WATER && (WATER.position.x = ((Math.floor((S.T || 0) * 5) / 5) * 0.22) % 4), (CLOUDS.rotation.y += i * 0.0045), CLOUDS.position.set(S.x, 0, S.z));
 }
 // hands on the handlebar: turns an arm around its shoulder

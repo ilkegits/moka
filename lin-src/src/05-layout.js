@@ -18,6 +18,8 @@ var PIECES = [
     // the rest of Yu Garden, the lake, the City God Temple, and the big square of the bazaar (38-yu); written on empty old ground
     ["lake", 230, 278, 0, 50, 83, 30, 0],
     ["bazaar", 300, 340, 0, 32, 113, -60, 0],
+    // Suzhou Creek with its walkway and 1000 Trees (38-trees); on empty old ground too
+    ["trees", 350, 444, 0, 66, 249, -316, 0],
     ["station", -136, -98, 24, 56, 269, -259, 0],
     ["hunan", 82, 143, 24, 51.5, -35, -385, 1],
     ["wukang", 143, 193.4, 24, 66, -92.8, -381, 0],

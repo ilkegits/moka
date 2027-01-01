@@ -476,7 +476,7 @@
       let free = streetWalks();
       m.forEach((w, k) => { let q = newRoute(w, d[k]) || free.shift(); ((m[k] = q.way), (d[k] = q.start)); });
       // visitors of the lake, the temple and the big square (38-yu), on the old ground too
-      let more = [...YUWALKS.map(([w, ...s]) => newRoute(w, s)), ...free.slice(0, 30)];
+      let more = [...[...YUWALKS, ...TTWALKS].map(([w, ...s]) => newRoute(w, s)), ...free.slice(0, 30)];
       (m.splice(-1, 0, ...more.map((q) => q.way)), d.splice(-1, 0, ...more.map((q) => q.start)), (LATER += more.length));
     }
     for (let P in BIKE_COLORS) bikeGeo[P] = recolor(BUILT.bike, BIKE_COLORS[P]);
