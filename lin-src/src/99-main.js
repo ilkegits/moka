@@ -580,6 +580,26 @@
       0,
       { nc: 1, nr: 1 },
     );
+    // a small arrow over Lin's head, so you see at once who you are (flat, and turned to the lens in draw)
+    youArrow = add(
+      vox(
+        (x, y, z) => {
+          if (z) return 0;
+          let on = (x, y) => y >= 0 && y < 7 && Math.abs(x) <= 6 - y; // y counts downwards
+          if (on(x, y)) return y < 2 ? "#FCE9A0" : "#F6D266";
+          for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) if (on(x + a, y + b)) return "#4A160E";
+          return 0;
+        },
+        [-8, 8],
+        [-1, 8],
+        [-1, 1],
+        6,
+        { base: 0, s: 2 },
+      ),
+      shader({ glow: 1, keep: 1, lamp: 1, top: 1 }),
+      0, 0, 0, 0,
+      { nc: 1, nr: 1 },
+    );
     navSign();
     makeBall();
     let p = () => {

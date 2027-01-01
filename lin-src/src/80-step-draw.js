@@ -438,6 +438,7 @@ var SHAPE = {
     gl.render(this.scene, cam);
   },
 };
+var youArrow;
 function draw(i) {
   cam.userData.near ??= cam.near;
   let e = FOLK.lin;
@@ -569,6 +570,10 @@ function draw(i) {
   } else CUT.value.set(0, 0, 0, 1);
   // right in front of the lens it would cover the whole screen
   arrow.visible && arrow.position.distanceTo(cam.position) < 1.9 && (arrow.visible = !1);
+  // the arrow over his head: only while you play, and not when he is out of the picture
+  youArrow.visible = e.visible && S.mode === "third" && !S.face;
+  youArrow.position.set(e.position.x, e.position.y + 1.93, e.position.z);
+  youArrow.rotation.y = Math.atan2(cam.position.x - e.position.x, cam.position.z - e.position.z);
   NEARBY.value = S.mode === "third" && !S.home ? 1.6 : 0;
   zd.position.copy(cam.position);
   let [l, o] = sunOver(S.x, S.z);

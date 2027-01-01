@@ -6,7 +6,7 @@ var CITY = { now: null, maps: [], areas: [{ x0: -168, x1: 316, z0: -450, z1: 210
   cityLayers = () => {
     let keep = new Set(),
       c = new THREE.Vector3();
-    for (let g of [FOLK.lin, HANDS, arrow, NAV.sign, zd, CLOUDS, ...vd, ...rings.flatMap((r) => r.m)]) g?.traverse?.((m) => keep.add(m));
+    for (let g of [FOLK.lin, HANDS, arrow, youArrow, NAV.sign, zd, CLOUDS, ...vd, ...rings.flatMap((r) => r.m)]) g?.traverse?.((m) => keep.add(m));
     scene.updateMatrixWorld(!0);
     scene.traverse((m) => {
       if (!m.isMesh || keep.has(m)) return;
