@@ -10,7 +10,7 @@ tap(0, 0); ok('a pin is there', !!Q.pin && Math.hypot(Q.pin[0], Q.pin[1]) < 8, J
 ok('the map shows the pin', /<em /.test(get('#pins').innerHTML)); ok('a blue line', /class="pin"/.test(get('#pins').innerHTML)); ok('metres', /m to your pin/.test(get('#mapsay').textContent), get('#mapsay').textContent);
 ok('saved', JSON.parse(globalThis.localStorage.getItem('lin-game-2')).pin?.length === 2);
 get('#close').onclick?.(); await run(2); ok('walking again', S.mode === 'third', S.mode); ok('the way leads to the pin', G.nav.pin && G.nav.goal && Math.hypot(G.nav.goal.x - Q.pin[0], G.nav.goal.z - Q.pin[1]) < 1, line()); ok('a blue line at the top', get('#far').innerHTML.length > 0 && S.blue, get('#far').innerHTML.slice(-40));
-const [px, pz] = Q.pin; ok('walk there', await goTo(px, pz, 160, 1.5), here()); await run(.5); ok('the pin is gone on arrival', !Q.pin, JSON.stringify(Q.pin)); ok('and the blue with it', !S.blue && !G.nav.pin);
+const [px, pz] = Q.pin; ok('walk there', await goTo(px, pz, 200, 1.5, () => { if (S.heat) G.heat.end(); }), here()); await run(.5); ok('the pin is gone on arrival', !Q.pin, JSON.stringify(Q.pin)); ok('and the blue with it', !S.blue && !G.nav.pin);
 // the other town: in the corner of the map
 if (S.heat) G.heat.end(); await run(.5); G.map(1); await run(.3); ok('the Suzhou map', M.z0 > 215, M.z0 + ' ' + S.mode); ok('you are not on it', !/<s /.test(get('#pins').innerHTML));
 tap(0, 250); ok('a pin in Suzhou', Q.pin && Q.pin[1] > 215, JSON.stringify(Q.pin)); ok('it says the train', /in Suzhou/.test(get('#mapsay').textContent), get('#mapsay').textContent);

@@ -80,12 +80,16 @@ for x0,z0,x1,z1 in AV:
 for x,zz in CK:
     if zz>-330 and x>190 and zz<-45: R(core,x-9,x+9,zz-9,zz+9)
 for a,b_,c,d in [(-140,-100,-468,-430)]: pass
-far=nd.distance_transform_edt(~core); town=far<30; g=nd.distance_transform_edt(~town)<34; town=nd.distance_transform_edt(g)>34
-town=nd.binary_fill_holes(town)
-# square off the edge, so it is made of straight pieces
-q=8; t2=town[:H//q*q,:W//q*q].reshape(H//q,q,W//q,q).mean((1,3))>.5
-t2=nd.binary_closing(np.pad(t2,2),np.ones((3,3)))[2:-2,2:-2]; town=z(); tt=t2.repeat(q,0).repeat(q,1); town[:tt.shape[0],:tt.shape[1]]=tt
-town|=core
+# the edge of the town: long straight rows of houses with square corners (ilkem, 1 January 2027: no more zigzag, no grey walls in the gaps).
+# squares of Q m, each one that the places and their street need; the grid lies where that takes the least ground
+far=nd.distance_transform_cdt(~core,'chessboard')<=25; Q=32; best=None
+for oz in range(0,Q,2):
+    for ox in range(0,Q,2):
+        m_=np.pad(far,((Q-oz,Q*2),(Q-ox,Q*2))); m_=m_[:m_.shape[0]//Q*Q,:m_.shape[1]//Q*Q]; c_=m_.reshape(m_.shape[0]//Q,Q,-1,Q).any((1,3)); c_=nd.binary_fill_holes(c_)
+        edge_=int((c_[1:]!=c_[:-1]).sum()+(c_[:,1:]!=c_[:,:-1]).sum()); turn=int((((c_[1:,1:].astype(int)+c_[1:,:-1]+c_[:-1,1:]+c_[:-1,:-1])%2)==1).sum())
+        v=c_.sum()*Q*Q+turn*600
+        if best is None or v<best[0]: best=(v,oz,ox,c_,turn,c_.sum()*Q*Q)
+_,oz,ox,c_,turn,ar=best; m_=c_.repeat(Q,0).repeat(Q,1); town=m_[Q-oz:Q-oz+H,Q-ox:Q-ox+W].copy(); print('town edge: corners',turn,'m2',ar)
 # Pudong
 m=rect['market']; pud=z(); R(pud,pu[0]-16,pu[1]+16,pu[2],min(217,pu[3]+16)); R(pud,min(m[0]-16,pu[0]-16),pu[1]+16,m[2]-12,min(217,m[3]+16))
 pud&=~moat; river&=~(pud); water=(river|creek)&~(P&~mouth)&~pud
@@ -96,7 +100,7 @@ land&=~water
 # ---------- edges: a closed row of houses, a street behind it
 pad=lambda m_,r_: nd.distance_transform_edt(~m_)<=r_
 wet=pad(river,1.5)|pad(creek,1.5)
-inner=nd.distance_transform_edt(np.pad(land|water|P,1))[1:-1,1:-1]
+inner=nd.distance_transform_cdt(np.pad(land|water|P,1),'chessboard')[1:-1,1:-1]
 rim=(inner<=9)&land
 st=z()                        # streets
 st|=(inner>9)&(inner<=16)&land
@@ -199,7 +203,13 @@ def strips(mask):
         for key in row: live.setdefault(key,k)
     return out
 blocks,rest=comps(hs,6)
-edge,_=comps(rest&rim,1); rest&=~rim
+# the last slivers between a house and slanting water: the water comes up to the house
+for b_ in blocks: # a narrow one belongs to the house next to it
+    for _ in range(3):
+        for i_,o_ in ((0,-1),(1,0)):
+            s_=(slice(b_[2]-Z0,b_[3]-Z0),b_[i_]-X0+o_)
+            if 0<=s_[1]<W and (rest&rim)[s_].mean()>=.7: rest[s_]=False; hs[s_]=True; b_[i_]+=1 if i_ else -1
+edge=[]; water|=rest&rim; land&=~water; rest&=~rim
 st|=rest
 # streets nobody can reach are closed
 full=st|(walk&P)
@@ -207,7 +217,7 @@ for b_ in BR: R(full,*b_)
 R(full,222,275,-32,-28)
 lab,n=nd.label(full); cnt=np.bincount(lab.ravel()); cnt[0]=0; print('pieces of walkable ground over 40 m2:',sorted([int(c) for c in cnt if c>40],reverse=True)[:12])
 ways=strips(st)
-print('blocks',len(blocks),'street pieces',len(ways),'street m2',int(st.sum()),'house m2',int(sum((b-a)*(d-c) for a,b,c,d in blocks)))
+print('corner walls',len(edge),'m2',sum((b-a)*(d-c) for a,b,c,d in edge)); print('blocks',len(blocks),'street pieces',len(ways),'street m2',int(st.sum()),'house m2',int(sum((b-a)*(d-c) for a,b,c,d in blocks)))
 wr=strips(water&pad(land|P,60))
 # where land meets water: stone edge and railing
 shoreE=[]
