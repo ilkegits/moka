@@ -4,7 +4,7 @@
 //   node tools/check.mjs --all                everything; takes long, run it in the background
 //   node tools/check.mjs --list               only says what would run
 //   node tools/check.mjs ... --pic gate@-40@17@0 yard@-40@7@0     and one sheet of pictures: out/sheet.jpg (see pics.mjs)
-//   --pic alone with places: pictures only, no tests
+//   --pic with nothing before it: pictures only, no tests. --auto --pic ...: the tests that fit the changed files as well
 import { execFileSync, spawn } from 'child_process'; import fs from 'fs'; import os from 'os'; import path from 'path'; import { fileURLToPath } from 'url';
 const L = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), LOG = path.join(L, 'out/check'), git = (...a) => execFileSync('git', a, { cwd: L, encoding: 'utf8' }).trim();
 
@@ -41,7 +41,8 @@ const files = fs.readdirSync(path.join(L, 'tests')).filter(f => f.endsWith('.mjs
 let jobs = [], why = '';
 if (rest.includes('--all')) { jobs = Object.values(AREAS).flatMap(a => a[1]); jobs.push(...files.filter(f => !jobs.some(j => j.split(' ')[0] === f))); why = 'everything'; }
 else if (want.length) { for (const w of want) { if (AREAS[w]) jobs.push(...AREAS[w][1]); else if (files.includes(w.split(' ')[0])) jobs.push(w); else { console.log(`No area or test called "${w}". Areas: ${Object.keys(AREAS).join(' ')}. Tests: ${files.join(' ')}`); process.exit(2); } } why = want.join(', '); }
-else if (!(pics.length && !rest.length)) {
+else if (pics.length && !rest.includes('--auto')) why = 'PICTURES ONLY, no test runs. For both, put --auto or an area before --pic';
+else {
   const since = git('merge-base', 'HEAD', 'origin/main');
   const changed = [...new Set([...git('diff', '--name-only', '--relative', since).split('\n'), ...git('ls-files', '--others', '--exclude-standard').split('\n')])].filter(Boolean);
   const code = changed.filter(f => /^(src|tests|data)\/|^tools\/(city|creek|avenues)|^(page\.html|style\.css|build\.mjs|package)/.test(f));

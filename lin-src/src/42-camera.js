@@ -47,9 +47,14 @@ var AIRMAP = {
         if (inRooms(box.min.x, box.min.z) || box.max.y < 0.35) continue;
         let P = m.geometry.attributes.position,
           I = m.geometry.index,
-          n = I ? I.count : P.count;
+          n = I ? I.count : P.count,
+          M = m.matrixWorld,
+          // the page of the last point: the next one is nearly always on the same
+          at = -1, pb = null, pm = null;
         for (let k = 0; k < n; k += 3) {
-          [a, b, d].forEach((q, j) => q.fromBufferAttribute(P, I ? I.getX(k + j) : k + j).applyMatrix4(m.matrixWorld));
+          a.fromBufferAttribute(P, I ? I.getX(k) : k).applyMatrix4(M);
+          b.fromBufferAttribute(P, I ? I.getX(k + 1) : k + 1).applyMatrix4(M);
+          d.fromBufferAttribute(P, I ? I.getX(k + 2) : k + 2).applyMatrix4(M);
           if (Math.max(a.y, b.y, d.y) < 0.35) continue;
           // the roof of a tower counts as the top layer, so its inside is known to be inside
           if (Math.min(a.y, b.y, d.y) > ny * c) {
@@ -72,8 +77,10 @@ var AIRMAP = {
                 z = Math.floor((z0 + ez * j - Z) / c);
               if (x < 0 || z < 0 || x >= nx || z >= nz) continue;
               let q = ((z & 31) * 32 + (x & 31)) * 2 + (y >> 5);
-              this.page(bits, x, z)[q] |= 1 << (y & 31);
-              wide && (this.page(mid, x, z)[q] |= 1 << (y & 31));
+              let g = (z >> 5) * 65 + (x >> 5);
+              if (g !== at) ((at = g), (pb = this.page(bits, x, z)), (pm = wide ? this.page(mid, x, z) : null));
+              pb[q] |= 1 << (y & 31);
+              if (pm) pm[q] |= 1 << (y & 31);
             }
           }
         }

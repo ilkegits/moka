@@ -73,7 +73,14 @@ function cutMesh(m, p) {
     size = names.map((n) => g.attributes[n].itemSize),
     out = names.map(() => []),
     edges = [(q) => q.x - p.x0, (q) => p.x1 - q.x, (q) => q.z - p.z0, (q) => p.z1 - q.z];
+  let tri = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()], side = new Float64Array(12);
   for (let i = 0; i < g.attributes.position.count; i += 3) {
+    // most triangles lie whole inside or whole outside: nothing to cut
+    for (let k = 0; k < 3; k++) { let q = tri[k].fromBufferAttribute(g.attributes.position, i + k).applyMatrix4(m.matrixWorld); for (let e = 0; e < 4; e++) side[e * 3 + k] = edges[e](q); }
+    let inside = true, outside = false;
+    for (let e = 0; e < 12; e += 3) { if (!(side[e] >= 0 && side[e + 1] >= 0 && side[e + 2] >= 0)) inside = false; if (side[e] < 0 && side[e + 1] < 0 && side[e + 2] < 0) outside = true; }
+    if (outside) continue;
+    if (inside) { for (let j = 0; j < names.length; j++) for (let k = 0; k < 3; k++) for (let c = 0; c < size[j]; c++) out[j].push(g.attributes[names[j]].getComponent(i + k, c)); continue; }
     let poly = [0, 1, 2].map((k) => {
       let q = { a: names.map((n, j) => Array.from({ length: size[j] }, (_, c) => g.attributes[n].getComponent(i + k, c))) };
       w.fromBufferAttribute(g.attributes.position, i + k).applyMatrix4(m.matrixWorld);
@@ -101,6 +108,16 @@ function cutMesh(m, p) {
   return ((c.castShadow = m.castShadow), (c.receiveShadow = m.receiveShadow), m.matrixWorld.decompose(c.position, c.quaternion, c.scale), (c.visible = m.visible), c);
 }
 
+// takes many things out at once: one by one, each of them is searched for among thousands
+function takeAway(list) {
+  let gone = new Set(list);
+  for (let p of new Set(list.map((o) => o.parent))) {
+    if (!p) continue;
+    let c = p.children, n = 0;
+    for (let o of c) gone.has(o) ? (o.parent = null) : (c[n++] = o);
+    c.length = n;
+  }
+}
 // carries everything that was built to its new spot. Lists of walls and lights go with it
 function moveTown() {
   let box = new THREE.Box3(),
@@ -168,7 +185,7 @@ function moveTown() {
     for (let p of list) { let n = cutMesh(o, p); n && (move(n, p), fresh.push(n)); }
   };
   [...scene.children].forEach(put);
-  gone.forEach((o) => o.removeFromParent());
+  takeAway(gone);
   fresh.forEach((o) => scene.add(o));
   // walls. at: where x0 x1 z0 z1 stand in each entry
   let rects = (list, [a, c, d, e], far = (s) => s[d] > SU.from - 6 || inRooms(s[a], s[d])) => {

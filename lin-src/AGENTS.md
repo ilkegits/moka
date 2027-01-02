@@ -31,7 +31,7 @@ Source is `lin-src/`; `lin/` is made from it, never edit that by hand. `src/*.js
 - Find things with `grep -n` on one or two files, limited (`| cut -c1-200 | head -30`), then read only those lines. Lines are long: always cut.
 - **One command checks everything**: `node tools/check.mjs` builds, picks the tests that fit the changed files, and prints only what broke. Name areas or tests to choose (`node tools/check.mjs camera "spot sea"`), `--list` shows the choice, `--all` runs all 50 (for a change to shared parts; over an hour).
 - Each test needs one to several minutes, because the town is built first. Run it in the background and wait for the note; do not poll.
-- Pictures: `node tools/check.mjs --pic name@x@z@yaw[@height@zoom] ...` puts up to 12 on one sheet, `out/sheet.jpg`. Look at that one picture, not at single ones. yaw 0 is north, 3.14 south, 1.57 west. Motion is judged from frames, not from a still.
+- Pictures: `node tools/check.mjs --pic name@x@z@yaw[@height@zoom] ...` puts up to 12 on one sheet, `out/sheet.jpg`. That runs no tests; `--auto --pic ...` does both. Look at that one picture, not at single ones. yaw 0 is north, 3.14 south, 1.57 west. Motion is judged from frames, not from a still.
 - One check at a time on this laptop; the command waits for another one by itself.
 - Lines marked KNOWN failed before too. Anything else red is yours.
 

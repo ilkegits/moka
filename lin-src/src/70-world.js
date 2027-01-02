@@ -576,7 +576,7 @@ var CLOUDS = new THREE.Group(),
     TEXS.plain.needsUpdate = EM.plain.needsUpdate = !0;
     let gone = new Set(e);
     HIDE.build([...OUTSIDE, ...all.filter((n) => !gone.has(n))]);
-    e.forEach((n) => n.removeFromParent());
+    takeAway(e);
   },
   ng = { value: 0 },
   zd = new THREE.Mesh(

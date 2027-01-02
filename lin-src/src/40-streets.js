@@ -389,7 +389,8 @@ var pieceNew = (x, z) => PIECES.find((p) => abs_(x - p.X) <= p.w / 2 && abs_(z -
 
 // Where a street comes into a place there can be half a metre that belongs to neither of them: Lin walks over it
 function joinPlaces() {
-  let more = [], deep = (at) => [1.3, 1.7, 2.1, 2.5, 2.9].find((o) => walkable(...at(-o)));
+  // one list for all: made again for every quarter metre it cost seconds of the start
+  let more = [], homes = [...CITYPLAN.blocks, ...CITYPLAN.edge], inHome = ([X, Z]) => homes.some((b) => X > b[0] && X < b[1] && Z > b[2] && Z < b[3]), deep = (at) => [1.3, 1.7, 2.1, 2.5, 2.9].find((o) => walkable(...at(-o)));
   for (let p of PIECES) {
     if (!p.w) continue;
     for (let [side, out] of [["x", -1], ["x", 1], ["z", -1], ["z", 1]]) {
@@ -398,7 +399,7 @@ function joinPlaces() {
         let at = (o) => (x ? [f + out * o, u] : [u, f + out * o]),
           gap = u < m + half && walkable(...at(1.1)) && walkable(...at(-1.9)) && ![0.6, 0.2, -0.2, -0.6, -1, -1.4].every((o) => walkable(...at(o))) && ![0.6, 0.2, -0.2, -0.6, -1, -1.4].some((o) => { let [X, Z] = at(o); return SOLIDS.some((s) => X > s[0] - 0.2 && X < s[1] + 0.2 && Z > s[4] - 0.2 && Z < s[5] + 0.2); });
         // a house right behind the edge: up to its wall
-        if (u < m + half && [...CITYPLAN.blocks, ...CITYPLAN.edge].some((b) => { let [X, Z] = at(0.6); return X > b[0] && X < b[1] && Z > b[2] && Z < b[3]; }) && !walkable(...at(-0.6)) && deep(at) && ![-0.4, -0.8, -1.2, -1.6].some((o) => { let [X, Z] = at(o); return SOLIDS.some((s) => X > s[0] - 0.2 && X < s[1] + 0.2 && Z > s[4] - 0.2 && Z < s[5] + 0.2); })) {
+        if (u < m + half && inHome(at(0.6)) && !walkable(...at(-0.6)) && deep(at) && ![-0.4, -0.8, -1.2, -1.6].some((o) => { let [X, Z] = at(o); return SOLIDS.some((s) => X > s[0] - 0.2 && X < s[1] + 0.2 && Z > s[4] - 0.2 && Z < s[5] + 0.2); })) {
           let l = deep(at) + 0.1, [a, b] = out > 0 ? [f - l, f - 0.35] : [f + 0.35, f + l];
           more.push(x ? [a, b, u - 0.14, u + 0.14] : [u - 0.14, u + 0.14, a, b]);
         }
